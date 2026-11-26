@@ -413,7 +413,7 @@ $('sgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('sgTxAdd').onclick=()=>{const notes=parseSongText($('sgTx').value);if(notes.length<3)return toast('음을 3개 이상 적어 주세요. 예) C4:1:Ca D4:1:ro','warn');
   addMySong({title:$('sgTxTitle').value.trim()||'내 곡',bpm:+$('sgTxBpm').value||80,meter:4,notes});$('sgTx').value='';};
 function renderMine(){const mine=SG.songs.filter(s=>s.mine);$('sgMine').innerHTML=mine.length?'<div class="hint" style="margin-top:14px">내 악보</div>'+mine.map(s=>`<div class="mine"><span>${escH(s.title)}</span><span class="hint">${s.notes.length}음</span><button class="btn sm ghost" data-del="${s.id}">지우기</button></div>`).join(''):'';
-  $('sgMine').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('이 악보를 지울까요?'))return;store('bc_songs',load('bc_songs',[]).filter(x=>x.id!==b.dataset.del));loadSongs();fillSongSel();});}
+  $('sgMine').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('이 악보를 지울까요?'))return;store('bc_songs',load('bc_songs',[]).filter(x=>x.id!==b.dataset.del));if(typeof scDel==='function')scDel(b.dataset.del).catch(()=>{});loadSongs();fillSongSel();});}
 
 /* =========================================================
    오늘의 레슨 — 매일 네 가지, 연속 일수

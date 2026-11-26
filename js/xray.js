@@ -40,82 +40,143 @@ function bodyParams(st,ph,u){const chest=st.breath==='chest';
   else{const E=bodyParams(st,'phon',1),k=ease(u);['dd','r','b','sh'].forEach(key=>P[key]=E[key]*(1-k));P.lo=E.lo*(1-k)+4*k;P.gap=14*k;}
   return P;}
 let XR_ID=0;
+/* 해부도 색: 뼈(상아) · 연골(청회) · 근육(적갈) · 점막(분홍) · 폐(연분홍) */
+const AN={bone:'#e6d8bd',boneE:'#b9a888',cart:'#a9c6d6',cartE:'#6f93a8',musc:'#b8544d',muscL:'#d0786c',muc:'#e59aa1',lung:'#e8a9ae',lungE:'#f3c9cb',skin:'#e2b596',lumen:'#1c0d12',txt:'#dfe7ee',lead:'rgba(223,231,238,.42)'};
+const XR_LABELS=[ // [글, 글 x, 글 y, 가리키는 x, 가리키는 y, 정렬]
+  ['비강',276,99,232,103,'start'],['경구개',276,113,224,117,'start'],['혀',276,150,224,141,'start'],['기관',276,262,194,252,'start'],['흉골',276,300,231,300,'start'],
+  ['연구개',8,128,181,128,'start'],['인두',8,160,0,0,'start'],['경추',8,192,153,186,'start'],['식도',8,240,170,246,'start'],['늑골',8,272,116,266,'start'],['폐',8,306,140,306,'start'],['심장',8,338,180,330,'start'],['흉추',8,410,113,410,'start']];
 class XRay{
-  constructor(host){const id='x'+(++XR_ID);this.id=id;
-    host.innerHTML=`<svg viewBox="0 0 340 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="발성 기관 투시도">
+  constructor(host){const id='x'+(++XR_ID);this.id=id;const NS='http://www.w3.org/2000/svg';
+    host.innerHTML=`<svg viewBox="0 0 340 540" xmlns="${NS}" role="img" aria-label="발성 기관 해부도">
     <defs>
-      <radialGradient id="${id}bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#0d2a44"/><stop offset="1" stop-color="#040b14"/></radialGradient>
+      <radialGradient id="${id}bg" cx="55%" cy="38%" r="80%"><stop offset="0" stop-color="#14202c"/><stop offset="1" stop-color="#070b10"/></radialGradient>
       <radialGradient id="${id}ring"><stop offset="0" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}lung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${AN.lungE}" stop-opacity=".55"/><stop offset="1" stop-color="${AN.lung}" stop-opacity=".38"/></linearGradient>
+      <linearGradient id="${id}dia" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="232" y2="0"><stop offset="0" stop-color="${AN.musc}"/><stop offset=".38" stop-color="${AN.muscL}"/><stop offset=".5" stop-color="#eadfcf"/><stop offset=".64" stop-color="${AN.muscL}"/><stop offset="1" stop-color="${AN.musc}"/></linearGradient>
+      <linearGradient id="${id}liver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f2a" stop-opacity=".32"/><stop offset="1" stop-color="#4a1d1a" stop-opacity=".08"/></linearGradient>
+      <pattern id="${id}fib" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><line x1="0" y1="0" x2="0" y2="4" stroke="rgba(255,220,210,.18)" stroke-width="1"/></pattern>
       <filter id="${id}glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="${id}soft"><feGaussianBlur stdDeviation=".6"/></filter>
     </defs>
     <rect width="340" height="540" fill="url(#${id}bg)"/>
-    <path class="body" fill="rgba(120,190,255,.07)" stroke="rgba(150,210,255,.45)" stroke-width="1.5"/>
-    <g class="spine" fill="none" stroke="rgba(210,235,255,.5)" stroke-width="1.5"></g>
-    <path class="organs" fill="rgba(160,140,255,.10)" stroke="rgba(170,150,255,.35)" stroke-width="1"/>
-    <path class="lung" fill="rgba(80,170,255,.20)" stroke="rgba(120,200,255,.75)" stroke-width="1.5" filter="url(#${id}glow)"/>
-    <g class="ribs" fill="none" stroke="rgba(215,238,255,.6)" stroke-width="2.2" stroke-linecap="round"></g>
-    <path class="clav" fill="none" stroke="rgba(215,238,255,.75)" stroke-width="3" stroke-linecap="round"/>
-    <path class="diaph" fill="none" stroke="#ffae4f" stroke-width="4" stroke-linecap="round" filter="url(#${id}glow)"/>
-    <path class="trach" fill="none" stroke="rgba(150,220,255,.7)" stroke-width="5" stroke-linecap="round"/>
-    <circle class="ringglow" cx="180" r="10" fill="url(#${id}ring)"/>
-    <rect class="phar" fill="rgba(255,210,140,.10)" stroke="rgba(255,210,140,.6)" stroke-width="1.2"/>
-    <path class="oral" fill="rgba(255,210,140,.10)" stroke="rgba(255,210,140,.6)" stroke-width="1.2"/>
-    <path class="tongue" fill="rgba(255,140,170,.25)" stroke="rgba(255,150,180,.6)" stroke-width="1"/>
-    <path class="scm" fill="none" stroke-width="4" stroke-linecap="round"/>
-    <g class="lar"><rect x="176" width="26" height="18" rx="5" fill="rgba(140,220,255,.15)" stroke="rgba(150,225,255,.85)" stroke-width="1.5"/><line class="vf" x1="179" x2="199" stroke-width="3" stroke-linecap="round"/></g>
-    <g class="air"></g><g class="waves" fill="none" stroke-linecap="round"></g>
-    <g font-size="11" fill="rgba(225,242,255,.9)" font-family="sans-serif">
-      <text class="l-dia" x="240">횡격막</text><text x="150" y="300">폐</text><text class="l-lar" x="206">성대·후두</text>
-      <text x="118" y="168">인두(울림통)</text><text x="258" y="152">입</text><text x="205" y="440">복부</text><text class="l-tense" x="205" fill="#ff7a6e"></text>
+    <rect x="3.5" y="3.5" width="333" height="533" rx="10" fill="none" stroke="rgba(223,231,238,.08)"/>
+    <path class="body" fill="rgba(226,181,150,.07)" stroke="rgba(232,194,168,.5)" stroke-width="1.3"/>
+    <path class="organs" fill="url(#${id}liver)" stroke="rgba(160,70,60,.45)" stroke-width="1"/>
+    <g class="spine"></g>
+    <path class="eso" fill="none" stroke="rgba(214,130,130,.45)" stroke-width="7" stroke-linecap="round"/>
+    <path class="lung" fill="url(#${id}lung)" stroke="${AN.lungE}" stroke-width="1.4"/>
+    <path class="fiss" fill="none" stroke="rgba(160,70,80,.6)" stroke-width="1" stroke-dasharray="3 2"/>
+    <path class="heart" fill="rgba(150,40,48,.55)" stroke="rgba(210,90,95,.7)" stroke-width="1"/>
+    <path class="stern" fill="${AN.bone}" fill-opacity=".85" stroke="${AN.boneE}" stroke-width="1"/>
+    <g class="ribs" fill="none" stroke-linecap="round"></g>
+    <path class="clav" fill="none" stroke="${AN.bone}" stroke-width="4" stroke-linecap="round"/>
+    <path class="diaph" fill="none" stroke="url(#${id}dia)" stroke-width="6" stroke-linecap="round"/>
+    <path class="trach" fill="none" stroke="${AN.cart}" stroke-width="9" stroke-dasharray="2.4 1.5"/>
+    <!-- 머리뼈 -->
+    <path fill="rgba(230,216,189,.10)" stroke="${AN.bone}" stroke-opacity=".75" stroke-width="2" d="M130,112 C124,62 158,32 197,33 C236,35 252,62 249,92 L256,104 L258,111 L251,113 L249,121 L188,118 L172,112 L150,126 L134,124 Z"/>
+    <path fill="none" stroke="${AN.boneE}" stroke-opacity=".6" stroke-width="1" d="M232,72 Q240,80 238,94 M213,46 Q236,52 245,74"/>
+    <path fill="rgba(230,216,189,.12)" stroke="${AN.bone}" stroke-opacity=".75" stroke-width="2" d="M170,112 L176,150 Q200,162 236,160 L250,158 L250,140 L243,141 L236,152 Q206,152 186,146 L181,118 Z"/>
+    <g fill="#f4ecdc" stroke="${AN.boneE}" stroke-width=".6"><rect x="238" y="121" width="5" height="7" rx="1.5"/><rect x="244" y="121" width="5" height="7" rx="1.5"/><rect x="238" y="137" width="5" height="6" rx="1.5"/><rect x="244" y="137" width="5" height="6" rx="1.5"/></g>
+    <path fill="rgba(28,13,18,.55)" stroke="${AN.muc}" stroke-opacity=".55" stroke-width="1" d="M190,116 L248,114 L250,104 L236,94 Q214,90 194,98 Z"/>
+    <path fill="none" stroke="${AN.muc}" stroke-opacity=".7" stroke-width="1.6" d="M206,99 Q222,95 240,101 M204,106 Q222,103 242,108 M200,112 Q220,110 244,113"/>
+    <path fill="${AN.bone}" fill-opacity=".8" d="M188,116 L248,114 L248,118 L188,119 Z"/>
+    <circle class="ringglow" cx="182" r="10" fill="url(#${id}ring)"/>
+    <rect class="phar" fill="${AN.lumen}" fill-opacity=".85" stroke="${AN.muc}" stroke-width="1.4"/>
+    <path class="oral" fill="${AN.lumen}" fill-opacity=".8" stroke="${AN.muc}" stroke-opacity=".7" stroke-width="1"/>
+    <path class="velum" fill="${AN.musc}" fill-opacity=".85" stroke="${AN.muscL}" stroke-width=".8" d="M188,117 Q182,124 179,134 Q178,139 182,138 Q186,128 194,121 Z"/>
+    <path class="tongue" fill="${AN.musc}" fill-opacity=".62" stroke="${AN.muscL}" stroke-width="1"/>
+    <path class="tongueF" fill="url(#${id}fib)"/>
+    <path class="scm" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <g class="lar">
+      <path class="hyoid" fill="${AN.bone}" stroke="${AN.boneE}" stroke-width=".8" d="M184,190 Q196,186 210,190 L210,194 Q196,191 184,194 Z"/>
+      <path class="epi" fill="${AN.cart}" fill-opacity=".9" stroke="${AN.cartE}" stroke-width=".8" d="M188,212 Q181,198 186,184 Q190,182 191,186 Q188,198 192,210 Z"/>
+      <rect x="178" width="26" height="18" rx="4" fill="${AN.cart}" fill-opacity=".35" stroke="${AN.cartE}" stroke-width="1.2"/>
+      <path fill="${AN.cart}" fill-opacity=".55" stroke="${AN.cartE}" stroke-width="1" d="M190,201 L206,199 L208,206 L205,223 L192,224 Z"/>
+      <path fill="${AN.cart}" fill-opacity=".6" stroke="${AN.cartE}" stroke-width="1" d="M180,224 L204,223 L203,232 L181,233 Z"/>
+      <path fill="${AN.cart}" stroke="${AN.cartE}" stroke-width=".8" d="M178,208 L184,206 L184,214 L179,215 Z"/>
+      <line class="vf" x1="180" x2="203" stroke-width="3" stroke-linecap="round"/>
     </g>
-    <g class="inset" transform="translate(-16,2)"><circle cx="300" cy="48" r="33" fill="rgba(0,0,0,.55)" stroke="rgba(150,210,255,.5)"/>
-      <path class="lf"/><path class="rf"/><text x="300" y="96" font-size="9.5" text-anchor="middle" fill="rgba(225,242,255,.85)" font-family="sans-serif">성대 (위에서 본 모습)</text>
-      <text x="300" y="19" font-size="8" text-anchor="middle" fill="rgba(225,242,255,.6)" font-family="sans-serif">앞</text>
-      <text class="fstate" x="300" y="108" font-size="9.5" text-anchor="middle" fill="#ffd36b" font-family="sans-serif"></text></g>
+    <g class="air"></g><g class="waves" fill="none" stroke-linecap="round"></g>
+    <g class="labels" font-size="9.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif"></g>
+    <g font-size="9.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">
+      <line class="ld-dia" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-dia" r="1.6" fill="${AN.txt}"/><text class="l-dia" x="276">횡격막</text>
+      <line class="ld-lar" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-lar" r="1.6" fill="${AN.txt}"/><text class="l-lar" x="276">후두·성대</text>
+      <line class="ld-hy" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-hy" r="1.6" fill="${AN.txt}"/><text class="l-hy" x="276">설골</text>
+      <line class="ld-epi" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-epi" r="1.6" fill="${AN.txt}"/><text class="l-epi" x="8">후두개</text>
+      <text class="l-tense" x="276" fill="#ff7a6e" font-weight="700"></text>
+    </g>
+    <g class="inset" transform="translate(-244,4)"><circle cx="300" cy="48" r="34" fill="#2a1216" stroke="rgba(223,231,238,.35)"/>
+      <circle cx="300" cy="48" r="34" fill="none" stroke="rgba(229,154,161,.25)" stroke-width="6"/>
+      <path fill="${AN.cart}" fill-opacity=".75" d="M280,24 Q300,14 320,24 Q300,20 280,24 Z"/>
+      <path fill="rgba(214,110,120,.85)" d="M287,22 Q277,48 279,74 L274,74 Q270,48 284,22 Z M313,22 Q323,48 321,74 L326,74 Q330,48 316,22 Z"/>
+      <path class="lf"/><path class="rf"/>
+      <ellipse cx="289" cy="77" rx="7" ry="5" fill="rgba(214,110,120,.9)"/><ellipse cx="311" cy="77" rx="7" ry="5" fill="rgba(214,110,120,.9)"/>
+      <text x="300" y="98" font-size="9" text-anchor="middle" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">성대 (후두경 시야)</text>
+      <text x="300" y="12" font-size="8" text-anchor="middle" fill="rgba(223,231,238,.6)" font-family="Pretendard Variable, sans-serif">앞</text>
+      <text class="fstate" x="300" y="110" font-size="9" text-anchor="middle" fill="#ffd36b" font-family="Pretendard Variable, sans-serif"></text></g>
     </svg>`;
-    const s=host.querySelector('svg');this.q=sel=>s.querySelector(sel);
-    const sp=this.q('.spine');for(let i=0;i<17;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',108+(i<3?14-i*5:0));c.setAttribute('cy',200+i*17);c.setAttribute('r',5.5);sp.appendChild(c);}
-    this.ribs=[];const rg=this.q('.ribs');for(let i=0;i<7;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');rg.appendChild(p);this.ribs.push(p);}
-    this.parts=[];const ag=this.q('.air');for(let i=0;i<26;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',i<18?2.2:1.6);ag.appendChild(c);this.parts.push(c);}
-    this.wv=[];const wg=this.q('.waves');for(let i=0;i<3;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');wg.appendChild(p);this.wv.push(p);}
-    this.el={};['body','organs','lung','clav','diaph','trach','ringglow','phar','oral','tongue','scm','lar','vf','l-dia','l-lar','l-tense','lf','rf','fstate'].forEach(k=>this.el[k]=this.q('.'+k));
+    const s=host.querySelector('svg');this.q=sel=>s.querySelector(sel);const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e;};
+    // 척추: 경추 7 + 흉추 12 (+요추 일부)
+    const sp=this.q('.spine'),vert=(x,y,w,h,ang)=>{const g=mk('g',{transform:`rotate(${ang} ${x+w/2} ${y+h/2})`},sp);
+      mk('rect',{x,y,width:w,height:h,rx:2.5,fill:AN.bone,'fill-opacity':.78,stroke:AN.boneE,'stroke-width':.8},g);
+      mk('path',{d:`M${x},${y+h*0.3} L${x-7},${y+h*0.55} L${x},${y+h*0.8}`,fill:AN.bone,'fill-opacity':.55,stroke:AN.boneE,'stroke-width':.6},g);};
+    for(let i=0;i<7;i++){const y=128+i*15.5,x=156-i*1.4;vert(x,y,12,11,-6+i);}
+    for(let i=0;i<14;i++){const y=238+i*17.5,u=i/13,x=140-26*Math.min(1,u*2.4)+ (u>0.6?(u-0.6)*10:0);vert(x,y,14,14,6-i*0.8);}
+    this.ribs=[];const rg=this.q('.ribs');for(let i=0;i<7;i++){this.ribs.push([mk('path',{stroke:AN.boneE,'stroke-width':4.4,'stroke-opacity':.7},rg),mk('path',{stroke:AN.bone,'stroke-width':2.6},rg),mk('path',{stroke:AN.cart,'stroke-width':2.4,'stroke-opacity':.85},rg)]);}
+    this.parts=[];const ag=this.q('.air');for(let i=0;i<26;i++){this.parts.push(mk('circle',{r:i<18?2.2:1.6},ag));}
+    this.wv=[];const wg=this.q('.waves');for(let i=0;i<3;i++){this.wv.push(mk('path',{},wg));}
+    // 지시선 이름표 (고정된 것)
+    const lg=this.q('.labels');this.lab={};
+    XR_LABELS.forEach(([t,tx,ty,px,py,an])=>{const w=t.length*9.6;const x1=an==='start'?(tx<100?tx+w+3:tx-3):tx;
+      const ln=mk('line',{x1,y1:ty-3.5,x2:px,y2:py,stroke:AN.lead,'stroke-width':.8},lg),dt=mk('circle',{cx:px,cy:py,r:1.6,fill:AN.txt},lg);
+      mk('text',{x:tx,y:ty,'text-anchor':an},lg).textContent=t;this.lab[t]={ln,dt,x1};});
+    this.el={};['body','organs','lung','fiss','heart','stern','eso','clav','diaph','trach','ringglow','phar','oral','tongue','tongueF','scm','lar','vf','l-dia','ld-dia','ldd-dia','l-lar','ld-lar','ldd-lar','l-hy','ld-hy','ldd-hy','l-epi','ld-epi','ldd-epi','l-tense','lf','rf','fstate'].forEach(k=>this.el[k]=this.q('.'+k));
   }
   update(P,t){const E=this.el,A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);};
     const Ly=212+P.lo,shy=P.sh*10,ex=P.r*7,bf=250+P.b*22,cf=250+ex*0.6+P.sh*4;
     A(E.body,{d:`M150,192 C140,170 118,150 118,100 C118,48 155,22 196,24 C238,26 258,58 255,92 L266,114 L256,120 L258,134 L250,140 L252,152 C250,164 240,168 228,170 L214,176 C212,186 214,196 220,206 C${cf-8},${226-shy} ${cf},${250-shy} ${cf+2},300 C${cf+2},330 ${bf-6},350 ${bf},400 C${bf+2},440 245,462 238,505 L108,505 C100,450 92,400 94,340 C95,290 90,250 97,224 C108,204 140,202 150,192 Z`});
-    this.ribs.forEach((p,i)=>{const y0=246+i*20-shy*(1-i/7),fx=226+ex-i*2.5+P.sh*3*(1-i/7),fy=y0+28-P.r*6*(i/6+0.3);p.setAttribute('d',`M110,${y0} C150,${y0-8} ${fx-22},${fy-18} ${fx},${fy}`);});
+    this.ribs.forEach(([o,b,c],i)=>{const y0=246+i*20-shy*(1-i/7),fx=226+ex-i*2.5+P.sh*3*(1-i/7),fy=y0+28-P.r*6*(i/6+0.3),mx=fx-9,my=fy-5;
+      const d=`M116,${y0} C150,${y0-8} ${mx-18},${my-16} ${mx},${my}`;o.setAttribute('d',d);b.setAttribute('d',d);c.setAttribute('d',`M${mx},${my} Q${fx-3},${fy-2} ${fx+2},${fy-5}`);});
+    A(E.stern,{d:`M${223+ex*0.8},${238-shy} L${230+ex*0.8},${238-shy} L${234+ex},${330-shy*0.4} L${227+ex},${334-shy*0.4} Z`});
     A(E.clav,{d:`M140,${236-shy} Q185,${228-shy} 228,${236-shy}`});
     const Fx=226+ex*0.7,Fy=352+P.dd*8,Bx=112,By=372+P.dd*10,top=298+P.dd*52,cy=2*top-(Fy+By)/2;
-    A(E.diaph,{d:`M${Fx},${Fy} Q170,${cy} ${Bx},${By}`});A(E['l-dia'],{y:Fy+4,x:Fx+6});
-    A(E.lung,{d:`M172,236 C212,236 ${232+ex},262 ${234+ex},300 L${Fx-3},${Fy-3} Q170,${cy-5} ${Bx+3},${By-3} L112,300 C112,262 136,236 172,236 Z`});
-    A(E.organs,{d:`M${Fx-4},${Fy+6} Q170,${cy+14} ${Bx+4},${By+6} L112,470 Q180,480 ${bf-14},460 Q${bf-8},420 ${Fx-4},${Fy+6} Z`});
-    A(E.trach,{d:`M188,${Ly+18} L188,262 M188,262 L172,284 M188,262 L206,284`});
+    A(E.diaph,{d:`M${Fx},${Fy} Q170,${cy} ${Bx},${By}`});
+    A(E.lung,{d:`M172,236 C212,236 ${232+ex},262 ${234+ex},300 L${Fx-3},${Fy-3} Q170,${cy-5} ${Bx+3},${By-3} L114,300 C114,262 136,236 172,236 Z`});
+    A(E.fiss,{d:`M150,262 Q180,${(270+top)/2} ${Fx-14},${Fy-14} M190,276 Q${208+ex*0.5},284 ${226+ex*0.8},296`});
+    const hy=top-4;A(E.heart,{d:`M182,${hy} C176,${hy-24} 196,${hy-40} 214,${hy-30} C${226+ex*0.3},${hy-22} 224,${hy-4} 214,${hy+2} Q196,${hy+6} 182,${hy} Z`});
+    A(E.organs,{d:`M${Fx-4},${Fy+8} Q170,${cy+16} ${Bx+4},${By+8} L114,470 Q180,480 ${bf-14},460 Q${bf-8},420 ${Fx-4},${Fy+8} Z`});
+    A(E.trach,{d:`M190,${Ly+24} L190,262 M190,262 L174,284 M190,262 L208,284`});
+    A(E.eso,{d:`M176,${Ly+26} Q172,280 170,${Fy-6}`});
     A(E.phar,{x:182-P.pw/2,y:118,width:P.pw,height:Math.max(10,Ly-118-2),rx:P.pw/2});
     A(E.ringglow,{cy:Ly-12,r:6+P.ring*26,opacity:P.ring>0?0.25+0.55*P.ring*(0.85+0.15*Math.sin(t*12)):0});
-    A(E.oral,{d:`M190,132 Q222,${123} 250,131 Q222,${141+P.amp*1.5} 190,132`});A(E.tongue,{d:`M196,137 Q218,${129+(P.lo<0?-3:0)} 243,137 Q220,147 196,137`});
-    A(E.lar,{transform:`translate(0,${Ly-8-212+8})`});E.lar.querySelector('rect').setAttribute('y',212-8);
-    const fc=P.th?'#ff5a4f':'#ff9fbf';A(E.vf,{y1:212+1,y2:212+1,stroke:P.amp>0?fc:'rgba(255,170,200,.5)'});A(E['l-lar'],{y:Ly+4});
-    A(E.scm,{d:'M150,142 Q192,192 224,242',stroke:P.ten?`rgba(255,90,79,${0.35+0.55*P.ten})`:'rgba(200,230,255,.18)',filter:P.ten?`url(#${this.id}glow)`:''});
-    A(E['l-tense'],{y:Ly+18});E['l-tense'].textContent=P.ten>0.5?'목 근육 긴장!':'';
+    A(E.oral,{d:`M192,121 Q222,${118} 248,124 Q222,${136+P.amp*1.5} 192,121`});
+    const tb=P.lo<0?-4:0,tr=Ly-30;A(E.tongue,{d:`M246,139 C240,${129+tb} 222,${123+tb} 206,${125+tb} C194,${127+tb} 189,${138+tb} 189,151 C189,${tr-10} 190,${tr-2} 194,${tr+4} C200,${tr+2} 204,${tr-8} 210,158 C220,155 232,152 240,146 Z`});
+    E.tongueF.setAttribute('d',E.tongue.getAttribute('d'));
+    A(E.lar,{transform:`translate(0,${Ly-212})`});E.lar.querySelector('rect').setAttribute('y',212-10);
+    const fc=P.th?'#ff5a4f':'#f1e6da';A(E.vf,{y1:213,y2:213,stroke:P.amp>0?fc:'rgba(241,230,218,.45)'});
+    const lead=(n,tx,ty,px,py)=>{A(E['l-'+n],{y:ty});A(E['ld-'+n],{x1:tx<100?tx+40:tx-3,y1:ty-3.5,x2:px,y2:py});A(E['ldd-'+n],{cx:px,cy:py});};
+    lead('dia',276,Math.min(Fy+18,398),Fx-2,Fy);lead('lar',276,Ly+6,205,Ly+1);lead('hy',276,Ly-20,210,Ly-21);lead('epi',8,Ly-24,186,Ly-24);
+    if(this.lab['인두']){const L=this.lab['인두'];const px=182-P.pw/2+1,py=Math.min(172,Ly-26);A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}
+    A(E.scm,{d:'M150,142 Q192,192 224,242',stroke:P.ten?`rgba(255,90,79,${0.4+0.55*P.ten})`:'rgba(184,84,77,.35)',filter:P.ten?`url(#${this.id}glow)`:''});
+    A(E['l-tense'],{y:Ly+20});E['l-tense'].textContent=P.ten>0.5?'목 근육 긴장!':'';
     // 숨의 흐름
-    const ptsOut=[[176,330],[188,262],[188,Ly+8],[188,Ly-4],[182,122],[205,128],[252,130],[300,127]];
-    const pts=P.air<0?[[300,127],[252,130],[205,128],[182,122],[188,Ly-4],[188,262],[176,330]]:ptsOut;
+    const ptsOut=[[176,330],[190,262],[190,Ly+8],[190,Ly-4],[182,122],[205,124],[250,126],[300,124]];
+    const pts=P.air<0?[[300,124],[250,126],[205,124],[182,122],[190,Ly-4],[190,262],[176,330]]:ptsOut;
     const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=L[L.length-1];
     const at=s=>{const d=s*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];};
     const spd=Math.abs(P.air)*0.35;
-    this.parts.forEach((c,i)=>{if(i>=18){ // 새는 숨
-        if(!P.leak){c.setAttribute('opacity',0);return;}const s=((t*1.6+i*0.13)%1);const x=188+s*80+Math.sin(i*7+t*9)*s*14,y=Ly-6-s*40+Math.cos(i*5+t*8)*s*16;
+    this.parts.forEach((c,i)=>{if(i>=18){if(!P.leak){c.setAttribute('opacity',0);return;}const s=((t*1.6+i*0.13)%1);const x=190+s*80+Math.sin(i*7+t*9)*s*14,y=Ly-6-s*40+Math.cos(i*5+t*8)*s*16;
         A(c,{cx:x,cy:y,fill:'#8fb8ff',opacity:(1-s)*0.9});return;}
       if(!P.air){c.setAttribute('opacity',0);return;}
       const s=((t*spd+i/18)%1),[x,y]=at(s),j=Math.sin(i*12.9)*4;A(c,{cx:x+j*(1-Math.abs(s-0.5)),cy:y,fill:P.air<0?'#9fe3ff':'#cfeaff',opacity:Math.sin(Math.PI*s)*0.9});});
     // 소리 물결
     const col=P.th?'#ff6b5e':P.leak?'#8fb8ff':'#ffd36b';
     this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*62,h=12+s*22,jit=P.th?Math.sin(t*40+i)*4:0;
-      A(p,{d:`M${x},${130-h} Q${x+10+s*6+jit},${130-jit} ${x},${130+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
-    // 성대 (위에서 본 모습)
-    const a=P.gap+(P.amp>0?P.amp*Math.abs(Math.sin(t*2*Math.PI*7)):0),th=P.th||0,ff=P.th?'#ff5a4f':'rgba(255,165,190,.9)';
-    A(E.lf,{d:`M300,22 Q${299-a*0.6},48 ${300-a},72 L${276-th},72 Q${272-th},48 284,22 Z`,fill:ff});
-    A(E.rf,{d:`M300,22 Q${301+a*0.6},48 ${300+a},72 L${324+th},72 Q${328+th},48 316,22 Z`,fill:ff});
+      A(p,{d:`M${x},${128-h} Q${x+10+s*6+jit},${128-jit} ${x},${128+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
+    // 성대 (후두경 시야): 앞쪽이 위
+    const a=P.gap+(P.amp>0?P.amp*Math.abs(Math.sin(t*2*Math.PI*7)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
+    A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
+    A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
     E.fstate.textContent=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?'살짝 열림':P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 진동';
   }
 }

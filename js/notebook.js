@@ -17,8 +17,8 @@ const FEEL=['하품 공간','뒷목 길게','옆구리로 버팀','가볍게 시
 const W_KO={all:'언제나',high:'고음에서',song:'곡에서'};
 
 /* ---------- 저장소: 녹음은 IndexedDB (이 기기 안에만) ---------- */
-function nbDB(){if(NB.db)return Promise.resolve(NB.db);return new Promise((res,rej)=>{let r;try{r=indexedDB.open('bc_notes',1);}catch(e){rej(e);return;}
-  r.onupgradeneeded=()=>r.result.createObjectStore('refs',{keyPath:'id'});r.onsuccess=()=>{NB.db=r.result;res(NB.db);};r.onerror=()=>rej(r.error);});}
+function nbDB(){if(NB.db)return Promise.resolve(NB.db);return new Promise((res,rej)=>{let r;try{r=indexedDB.open('bc_notes',2);}catch(e){rej(e);return;}
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('refs'))d.createObjectStore('refs',{keyPath:'id'});if(!d.objectStoreNames.contains('scores'))d.createObjectStore('scores',{keyPath:'id'});};r.onsuccess=()=>{NB.db=r.result;NB.db.onversionchange=()=>{NB.db.close();NB.db=null;};res(NB.db);};r.onblocked=()=>{if(typeof toast==='function')toast('이 앱이 다른 탭에도 열려 있어요. 다른 탭을 닫으면 저장 기능이 켜집니다.','warn',6000);};r.onerror=()=>rej(r.error);});}
 function nbTx(mode,fn){return nbDB().then(db=>new Promise((res,rej)=>{const tx=db.transaction('refs',mode),q=fn(tx.objectStore('refs'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);}));}
 async function nbLoad(){try{NB.refs=(await nbTx('readonly',st=>st.getAll()))||[];}catch(e){NB.refs=[];}NB.refs.sort((a,b)=>b.ts-a.ts);}
 async function nbPut(r){await nbTx('readwrite',st=>st.put(r));await nbLoad();nbRenderAll();}

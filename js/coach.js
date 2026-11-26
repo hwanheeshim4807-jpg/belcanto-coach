@@ -79,3 +79,34 @@ $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.met
 document.querySelectorAll('.qp').forEach(b=>b.onclick=()=>send(b.textContent));
 $('chatReset').onclick=()=>{chat=[];log.innerHTML='<div class="bub ai">새 대화를 시작합니다. 무엇이든 물어보세요.</div>';markFresh();};
 window.__claudeReady=true;
+
+/* 악보 읽기: 사진·PDF → 앱의 악보 글 형식 (사용자 API 키, 이 브라우저에서 바로 호출) */
+const OMR_PROMPT=v=>`이 악보에서 노래 선율 한 줄을 읽어 JSON으로만 답하세요(설명 없이, 코드 블록 하나).
+- 여러 성부(SATB 등)가 있으면 "${v}"에 해당하는 파트를, 없거나 한 줄뿐이면 맨 위 선율을 읽으세요.
+- notes는 공백으로 구분한 토큰: 음이름옥타브:박:가사  (예: C4:1:주 D4:0.5:님)
+  · 음높이는 악보에 적힌 그대로(조표·임시표 반영, #은 #, 플랫은 b. 예: Bb4, F#4). 높은음자리표 남성 파트도 적힌 음 그대로.
+  · 박은 4분음표=1 (8분 0.5, 점4분 1.5, 2분 2, 점2분 3, 온 4, 16분 0.25). 붙임줄로 이어진 같은 음은 하나로 합쳐 박을 더하세요.
+  · 한 음절을 여러 음으로 부르면(멜리스마) 두 번째 음부터 가사 자리에 _ 를 쓰세요. 가사가 없으면 :가사 를 빼세요.
+  · 쉼표는 r:박, 마디선은 |, 숨표나 쉼표로 구절이 끝나는 곳은 그 음 뒤에 , 를 쓰세요.
+  · 셈여림(p, pp, mp, mf, f, ff, cresc., dim.)이 보이면 그 음 앞에 {p} {f} {cresc} {dim} 처럼 넣으세요.
+  · 도돌이표·D.S.는 펼치지 말고 적힌 순서대로 한 번만.
+- JSON 형식: {"title":"곡 제목 또는 null","bpm":숫자 또는 null,"meter":한 마디 박 수,"key_fifths":조표의 #개수(플랫은 음수),"minor":false,"notes":"..."}`;
+async function fileB64(f){const buf=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s);}
+window.bcReadScore=async(file,voiceName,onProgress)=>{const key=$('apiKey').value.trim()||(()=>{try{return localStorage.getItem('bc_key')||'';}catch(e){return '';}})();
+  if(!key)throw new Error('먼저 배우기 → Claude 선생님에서 Anthropic API 키를 넣어 주세요.');
+  const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||''),data=await fileB64(file);
+  const block=pdf?{type:'document',source:{type:'base64',media_type:'application/pdf',data}}:{type:'image',source:{type:'base64',media_type:file.type||'image/jpeg',data}};
+  const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
+  try{const stream=client.messages.stream({model:$('model').value||'claude-opus-5-5',max_tokens:32000,thinking:{type:'adaptive'},output_config:{effort:'high'},
+      messages:[{role:'user',content:[block,{type:'text',text:OMR_PROMPT(voiceName)}]}]});
+    let n=0;stream.on('text',d=>{n+=d.length;if(onProgress)onProgress(`Claude가 음표를 적는 중… (${n}자)`);});
+    const msg=await stream.finalMessage();
+    if(msg.stop_reason==='refusal')throw new Error('Claude가 이 악보를 옮겨 적지 않았어요. 사진만 곡에 붙여서 보면서 연습할 수 있어요.');
+    const txt=msg.content.filter(b=>b.type==='text').map(b=>b.text).join('');const m=txt.match(/\{[\s\S]*\}/);
+    if(!m)throw new Error('악보 내용을 알아보지 못했어요. 더 밝고 반듯한 사진으로 다시 해 보세요.');
+    return JSON.parse(m[0]);}
+  catch(e){if(e instanceof Anthropic.AuthenticationError)throw new Error('API 키가 올바르지 않습니다.');
+    if(e instanceof Anthropic.RateLimitError)throw new Error('요청이 너무 많습니다. 잠시 후 다시 해 주세요.');
+    if(e instanceof Anthropic.APIConnectionError)throw new Error('Anthropic 서버에 연결하지 못했습니다.');
+    if(e instanceof Anthropic.APIError)throw new Error(`API 오류 (${e.status}): ${e.message}`);
+    if(e instanceof SyntaxError)throw new Error('Claude 답을 곡으로 바꾸지 못했어요. 다시 한 번 해 보세요.');throw e;}};
