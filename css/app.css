@@ -540,3 +540,5 @@ canvas{display:block;width:100%;border-radius:12px;background:#07090B}
 .sg-score{margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface2)}
 .sg-score-v{max-height:60vh;overflow:auto;border-radius:10px;background:#fff;text-align:center}.sg-score-v img{display:block;margin:0 auto;max-width:none}
 .sg-score-v iframe{width:100%;height:60vh;border:0;display:block}.sg-score-v .btn{margin:8px}
+
+@media (max-width:560px){.xpair{grid-template-columns:1fr}}

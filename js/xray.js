@@ -43,10 +43,10 @@ let XR_ID=0;
 /* 해부도 색: 뼈(상아) · 연골(청회) · 근육(적갈) · 점막(분홍) · 폐(연분홍) */
 const AN={bone:'#e6d8bd',boneE:'#b9a888',cart:'#a9c6d6',cartE:'#6f93a8',musc:'#b8544d',muscL:'#d0786c',muc:'#e59aa1',lung:'#e8a9ae',lungE:'#f3c9cb',skin:'#e2b596',lumen:'#1c0d12',txt:'#dfe7ee',lead:'rgba(223,231,238,.42)'};
 const XR_LABELS=[ // [글, 글 x, 글 y, 가리키는 x, 가리키는 y, 정렬]
-  ['비강',276,99,232,103,'start'],['경구개',276,113,224,117,'start'],['혀',276,150,224,141,'start'],['기관',276,262,194,252,'start'],['흉골',276,300,231,300,'start'],
-  ['연구개',8,128,181,128,'start'],['인두',8,160,0,0,'start'],['경추',8,192,153,186,'start'],['식도',8,240,170,246,'start'],['늑골',8,272,116,266,'start'],['폐',8,306,140,306,'start'],['심장',8,338,180,330,'start'],['흉추',8,410,113,410,'start']];
+  ['비강',276,86,232,103,'start'],['경구개',276,100,224,117,'start'],['혀',276,156,224,141,'start'],['기관',276,262,188,252,'start'],['흉골',276,300,231,300,'start'],
+  ['연구개',8,128,181,128,'start'],['인두',8,160,0,0,'start'],['경추',8,224,153,214,'start'],['식도',8,248,0,0,'start'],['늑골',8,272,116,266,'start'],['폐',8,306,140,306,'start'],['심장',8,338,0,0,'start'],['흉추',8,410,113,410,'start']];
 class XRay{
-  constructor(host){const id='x'+(++XR_ID);this.id=id;const NS='http://www.w3.org/2000/svg';
+  constructor(host){const id='x'+(++XR_ID);this.id=id;this.host=host;const NS='http://www.w3.org/2000/svg';
     host.innerHTML=`<svg viewBox="0 0 340 540" xmlns="${NS}" role="img" aria-label="발성 기관 해부도">
     <defs>
       <radialGradient id="${id}bg" cx="55%" cy="38%" r="80%"><stop offset="0" stop-color="#14202c"/><stop offset="1" stop-color="#070b10"/></radialGradient>
@@ -97,8 +97,8 @@ class XRay{
       <line class="vf" x1="180" x2="203" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="air"></g><g class="waves" fill="none" stroke-linecap="round"></g>
-    <g class="labels" font-size="9.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif"></g>
-    <g font-size="9.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">
+    <g class="labels" font-size="10.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif"></g>
+    <g font-size="10.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">
       <line class="ld-dia" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-dia" r="1.6" fill="${AN.txt}"/><text class="l-dia" x="276">횡격막</text>
       <line class="ld-lar" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-lar" r="1.6" fill="${AN.txt}"/><text class="l-lar" x="276">후두·성대</text>
       <line class="ld-hy" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-hy" r="1.6" fill="${AN.txt}"/><text class="l-hy" x="276">설골</text>
@@ -127,13 +127,13 @@ class XRay{
     this.wv=[];const wg=this.q('.waves');for(let i=0;i<3;i++){this.wv.push(mk('path',{},wg));}
     // 지시선 이름표 (고정된 것)
     const lg=this.q('.labels');this.lab={};
-    XR_LABELS.forEach(([t,tx,ty,px,py,an])=>{const w=t.length*9.6;const x1=an==='start'?(tx<100?tx+w+3:tx-3):tx;
-      const ln=mk('line',{x1,y1:ty-3.5,x2:px,y2:py,stroke:AN.lead,'stroke-width':.8},lg),dt=mk('circle',{cx:px,cy:py,r:1.6,fill:AN.txt},lg);
+    XR_LABELS.forEach(([t,tx,ty,px,py,an])=>{const w=t.length*10.6;const x1=an==='start'?(tx<100?tx+w+3:tx-3):tx;
+      const ln=mk('line',{x1,y1:ty-3.5,x2:px,y2:py,stroke:AN.lead,'stroke-width':1},lg),dt=mk('circle',{cx:px,cy:py,r:1.9,fill:AN.txt},lg);
       mk('text',{x:tx,y:ty,'text-anchor':an},lg).textContent=t;this.lab[t]={ln,dt,x1};});
     this.el={};['body','organs','lung','fiss','heart','stern','eso','clav','diaph','trach','ringglow','phar','oral','tongue','tongueF','scm','lar','vf','l-dia','ld-dia','ldd-dia','l-lar','ld-lar','ldd-lar','l-hy','ld-hy','ldd-hy','l-epi','ld-epi','ldd-epi','l-tense','lf','rf','fstate'].forEach(k=>this.el[k]=this.q('.'+k));
   }
   update(P,t){const E=this.el,A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);};
-    const Ly=212+P.lo,shy=P.sh*10,ex=P.r*7,bf=250+P.b*22,cf=250+ex*0.6+P.sh*4;
+    const Ly=192+P.lo,shy=P.sh*10,ex=P.r*7,bf=250+P.b*22,cf=250+ex*0.6+P.sh*4;
     A(E.body,{d:`M150,192 C140,170 118,150 118,100 C118,48 155,22 196,24 C238,26 258,58 255,92 L266,114 L256,120 L258,134 L250,140 L252,152 C250,164 240,168 228,170 L214,176 C212,186 214,196 220,206 C${cf-8},${226-shy} ${cf},${250-shy} ${cf+2},300 C${cf+2},330 ${bf-6},350 ${bf},400 C${bf+2},440 245,462 238,505 L108,505 C100,450 92,400 94,340 C95,290 90,250 97,224 C108,204 140,202 150,192 Z`});
     this.ribs.forEach(([o,b,c],i)=>{const y0=246+i*20-shy*(1-i/7),fx=226+ex-i*2.5+P.sh*3*(1-i/7),fy=y0+28-P.r*6*(i/6+0.3),mx=fx-9,my=fy-5;
       const d=`M116,${y0} C150,${y0-8} ${mx-18},${my-16} ${mx},${my}`;o.setAttribute('d',d);b.setAttribute('d',d);c.setAttribute('d',`M${mx},${my} Q${fx-3},${fy-2} ${fx+2},${fy-5}`);});
@@ -145,9 +145,9 @@ class XRay{
     A(E.fiss,{d:`M150,262 Q180,${(270+top)/2} ${Fx-14},${Fy-14} M190,276 Q${208+ex*0.5},284 ${226+ex*0.8},296`});
     const hy=top-4;A(E.heart,{d:`M182,${hy} C176,${hy-24} 196,${hy-40} 214,${hy-30} C${226+ex*0.3},${hy-22} 224,${hy-4} 214,${hy+2} Q196,${hy+6} 182,${hy} Z`});
     A(E.organs,{d:`M${Fx-4},${Fy+8} Q170,${cy+16} ${Bx+4},${By+8} L114,470 Q180,480 ${bf-14},460 Q${bf-8},420 ${Fx-4},${Fy+8} Z`});
-    A(E.trach,{d:`M190,${Ly+24} L190,262 M190,262 L174,284 M190,262 L208,284`});
-    A(E.eso,{d:`M176,${Ly+26} Q172,280 170,${Fy-6}`});
-    A(E.phar,{x:182-P.pw/2,y:118,width:P.pw,height:Math.max(10,Ly-118-2),rx:P.pw/2});
+    A(E.trach,{d:`M190,${Ly+24} L184,300 M184,300 L174,322 M184,300 L190,322`});
+    A(E.eso,{d:`M177,${Ly-12} L176,${Ly+24} Q172,280 170,${Fy-6}`});
+    A(E.phar,{x:182-P.pw/2,y:118,width:P.pw,height:Math.max(10,Ly-118-10),rx:P.pw/2});
     A(E.ringglow,{cy:Ly-12,r:6+P.ring*26,opacity:P.ring>0?0.25+0.55*P.ring*(0.85+0.15*Math.sin(t*12)):0});
     A(E.oral,{d:`M192,121 Q222,${118} 248,124 Q222,${136+P.amp*1.5} 192,121`});
     const tb=P.lo<0?-4:0,tr=Ly-30;A(E.tongue,{d:`M246,139 C240,${129+tb} 222,${123+tb} 206,${125+tb} C194,${127+tb} 189,${138+tb} 189,151 C189,${tr-10} 190,${tr-2} 194,${tr+4} C200,${tr+2} 204,${tr-8} 210,158 C220,155 232,152 240,146 Z`});
@@ -155,13 +155,14 @@ class XRay{
     A(E.lar,{transform:`translate(0,${Ly-212})`});E.lar.querySelector('rect').setAttribute('y',212-10);
     const fc=P.th?'#ff5a4f':'#f1e6da';A(E.vf,{y1:213,y2:213,stroke:P.amp>0?fc:'rgba(241,230,218,.45)'});
     const lead=(n,tx,ty,px,py)=>{A(E['l-'+n],{y:ty});A(E['ld-'+n],{x1:tx<100?tx+40:tx-3,y1:ty-3.5,x2:px,y2:py});A(E['ldd-'+n],{cx:px,cy:py});};
-    lead('dia',276,Math.min(Fy+18,398),Fx-2,Fy);lead('lar',276,Ly+6,205,Ly+1);lead('hy',276,Ly-20,210,Ly-21);lead('epi',8,Ly-24,186,Ly-24);
+    lead('dia',276,Math.min(Fy+18,398),Fx-2,Fy);lead('lar',276,Math.max(188,Ly+6),205,Ly+1);lead('hy',276,Math.max(170,Ly-20),210,Ly-21);lead('epi',8,Math.max(174,Ly-24),186,Ly-24);
     if(this.lab['인두']){const L=this.lab['인두'];const px=182-P.pw/2+1,py=Math.min(172,Ly-26);A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}
+    const pt=(n,px,py)=>{const L=this.lab[n];if(L){A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}};pt('심장',200,hy-16);pt('식도',176,Ly+34);
     A(E.scm,{d:'M150,142 Q192,192 224,242',stroke:P.ten?`rgba(255,90,79,${0.4+0.55*P.ten})`:'rgba(184,84,77,.35)',filter:P.ten?`url(#${this.id}glow)`:''});
     A(E['l-tense'],{y:Ly+20});E['l-tense'].textContent=P.ten>0.5?'목 근육 긴장!':'';
     // 숨의 흐름
-    const ptsOut=[[176,330],[190,262],[190,Ly+8],[190,Ly-4],[182,122],[205,124],[250,126],[300,124]];
-    const pts=P.air<0?[[300,124],[250,126],[205,124],[182,122],[190,Ly-4],[190,262],[176,330]]:ptsOut;
+    const ptsOut=[[176,330],[184,300],[190,Ly+8],[190,Ly-4],[182,122],[205,124],[250,126],[300,124]];
+    const pts=P.air<0?[[300,124],[250,126],[205,124],[182,122],[190,Ly-4],[184,300],[176,330]]:ptsOut;
     const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=L[L.length-1];
     const at=s=>{const d=s*tot;let i=1;while(i<L.length-1&&L[i]<d)i++;const k=(d-L[i-1])/(L[i]-L[i-1]||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];};
     const spd=Math.abs(P.air)*0.35;
@@ -171,17 +172,17 @@ class XRay{
       const s=((t*spd+i/18)%1),[x,y]=at(s),j=Math.sin(i*12.9)*4;A(c,{cx:x+j*(1-Math.abs(s-0.5)),cy:y,fill:P.air<0?'#9fe3ff':'#cfeaff',opacity:Math.sin(Math.PI*s)*0.9});});
     // 소리 물결
     const col=P.th?'#ff6b5e':P.leak?'#8fb8ff':'#ffd36b';
-    this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*62,h=12+s*22,jit=P.th?Math.sin(t*40+i)*4:0;
+    this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*58,h=8+s*14,jit=P.th?Math.sin(t*40+i)*4:0;
       A(p,{d:`M${x},${128-h} Q${x+10+s*6+jit},${128-jit} ${x},${128+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
     // 성대 (후두경 시야): 앞쪽이 위
     const a=P.gap+(P.amp>0?P.amp*Math.abs(Math.sin(t*2*Math.PI*7)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
     A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
     A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
-    E.fstate.textContent=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?'살짝 열림':P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 진동';
+    E.fstate.textContent=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 진동';
   }
 }
 function captionFor(st,ph){const chest=st.breath==='chest';
-  if(ph==='inhale')return chest?'들숨이 가슴과 어깨로 얕게 들어갑니다. 횡격막(주황선)이 거의 내려가지 않고 아랫배는 오히려 들어갑니다.':'코와 입으로 조용히 들이쉬면 횡격막(주황선)이 아래로 내려가 폐가 아래로 길어집니다. 아랫배·옆구리·등이 넓어지고 어깨는 그대로입니다.';
+  if(ph==='inhale')return chest?'들숨이 가슴과 어깨로 얕게 들어갑니다. 횡격막(적갈색 띠)이 거의 내려가지 않고 아랫배는 오히려 들어갑니다.':'코와 입으로 조용히 들이쉬면 횡격막(적갈색 띠)이 아래로 내려가 폐가 아래로 길어집니다. 아랫배·옆구리·등이 넓어지고 어깨는 그대로입니다.';
   if(ph==='set')return st.tension||st.folds==='pressed'?'소리 내기 직전 숨을 목에서 꽉 막습니다. 성대가 미리 세게 닫혀 있습니다.':chest?'숨이 위쪽에만 차 있어 버틸 힘이 적습니다.':'넓어진 갈비뼈를 그대로 둔 채(아포죠) 숨을 멈추지 않고 소리를 준비합니다. 목 안은 하품 직전처럼 열려 있습니다.';
   if(ph==='phon'){const p=[];
     p.push(st.folds==='pressed'?'성대를 세게 눌러 붙이고(빨간 성대) 목 근육으로 소리를 밀어냅니다. 후두가 올라가 소리가 거칠고 좁아집니다.':st.folds==='breathy'?'성대 사이에 틈이 남아 숨이 새어 나갑니다(흩어지는 파란 점). 소리가 흐리고 숨이 빨리 바닥납니다.':'성대가 부드럽게, 끝까지 닫히며 진동합니다.');
@@ -249,11 +250,12 @@ $('trStart').onclick=runBreath;
 function xrLoop(now){requestAnimationFrame(xrLoop);
   if(!XR.L){XR.L=new XRay($('xrL'));XR.R=new XRay($('xrR'));XR.T=new XRay($('xrT'));}
   const t=(now-XR.t0)/1000,[ph,u]=phaseAt(t),cyc=Math.floor(t/CYC),live=$('xrLive').checked;
-  XR.L.update(live?liveParams():bodyParams(XR.stL,ph,u),t);XR.R.update(bodyParams(XR.stR,ph,u),t);
-  XR.T.update(TR.ph!=='idle'?trainerParams(now):bodyParams(GOOD_ST,ph,u),t);
+  const vis=x=>x.host.offsetParent!==null,vL=vis(XR.L);
+  if(vL)XR.L.update(live?liveParams():bodyParams(XR.stL,ph,u),t);if(vis(XR.R))XR.R.update(bodyParams(XR.stR,ph,u),t);
+  if(vis(XR.T))XR.T.update(TR.ph!=='idle'?trainerParams(now):bodyParams(GOOD_ST,ph,u),t);
   if(ph!==XR.lastPh){XR.lastPh=ph;document.querySelectorAll('#xrBar span').forEach(s=>s.classList.toggle('on',s.dataset.p===ph));
     if(!live)$('xrCapL').textContent=captionFor(XR.stL,ph);$('xrCapR').textContent=captionFor(XR.stR,ph);}
-  if($('xrSound').checked&&!live&&ph==='phon'&&XR.lastCycle!==cyc){XR.lastCycle=cyc;const side=cyc%2,c=ensureCtx(),o=curOpt();
+  if($('xrSound').checked&&vL&&!document.hidden&&!live&&ph==='phon'&&XR.lastCycle!==cyc){XR.lastCycle=cyc;const side=cyc%2,c=ensureCtx(),o=curOpt();
     buildTone(c,{midi:o.midi,vowel:o.vowel,voice:o.voice,kind:side?'good':kindFor(XR.stL),dur:3.8},c.currentTime+0.02,S.master);
     $('xrHeadL').classList.toggle('playing',!side);$('xrHeadR').classList.toggle('playing',!!side);}
   if(!$('xrSound').checked){$('xrHeadL').classList.remove('playing');$('xrHeadR').classList.remove('playing');}}

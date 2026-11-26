@@ -95,7 +95,8 @@ function fillSongSel(keep){const sel=$('sgSel'),prev=keep||sel.value||load('bc_s
 function pickSong(){SG.cur=SG.songs.find(s=>s.id===$('sgSel').value)||SG.songs[0];store('bc_song',SG.cur.id);const s=SG.cur;
   $('sgPhrase').innerHTML='<option value="all">전체</option>'+s.phrases.map(([a,b],i)=>{const ly=s.notes.slice(a,b+1).map(n=>n.ly).filter(Boolean).join(' ').replace(/- /g,'').slice(0,26);return `<option value="${i}">구절 ${i+1}${ly?' · '+escH(ly):''}</option>`;}).join('');
   fillKeySel(s);
-  $('sgTitle').textContent=s.title;renderMine();renderInterp();sgRefresh();}
+  $('sgTitle').textContent=s.title;renderMine();renderInterp();sgRefresh();
+  if(SG._scId!==s.id){SG._scId=s.id;if(typeof scRefresh==='function'){const bx=$('sgScoreBox');if(bx)bx.hidden=true;scRefresh(false);}}}
 function renderInterp(){const s=SG.cur,el=$('sgInterp');if(!s||!el)return;const UM=userMarks(s.id);
   el.innerHTML=`<p class="hint" style="margin:8px 0">악보에 적힌 지시는 금색 테두리, 내가 붙인 지시는 금색으로 칠해집니다. 다시 누르면 꺼집니다. 메모는 부를 때 레인 아래에 뜹니다.</p>`+s.phrases.map(([a,b],k)=>{const sm=s.phMk[k]||{mk:[]},um=UM[k]||{},ly=s.notes.slice(a,b+1).map(n=>n.ly).filter(Boolean).join(' ').replace(/- /g,'').slice(0,34);
     return `<div class="mk-row"><div class="mk-h"><b>구절 ${k+1}</b><span class="hint">${escH(ly||'(가사 없음)')}${sm.memo?' · 악보 메모: '+escH(sm.memo):''}</span></div>
@@ -258,7 +259,7 @@ function songCoach(R,P){const cnt={};R.ph.forEach(p=>p.flags.forEach(k=>(cnt[k]=
   return{html:t,top};}
 
 /* ---------- 부르기 ---------- */
-const SG_CTRL=['sgSel','sgPhrase','sgKey','sgTempo','sgGuide','sgLoop','sgDemoVoice','sgDemoPiano','sgFile','sgTxAdd'];
+const SG_CTRL=['sgSel','sgPhrase','sgKey','sgTempo','sgGuide','sgLoop','sgDemoVoice','sgDemoPiano','sgFile','sgTxAdd','scRead','scAttach','scRemove'];
 async function songRun(){if(SG.running||!runLock('곡 연습'))return;try{await songRunInner();}finally{runFree('곡 연습');SG.running=false;S.sink=null;SG_CTRL.forEach(id=>$(id).disabled=false);$('sgStart').disabled=false;$('sgStop').disabled=true;}}
 async function songRunInner(){if(!await ensureMic())return;sgStopDemo();await ctxReady();const song=SG.cur;SG_CTRL.forEach(id=>$(id).disabled=true);
   const loops=+$('sgLoop').value;SG.running=true;$('sgStart').disabled=true;$('sgStop').disabled=false;$('sgScrubRow').hidden=true;
