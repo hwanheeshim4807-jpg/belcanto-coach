@@ -10,7 +10,7 @@ const noteName=m=>{m=Math.round(m);return NOTE_NAMES[((m%12)+12)%12]+(Math.floor
 const VOICES={
   soprano:{name:'소프라노',lo:60,hi:84,def:67,female:true,sf:3200},
   mezzo:{name:'메조소프라노',lo:57,hi:79,def:64,female:true,sf:3100},
-  tenor:{name:'테너',lo:48,hi:72,def:57,female:false,sf:3100},
+  tenor:{name:'테너',lo:48,hi:72,def:57,female:false,sf:3100,fs:1.06},
   baritone:{name:'바리톤',lo:43,hi:67,def:53,female:false,sf:2900},
   bass:{name:'베이스',lo:40,hi:64,def:50,female:false,sf:2750}
 };

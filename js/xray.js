@@ -202,7 +202,11 @@ function xrRefresh(){if(!$('xrPreset').options.length)return;const k=$('xrPreset
   $('xrFixR').innerHTML=(fx.length?fx:[EX.messa]).join('<br><br>');XR.lastPh='';}
 $('xrPreset').onchange=xrRefresh;
 $('xrGo').onclick=()=>{showTab('xray');$('xrPreset').value='last';xrRefresh();};
-function liveParams(){const rec=S.live.slice(-8).filter(f=>f.voiced);if(!rec.length)return bodyParams(GOOD_ST,'set',1);
+function liveParams(){const r=liveCore();if(!r)return bodyParams(GOOD_ST,'set',1);const{P,h,rg,st}=r;
+  if(performance.now()-XR.liveTxt>300){XR.liveTxt=performance.now();$('xrCapL').textContent=`실시간 추정 — 발성 균형 H1−H2 ${h.toFixed(1)} dB (${st.folds==='pressed'?'눌림':st.folds==='breathy'?'바람 섞임':'균형'}), 울림대 ${rg.toFixed(1)} dB. 호흡은 마이크로 볼 수 없어 그림에서는 고정해 두었습니다.`;}
+  return P;}
+/* 마이크 최근 프레임으로 몸 상태 추정. 마이크가 꺼졌거나 0.45초 넘게 소리가 없으면 null */
+function liveCore(){if(!S.stream)return null;const now=performance.now()/1000;const rec=S.live.slice(-8).filter(f=>f.voiced&&now-f.t<0.45);if(!rec.length)return null;
   const hs=rec.map(f=>f.h1h2).filter(v=>v!=null).map(v=>v-(CAL.mic?CAL.mic.h1h2:0)),rs=rec.map(f=>f.ring).filter(v=>v!=null).map(v=>v-(CAL.mic?CAL.mic.ring:0));
   const o1=curOpt(),f0m=median(rec.map(f=>f.f0));const h=hs.length?h1h2Corr(median(hs),f0m,o1.voice,o1.vowel):4,rg=rs.length?median(rs):-15;
   const st={...GOOD_ST,folds:h<-2?'pressed':h>10?'breathy':'balanced',pharynx:rg<-22?'narrow':'open'};st.tension=st.folds==='pressed';
@@ -211,8 +215,20 @@ function liveParams(){const rec=S.live.slice(-8).filter(f=>f.voiced);if(!rec.len
   if(bc&&bc.rise!=null){P.sh=Math.max(0,Math.min(1,bc.rise/3));if(bc.chinUp>=6){P.ten=1;P.lo=-10;}}
   P.wave=Math.max(0.2,Math.min(1.2,(mean(rec.map(f=>f.db))+50)/30));
   P.ring=st.folds==='breathy'?0.12:Math.max(0.1,Math.min(1,(rg+30)/18));
-  if(performance.now()-XR.liveTxt>300){XR.liveTxt=performance.now();$('xrCapL').textContent=`실시간 추정 — 발성 균형 H1−H2 ${h.toFixed(1)} dB (${st.folds==='pressed'?'눌림':st.folds==='breathy'?'바람 섞임':'균형'}), 울림대 ${rg.toFixed(1)} dB. 호흡은 마이크로 볼 수 없어 그림에서는 고정해 두었습니다.`;}
-  return P;}
+  return{P,h,rg,st,f0:f0m,bc};}
+/* 옆 패널: 어느 화면에서든 실시간 */
+const BS={txt:0,was:null};
+function sideParams(now){const r=liveCore();
+  if(now-BS.txt>250){BS.txt=now;const k=r?'on':S.stream?'quiet':'off';
+    if(k!==BS.was||r){BS.was=k;$('bsLive').textContent=k==='on'?'실시간':k==='quiet'?'듣는 중':'대기';$('bsLive').className='bs-live '+k;
+      if(!r){$('bsChips').innerHTML='';$('bsCap').textContent=k==='quiet'?'소리를 내면 바로 움직여요. 지금은 쉬는 자세입니다.':'마이크를 켜고 소리를 내면 성대·목·울림이 이 그림에서 실시간으로 움직여요.';}
+      else{const{st,rg,f0,bc}=r,c=(lv,t)=>`<span class="chip ${lv}">${t}</span>`;
+        const fo=st.folds==='pressed'?c('bad','성대 눌림'):st.folds==='breathy'?c('warn','바람 섞임'):c('good','성대 균형');
+        const ph=st.pharynx==='narrow'?c('warn','목 공간 좁음'):c('good','목 열림');const rn=rg>-14?c('good','울림 강함'):rg>-22?c('warn','울림 보통'):c('bad','울림 약함');
+        const sh=bc&&bc.rise!=null&&bc.rise>=1.5?c('bad','어깨 들림'):'';
+        $('bsChips').innerHTML=`<span class="bs-note">${noteHTML(hzToMidi(f0))}</span>`+fo+ph+rn+sh;
+        $('bsCap').textContent=st.folds==='pressed'?'성대를 세게 붙이고 있어요. 하품하듯 목을 열고 숨을 조금 더 흘려 보세요.':st.folds==='breathy'?'성대가 덜 닫혀 숨이 새요. 가볍게 "응" 하듯 성대를 모아 보세요.':st.pharynx==='narrow'?'울림이 약해요. 입 안 뒤쪽을 하품 시작처럼 넓혀 보세요.':'좋아요. 이 느낌을 기억하세요.';}}}
+  return r?r.P:bodyParams(GOOD_ST,'set',1);}
 /* 호흡 훈련 */
 const TR={running:false,ph:'idle',t0:0,dur:1,results:[]};
 function trainerParams(now){const u=Math.min(1,(now/1000-TR.t0)/TR.dur);
@@ -248,10 +264,11 @@ async function runBreath(){if(TR.running){TR.running=false;S.abort=true;return;}
     window.markLesson&&markLesson('breath',{score:sc});}}
 $('trStart').onclick=runBreath;
 function xrLoop(now){requestAnimationFrame(xrLoop);
-  if(!XR.L){XR.L=new XRay($('xrL'));XR.R=new XRay($('xrR'));XR.T=new XRay($('xrT'));}
+  if(!XR.L){XR.L=new XRay($('xrL'));XR.R=new XRay($('xrR'));XR.T=new XRay($('xrT'));XR.S=new XRay($('xrS'));}
   const t=(now-XR.t0)/1000,[ph,u]=phaseAt(t),cyc=Math.floor(t/CYC),live=$('xrLive').checked;
   const vis=x=>x.host.offsetParent!==null,vL=vis(XR.L);
   if(vL)XR.L.update(live?liveParams():bodyParams(XR.stL,ph,u),t);if(vis(XR.R))XR.R.update(bodyParams(XR.stR,ph,u),t);
+  if(vis(XR.S))XR.S.update(sideParams(now),t);
   if(vis(XR.T))XR.T.update(TR.ph!=='idle'?trainerParams(now):bodyParams(GOOD_ST,ph,u),t);
   if(ph!==XR.lastPh){XR.lastPh=ph;document.querySelectorAll('#xrBar span').forEach(s=>s.classList.toggle('on',s.dataset.p===ph));
     if(!live)$('xrCapL').textContent=captionFor(XR.stL,ph);$('xrCapR').textContent=captionFor(XR.stR,ph);}
@@ -261,3 +278,11 @@ function xrLoop(now){requestAnimationFrame(xrLoop);
   if(!$('xrSound').checked){$('xrHeadL').classList.remove('playing');$('xrHeadR').classList.remove('playing');}}
 requestAnimationFrame(xrLoop);
 
+
+/* 옆 몸 그림 보이기·숨기기 (가로 화면) */
+function sideSet(on){document.querySelector('.app').classList.toggle('noside',!on);try{localStorage.setItem('bc_side',on?'1':'0');}catch(e){}}
+$('sideBtn').onclick=()=>sideSet(document.querySelector('.app').classList.contains('noside'));
+$('bsHide').onclick=()=>sideSet(false);
+try{if(localStorage.getItem('bc_side')==='0')sideSet(false);}catch(e){}
+/* 세로로 든 휴대폰: 한 번만 가로로 돌리라고 안내 */
+setTimeout(()=>{try{if(matchMedia('(orientation:portrait) and (max-width:820px)').matches&&!localStorage.getItem('bc_rot')){localStorage.setItem('bc_rot','1');toast('휴대폰을 가로로 돌리면 옆에 내 몸 속 그림이 실시간으로 보여요','info',6000);}}catch(e){}},1500);

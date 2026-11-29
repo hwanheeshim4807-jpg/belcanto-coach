@@ -5,7 +5,7 @@
    ========================================================= */
 // 성대 진동 모형(Rosenberg 성문 파형) + 주기마다 흔들리는 지터·시머 + 숨소리 + 성도 공명 5개(Klatt 공명기) + 살아 있는 비브라토
 // oq: 성대가 열려 있는 비율, cq: 열린 시간 중 닫히는 구간 비율(작을수록 '탁' 닫힘 = 눌린 소리), asp: 숨소리, cluster: 싱어즈 포먼트 모임 정도
-const GOODV={oq:0.66,cq:0.32,asp:0.012,vibR:6.0,vibE:50,jit:0.004,shim:0.025,cluster:1,lar:1,att:0.07,scoop:30,tilt:0,b1:0};
+const GOODV={oq:0.66,cq:0.32,asp:0.018,vibR:6.0,vibE:50,jit:0.004,shim:0.025,cluster:1,lar:1,att:0.07,scoop:30,tilt:0,b1:0};
 const KINDS={
   good:{name:'좋은 성악 소리',desc:'성대가 부드럽게 끝까지 닫히는 흐르는 발성, 2.5–3.5 kHz에 모인 울림(싱어즈 포먼트), 초당 5.6회 비브라토, 균형 잡힌 시작.',p:{...GOODV}},
   pressed:{name:'목을 누른 소리',desc:'성대를 세게 눌러 짧게 열리고 "탁" 닫힘. 후두가 올라가 소리가 좁고 거칠며, 딱딱한 시작에 비브라토가 거의 없음.',p:{...GOODV,oq:0.34,cq:0.1,asp:0.006,vibR:7.2,vibE:8,jit:0.009,shim:0.05,cluster:0.3,lar:1.1,att:0.004,scoop:0,sharp:12}},
@@ -23,7 +23,7 @@ function renderVoice(o,sr){
   const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+0.5)/4294967296;};
   const gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.283185307*rnd());
   // 성도 공명 (포먼트)
-  const vw=VOW[fem?'f':'m'][o.vowel],c=(P.cluster||0)*(fem?0.6:1),sf=V.sf;
+  const fsc=V.fs||1,vw=VOW[fem?'f':'m'][o.vowel].map(f=>f*fsc),c=(P.cluster||0)*(fem?0.6:1),sf=V.sf;
   const spread=[vw[2],vw[2]+(fem?900:950),vw[2]+(fem?1700:1650)],clus=[sf-220,sf,sf+220];
   let F=[vw[0],vw[1],...spread.map((s,i)=>s*(1-c)+clus[i]*c)].map(f=>f*(P.lar||1));
   let B=[75+(P.b1||0),90,140*(1-c)+48*c,240*(1-c)+52*c,300*(1-c)+68*c];
@@ -35,7 +35,7 @@ function renderVoice(o,sr){
   const pkG=10*c,pA=Math.pow(10,pkG/40),pw=2*Math.PI*sf/sr,pal=Math.sin(pw)/(2*1.6);
   const pb0=1+pal*pA,pb1=-2*Math.cos(pw),pb2=1-pal*pA,pa0=1+pal/pA,pa2=1-pal/pA;
   let px1=0,px2=0,py1=0,py2=0;
-  let ph=0,jf=1,amp=1,drift=0,vibPh=rnd()*6.28,vibR=P.vibR,lastFlow=0,tiltY=0,prevN=0;
+  let ph=0,jf=1,amp=1,drift=0,aDr=0,vibPh=rnd()*6.28,vibR=P.vibR,lastFlow=0,tiltY=0,prevN=0;
   const Tp=P.oq*(1-P.cq),Tn=P.oq*P.cq;
   for(let n=0;n<N;n++){const ts=n/sr-pre;
     // 음량 윤곽
@@ -51,10 +51,12 @@ function renderVoice(o,sr){
     vibPh+=2*Math.PI*vibR/sr;
     let cents=P.vibE*vr*Math.sin(vibPh)+drift+(P.sharp||0)-50*col+(cm?(cm.midi-o.midi)*100:0);
     if(cm)env*=cm.gain;
+    // 사람 소리처럼: 비브라토와 함께 오르내리는 세기(±4%) + 아주 느린 세기 흔들림
+    env*=(1+0.04*vr*Math.sin(vibPh))*(1+aDr);
     if(P.scoop)cents-=P.scoop*Math.exp(-Math.max(0,ts)/0.07);
     const f=f0*Math.pow(2,cents/1200)*jf;
     ph+=f/sr;
-    if(ph>=1){ph-=1;jf=1+gauss()*P.jit;amp=1+gauss()*P.shim;drift=drift*0.985+gauss()*0.7;vibR=vibR*0.97+P.vibR*0.03+gauss()*0.04;}
+    if(ph>=1){ph-=1;jf=1+gauss()*P.jit;amp=1+gauss()*P.shim;drift=drift*0.985+gauss()*0.7;aDr=Math.max(-0.06,Math.min(0.06,aDr*0.992+gauss()*0.004));vibR=vibR*0.97+P.vibR*0.03+gauss()*0.04;}
     // 성문 파형과 그 미분(입술 방사 포함)
     const flow=ph<Tp?0.5*(1-Math.cos(Math.PI*ph/Tp)):ph<Tp+Tn?Math.cos(Math.PI*(ph-Tp)/(2*Tn)):0;
     const src=(flow-lastFlow)*sr/f0*0.05;lastFlow=flow;

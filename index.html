@@ -8,7 +8,7 @@
 <meta name="description" content="내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4B45E'/%3E%3Cpath d='M14 34c4 0 4-10 8-10s4 18 8 18 4-26 8-26 4 18 8 18 4-6 4-6' stroke='%231A1205' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=34">
+<link rel="stylesheet" href="css/app.css?v=36">
 <script>try{const t=localStorage.getItem('bc_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -54,6 +54,7 @@
     <button class="nav-b" data-g="learn"><svg class="i"><use href="#i-book"/></svg>배우기</button>
     <button class="nav-b" data-g="hist"><svg class="i"><use href="#i-history"/></svg>기록</button>
     <div class="spacer"></div>
+    <button class="nav-b" id="sideBtn" title="옆의 실시간 몸 속 그림 보이기·숨기기"><svg class="i"><use href="#i-body"/></svg>몸 그림</button>
     <button class="nav-b" id="themeBtn" title="밝기 바꾸기"><svg class="i"><use href="#i-moon"/></svg>테마</button>
   </aside>
 
@@ -539,6 +540,13 @@
     </div>
   </div>
 
+  <aside class="bodyside" id="bodySide" aria-label="실시간 몸 속 그림">
+    <div class="bs-head"><b>지금 내 소리</b><span class="bs-live" id="bsLive">대기</span><button class="bs-x" id="bsHide" aria-label="몸 그림 숨기기">×</button></div>
+    <div class="xfig bs-fig" id="xrS"></div>
+    <div class="bs-chips" id="bsChips"></div>
+    <p class="bs-cap" id="bsCap">마이크를 켜고 소리를 내면 성대·목·울림이 이 그림에서 실시간으로 움직여요.</p>
+  </aside>
+
   <nav class="tabbar" aria-label="메뉴">
     <button class="nav-b on" data-g="home"><svg class="i"><use href="#i-home"/></svg>홈</button>
     <button class="nav-b" data-g="practice"><svg class="i"><use href="#i-music"/></svg>연습</button>
@@ -582,19 +590,19 @@
   </div>
 </div>
 
-<script src="js/engine.js?v=34"></script>
-<script src="js/voice.js?v=34"></script>
-<script src="js/app.js?v=34"></script>
-<script src="js/tools.js?v=34"></script>
-<script src="js/xray.js?v=34"></script>
-<script src="js/masters.js?v=34"></script>
-<script src="js/lessons.js?v=34"></script>
-<script src="js/songs.js?v=34"></script>
-<script src="js/notebook.js?v=34"></script>
-<script src="js/score.js?v=34"></script>
-<script src="js/courses.js?v=34"></script>
-<script src="js/main.js?v=34"></script>
-<script type="module" src="js/camera.js?v=34"></script>
-<script type="module" src="js/coach.js?v=34"></script>
+<script src="js/engine.js?v=36"></script>
+<script src="js/voice.js?v=36"></script>
+<script src="js/app.js?v=36"></script>
+<script src="js/tools.js?v=36"></script>
+<script src="js/xray.js?v=36"></script>
+<script src="js/masters.js?v=36"></script>
+<script src="js/lessons.js?v=36"></script>
+<script src="js/songs.js?v=36"></script>
+<script src="js/notebook.js?v=36"></script>
+<script src="js/score.js?v=36"></script>
+<script src="js/courses.js?v=36"></script>
+<script src="js/main.js?v=36"></script>
+<script type="module" src="js/camera.js?v=36"></script>
+<script type="module" src="js/coach.js?v=36"></script>
 </body>
 </html>
