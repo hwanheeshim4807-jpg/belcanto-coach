@@ -1,0 +1,39 @@
+/* 성가대 반주 — 실제 녹음한 그랜드 피아노 소리 (사용자가 고른 "녹음 그랜드 · 부드럽게")
+   Salamander Grand Piano (Yamaha C5, Alexander Holm, CC-BY 3.0) — audio/piano, 단3도마다 한 음씩 녹음(A0~C8)
+   - 어디서나: CS.ready(ctx) 로 음원을 불러오고, CS.note(ctx,out,midi,t0,dur,vel,rev) 로 한 음 재생.
+   - 성가대 시험판(choir.html, choir.js 다음에 불러올 때): pianoNote()·play()를 녹음 피아노용으로 바꿔 끼움.
+     본 앱(index.html)에서는 바꿔 끼우지 않음(본 앱 pianoNote는 다른 기능이 쓰는 다른 함수라서).
+   음원을 못 불러오면 합성음으로 돌아감. */
+"use strict";
+(function(){
+  const PC={C:0,Ds:3,Fs:6,A:9},PIANO=[];
+  for(let o=0;o<=8;o++)for(const n of ['C','Ds','Fs','A']){const m=(o+1)*12+PC[n];if(m>=21&&m<=108)PIANO.push({m,url:`audio/piano/${n}${o}.mp3`});}
+  const CS={ctx:null,loading:null,ok:false};window.CS=CS;
+  CS.credit='반주 피아노 음원: Salamander Grand Piano (Alexander Holm, CC-BY 3.0)';
+
+  CS.ready=(ctx,onProg)=>{if(CS.ctx===ctx&&CS.loading)return CS.loading;CS.ctx=ctx;CS.ok=false;let done=0;
+    CS.loading=Promise.all(PIANO.map(s=>fetch(s.url).then(r=>{if(!r.ok)throw new Error(s.url);return r.arrayBuffer();})
+      .then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).then(b=>{s.b=b;onProg&&onProg(++done,PIANO.length);})))
+      .then(()=>{CS.ok=true;}).catch(e=>{console.warn('피아노 음원을 못 불러옴',e);CS.loading=null;throw e;});
+    return CS.loading;};
+  const near=m=>PIANO.reduce((a,s)=>Math.abs(s.m-m)<Math.abs(a.m-m)?s:a,PIANO[0]);
+
+  // 가장 가까운 녹음음을 골라 재생 빠르기로 음높이를 맞춤. 부드럽게: 음량 0.55배, 손 뗀 뒤 0.5초에 걸쳐 사라짐, 2200Hz 위를 깎음
+  CS.note=(ctx,out,midi,t0,dur,vel,rev)=>{if(!CS.ok||CS.ctx!==ctx)return null;
+    const s=near(midi),src=ctx.createBufferSource();src.buffer=s.b;src.playbackRate.value=Math.pow(2,(midi-s.m)/12);
+    const g=ctx.createGain(),end=t0+Math.max(dur,0.25);g.gain.setValueAtTime(0.55*(vel||0.5),t0);g.gain.setTargetAtTime(0,end,0.5);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.Q.value=0.5;
+    src.connect(g);g.connect(lp);lp.connect(out);if(rev)lp.connect(rev);src.start(t0);src.stop(end+2.5);return [src];};
+
+  // ---- 시험판(choir.html)에서만: choir.js의 pianoNote·play를 감쌈 ----
+  if(typeof window.planOf!=='function'||typeof window.play!=='function')return;
+  const synthPiano=window.pianoNote;   // choir.js의 합성 피아노 (음원이 없을 때만)
+  window.pianoNote=pianoNote=function(ctx,out,midi,t0,dur,vel){
+    return CS.note(ctx,out,midi,t0,dur,vel,typeof ST!=='undefined'&&ST.rev||null)||synthPiano(ctx,out,midi,t0,dur,vel);};
+  // 재생 전에 음원을 다 불러오도록 play()를 감쌈
+  const origPlay=window.play;
+  window.play=play=async function(withMic){const ctx=ensureCtx();await ctx.resume();const st=document.getElementById('status');
+    try{await CS.ready(ctx,(d,t)=>{if(st)st.textContent=`피아노 음원 불러오는 중… ${d}/${t}`;});}
+    catch(e){if(typeof toast==='function')toast('피아노 음원을 못 불러와서 합성음으로 연주해요');}
+    return origPlay(withMic);};
+})();

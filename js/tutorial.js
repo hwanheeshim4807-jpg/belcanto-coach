@@ -19,43 +19,35 @@ const tutPick=(...ids)=>ids.map(i=>document.querySelector(i)).find(tutVisible)||
 
 const TUT_STEPS=[
   {id:'hi',render:()=>`<div class="tut-emoji" aria-hidden="true"><svg class="i"><use href="#i-logo"/></svg></div>
-    <h2>반가워요! 1분이면 첫 소리를 내 볼 수 있어요</h2>
-    <p>벨칸토 코치는 내 노래를 듣고, 몸 속에서 무슨 일이 일어나는지 그림으로 보여 주는 성악 선생님이에요. 설명은 짧게, 바로 해 볼게요.</p>`,
+    <h2>반가워요! 1분이면 준비가 끝나요</h2>
+    <p>벨칸토 코치는 내 노래를 듣고, 몸 속에서 무슨 일이 일어나는지 그림으로 보여 주는 성악 선생님이에요. 목소리 종류 고르기, 마이크 켜기, "아—" 한 번. 이 세 가지만 하면 돼요.</p>`,
    next:'시작하기'},
-  {id:'goal',render:()=>`<div class="eyebrow">무엇을 하고 싶나요?</div><h2>가장 고치고 싶은 걸 하나 골라 주세요</h2>
-    <div class="tut-opts">${TUT_GOALS.map(g=>`<button class="tut-opt ${TUT.goal===g.k?'on':''}" data-goal="${g.k}"><b>${g.t}</b><span>${g.d}</span></button>`).join('')}</div>`,
-   ready:()=>!!TUT.goal,next:'다음'},
-  {id:'voice',render:()=>`<div class="eyebrow">내 목소리</div><h2>내 성부를 골라 주세요</h2>
-    <p class="hint">잘 모르겠으면 남자는 테너, 여자는 소프라노나 알토를 고르세요. 나중에 "진단 → 내 음역"에서 재서 바꿀 수 있어요.</p>
-    <div class="vcards">${Object.entries(VOICES).map(([k,V])=>`<button class="vcard ${$('voice').value===k?'on':''}" data-voice="${k}"><b>${V.name}</b><span>${noteName(V.lo)}–${noteName(V.hi)}</span></button>`).join('')}</div>`,
+  {id:'voice',render:()=>`<div class="eyebrow">내 목소리</div><h2>내 목소리 종류를 골라 주세요</h2>
+    <p class="hint">잘 모르겠으면 남자는 테너, 여자는 소프라노나 알토를 고르세요. 나중에 "기록"의 "음역 · 마이크"에서 바꿀 수 있어요.</p>
+    <div class="vcards">${Object.entries(VOICES).map(([k,V])=>`<button class="vcard ${$('voice').value===k?'on':''}" data-voice="${k}"><b>${V.name}</b><span>${noteKo(V.lo)}–${noteKo(V.hi)}</span></button>`).join('')}</div>`,
    next:'다음'},
-  {id:'mins',render:()=>`<div class="eyebrow">하루 목표</div><h2>하루에 몇 분 연습할까요?</h2>
-    <p class="hint">처음엔 짧게 매일 하는 것이 목에도 좋고 실력도 빨리 늡니다.</p>
-    <div class="tut-opts">${TUT_MINS.map(([m,t])=>`<button class="tut-opt row ${TUT.mins===m?'on':''}" data-mins="${m}"><b>하루 ${m}분</b><span>${t}</span></button>`).join('')}</div>`,
-   ready:()=>!!TUT.mins,next:'다음'},
-  {id:'mic',spot:()=>tutPick('#micBtn'),render:()=>S.stream?`<div class="eyebrow">준비</div><h2>마이크가 켜져 있어요 ✓</h2><p>다음으로 넘어가서 첫 소리를 내 봐요.</p>`:
+  {id:'mic',spot:()=>tutPick('#micBtn'),render:()=>S.stream?`<div class="eyebrow">준비</div><h2>마이크가 켜져 있어요</h2><p>다음으로 넘어가서 첫 소리를 내 봐요.</p>`:
     `<div class="eyebrow">준비</div><h2>마이크를 켜 주세요</h2>
-    <p>제가 듣지 못하면 가르칠 수 없어요. 아래 버튼을 누르고, 브라우저가 물으면 <b>허용</b>을 눌러 주세요. 녹음은 이 기기 밖으로 나가지 않아요.</p>
-    <ul class="checklist"><li><svg class="i"><use href="#i-head"/></svg>이어폰을 끼면 더 정확해요</li><li><svg class="i"><use href="#i-mic"/></svg>입과 휴대폰 거리는 30cm쯤</li></ul>
+    <p>제가 듣지 못하면 가르칠 수 없어요. 아래 단추를 누르고, 화면에 물음이 뜨면 <b>허용</b>을 눌러 주세요. 녹음은 이 기기 밖으로 나가지 않아요.</p>
+    <ul class="checklist"><li><svg class="i"><use href="#i-head"/></svg>이어폰을 끼면 더 정확해요</li><li><svg class="i"><use href="#i-mic"/></svg>입과 휴대폰 사이는 한 뼘 반쯤 띄워요</li></ul>
     <button class="btn primary tut-big" id="tutMic"><svg class="i"><use href="#i-mic"/></svg>마이크 켜기</button>`,
    ready:()=>!!S.stream,next:'다음',alt:'마이크 없이 둘러보기',altGo:'menu'},
   {id:'sing',render:()=>`<div class="eyebrow">첫 소리</div><h2>편한 높이로 "아—" 2초만 내 보세요</h2>
     <p>크게 낼 필요 없어요. 말하듯 편하게, 숨을 들이쉬고 길게 "아—".</p>
     <div class="tut-sing"><div class="tut-ring" id="tutRing" style="--p:0"><b id="tutNote">…</b><small id="tutSub">듣고 있어요</small></div></div>`,
    ready:()=>TUT.voiced>=2,next:'다음',enter:()=>{TUT.voiced=0;TUT.last=null;TUT.heard=[];},tick:tutListen},
-  {id:'body',spot:()=>tutPick('#bodySide'),render:()=>{const side=tutVisible($('bodySide'));const m=TUT.heard.length?noteName(median(TUT.heard)):null;
+  {id:'body',spot:()=>tutPick('#xrM','#bodySide'),render:()=>{const side=tutVisible($('xrM'))||tutVisible($('bodySide'));const m=TUT.heard.length?noteKo(median(TUT.heard)):null;
     return `<div class="tut-burst" aria-hidden="true">${'<i></i>'.repeat(12)}</div><div class="eyebrow">잘했어요!</div>
     <h2>${m?`방금 낸 음은 <span class="gold">${m}</span>이에요`:'첫 소리를 냈어요'}</h2>
-    <p>${side?'<b>오른쪽 그림</b>을 보세요. 소리를 내는 동안 성대·목·울림이 실시간으로 움직여요. 한 번 더 "아—" 해 보면서 그림이 어떻게 변하는지 보세요.':'휴대폰을 <b>가로로 돌리면</b> 옆에 몸 속 그림이 크게 붙어서, 소리를 내는 동안 성대·목·울림이 실시간으로 움직이는 걸 볼 수 있어요.'}</p>`;},
+    <p>${side?'<b>이 몸 속 그림</b>을 보세요. 소리를 내는 동안 성대와 목, 숨 쉬는 근육이 바로바로 움직이고, 문제가 생기면 그 자리에 빨간 이름표가 붙어요.':'휴대폰을 <b>가로로 돌리면</b> 옆에 몸 속 그림이 크게 붙어서, 소리를 내는 동안 성대와 목, 울림이 바로바로 움직이는 걸 볼 수 있어요.'}</p>`;},
    next:'다음'},
-  {id:'menu',spot:()=>tutPick('.rail','.tabbar'),render:()=>`<div class="eyebrow">둘러보기</div><h2>메뉴는 다섯 개예요</h2>
-    <ul class="tut-menu"><li><b>홈</b> 오늘 할 코스</li><li><b>연습</b> 호흡·레슨·노래</li><li><b>진단</b> 한 음 정밀 분석·음역 재기</li><li><b>배우기</b> 좋은 소리 듣기·거장 습관</li><li><b>기록</b> 점수 변화</li></ul>
-    <p class="hint">모르면 홈의 코스만 순서대로 따라 하면 돼요.</p>`,next:'다음'},
-  {id:'done',render:()=>{const g=TUT_GOALS.find(x=>x.k===TUT.goal)||TUT_GOALS[0],c=typeof crsFind==='function'?crsFind(g.k):null;
-    return `<div class="tut-burst big" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
-    <div class="tut-emoji fire" aria-hidden="true">🔥</div><h2>첫 연습 완료! 연속 1일째</h2>
-    <p>하루 <b>${TUT.mins||10}분</b> 목표로 시작해요. "${g.t}"에 맞춰 <b>${c?c.name:'기초 다지기'}</b> 코스를 추천해요.</p>`;},
-   next:'추천 코스 시작',last:true,alt:'직접 둘러볼게요'}
+  {id:'menu',spot:()=>tutPick('.rail','.tabbar'),render:()=>`<div class="eyebrow">둘러보기</div><h2>메뉴는 네 개예요</h2>
+    <ul class="tut-menu"><li><b>발성</b> 예시를 듣고 따라 부르면 몸 속 그림과 고칠 점이 나와요</li><li><b>연습</b> 호흡 · 노래 · 내 노래 고치기</li><li><b>배우기</b> 좋은 소리 듣기 · 성악 이야기</li><li><b>기록</b> 얼마나 늘었는지 · 음역과 마이크</li></ul>
+    <p class="hint">모르면 첫 화면 <b>발성</b>에서 <b>시작</b> 단추만 누르면 돼요.</p>`,next:'다음'},
+  {id:'done',render:()=>`<div class="tut-burst big" aria-hidden="true">${'<i></i>'.repeat(18)}</div>
+    <h2>준비 끝! 이제 따라 불러 볼까요</h2>
+    <p>첫 화면에서 <b>① 연습 고르기, ② 시작 음, ③ 시작</b> 순서로 누르면 돼요. 피아노가 먼저 예시를 쳐 주고, 따라 부르면 <b>한 줄로</b> 결과를 알려 줘요.</p>`,
+   next:'발성 연습 시작',last:true}
 ];
 
 function tutBuild(){if(TUT.el)return;
@@ -97,22 +89,22 @@ function tutPlace(){if(!TUT.on)return;const s=TUT_STEPS[TUT.i],t=s.spot&&s.spot(
 function tutListen(){if(!S.stream){$('tutSub')&&($('tutSub').textContent='마이크가 꺼져 있어요');return;}
   const f=S.live[S.live.length-1];if(!f||f===TUT.last)return;const dt=TUT.last?Math.min(0.2,Math.max(0,f.t-TUT.last.t)):0.05;TUT.last=f;
   const ring=$('tutRing'),note=$('tutNote'),sub=$('tutSub');if(!ring)return;
-  if(f.voiced&&f.f0){TUT.voiced+=dt;TUT.heard.push(hzToMidi(f.f0));note.textContent=noteName(hzToMidi(f.f0));sub.textContent='좋아요, 계속…';}
+  if(f.voiced&&f.f0){TUT.voiced+=dt;TUT.heard.push(hzToMidi(f.f0));note.textContent=noteKo(hzToMidi(f.f0));sub.textContent='좋아요, 계속…';}
   else{sub.textContent=TUT.voiced>0?'조금만 더 길게':'듣고 있어요';}
   ring.style.setProperty('--p',Math.min(1,TUT.voiced/2));
-  if(TUT.voiced>=2){ring.classList.add('ok');sub.textContent='완벽해요!';$('tutNext').disabled=false;clearTimeout(TUT.auto);TUT.auto=setTimeout(()=>{if(TUT.on&&TUT_STEPS[TUT.i].id==='sing')tutShow(TUT.i+1);},900);}}
+  if(TUT.voiced>=2){ring.classList.add('ok');sub.textContent='아주 좋아요!';$('tutNext').disabled=false;clearTimeout(TUT.auto);TUT.auto=setTimeout(()=>{if(TUT.on&&TUT_STEPS[TUT.i].id==='sing')tutShow(TUT.i+1);},900);}}
 
 function tutStart(force){if(!force&&load('bc_onb'))return;tutBuild();TUT.on=true;TUT.goal=load('bc_goal')||null;TUT.mins=load('bc_dgoal')||null;TUT.el.dataset.step='';
   TUT.el.classList.add('on');tutShow(0);clearInterval(TUT.timer);
   TUT.timer=setInterval(()=>{if(!TUT.on)return;const s=TUT_STEPS[TUT.i];if(s.tick)s.tick();if(s.ready&&s.id!=='sing'){const ok=s.ready();if(ok===$('tutNext').disabled)tutShow(TUT.i);}tutPlace();},100);}
 function tutClose(done){TUT.on=false;clearInterval(TUT.timer);clearTimeout(TUT.auto);TUT.el.classList.remove('on');TUT.spot.hidden=true;store('bc_onb',1);
   if(TUT.goal)store('bc_goal',TUT.goal);if(TUT.mins)store('bc_dgoal',TUT.mins);
-  if(!done)toast('언제든 홈 맨 아래 "처음 안내 다시 보기"로 다시 볼 수 있어요','info',4500);
+  if(!done)toast('언제든 첫 화면 맨 아래 "처음 안내 다시 보기"로 다시 볼 수 있어요','info',4500);
   if(typeof renderHome==='function')try{renderHome();}catch(e){}}
 function tutFinish(startCourse){
   try{const D=load('bc_daily',{}),k=dayKey();D[k]=Object.assign(D[k]||{},{tutorial:1});store('bc_daily',D);}catch(e){}
-  tutClose(true);go('home');
-  if(startCourse&&TUT.goal&&typeof crsStart==='function'&&crsFind(TUT.goal))crsStart(TUT.goal);
-  else toast('홈에서 코스를 하나 골라 시작해 보세요','good',4000);}
+  tutClose(true);go('stage');
+  toast('① 연습 고르기, ② 시작 음, ③ 시작 순서로 눌러 보세요','good',5000);}
 /* 기존 "처음 방문 안내" 자리를 튜토리얼로 바꿈 */
-function onboarding(force){tutStart(force);}
+/* 최종본 3: 첫 안내는 js/final.js의 '한 화면에 하나' 안내가 맡는다. 옛 안내(tutStart)는 남겨 두되 열지 않음 */
+function onboarding(force){if(force&&window.F3&&F3.hello)F3.hello(true);}

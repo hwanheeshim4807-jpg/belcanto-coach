@@ -89,7 +89,17 @@ class Analyzer{
       if(pos){if(v>cV){cV=v;cT=t;}if(v<=0&&ns[t-1]>0){if(cT>=tMin)peaks.push([cT,cV]);pos=false;}}}
     if(pos&&cT>=tMin&&cT<tMax)peaks.push([cT,cV]);
     if(!peaks.length)return out;
-    const mx=Math.max(...peaks.map(p=>p[1]));const pk=peaks.find(p=>p[1]>=0.88*mx);
+    const mx=Math.max(...peaks.map(p=>p[1]));let pk=peaks.find(p=>p[1]>=0.88*mx);
+    // (아래 두 바로잡기는 원래 '소리 있음'으로 판정될 프레임(0.6 이상)에만: 소리 없던 프레임을 새로 살리지 않음)
+    // 높은 포먼트(에·이의 2~3 kHz)가 강하면 주기 봉우리가 잔물결로 쪼개져, 진짜 주기보다 조금 앞의 잔봉우리가 먼저 잡힘(1~3반음 높게).
+    // 1) 잔물결: 800 Hz 아래에서, 고른 것보다 조금 긴 주기(1.3배까지: 4도 아래와 겹치지 않게) 잔봉우리 중 뚜렷하게(0.06 넘게) 더 높은 것이 있으면 그것을 씀
+    {const t0=pk[0];if(sr/t0<800&&pk[1]>=0.6)for(const p of peaks){const q=p[0]/t0;if(q>1&&q<=1.3&&p[1]>pk[1]+0.06)pk=p;}}
+    // 2) 비브라토가 섞여 진짜 주기 봉우리가 낮아지면 포먼트 잔봉우리(아주 짧은 주기)가 대신 잡히기도 함. 처음 잡은 높이가 1300~1500 Hz라
+    //    노래 음높이일 수 없을 때만, 3.5배 이상 긴 주기의 쓸 만한 봉우리(0.6 이상)를 스펙트럼 배음 6개가 30% 넘게 더 잘 맞으면 그것으로 바꿈.
+    //    1500 Hz를 넘으면 원래대로 '소리 없음' 처리. 5도·옥타브 아래는 아래의 옥타브 바로잡기에 맡김
+    {const t0=pk[0];if(sr/t0>1300&&sr/t0<=1500&&pk[1]>=0.6){const cand=peaks.filter(p=>p[0]>=3.5*t0&&p[1]>=0.6&&p[1]>=0.6*mx);
+      if(cand.length){const bh=this.binHz,hs=f=>{let s=0;for(let h=1;h<=6;h++){const b=Math.round(h*f/bh);if(b+1>=N/2)break;s+=Math.pow(10,Math.max(mag[b-1],mag[b],mag[b+1])/20)/Math.sqrt(h);}return s;};
+        const s0=hs(sr/t0)*1.3;let best=s0,bp=null;for(const p of cand){const v=hs(sr/p[0]);if(v>best){best=v;bp=p;}}if(bp)pk=bp;}}}
     const refine=t0=>{let t=Math.round(t0);for(let k=Math.max(2,t-2);k<=Math.min(tMax,t+2);k++)if(ns[k]>ns[t])t=k;
       const a=ns[t-1],b=ns[t],c=ns[t+1],den=a-2*b+c,d=den?(a-c)/(2*den):0;return[t+d,Math.min(0.9999,b-0.25*(a-c)*d)];};
     let [tau,clar]=refine(pk[0]);let f0=sr/tau;

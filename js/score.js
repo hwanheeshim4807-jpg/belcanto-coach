@@ -15,21 +15,28 @@ async function scShrink(file){if(isPdf(file))return file;try{const bmp=await cre
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));if(!b)return SC_OK.test(file.type)?file:null;return new File([b],(file.name||'score').replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'});}catch(e){return SC_OK.test(file.type)?file:null;}}
 
 /* ---------- 올리기 ---------- */
-$('scFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!/^image\//.test(f.type)&&!isPdf(f))return toast('사진(JPG·PNG)이나 PDF를 넣어 주세요','warn');
-  const g=await scShrink(f);if(!g)return toast('이 사진 형식은 열지 못했어요. JPG나 PNG로 바꿔서 넣어 주세요','warn');
-  SC.file=g;if(SC.url)URL.revokeObjectURL(SC.url);SC.url=URL.createObjectURL(SC.file);
-  $('scPrev').hidden=false;$('scThumb').innerHTML=isPdf(SC.file)?`<div class="sc-pdf">PDF · ${escH(SC.file.name)}</div>`:`<img src="${SC.url}" alt="올린 악보">`;
+// 여러 장(유튜브 악보 영상 캡처 등)을 한 번에 넣을 수 있음: 첫 장은 곡에 붙이는 악보 그림, 전부 Claude가 이어서 읽음
+$('scFile').onchange=async e=>{const fs=[...e.target.files].slice(0,20);e.target.value='';if(!fs.length)return;
+  if(fs.some(f=>!/^image\//.test(f.type)&&!isPdf(f)))return toast('사진(JPG·PNG)이나 PDF를 넣어 주세요','warn');
+  const gs=[];for(const f of fs){const g=await scShrink(f);if(!g)return toast('이 사진은 열지 못했어요. JPG나 PNG 사진으로 바꿔서 넣어 주세요','warn');gs.push(g);}
+  SC.files=gs;SC.file=gs[0];if(SC.url)URL.revokeObjectURL(SC.url);SC.url=URL.createObjectURL(SC.file);
+  $('scPrev').hidden=false;$('scThumb').innerHTML=(isPdf(SC.file)?`<div class="sc-pdf">PDF · ${escH(SC.file.name)}</div>`:`<img src="${SC.url}" alt="올린 악보">`)+(gs.length>1?`<div class="hint">그 밖에 ${gs.length-1}장 더 있어요. 모두 이어서 한 곡으로 읽어요</div>`:'');
   $('scInfo').textContent='';scLabel();};
 function scLabel(){const b=$('scAttach');if(b)b.textContent=`"${SG.cur?SG.cur.title.slice(0,18):'지금 곡'}"에 악보로 붙이기`;}
 $('scAttach').onclick=async()=>{if(!SC.file||!SG.cur)return;try{await scPut(SG.cur.id,SC.file);toast('지금 곡에 악보를 붙였어요. 부르면서 볼 수 있어요.','good');scRefresh(true);}catch(e){toast('이 브라우저에서는 악보를 저장하지 못했어요','bad');}};
-$('scRead').onclick=async()=>{const f=SC.file;if(!f)return;if(SG.running)return toast('부르기를 멈춘 뒤에 해 주세요','warn');if(typeof window.bcReadScore!=='function')return toast('Claude 연결을 불러오지 못했어요. 인터넷을 확인해 주세요.','bad');
-  const b=$('scRead');b.disabled=true;$('scInfo').textContent='Claude가 악보를 읽는 중… (1~2분 걸릴 수 있어요)';
-  try{const V=VOICES[$('voice').value],o=await window.bcReadScore(f,V.name,p=>{$('scInfo').textContent=p;});
+$('scRead').onclick=async()=>{const f=SC.file;if(!f)return;if(SG.running)return toast('노래를 멈춘 다음에 해 주세요','warn');if(typeof window.bcReadScore!=='function')return toast('Claude 연결을 불러오지 못했어요. 인터넷을 확인해 주세요.','bad');
+  const b=$('scRead');b.disabled=true;$('scInfo').textContent='Claude가 악보를 읽고 있어요… (1~2분 걸릴 수 있어요)';
+  try{const V=VOICES[$('voice').value],fs=SC.files&&SC.files.length>1?SC.files:f,o=await window.bcReadScore(fs,V.name,p=>{$('scInfo').textContent=p;});
+    const base={title:o.title||(f.name||'악보').replace(/\.\w+$/,''),bpm:o.bpm||80,meter:o.meter||4,key:o.key_fifths!=null?o.key_fifths:null,minor:!!o.minor};
+    // 성가대 4성부로 읽혔으면 파트마다 곡 데이터로 (S·A·T·B 중 두 파트 이상)
+    const parts={};if(o.parts&&typeof o.parts==='object')CH_PARTS.forEach(p=>{const ns=parseSongText(o.parts[p]||'');if(ns.length>=3)parts[p]=ns;});
+    if(Object.keys(parts).length>=2){const b0=Object.values(parts).map(ns=>ns.bars&&ns.bars[0]).find(x=>x!=null);
+      addMySong({...base,bar0:b0||0,parts});try{await scPut(SG.cur.id,f);}catch(e){}
+      $('scInfo').textContent=`성가대 ${Object.keys(parts).map(p=>CH_NAME[p]).join('·')} 파트를 읽어서 새 곡을 만들었어요: "${SG.cur.title}". 틀린 음이 있으면 악보와 견줘 보고 "직접 적어 넣기"에서 [S] [A] [T] [B] 표시로 고칠 수 있어요.`;scRefresh(true);return;}
     const notes=parseSongText(o.notes||'');if(notes.length<3)throw new Error('음표를 거의 읽지 못했어요. 더 밝고 반듯한 사진으로 다시 해 보세요.');
-    addMySong({title:o.title||(f.name||'악보').replace(/\.\w+$/,''),bpm:o.bpm||80,meter:o.meter||4,key:o.key_fifths!=null?o.key_fifths:null,minor:!!o.minor,notes});
+    addMySong({...base,notes});
     try{await scPut(SG.cur.id,f);}catch(e){}
-    $('scInfo').textContent=`${notes.length}음을 읽어 "${SG.cur.title}"으로 만들었어요. 틀린 음이 있으면 악보와 비교해 "직접 적어 넣기"로 고칠 수 있어요.`;scRefresh(true);}
+    $('scInfo').textContent=`음 ${notes.length}개를 읽어서 새 곡을 만들었어요: "${SG.cur.title}". 틀린 음이 있으면 악보와 견줘 보고 "직접 적어 넣기"에서 고칠 수 있어요.`;scRefresh(true);}
   catch(e){$('scInfo').textContent=e.message||'악보를 읽지 못했어요.';}
   finally{b.disabled=false;}};
 

@@ -81,8 +81,10 @@ $('chatReset').onclick=()=>{chat=[];log.innerHTML='<div class="bub ai">새 대�
 window.__claudeReady=true;
 
 /* 악보 읽기: 사진·PDF → 앱의 악보 글 형식 (사용자 API 키, 이 브라우저에서 바로 호출) */
-const OMR_PROMPT=v=>`이 악보에서 노래 선율 한 줄을 읽어 JSON으로만 답하세요(설명 없이, 코드 블록 하나).
-- 여러 성부(SATB 등)가 있으면 "${v}"에 해당하는 파트를, 없거나 한 줄뿐이면 맨 위 선율을 읽으세요.
+const OMR_PROMPT=(v,n)=>`이 악보에서 노래 선율을 읽어 JSON으로만 답하세요(설명 없이, 코드 블록 하나).${n>1?`
+- 사진 ${n}장은 한 곡을 순서대로 찍은 것입니다(유튜브 악보 영상 캡처일 수 있음). 이어 붙여 한 곡으로 읽고, 앞 사진과 겹쳐 찍힌 마디는 한 번만 적으세요.`:''}
+- 합창 4성부(소프라노·알토·테너·베이스) 악보면 네 파트를 모두 "parts"에 적으세요. 한 보표에 두 파트가 있으면(위 S·A, 아래 T·B) 기둥이 위로 간 음=S/T, 아래로 간 음=A/B, 화음 한 덩이면 위 음=S/T·아래 음=A/B. 피아노 반주 보표는 무시. parts의 테너는 높은음자리표(밑에 8)로 적혀 있으면 실제 소리인 한 옥타브 아래로 적으세요. 가사는 소프라노에 적고, 다른 파트도 같은 가사를 부르면 같이 적으세요. 네 파트의 마디 수와 박 합이 같아야 합니다.
+- 4성부가 아니면 parts는 null. 여러 성부가 있으면 notes에는 "${v}"에 해당하는 파트를, 없거나 한 줄뿐이면 맨 위 선율을 적으세요.
 - notes는 공백으로 구분한 토큰: 음이름옥타브:박:가사  (예: C4:1:주 D4:0.5:님)
   · 음높이는 악보에 적힌 그대로(조표·임시표 반영, #은 #, 플랫은 b. 예: Bb4, F#4). 높은음자리표 남성 파트도 적힌 음 그대로.
   · 박은 4분음표=1 (8분 0.5, 점4분 1.5, 2분 2, 점2분 3, 온 4, 16분 0.25). 붙임줄로 이어진 같은 음은 하나로 합쳐 박을 더하세요.
@@ -90,15 +92,16 @@ const OMR_PROMPT=v=>`이 악보에서 노래 선율 한 줄을 읽어 JSON으로
   · 쉼표는 r:박, 마디선은 |, 숨표나 쉼표로 구절이 끝나는 곳은 그 음 뒤에 , 를 쓰세요.
   · 셈여림(p, pp, mp, mf, f, ff, cresc., dim.)이 보이면 그 음 앞에 {p} {f} {cresc} {dim} 처럼 넣으세요.
   · 도돌이표·D.S.는 펼치지 말고 적힌 순서대로 한 번만.
-- JSON 형식: {"title":"곡 제목 또는 null","bpm":숫자 또는 null,"meter":한 마디 박 수,"key_fifths":조표의 #개수(플랫은 음수),"minor":false,"notes":"..."}`;
+- JSON 형식: {"title":"곡 제목 또는 null","bpm":숫자 또는 null,"meter":한 마디 박 수,"key_fifths":조표의 #개수(플랫은 음수),"minor":false,"notes":"...","parts":{"S":"...","A":"...","T":"...","B":"..."} 또는 null}`;
 async function fileB64(f){const buf=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s);}
-window.bcReadScore=async(file,voiceName,onProgress)=>{const key=$('apiKey').value.trim()||(()=>{try{return localStorage.getItem('bc_key')||'';}catch(e){return '';}})();
+// file: 파일 하나 또는 여러 장(배열, 최대 20장 — 유튜브 악보 캡처 등)
+window.bcReadScore=async(file,voiceName,onProgress)=>{const files=Array.isArray(file)?file.slice(0,20):[file];const key=$('apiKey').value.trim()||(()=>{try{return localStorage.getItem('bc_key')||'';}catch(e){return '';}})();
   if(!key)throw new Error('먼저 배우기 → Claude 선생님에서 Anthropic API 키를 넣어 주세요.');
-  const pdf=/pdf/i.test(file.type)||/\.pdf$/i.test(file.name||''),data=await fileB64(file);
-  const block=pdf?{type:'document',source:{type:'base64',media_type:'application/pdf',data}}:{type:'image',source:{type:'base64',media_type:file.type||'image/jpeg',data}};
+  const blocks=[];for(const f of files){const pdf=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name||''),data=await fileB64(f);
+    blocks.push(pdf?{type:'document',source:{type:'base64',media_type:'application/pdf',data}}:{type:'image',source:{type:'base64',media_type:f.type||'image/jpeg',data}});}
   const client=new Anthropic({apiKey:key,dangerouslyAllowBrowser:true});
   try{const stream=client.messages.stream({model:$('model').value||'claude-opus-5-5',max_tokens:32000,thinking:{type:'adaptive'},output_config:{effort:'high'},
-      messages:[{role:'user',content:[block,{type:'text',text:OMR_PROMPT(voiceName)}]}]});
+      messages:[{role:'user',content:[...blocks,{type:'text',text:OMR_PROMPT(voiceName,blocks.length)}]}]});
     let n=0;stream.on('text',d=>{n+=d.length;if(onProgress)onProgress(`Claude가 음표를 적는 중… (${n}자)`);});
     const msg=await stream.finalMessage();
     if(msg.stop_reason==='refusal')throw new Error('Claude가 이 악보를 옮겨 적지 않았어요. 사진만 곡에 붙여서 보면서 연습할 수 있어요.');

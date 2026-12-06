@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090B0E">
+<meta name="theme-color" content="#E9EEF3">
 <title>벨칸토 코치</title>
 <meta name="description" content="내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,8 +17,11 @@
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4B45E'/%3E%3Cpath d='M14 34c4 0 4-10 8-10s4 18 8 18 4-26 8-26 4 18 8 18 4-6 4-6' stroke='%231A1205' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=39">
-<script>try{const t=localStorage.getItem('bc_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css?v=40">
+<link rel="stylesheet" href="css/easy.css?v=40">
+<link rel="stylesheet" href="css/mirror.css?v=40">
+<link rel="stylesheet" href="css/final.css?v=55">
+<script>document.documentElement.dataset.theme='light';</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -54,24 +57,33 @@
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
 </svg>
 
-<div class="app">
+<div class="app f3" id="app" data-tone="rest">
+  <!-- 최종본 3 「레슨실」: 늘 같은 자리에 있는 몸 속 그림(왼쪽·위) -->
+  <aside class="f3-body" id="f3Body" aria-label="몸 속 그림">
+    <div class="f3-brand" translate="no">벨칸토 코치</div>
+    <div class="st-fig"><div class="xfig" id="xrM"></div></div>
+    <div class="f3-live">
+      <div class="st-head"><b>지금 내 소리</b><span class="bs-live" id="stLive">쉬는 중</span></div>
+      <ul class="st-prob" id="stProb" aria-live="polite"></ul>
+      <p class="f3-part" id="f3Part" hidden></p>
+    </div>
+  </aside>
   <aside class="rail" aria-label="메뉴">
     <div class="logo" title="벨칸토 코치"><svg><use href="#i-logo"/></svg></div>
-    <button class="nav-b on" data-g="home"><svg class="i"><use href="#i-home"/></svg>홈</button>
+    <button class="nav-b on" data-g="stage"><svg class="i"><use href="#i-mic"/></svg>발성</button>
     <button class="nav-b" data-g="practice"><svg class="i"><use href="#i-music"/></svg>연습</button>
-    <button class="nav-b" data-g="diag"><svg class="i"><use href="#i-mic"/></svg>진단</button>
-    <button class="nav-b" data-g="learn"><svg class="i"><use href="#i-book"/></svg>배우기</button>
+    <button class="nav-b" data-g="tools"><svg class="i"><use href="#i-book"/></svg>배우기</button>
     <button class="nav-b" data-g="hist"><svg class="i"><use href="#i-history"/></svg>기록</button>
     <div class="spacer"></div>
-    <button class="nav-b" id="sideBtn" title="옆의 실시간 몸 속 그림 보이기·숨기기"><svg class="i"><use href="#i-body"/></svg>몸 그림</button>
-    <button class="nav-b" id="themeBtn" title="밝기 바꾸기"><svg class="i"><use href="#i-moon"/></svg>테마</button>
+    <button class="nav-b" id="sideBtn" title="옆의 몸 속 그림 보이기, 숨기기"><svg class="i"><use href="#i-body"/></svg>몸 그림</button>
+    <button class="nav-b" id="themeBtn" title="밝기 바꾸기"><svg class="i"><use href="#i-moon"/></svg>밝기</button>
   </aside>
 
-  <div class="main">
-    <header class="topbar">
-      <div class="tb-title"><h1 id="viewTitle">오늘의 연습</h1><p id="viewSub"></p></div>
+  <div class="main f3-main">
+    <header class="f3-top" id="f3Top">
+      <button class="f3-back" id="f3Back" type="button"><svg class="i" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="f3BackL">자유 연습</span></button>
+      <div class="tb-title"><h1 id="viewTitle">오늘</h1><p id="viewSub"></p></div>
       <div class="session">
-        <label class="sel"><small>성부</small><select id="voice" aria-label="성부"></select></label>
         <label class="sel st"><small>모음</small><select id="vowel" aria-label="모음"><option value="a">아</option><option value="e">에</option><option value="i">이</option><option value="o">오</option><option value="u">우</option></select></label>
         <label class="sel st"><small>목표음</small><select id="note" aria-label="목표음"></select></label>
         <label class="sel st"><small>길이</small><select id="hold" aria-label="길이"><option value="3">3초</option><option value="5" selected>5초</option><option value="8">8초</option><option value="12">12초</option></select></label>
@@ -80,32 +92,101 @@
       </div>
     </header>
 
-    <nav class="subnav" id="subnav" aria-label="하위 메뉴"></nav>
+    <nav class="subnav" id="subnav" aria-label="작은 메뉴"></nav>
     <div class="course-bar" id="courseBar" hidden></div>
     <div class="views">
+    <!-- ===== 오늘 ===== -->
+    <section class="view" id="f3-today" data-view="today">
+      <div class="f3-page">
+        <p class="f3-kick"><b class="f3-num" id="tdW">1</b><span class="f3-unit">주차</span><span class="f3-kick-s" id="tdPhase"></span></p>
+        <h2 class="f3-big" id="tdTitle"></h2>
+        <p class="f3-say" id="tdGoal"></p>
+        <dl class="f3-facts" id="tdFacts"></dl>
+        <ol class="f3-steps" id="tdSteps"></ol>
+        <button class="f3-line" id="tdLine" type="button"><span class="f3-segs" id="tdSegs" aria-hidden="true"></span><span class="f3-line-t" id="tdLineT"></span></button>
+      </div>
+    </section>
+    <!-- ===== 레슨 진행기의 카드(시작 · 단계 안내 · 끝) ===== -->
+    <section class="view" id="f3-lesson" data-view="lesson"><div class="f3-page" id="lsBody" aria-live="polite"></div></section>
+    <!-- ===== 처음 안내 ===== -->
+    <section class="view" id="f3-hello" data-view="hello"><div class="f3-page" id="hlBody" aria-live="polite"></div></section>
+    <!-- ===== 12주 전체 ===== -->
+    <section class="view" id="f3-weeks" data-view="weeks">
+      <div class="f3-page"><h2 class="f3-big">석 달, 열두 주</h2><p class="f3-say">하루 10분, 한 주에 나흘. 지금 주가 쉽거나 어려우면 다른 주로 옮겨도 돼요.</p><div id="wkList"></div></div>
+    </section>
+    <!-- ===== 자유 연습 ===== -->
+    <section class="view" id="f3-free" data-view="free">
+      <div class="f3-page"><h2 class="f3-big">자유 연습</h2><p class="f3-say">하고 싶은 것을 하나 고르세요.</p><ul class="f3-list" id="frList"></ul></div>
+    </section>
+    <!-- ===== 나 ===== -->
+    <section class="view" id="f3-me" data-view="me">
+      <div class="f3-page"><h2 class="f3-big">나</h2>
+        <dl class="f3-facts" id="meFacts"></dl>
+        <div class="f3-row"><div><b>내 목소리 종류</b><small>연습할 음의 높이가 여기에 맞춰져요</small></div><label class="sel f3-sel"><select id="voice" aria-label="성부"></select></label></div>
+        <ul class="f3-list" id="meList"></ul>
+        <div id="meHealth"></div>
+      </div>
+    </section>
+    <!-- ================= 내 몸 (메인): 해부도를 가장 크게 ================= -->
+    <section class="view on" id="v-stage" data-view="stage">
+      <div class="stage">
+        <aside class="st-side" aria-label="발성 연습">
+          <button class="btn mic st-mic" id="stMic"><span class="dot"></span><span id="stMicL">마이크 켜기</span></button>
+
+          <div class="vz" data-new="1.0.11">
+            <div class="vz-h"><span class="vz-num">1</span><b>연습 고르기</b></div>
+            <div class="vz-exs" id="vzEx"></div>
+            <p class="vz-how" id="vzHow"></p>
+
+            <div class="vz-h"><span class="vz-num">2</span><b>시작 음 정하기</b><span class="vz-start" id="vzStartL"></span></div>
+            <div class="vz-kb"><button class="btn sm" id="vzLo" aria-label="반음 내리기">낮게</button><div class="vz-keys" id="vzKeys"></div><button class="btn sm" id="vzHi" aria-label="반음 올리기">높게</button></div>
+            <p class="hint" style="margin:4px 0 0">건반을 누르면 그 음부터 시작해요. 하늘색 건반이 시작 음, 연한 건반이 부를 음이에요.</p>
+
+            <div class="vz-h"><span class="vz-num">3</span><b>듣고 따라 부르기</b></div>
+            <div class="vz-go"><button class="btn" id="vzHear"><svg class="i"><use href="#i-vol"/></svg>예시 듣기</button><button class="btn primary" id="vzGo"><svg class="i"><use href="#i-play"/></svg>시작</button></div>
+            <label class="chk" style="margin-top:8px"><input type="checkbox" id="vzGuide">부를 때도 피아노가 같이 쳐 주기 <span class="hint">(이어폰을 낄 때만)</span></label>
+            <div class="vz-now" id="vzNow" hidden aria-live="assertive"></div>
+            <div class="vz-res" id="vzRes" hidden aria-live="polite"></div>
+          </div>
+          <div class="vz-foot"><button class="btn ghost sm" id="stPlay"><svg class="i"><use href="#i-play"/></svg>노래하는 목소리로 예시 듣기</button><button class="btn ghost sm" id="vzLevel">단계별 레슨 열기</button></div>
+          <div id="stNext" hidden></div>
+          <p class="st-foot">몸 속 그림은 소리를 듣고 짐작한 거예요. 문제가 생기면 그 자리에 빨간 이름표가 붙어요.</p>
+        </aside>
+      </div>
+    </section>
+
     <!-- ================= 홈: 목적별 코스 ================= -->
-    <section class="view on" id="t-home" data-view="home">
+    <section class="view" id="t-home" data-view="home">
       <div class="home">
-        <div class="card home-hero" id="homeHero"></div>
-        <div class="home-sec">
-          <div class="home-h"><h3>목적별 코스</h3><span class="hint">고치고 싶은 것을 고르면, 필요한 연습을 순서대로 이어 줍니다</span></div>
+        <div class="pick" data-new="1.0.11">
+          <button class="pick-c" data-goto="stage"><span class="pick-i"><svg class="i"><use href="#i-mic"/></svg></span><b>발성 연습</b><small>피아노 예시를 듣고 "아—" 따라 부르기. 몸 속 그림으로 바로 확인해요.</small><em>처음이면 여기부터</em></button>
+          <button class="pick-c" data-goto="breath"><span class="pick-i"><svg class="i"><use href="#i-wind"/></svg></span><b>호흡</b><small>"스—" 하고 길게 내쉬며 숨 쓰는 힘을 길러요.</small></button>
+          <button class="pick-c" data-goto="song"><span class="pick-i"><svg class="i"><use href="#i-music"/></svg></span><b>노래</b><small>악보를 따라 부르면 음마다 맞았는지 알려 줘요. 성가대 네 파트 연습도 여기예요.</small></button>
+          <button class="pick-c" data-goto="mirror"><span class="pick-i"><svg class="i"><use href="#i-repeat"/></svg></span><b>내 노래 고치기</b><small>아는 노래를 30초 부르면, 틀린 곳을 내 목소리로 고쳐서 들려줘요.</small></button>
+        </div>
+        <details class="home-sec home-more">
+          <summary class="home-h"><h3>고치고 싶은 것이 있을 때</h3><span class="hint">목 힘 빼기 · 고음 · 울림처럼 목적에 맞춰 연습을 순서대로 이어 줘요</span></summary>
+          <div class="card home-hero" id="homeHero" style="margin-top:12px"></div>
           <div class="course-grid" id="courseGrid"></div>
-        </div>
-        <div class="home-row two">
-          <div class="card"><div class="card-h"><h3>최근 결과</h3><button class="btn sm ghost" data-goto="hist">전체 기록</button></div><div id="homeRecent"></div></div>
-          <div class="card" id="homeMe"></div>
-        </div>
+        </details>
+        <details class="home-sec home-more">
+          <summary class="home-h"><h3>최근 결과 · 내 목소리</h3><span class="hint">지난 연습 점수와 내가 낼 수 있는 음 높이</span></summary>
+          <div class="home-row two" style="margin-top:12px">
+            <div class="card"><div class="card-h"><h3>최근 결과</h3><button class="btn sm ghost" data-goto="hist">전체 기록</button></div><div id="homeRecent"></div></div>
+            <div class="card" id="homeMe"></div>
+          </div>
+        </details>
         <div class="card install" id="installCard" hidden>
-          <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>홈 화면에 앱으로 두기</b><p class="hint" id="installHint" style="margin:4px 0 0">설치하면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면이 뜹니다.</p></div>
-          <div class="row"><button class="btn primary" id="installBtn">앱으로 설치</button><button class="btn ghost" id="installNo">닫기</button></div></div>
+          <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>홈 화면에 앱으로 두기</b><p class="hint" id="installHint" style="margin:4px 0 0">홈 화면에 두면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면이 떠요.</p></div>
+          <div class="row"><button class="btn primary" id="installBtn">홈 화면에 두기</button><button class="btn ghost" id="installNo">닫기</button></div></div>
         </div>
         <details class="card health"><summary><b>목 건강 지키기</b> <span class="hint">연습 전에 한 번 읽어 주세요</span></summary>
           <ul class="checklist">
-            <li>하루 연습은 <b>20~30분</b>부터. 10~15분마다 1~2분 쉬고 물을 마시세요.</li>
-            <li>목이 <b>아프거나, 쉰 소리가 나거나, 따끔하면 그날은 그만</b>하세요. 이틀 넘게 쉰 소리가 계속되면 이비인후과에 가 보세요.</li>
-            <li>높은 음은 <b>몸을 푼 뒤에만</b>. 허밍·립트릴로 5분 풀고 시작하세요.</li>
-            <li>감기·목감기일 때, 크게 소리친 다음 날은 쉬는 것이 연습입니다.</li>
-            <li>앱 점수는 참고용입니다. 아픈데 점수를 올리려고 무리하지 마세요.</li>
+            <li>하루 <b>10분</b>부터 시작해 조금씩 늘려요. 10분쯤 부르면 1~2분 쉬고 물을 마시세요.</li>
+            <li>목이 <b>아프거나, 쉰 소리가 나거나, 따끔하면 그날은 그만</b>하세요. 목이 쉰 채 2주 넘게 가면 이비인후과에 가 보세요.</li>
+            <li>높은 음은 <b>몸을 푼 뒤에만</b> 내세요. 허밍(음—)과 입술 떨기(부르르)로 5분쯤 풀고 시작하세요.</li>
+            <li>감기에 걸렸을 때, 크게 소리친 다음 날은 쉬는 것이 연습이에요.</li>
+            <li>앱 점수는 참고만 하세요. 아픈데 점수를 올리려고 무리하지 마세요.</li>
           </ul>
         </details>
         <div class="row" style="justify-content:center"><button class="btn sm ghost" id="tutAgain">처음 안내 다시 보기</button></div>
@@ -120,9 +201,9 @@
           <div class="card tuner">
             <div class="tuner-top">
               <div><div class="eyebrow">지금 음 <span id="gTarget" style="color:var(--gold)">· 목표 —</span></div><div class="note" id="liveNote">—</div><div class="hz"><span id="liveHz">마이크를 켜고 소리를 내 보세요</span><span class="cents" id="gCents" hidden></span></div></div>
-              <div class="vibbox"><div class="eyebrow">비브라토</div><div class="vib" id="liveVib">—</div></div>
+              <div class="vibbox"><div class="eyebrow">떨림</div><div class="vib" id="liveVib">—</div></div>
             </div>
-            <svg class="gauge" id="gauge" viewBox="0 0 240 132" aria-label="목표음 대비 음정">
+            <svg class="gauge" id="gauge" viewBox="0 0 240 132" aria-label="목표 음과 견준 음 높이">
               <path d="M22 118 A98 98 0 0 1 218 118" fill="none" stroke="var(--surface3)" stroke-width="10" stroke-linecap="round"/>
               <path id="gZone" fill="none" stroke="color-mix(in srgb,var(--green) 55%,transparent)" stroke-width="10"/>
               <g id="gTicks" stroke="var(--text3)" stroke-width="1.5"></g>
@@ -142,17 +223,17 @@
           </div>
 
           <div class="card">
-            <div class="card-h"><h3>스펙트럼</h3><span class="hint">점선 사이 2–4 kHz = 울림대</span></div>
+            <div class="card-h"><h3>소리 그림</h3><span class="hint">점선 사이가 멀리 가는 울림 자리예요</span></div>
             <canvas id="spec" width="600" height="180"></canvas>
             <canvas id="trace" width="600" height="90"></canvas>
-            <div class="axis"><span>음정 궤적 (목표음 ±200 cent)</span><span>최근 6초</span></div>
+            <div class="axis"><span>음 높이의 흐름 (가운데 줄이 목표 음)</span><span>최근 6초</span></div>
           </div>
 
           <div class="card" id="camCard">
             <div class="card-h"><h3>자세 · 카메라</h3><button class="btn sm" id="camBtn"><svg class="i"><use href="#i-camera"/></svg><span id="camLabel">카메라 켜기</span></button></div>
             <div class="cam-stage">
               <video id="camVideo" playsinline muted></video><canvas id="camCanvas" width="640" height="480"></canvas>
-              <div class="cam-empty" id="camEmpty"><div><svg class="i"><use href="#i-body"/></svg>상체가 보이게 정면에 서면<br>어깨·턱·입 움직임을 함께 봅니다.<br><span class="hint">영상은 이 기기 밖으로 나가지 않습니다</span></div></div>
+              <div class="cam-empty" id="camEmpty"><div><svg class="i"><use href="#i-body"/></svg>윗몸이 보이게 앞에 서면<br>어깨·턱·입 움직임을 함께 봐요.<br><span class="hint">영상은 이 기기 밖으로 나가지 않아요</span></div></div>
             </div>
             <div class="cam-chips" id="camChips"></div>
             <div class="row" style="margin-top:10px;justify-content:space-between"><span class="hint" id="camStat"></span><button class="btn sm ghost" id="camBase" disabled>기준 자세 다시 잡기</button></div>
@@ -163,8 +244,8 @@
           <div class="card xcard" id="xrCard">
             <div class="card-h" style="margin-bottom:0"><h3>몸 속 보기</h3>
               <div class="xtools"><select id="xrPreset" aria-label="왼쪽 그림 상태"></select>
-                <label class="chk"><input type="checkbox" id="xrSound">소리</label><label class="chk"><input type="checkbox" id="xrLive">실시간</label></div></div>
-            <div class="phasebar" id="xrBar"><span data-p="inhale">들숨</span><span data-p="set">준비</span><span data-p="phon">발성</span><span data-p="rest">내려놓기</span></div>
+                <label class="chk"><input type="checkbox" id="xrSound">소리</label><label class="chk"><input type="checkbox" id="xrLive">지금 내 소리로</label></div></div>
+            <div class="phasebar" id="xrBar"><span data-p="inhale">들숨</span><span data-p="set">준비</span><span data-p="phon">소리 내기</span><span data-p="rest">쉬기</span></div>
             <div class="xpair">
               <div><div class="xhead bad" id="xrHeadL">지금 내 소리</div><div class="xfig" id="xrL"></div></div>
               <div><div class="xhead good" id="xrHeadR">목표</div><div class="xfig" id="xrR"></div></div>
@@ -172,18 +253,18 @@
             <div class="xcaps"><div class="xcap" id="xrCapL"></div><div class="xcap" id="xrCapR"></div></div>
             <div class="ev" id="xrEvL"></div>
             <details><summary>목표처럼 되기 위한 연습</summary><div class="fix" id="xrFixR"></div></details>
-            <div class="legend"><span><i style="background:#c8665e"></i>횡격막</span><span><i style="background:#e8a9ae"></i>폐</span><span><i style="background:#efe5d9"></i>성대</span><span><i style="background:#ffd36b"></i>울림</span><span><i style="background:#ff5a4f"></i>목 긴장</span></div>
+            <div class="legend"><span><i style="background:#c8665e"></i>횡격막</span><span><i style="background:#e8a9ae"></i>폐</span><span><i style="background:#efe5d9"></i>성대</span><span><i style="background:#ffd36b"></i>울림</span><span><i style="background:#ff5a4f"></i>목에 든 힘</span></div>
           </div>
         </div>
 
         <div class="col colC">
           <div class="card fb-empty" id="fbEmpty">
-            <div class="eyebrow">레슨 시작하기</div>
+            <div class="eyebrow">처음이라면</div>
             <h2 style="margin-top:6px">한 음으로 시작해요</h2>
             <ol>
-              <li><span><b>모범 소리</b>를 먼저 들어 보세요. 이어폰을 끼면 더 정확합니다.</span></li>
-              <li><span><b>마이크</b>를 켜고, 원하면 <b>카메라</b>도 켜세요. 어깨와 턱까지 함께 봅니다.</span></li>
-              <li><span>빨간 <b>녹음 버튼</b>을 누르고 목표음을 길게 부르세요. 끝나면 1초 뒤 자동으로 분석합니다.</span></li>
+              <li><span><b>모범 소리</b>를 먼저 들어 보세요. 이어폰을 끼면 더 정확해요.</span></li>
+              <li><span><b>마이크</b>를 켜고, 원하면 <b>카메라</b>도 켜세요. 어깨와 턱까지 함께 봐요.</span></li>
+              <li><span>빨간 <b>녹음 단추</b>를 누르고 목표 음을 길게 부르세요. 다 부르면 1초 뒤에 저절로 살펴봐요.</span></li>
             </ol>
             <div class="daily" id="dailyStudio"></div>
           </div>
@@ -195,17 +276,17 @@
             <div class="fb-actions">
               <button class="btn sm" id="playMine"><svg class="i"><use href="#i-vol"/></svg>내 소리</button>
               <button class="btn sm primary" id="playGood"><svg class="i"><use href="#i-play"/></svg>모범 소리</button>
-              <button class="btn sm" id="playFault"><svg class="i"><use href="#i-alert"/></svg>문제 과장</button>
+              <button class="btn sm" id="playFault"><svg class="i"><use href="#i-alert"/></svg>틀린 곳을 일부러 크게</button>
               <button class="btn sm" id="xrGo"><svg class="i"><use href="#i-body"/></svg>몸 속</button>
               <button class="btn sm" id="askClaude"><svg class="i"><use href="#i-chat"/></svg>선생님께</button>
-              <button class="btn sm icon" id="copyRep" title="리포트 복사"><svg class="i"><use href="#i-copy"/></svg></button>
+              <button class="btn sm icon" id="copyRep" title="결과 글 베껴 두기"><svg class="i"><use href="#i-copy"/></svg></button>
             </div>
             <div class="coach" id="coachText"></div>
             <div id="refBox"></div>
             <div id="topFix"></div>
             <div class="cats" id="cats"></div>
             <div id="findings"></div>
-            <details><summary>측정값 자세히</summary><div class="scroll"><table id="metrics"></table></div></details>
+            <details><summary>잰 값 자세히</summary><div class="scroll"><table id="metrics"></table></div></details>
           </div>
         </div>
       </div>
@@ -215,11 +296,11 @@
     <section class="view" id="t-breath" data-view="breath">
       <div class="page"><div class="card">
         <div class="eyebrow">기초</div><h2>호흡부터 배우기</h2>
-        <p class="lede">들숨 4초, 멈춤 2초, "스—" 내쉬기를 8초·12초·16초로 세 번 합니다. 마이크는 "스" 소리가 끝까지 일정한지 재고, 카메라를 켜 두면 어깨가 올라가는지도 함께 봅니다. 한 손은 배꼽 위, 한 손은 가슴에 얹고 가슴 손이 거의 움직이지 않는지 확인하세요.</p>
+        <p class="lede">4초 들이쉬고, 2초 멈추고, "스—" 하고 내쉬어요. 내쉬기는 8초, 12초, 16초로 세 번 해요. 마이크는 "스" 소리가 끝까지 고른지 듣고, 카메라를 켜 두면 어깨가 올라가는지도 함께 봐요. 한 손은 배꼽 위에, 한 손은 가슴에 얹고 가슴 쪽 손이 거의 움직이지 않는지 살펴보세요.</p>
         <div class="breath">
           <div class="xfig" id="xrT"></div>
           <div><div class="pacer" id="trPacer">준비되면 시작하세요</div>
-            <button class="btn primary" id="trStart"><svg class="i"><use href="#i-play"/></svg>호흡 훈련 시작</button>
+            <button class="btn primary" id="trStart"><svg class="i"><use href="#i-play"/></svg>시작</button>
             <div class="scroll" style="margin-top:14px"><table id="trRes"></table></div></div>
         </div>
       </div></div>
@@ -229,14 +310,14 @@
     <section class="view" id="t-routine" data-view="routine">
       <div class="lv-grid">
         <div class="card lv-map">
-          <div class="eyebrow">커리큘럼</div><h2>레벨</h2>
+          <div class="eyebrow">배우는 순서</div><h2>단계</h2>
           <label class="f" id="fachRow" hidden style="margin-bottom:8px">테너 종류 (목소리 무게)<select id="lvFach"></select></label>
           <p class="hint" id="lvPass" style="margin:0 0 10px"></p>
           <div id="lvList"></div>
-          <div class="lv-demo"><div class="hint">파사지오에서 이렇게 들려요 (합성)</div><div class="row"><button class="btn sm" id="lvDemoGood"><svg class="i"><use href="#i-play"/></svg>덮인 좋은 소리</button><button class="btn sm" id="lvDemoBad"><svg class="i"><use href="#i-play"/></svg>밀어 올린 소리</button></div></div>
+          <div class="lv-demo"><div class="hint">소리가 바뀌는 구간에서는 이렇게 들려요 (앱이 만든 소리)</div><div class="row"><button class="btn sm" id="lvDemoGood"><svg class="i"><use href="#i-play"/></svg>덮인 좋은 소리</button><button class="btn sm" id="lvDemoBad"><svg class="i"><use href="#i-play"/></svg>밀어 올린 소리</button></div></div>
         </div>
         <div class="card lv-run">
-          <div class="eyebrow">발성 레슨</div><h2 id="lvTitle">—</h2>
+          <div class="eyebrow">단계별 레슨</div><h2 id="lvTitle">—</h2>
           <div class="lv-desc" id="lvDesc"></div>
           <div class="lv-tabs" id="lvExTabs"></div>
           <div class="lv-tip" id="lvTip"></div>
@@ -244,31 +325,31 @@
           <div class="row" style="margin-top:12px">
             <button class="btn primary" id="lvStart"><svg class="i"><use href="#i-play"/></svg>레슨 시작</button><button class="btn" id="lvStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추기</button>
             <label class="f" style="flex-direction:row;align-items:center;gap:8px">빠르기<select id="lvTempo"><option value="1.3">느리게</option><option value="1" selected>보통</option><option value="0.85">조금 빠르게</option></select></label>
-            <label class="lv-chk"><input type="checkbox" id="lvVoice">선생님 음성 안내</label>
+            <label class="lv-chk"><input type="checkbox" id="lvVoice">말로 안내 듣기</label>
             <span id="lvTtsRow" hidden style="display:inline-flex;gap:8px;align-items:center"><label class="f" id="lvTtsLbl" style="flex-direction:row;align-items:center;gap:8px">안내 목소리<select id="lvTts" style="max-width:210px"></select></label><button class="btn sm" id="lvTtsTry" title="안내 목소리 미리 듣기"><svg class="i"><use href="#i-play"/></svg>들어보기</button></span>
           </div>
           <div class="lv-ladder" id="lvLadder"></div>
           <div class="lv-nowrow"><div class="lv-now" id="lvNow"></div><div class="lv-live" id="lvLive"></div></div>
           <div class="coach" id="lvSum" hidden></div>
           <div class="lv-feed" id="lvFeed"></div>
-          <p class="hint" style="margin-top:10px">피아노가 패턴을 들려주고 박 두 번 뒤에 따라 부르면, 키마다 듣고 말해 줍니다. 문제가 들리면 같은 키를 한 번 더 시키고, 두 키 연속 무너지면 거기서 멈춥니다. 이어폰을 끼세요.</p>
+          <p class="hint" style="margin-top:10px">피아노가 먼저 들려주고, 박 두 번 뒤에 따라 부르면 한 번 부를 때마다 듣고 말해 줘요. 고칠 곳이 들리면 같은 높이로 한 번 더 하고, 두 번 잇달아 무너지면 거기서 멈춰요. 이어폰을 끼세요.</p>
         </div>
       </div>
-      <details class="card free-rt"><summary><b>직접 골라 연습</b> <span class="hint">패턴·음역·빠르기를 마음대로 설정 (고급)</span></summary>
+      <details class="card free-rt"><summary><b>내가 골라서 연습하기</b> <span class="hint">음 모양·높이·빠르기를 마음대로 정해요 (익숙해진 분께)</span></summary>
         <div style="margin-top:12px"></div>
-        <p class="lede">피아노가 패턴을 들려주고 두 번의 박 뒤에 따라 부르면, 음마다 채점하며 반음씩 올라갑니다. 피아노 소리가 마이크에 섞이지 않도록 이어폰을 끼세요.</p>
+        <p class="lede">피아노가 먼저 들려주고, 박 두 번 뒤에 따라 부르면 음마다 점수를 매기며 반음씩 올라가요. 피아노 소리가 마이크에 섞이지 않게 이어폰을 끼세요.</p>
         <div class="row">
-          <label class="f">패턴<select id="rtPat"></select></label>
+          <label class="f">음 모양<select id="rtPat"></select></label>
           <label class="f">모음<select id="rtVowel"><option value="a">아</option><option value="e">에</option><option value="i">이</option><option value="o">오</option><option value="u">우</option></select></label>
           <label class="f">시작 음<select id="rtLo"></select></label>
           <label class="f">가장 높은 시작 음<select id="rtHi"></select></label>
-          <label class="f">진행<select id="rtDir"><option value="up">올라가기만</option><option value="updown" selected>올라갔다 내려오기</option></select></label>
+          <label class="f">가는 길<select id="rtDir"><option value="up">올라가기만</option><option value="updown" selected>올라갔다 내려오기</option></select></label>
           <label class="f">빠르기<select id="rtTempo"><option value="1.3">느리게</option><option value="1" selected>보통</option><option value="0.8">빠르게</option></select></label>
         </div>
-        <div class="row" style="margin-top:14px"><button class="btn primary" id="rtStart"><svg class="i"><use href="#i-play"/></svg>루틴 시작</button><button class="btn" id="rtStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추기</button></div>
+        <div class="row" style="margin-top:14px"><button class="btn primary" id="rtStart"><svg class="i"><use href="#i-play"/></svg>연습 시작</button><button class="btn" id="rtStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추기</button></div>
         <div class="status" id="rtStatus"></div>
         <div id="rtResCard" style="display:none">
-          <p class="hint">칸마다 목표음 대비 음정(cent) — 초록 ±25 · 노랑 ±50 · 빨강 그 밖 · 회색 소리 없음</p>
+          <p class="hint">칸의 숫자는 목표 음에서 벗어난 정도예요(센트). 센트는 반음을 100칸으로 나눈 눈금이에요. 초록은 25 안쪽, 노랑은 50 안쪽, 빨강은 그 밖, 회색은 소리가 없었던 곳이에요.</p>
           <div class="scroll"><table id="rtTable"></table></div>
           <div class="coach" id="rtSummary" style="display:none"></div>
         </div>
@@ -281,10 +362,10 @@
         <div class="card song-main">
           <div class="prep" data-prep="song" style="margin-bottom:12px"></div>
           <div class="song-top">
-            <div style="min-width:0"><div class="eyebrow">곡 연습</div><h2 id="sgTitle">—</h2><div class="hint" id="sgMeta"></div></div>
+            <div style="min-width:0"><div class="eyebrow">노래</div><h2 id="sgTitle">—</h2><div class="hint" id="sgMeta"></div></div>
             <div class="row">
               <button class="btn" id="sgScoreBtn" hidden title="이 곡에 붙인 악보 보기"><svg class="i"><use href="#i-book"/></svg>악보</button>
-              <button class="btn" id="sgDemoVoice" title="앱이 합성한 성악 목소리로 들려줍니다"><svg class="i"><use href="#i-vol"/></svg>목소리 시범</button>
+              <button class="btn" id="sgDemoVoice" title="앱이 만든 성악 목소리로 들려줘요"><svg class="i"><use href="#i-vol"/></svg>목소리로 듣기</button>
               <button class="btn" id="sgDemoPiano"><svg class="i"><use href="#i-music"/></svg>피아노로 듣기</button>
               <button class="btn primary" id="sgStart"><svg class="i"><use href="#i-mic"/></svg>부르기</button>
               <button class="btn" id="sgStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추기</button>
@@ -293,11 +374,15 @@
           <div class="row sg-ctrl">
             <label class="f">곡<select id="sgSel"></select></label>
             <label class="f">구절<select id="sgPhrase"></select></label>
-            <label class="f">조옮김<select id="sgKey"></select></label>
             <label class="f">빠르기<select id="sgTempo"><option value="0.6">아주 느리게 60%</option><option value="0.75">느리게 75%</option><option value="0.9">조금 느리게 90%</option><option value="1" selected>원래 빠르기</option><option value="1.1">조금 빠르게 110%</option></select></label>
-            <label class="f">따라 부를 때<select id="sgGuide"><option value="none" selected>박만 (스피커로 할 때)</option><option value="soft">멜로디 피아노 작게 (이어폰)</option><option value="piano">멜로디 피아노 (이어폰)</option></select></label>
-            <label class="f">반복<select id="sgLoop"><option value="1" selected>한 번</option><option value="3">3번</option><option value="99">멈출 때까지</option></select></label>
           </div>
+          <details class="sg-moreset"><summary class="hint" style="cursor:pointer;min-height:40px;display:flex;align-items:center">더 맞추기 (음 높이 옮기기 · 따라 부를 때 소리 · 되풀이)</summary>
+          <div class="row sg-ctrl">
+            <label class="f">음 높이 옮기기<select id="sgKey"></select></label>
+            <label class="f">따라 부를 때<select id="sgGuide"><option value="none" selected>박만 (스피커로 할 때)</option><option value="soft">멜로디 피아노 작게 (이어폰)</option><option value="piano">멜로디 피아노 (이어폰)</option></select></label>
+            <label class="f">되풀이<select id="sgLoop"><option value="1" selected>한 번</option><option value="3">3번</option><option value="99">멈출 때까지</option></select></label>
+          </div>
+          </details>
           <div class="sg-score" id="sgScoreBox" hidden>
             <div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:13.5px">악보</b><div class="row"><button class="btn sm icon" id="scZout" aria-label="작게">−</button><button class="btn sm icon" id="scZin" aria-label="크게">+</button><button class="btn sm ghost" id="scRemove">떼기</button></div></div>
             <div class="sg-score-v" id="sgScoreView"></div>
@@ -306,48 +391,56 @@
             <div class="sg-cue" id="sgCue" hidden></div>
             <canvas id="sgLane"></canvas>
             <div class="lane-now"><div class="ly" id="sgLyric">—</div><div class="hint" id="sgNow"></div></div>
-            <div class="lane-legend"><span><i style="background:var(--green)"></i>±25 cent</span><span><i style="background:var(--amber)"></i>±50</span><span><i style="background:var(--rose)"></i>벗어남</span></div>
+            <div class="lane-legend"><span><i style="background:var(--green)"></i>맞음</span><span><i style="background:var(--amber)"></i>조금 벗어남</span><span><i style="background:var(--rose)"></i>벗어남</span></div>
           </div>
           <div class="row sg-scrub" id="sgScrubRow" hidden><span class="hint">다시 보기</span><input type="range" id="sgScrub" min="-1" max="10" step="0.02" value="0"></div>
-          <details class="sg-interp" id="sgInterpBox"><summary><b>구절별 해석</b> <span class="hint">비브라토·셈여림·"세로로" 같은 지시를 구절에 붙이면, 부를 때 띄워 주고 지켰는지 재 줍니다</span></summary><div id="sgInterp"></div></details>
-          <div class="status" id="sgStatus">이어폰을 끼면 피아노 소리가 마이크에 섞이지 않아 더 정확합니다.</div>
+          <details class="sg-interp" id="sgInterpBox"><summary><b>구절마다 부르는 법</b> <span class="hint">떨림·셈여림·"세로로" 같은 말을 구절에 붙여 두면, 부를 때 띄워 주고 지켰는지도 봐 줘요</span></summary><div id="sgInterp"></div></details>
+          <div class="status" id="sgStatus">이어폰을 끼면 피아노 소리가 마이크에 섞이지 않아 더 정확해요.</div>
         </div>
         <div class="song-side">
           <div class="card" id="sgResult">
             <div class="card-h"><h3>결과</h3><span class="hint" id="sgWhen"></span></div>
-            <div id="sgEmpty" class="muted">곡을 고르고 <b>부르기</b>를 누르세요. 한 박을 세어 준 뒤 시작합니다. 음마다 색이 바뀌고, 끝나면 구절별로 무엇을 고칠지 알려 드립니다.</div>
+            <div id="sgEmpty" class="muted">곡을 고르고 <b>부르기</b>를 누르세요. 박을 세어 준 뒤에 시작해요. 음마다 색이 바뀌고, 끝나면 구절마다 무엇을 고칠지 알려 드려요.</div>
             <div id="sgBody" hidden>
-              <div class="sg-scorebox"><div class="sg-big"><b id="sgScore">–</b><span>점</span></div><div class="hint" id="sgDelta"></div></div>
-              <div class="sg-stats">
-                <div class="sg-stat"><div class="k">음정</div><div class="v" id="sgPitch">–</div></div>
-                <div class="sg-stat"><div class="k">박자</div><div class="v" id="sgRhythm">–</div></div>
-                <div class="sg-stat"><div class="k">레가토</div><div class="v" id="sgLegato">–</div></div>
-                <div class="sg-stat"><div class="k">발성·호흡</div><div class="v" id="sgVoice">–</div></div>
+              <!-- 발성 연습과 같은 방식: 가장 급한 것 한 줄 + 고치는 법 한 줄, 나머지는 '자세히 보기' -->
+              <div class="vz-res" id="sgOne">
+                <div class="vz-one"><b id="sgOneT">–</b><small id="sgOneFix"></small></div>
+                <div class="row" id="sgOneAct" style="margin-top:10px"><button class="btn" id="sgPlayMine"><svg class="i"><use href="#i-play"/></svg>내 노래 듣기</button><button class="btn sm" id="sgAsk"><svg class="i"><use href="#i-chat"/></svg>선생님께 묻기</button></div>
+                <details id="sgMore"><summary>자세히 보기</summary>
+                  <div class="sg-scorebox"><div class="sg-big"><b id="sgScore">–</b><span>점</span></div><div class="hint" id="sgDelta"></div></div>
+                  <div class="sg-stats">
+                    <div class="sg-stat"><div class="k">음정</div><div class="v" id="sgPitch">–</div></div>
+                    <div class="sg-stat"><div class="k">박자</div><div class="v" id="sgRhythm">–</div></div>
+                    <div class="sg-stat"><div class="k">이어 부르기</div><div class="v" id="sgLegato">–</div></div>
+                    <div class="sg-stat"><div class="k">소리·숨</div><div class="v" id="sgVoice">–</div></div>
+                  </div>
+                  <ul class="vz-more" id="sgTips"></ul>
+                  <div class="coach" id="sgCoach"></div>
+                  <div id="sgRefBox"></div>
+                  <div id="sgPhrases"></div>
+                </details>
               </div>
-              <div class="coach" id="sgCoach"></div>
-              <div id="sgRefBox"></div>
-              <div id="sgPhrases"></div>
-              <div class="row" style="margin-top:12px"><button class="btn sm" id="sgPlayMine"><svg class="i"><use href="#i-play"/></svg>내 노래 듣기</button><button class="btn sm" id="sgAsk"><svg class="i"><use href="#i-chat"/></svg>선생님께 묻기</button></div>
             </div>
           </div>
           <div class="card">
             <div class="card-h"><h3>악보 불러오기</h3></div>
-            <p class="muted" style="margin:0 0 10px">MuseScore·IMSLP에서 받은 <b>MusicXML(.musicxml, .xml)</b>이나 <b>MIDI(.mid)</b>를 넣으면 노래 줄과 가사를 읽어 옵니다. 파일은 이 기기 안에만 저장됩니다.</p>
+            <p class="muted" style="margin:0 0 10px">악보 파일(<b>.musicxml, .xml</b>)이나 미디 파일(<b>.mid</b>)을 넣으면 노래 가락과 가사를 읽어 와요. 파일은 이 기기 안에만 간직해요.</p>
             <label class="btn" style="width:100%"><svg class="i"><use href="#i-upload"/></svg>파일 고르기<input type="file" id="sgFile" accept=".mid,.midi,.kar,.musicxml,.xml" hidden></label>
             <div class="sc-up">
-              <label class="btn" style="width:100%"><svg class="i"><use href="#i-upload"/></svg>악보 사진·PDF 넣기<input type="file" id="scFile" accept="image/*,.pdf,application/pdf" hidden></label>
+              <label class="btn" style="width:100%"><svg class="i"><use href="#i-upload"/></svg>악보 사진·PDF 넣기<input type="file" id="scFile" accept="image/*,.pdf,application/pdf" multiple hidden></label>
               <div id="scPrev" hidden>
                 <div class="sc-thumb" id="scThumb"></div>
                 <div class="row" style="margin-top:8px"><button class="btn sm primary" id="scRead">Claude로 음표 읽어 곡 만들기</button><button class="btn sm" id="scAttach">지금 곡에 악보로 붙이기</button></div>
                 <p class="hint" id="scInfo" style="margin:8px 0 0"></p>
               </div>
-              <p class="hint" style="margin:8px 0 0">사진만 붙이면 부르면서 악보를 볼 수 있어요. "음표 읽기"는 배우기 → Claude 선생님에 넣은 API 키로 Claude가 선율·가사·셈여림을 읽어 채점되는 곡으로 만듭니다. 파일은 이 기기 안에만 저장됩니다.</p>
+              <p class="hint" style="margin:8px 0 0">사진만 붙이면 부르면서 악보를 볼 수 있어요. 파일은 이 기기 안에만 간직해요.</p>
             </div>
             <details class="sg-text"><summary>직접 적어 넣기</summary>
-              <p class="hint">음이름+옥타브:박:가사 — 예) <code>C4:1:Ca D4:1:ro E4:2:mio ,</code> · 쉼표 <code>r:1</code> · 숨 쉬는 곳 <code>,</code> · 해석 지시는 음 앞에 <code>{vib+}</code> <code>{p}</code> <code>{cresc}</code> <code>{세로}</code> <code>{"메모"}</code> (그 구절 끝까지 적용)</p>
+              <p class="hint">성가대 4파트는 줄 앞에 <code>[S]</code> <code>[A]</code> <code>[T]</code> <code>[B]</code>를 붙여 나눠 적으세요 (테너는 실제 소리 높이). 예) <code>[S] E4:1:주 F4:1:님 , [A] C4:1:주 D4:1:님 ,</code></p>
+              <p class="hint">음 이름과 높이 숫자, 박, 가사를 차례로 적어요. 예) <code>C4:1:Ca D4:1:ro E4:2:mio ,</code> · 쉬는 박은 <code>r:1</code> · 숨 쉬는 곳은 <code>,</code> · 부르는 법은 음 앞에 <code>{vib+}</code> <code>{p}</code> <code>{cresc}</code> <code>{세로}</code> <code>{"메모"}</code> 처럼 적으면 그 구절 끝까지 따라가요</p>
               <div class="row"><input type="text" id="sgTxTitle" placeholder="곡 제목" style="flex:1"><input type="text" id="sgTxBpm" placeholder="빠르기 (예: 80)" style="width:120px"></div>
               <textarea id="sgTx" rows="4" placeholder="E4:1:Freu E4:1:de F4:1:schö G4:1:ner ..." style="width:100%;margin-top:8px"></textarea>
-              <button class="btn sm" id="sgTxAdd" style="margin-top:8px">곡 추가</button>
+              <button class="btn sm" id="sgTxAdd" style="margin-top:8px">곡 넣기</button>
             </details>
             <div id="sgMine"></div>
           </div>
@@ -356,33 +449,148 @@
     </section>
 
     <!-- ================= 거장 ================= -->
+    <section class="view" id="t-learn" data-view="learn">
+      <div class="page">
+        <div class="card" id="lnDir">
+          <div class="eyebrow">우리 앱의 소리 방향</div><h2>거장들이 시대를 넘어 같이 가진 네 가지</h2>
+          <p class="lede">밝은 울림과 따뜻한 깊이가 함께 있고, 1초에 5~7번 고르게 출렁이며, 약하게든 세게든 음정과 음색이 흔들리지 않고, 음과 음이 끊기지 않는 소리. 1723년 토시가 가수에게 요구한 것과 오늘날 음향 연구가 점수로 확인한 것이 놀랄 만큼 같아요.</p>
+          <div class="ln-axes">
+            <div class="habit"><b>① 멀리 가는 울림</b>남성·낮은 여성 목소리는 높은 쪽에 '멀리 가는 울림'을 만들어 오케스트라 위로 소리를 보내요. 소프라노는 높은 음에서 그 대신 입 안 울림을 음 높이에 맞춰요.</div>
+            <div class="habit"><b>② 고른 떨림</b>1초에 5~7번, 위아래로 반음의 절반쯤 고르게 출렁여요. 들리는 음은 출렁임의 가운데예요.</div>
+            <div class="habit"><b>③ 끊기지 않고 잇는 소리</b>음과 음 사이에 소리와 음색이 끊기지 않아요. 음 사이를 미끄러지듯 잇는 것과는 달라요.</div>
+            <div class="habit"><b>④ 셈여림 속에서도 같은 음색</b>약하게, 세게, 다시 약하게 해도 음정과 음색이 그대로예요. 세게 밀면 음이 따라 올라가려는 버릇을 끊는 게 가장 중요해요.</div>
+          </div>
+          <details style="margin-top:10px" open><summary><b>목표 숫자</b> — 앱이 좋고 나쁨을 가릴 때 쓰는 기준</summary>
+            <div class="scroll"><table class="ln-tab">
+              <tr><th>무엇</th><th>목표</th><th>이럴 때 알려 줘요</th><th>근거</th></tr>
+              <tr><td>떨림 빠르기</td><td><b>1초에 5~7번</b></td><td>1초에 4.5번보다 느리면 '느린 출렁임', 7.5번보다 빠르면 '잘게 떨림'. 긴 음의 마지막 0.5초는 빼고 재요</td><td><span class="ln-r">연구</span></td></tr>
+              <tr><td>떨림 폭</td><td><b>±50~100센트</b> <span class="muted">(100센트 = 반음 하나)</span></td><td>±25센트보다 작으면 '거의 없음'(잘못은 아님), ±150센트보다 크면 '너무 넓음'</td><td><span class="ln-r">연구</span> <span class="ln-h">앱 기준</span></td></tr>
+              <tr><td>음정</td><td><b>±20센트 좋음 · ±30센트 괜찮음</b></td><td>한두 번 떨린 것을 고르게 편 음으로 가려요. 거장도 15~30센트씩 벗어나요</td><td><span class="ln-r">연구</span></td></tr>
+              <tr><td>울림</td><td>내 지난 기록보다 올라가기</td><td>같은 모음에서 내 기준보다 많이 낮을 때만. 소프라노·메조소프라노의 높은 음에서는 가리지 않아요</td><td><span class="ln-h">앱 기준</span></td></tr>
+              <tr><td>숨 섞임 · 눌림</td><td>정해 둔 목표 없음</td><td>같은 모음·같은 음 높이에서 내 기준과 많이 다를 때만. 여성의 높은 음에서는 꺼 둬요</td><td><span class="ln-r">연구</span></td></tr>
+              <tr><td>소리 크기 안정</td><td>크기가 거의 그대로</td><td>떨림 때문에 생기는 자연스러운 출렁임은 빼고, 소리 크기가 느리게 크게 흔들릴 때</td><td><span class="ln-h">앱 기준</span></td></tr>
+              <tr><td>한 음 키웠다 줄이기</td><td>여린 소리와 센 소리의 차이가 뚜렷하고, 음정은 ±20센트 안</td><td>세게 할 때 음이 30센트 넘게 올라가거나, 줄일 때 소리가 끊길 때</td><td><span class="ln-h">앱 기준</span></td></tr>
+              <tr><td>음 잇기</td><td>소리가 이어진 비율 90% 이상</td><td>음마다 소리가 끊길 때</td><td><span class="ln-h">앱 기준</span></td></tr>
+              <tr><td>소리 시작</td><td>0.1초 안에 음이 자리 잡기</td><td>'딱' 하고 터지거나 숨이 먼저 샐 때</td><td><span class="ln-h">앱 기준</span></td></tr>
+            </table></div>
+            <p class="hint"><span class="ln-r">연구</span> 논문에서 바로 가져온 값 · <span class="ln-h">앱 기준</span> 연구가 가리키는 쪽에 맞춰 앱이 정한 값이라, 점수보다 <b>내 지난 기록과 견주는</b> 데 써요. 센트는 반음을 100칸으로 나눈 눈금이에요.</p>
+          </details>
+        </div>
+
+        <div class="page-grid" style="margin-top:16px">
+          <div class="card" id="lnHist">
+            <div class="eyebrow">짧은 역사</div><h2>벨칸토는 어떻게 생겼을까</h2>
+            <p class="lede">벨칸토('아름다운 노래')는 1700년대부터 1800년대 초까지 이탈리아에서 부르던 노래 방식을 가리키는 말이에요. 이 이름은 그 방식이 저물던 1800년대 중반에 붙었고, 학자들은 <b>바른 방법이 딱 하나 있는 건 아니라고</b> 봐요.</p>
+            <ol class="ln-time">
+              <li><b>1602 · 카치니</b>『새로운 음악』. 가사가 잘 들리게, 감정을 실어 혼자 부르는 노래를 설명했어요. 음 안에서 키웠다 줄이는 꾸밈이 "한 음을 키웠다 줄이기"의 조상이에요.</li>
+              <li><b>1723 · 토시</b>『옛 가수와 요즘 가수에 대한 생각』. 가슴 소리와 머리 소리를 <b>어디서 바뀌는지 모르게</b> 이으라고 했어요. 지금도 가장 많이 찾아 읽는 1700년대 노래 책이에요.</li>
+              <li><b>1774 · 만치니</b>파리넬리를 유명하게 만든 것이 바로 이 "키웠다 줄이기"였다고 썼어요. '밝음과 어두움(키아로스쿠로)'이라는 말이 처음 나와요.</li>
+              <li><b>1837 · 뒤프레</b>높은 도를 가슴 소리로 불러 "오페라를 뒤바꿨다"는 말을 들었어요. 날렵한 노래에서 힘 있는 노래로 바뀐 것을 보여 주는 일이에요. 로시니가 이 소리를 싫어했다고 전해요.</li>
+              <li><b>1854 · 가르시아 2세</b>치과용 거울로 노래하는 자기 성대를 처음 들여다봤어요. 몸을 들여다보고 답을 찾은 첫 성악 선생님으로 꼽혀요.</li>
+              <li><b>1890 무렵 · 사실주의 오페라</b>마스카니·푸치니의 시대예요. 더 거칠고 큰 소리가 퍼지자, 옛 방식을 지키려는 선생님들이 '벨칸토'라는 말을 다시 내세웠어요.</li>
+              <li><b>1950년대 · 다시 살아남</b>칼라스·서덜랜드 같은 가수들이 벨리니·도니체티 오페라를 다시 무대에 올렸어요.</li>
+            </ol>
+          </div>
+          <div class="card" id="lnTosi">
+            <div class="eyebrow">토시의 한마디 (1723, 저작권이 끝난 글)</div><h2>300년 전 선생님의 조언</h2>
+            <div class="habit"><b>"가슴 소리와 머리 소리를 어디서 바뀌는지 모르게 이어라."</b>그렇지 않으면 목소리가 여러 조각으로 갈라져 아름다움을 잃는다고 했어요. (1장 21절)</div>
+            <div class="habit"><b>"숨은 늘 필요보다 남게."</b>낱말 가운데서 숨을 쉬지 말라고 했어요. (4장 24~25절)</div>
+            <div class="habit"><b>"입은 가사가 허락하면 살짝 웃는 쪽으로."</b> (1장 23절)</div>
+            <div class="habit"><b>"코로 새거나 목에서 막힌 소리는 가장 나쁜 흠."</b> (1장 18절)</div>
+            <div class="habit"><b>"키웠다 줄이기는 아껴서, 열린 모음에서."</b> (1장 29절)</div>
+            <p class="hint">"말하듯 노래한다", "숨 쉴 줄 아는 자가 노래할 줄 안다"는 누가 처음 한 말인지 확인되지 않은, 전해 오는 말이에요.</p>
+          </div>
+        </div>
+
+        <div class="card" id="lnKor" data-new="1.0.11" style="margin-top:16px">
+          <div class="eyebrow">우리말로 노래할 때</div><h2>한국어 가사 부르는 법</h2>
+          <p class="lede">이탈리아 말은 거의 모든 글자가 모음으로 끝나서 소리가 저절로 이어져요. 우리말은 <b>받침</b>이 많아 소리가 자주 막혀요. 그래서 우리말 노래는 "모음에 오래 머물고, 받침은 맨 끝에 짧게"가 기본이에요. 성악 선생님들이 널리 가르치는 방법을 모았어요.</p>
+          <div class="ln-terms">
+            <div class="habit"><b>받침은 음의 맨 끝에 짧게</b>"사랑"을 길게 부를 때 "사라——ㅇ"처럼 모음 "아"로 끝까지 가다가 마지막에 받침을 붙여요. 일찍 닫으면 소리가 코로 막혀요.</div>
+            <div class="habit"><b>받침을 다음 글자로 넘기기</b>"주님의 은혜"는 "주니메 으네"처럼 받침을 다음 글자 첫소리로 넘기면 소리가 끊기지 않아요.</div>
+            <div class="habit"><b>"으"는 입 안을 넓게</b>입술을 옆으로 당기면 목이 조여요. 입술은 편하게 두고 "우"에 가깝게, 입 안 뒤쪽을 넓혀요.</div>
+            <div class="habit"><b>"어"는 턱을 내리고 둥글게</b>납작하게 벌리면 소리가 퍼져요. "오"에 조금 가깝게 세로로 열어요.</div>
+            <div class="habit"><b>"애·에"는 옆이 아니라 세로로</b>입꼬리를 당기면 소리가 얇아져요. "아" 입 모양에서 혀만 살짝 올려요.</div>
+            <div class="habit"><b>"와·워·야·여·의"는 뒤 모음을 길게</b>앞소리는 스치듯 짧게 지나가고, 뒤 모음에 머물러요. "와——"가 아니라 "ㅗ아——".</div>
+            <div class="habit"><b>된소리·거센소리는 입으로만</b>"ㄲ·ㄸ·ㅃ·ㅆ·ㅉ, ㅋ·ㅌ·ㅍ·ㅊ"을 목으로 터뜨리면 목이 눌려요. 혀와 입술로만 가볍게, 숨은 세게 뱉지 않아요.</div>
+            <div class="habit"><b>높은 음에서는 모음을 조금 둥글게</b>"이·에"가 높아지면 "위·외" 쪽으로 살짝 둥글려도 괜찮아요. 가사는 자음으로 알아들어요.</div>
+          </div>
+          <p class="hint">앱은 지금 음 높이와 소리가 이어지는지를 재요. 받침을 일찍 닫았는지 알려 주는 기능은 '노래' 화면에 준비 중이에요.</p>
+        </div>
+
+        <div class="card" id="lnTerms" style="margin-top:16px">
+          <div class="eyebrow">낱말 풀이</div><h2>성악에서 자주 듣는 말, 바른 뜻</h2>
+          <div class="ln-terms">
+            <div class="habit"><b>숨 받침 (아포조)</b>숨을 내보내면서도 갈비뼈를 넓게 둔 채, 들이쉬는 힘을 살짝 남겨 소리를 받쳐 주는 거예요. 숨이 나가는 힘을 고르게 지키는 일이에요.</div>
+            <div class="habit"><b>밝음과 어두움 (키아로스쿠로)</b>밝은 울림과 어두운 깊이가 함께 있는 소리예요. 낮은 쪽의 따뜻함과 높은 쪽의 반짝임이 같이 들려요.</div>
+            <div class="habit"><b>한 음을 키웠다 줄이기 (메사 디 보체)</b>한 음을 약하게, 세게, 다시 약하게 내요. 음정과 음색은 흔들리지 않게 해요. 절반 크기로 부르는 '메차 보체'와는 다른 말이에요.</div>
+            <div class="habit"><b>소리가 바뀌는 구간 (파사조)</b>가슴 소리에서 머리 소리로 넘어가는 길목이에요. 여기서 소리가 갈라지거나 갑자기 바뀌지 않게 하는 것이 목표예요.</div>
+            <div class="habit"><b>덮기 (코페르투라)</b>높은 음으로 가는 길목에서 모음을 살짝 둥글고 어둡게 바꿔, 소리가 벌어지거나 갈라지지 않게 덮어 주는 거예요. 가슴 소리에서 머리 소리로 바꾸는 것과는 달라요.</div>
+            <div class="habit"><b>음 잇기 (레가토)</b>음과 음 사이를 끊지 않고 같은 음색으로 잇는 거예요. 음 사이를 미끄러지듯 잇는 것과는 달라요.</div>
+            <div class="habit"><b>떨림 (비브라토)</b>음 높이가 같은 빠르기로 고르게 살짝 출렁이는 거예요. 들리는 음은 출렁임의 가운데예요. 1900년대 초에는 지금보다 빠르고 좁았어요.</div>
+            <div class="habit"><b>가슴 소리와 머리 소리</b>성대가 두껍게 떠는 방식(가슴 소리)과 얇게 늘어나 떠는 방식(머리 소리)이에요. 과학에서는 아주 낮게 끓는 소리와 휘파람 같은 아주 높은 소리까지 더해 네 가지로 나눠요. 좋은 노래는 그 이음매가 들리지 않아요.</div>
+            <div class="habit"><b>소리 시작 (쿠 드 글로트)</b>가르시아가 쓴 말이에요. '딱' 치는 시작이 아니라, 성대를 깨끗하게 모아 숨과 소리가 함께 나는 시작이라고 보는 사람이 많아요.</div>
+          </div>
+        </div>
+
+        <div class="page-grid" style="margin-top:16px">
+          <div class="card" id="lnMyth">
+            <div class="eyebrow">잘못 알려진 말</div><h2>흔히 듣지만 사실과 다른 말</h2>
+            <div class="habit"><b>"횡격막으로 밀어라" — 사실 횡격막은 숨을 들이쉬는 근육이에요</b>들이쉴 때 내려가고, 노래하는 동안에는 서서히 제자리로 올라가요. 숨을 내보내는 힘은 배와 옆구리 근육, 그리고 늘어난 폐가 돌아오는 힘에서 나와요.</div>
+            <div class="habit"><b>"숨은 되도록 많이" — 사실 열에 일곱여덟이면 넉넉해요</b>너무 가득 들이쉬면 숨이 밀려 나가는 힘이 커져 여리게 시작하기가 어려워요. 배를 내밀든 넣든, 매번 같은 방식으로 편하게 쉬는 게 중요해요.</div>
+            <div class="habit"><b>"후두를 눌러 내려라" — 억지로 누르지 마세요</b>억지로 누르면 소리가 먹먹해져요. 음이 올라가도 따라 솟구치지 않게 편하게 두세요. 하품을 시작할 때의 느낌이 도움이 돼요.</div>
+            <div class="habit"><b>"크게 내려면 세게 민다" — 사실 울림으로 커져요</b>세게 밀면 음이 따라 올라가고 소리가 눌려요. 큰 소리는 숨의 힘과 성대, 입 안 울림이 맞아떨어질 때 나요.</div>
+            <div class="habit"><b>"높은 음에서 모음이 바뀌면 틀렸다" — 사실 자연스러운 일이에요</b>높은 음에서는 모음이 저절로 흐려져요. 모음을 조금 둥글게 바꾸는 건 소리를 지켜 주는 방법이에요.</div>
+          </div>
+          <div class="card" id="lnMeas">
+            <div class="eyebrow">앱이 아는 것과 짐작하는 것</div><h2>앱은 소리를 재고, 몸은 짐작해요</h2>
+            <p class="lede">앱이 소리에서 <b>틀림없이 읽는 것</b>은 음 높이, 떨림, 울림의 세기, 소리 크기의 흐름이에요. 횡격막·목·어깨·후두 같은 <b>몸의 상태는 소리를 보고 짐작한 것</b>이에요. 그래서 '내 몸' 그림의 이름표는 "소리가 이렇게 들려요. 그럴 때 몸에서는 보통 이런 일이 있어요"로 읽어 주세요.</p>
+            <div class="habit"><b>어깨는 카메라가 있어야 봐요</b>마이크만으로는 어깨를 알 수 없어요. 숨 쉴 때 어깨가 들썩이지 않는지 거울로 한번 확인해 보세요.</div>
+            <div class="habit"><b>숨이 섞였는지는 같은 모음·같은 음끼리 견줘요</b>모음과 음 높이에 따라 값이 크게 바뀌어요. 소프라노의 높은 음에서는 울림을 맞추느라 숨이 섞인 것처럼 보일 수 있어서 가리지 않아요.</div>
+            <div class="eyebrow" style="margin-top:14px">목 건강</div>
+            <div class="habit"><b>물은 충분히, 시작은 가볍게</b>노래하기 전 5~10분은 입술 떨기(부르르)와 허밍(음—)으로 가볍게 풀어요. 쉰 목소리가 2주 넘게 가면 이비인후과에 가 보세요.</div>
+          </div>
+        </div>
+
+        <details class="card" style="margin-top:16px" id="lnSrc"><summary><b>출처</b> — 이 화면의 근거</summary>
+          <ul class="small muted ln-src">
+            <li>Caccini, <i>Le nuove musiche</i> (1602) · Tosi, <i>Opinioni de' cantori antichi e moderni</i> (1723; Galliard 영역 1742, Project Gutenberg #26477) · Mancini, <i>Pensieri e riflessioni</i> (1774)</li>
+            <li>García, "Observations on the Human Voice", <i>Proc. Royal Society</i> (1855) · Stark, <i>Bel Canto: A History of Vocal Pedagogy</i> (1999) · Hoch, <i>Journal of Singing</i> 80(4) (2024)</li>
+            <li>Sundberg, <i>The Science of the Singing Voice</i> (1987); "Breathing behavior during singing" (1992) · Joliveau, Smith &amp; Wolfe, <i>Nature</i> 427 (2004) · Henrich, Smith &amp; Wolfe, <i>JASA</i> (2011)</li>
+            <li>Prame (1994, 1997) 비브라토 속도·폭 · Ferrante (2011) 20세기 비브라토 변화 · Roubeau, Henrich &amp; Castellengo (2009) 성구 M0–M3</li>
+            <li>Miller, <i>The Structure of Singing</i> (1986) · Titze (2006) 반쯤 막힌 성도 운동 · Larrouy-Maestri &amp; Morsomme (2014) 음정 판단</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
     <section class="view" id="t-masters" data-view="masters">
       <div class="page">
         <div class="card">
-          <div class="eyebrow">실제 녹음 측정</div><h2>거장의 소리</h2>
-          <p class="lede">카루소·샬리아핀·멜바·슈만하인크의 퍼블릭 도메인 녹음 8곡을 이 앱의 분석기로 0.02초 단위로 쟀습니다. 재생 버튼은 그 측정 지점부터 실제 목소리를 들려줍니다. 100여 년 전 나팔 녹음이라 음색 수치는 참고만 하고, 비브라토·다이내믹·레가토를 보세요.</p>
+          <div class="eyebrow">진짜 녹음을 잰 것</div><h2>거장의 소리</h2>
+          <p class="lede">카루소·샬리아핀·멜바·슈만하인크의 저작권이 끝난 녹음 여덟 곡을 이 앱으로 아주 촘촘하게 쟀어요. 듣기 단추를 누르면 잰 곳부터 진짜 목소리가 나와요. 100여 년 전 나팔로 한 녹음이라 음색 숫자는 참고만 하고, 떨림·셈여림·음 잇기를 보세요.</p>
           <audio id="mPlayer" preload="none"></audio>
           <div class="clips" id="clips"></div>
         </div>
         <div class="page-grid" style="margin-top:16px">
-          <div class="card"><h2>위대한 성악가의 6가지 습관</h2><div id="habits"></div>
-            <details><summary>곡별 측정표</summary><div class="scroll"><table id="masterTable"></table></div></details></div>
-          <div class="card"><h2>감정을 싣는 법</h2><p class="lede">측정에서 감정별로 달랐던 점을 그대로 옮겨, 지금 설정한 성부로 부른 짧은 프레이즈입니다.</p><div class="emos" id="emos" style="grid-template-columns:1fr"></div></div>
+          <div class="card" id="mHabits"><h2>옛 거장들의 여섯 가지 버릇</h2><div id="habits"></div>
+            <details><summary>곡마다 잰 표</summary><div class="scroll"><table id="masterTable"></table></div></details></div>
+          <div class="card"><h2>감정을 싣는 법</h2><p class="lede">잰 결과에서 감정마다 달랐던 점을 그대로 옮겨, 지금 고른 목소리 종류로 부른 짧은 구절이에요.</p><div class="emos" id="emos" style="grid-template-columns:1fr"></div></div>
         </div>
         <div style="margin-top:16px">
         <div class="card">
-          <div class="eyebrow">좋아하는 성악가와 비교</div><h2>내가 좋아하는 성악가 재기</h2>
-          <p class="lede">파바로티, 도밍고, 카레라스, 조수미, 고성현처럼 좋아하는 성악가의 노래를 재서 숫자 프로필로 저장합니다. PC 크롬에서는 유튜브를 다른 탭에 띄우고 "탭 소리"로 그 탭을 고르세요(탭 오디오 공유 켜기). 핸드폰은 다른 기기 스피커로 틀고 "마이크"를 쓰세요. 소리는 저장되지 않습니다.</p>
+          <div class="eyebrow">좋아하는 성악가와 견주기</div><h2>내가 좋아하는 성악가 재기</h2>
+          <p class="lede">파바로티, 도밍고, 카레라스, 조수미, 고성현처럼 좋아하는 성악가의 노래를 재서 숫자로 간직해요. 컴퓨터에서는 유튜브를 다른 탭에 띄우고 "탭 소리"를 눌러 그 탭을 고르세요(탭 소리도 함께 보내기를 켜요). 휴대폰에서는 다른 기기로 노래를 틀고 "마이크"를 쓰세요. 소리는 간직하지 않아요.</p>
           <div class="row">
             <label class="f">성악가<input type="text" id="libName" list="libNames" placeholder="예: 루치아노 파바로티"></label>
             <datalist id="libNames"><option>루치아노 파바로티</option><option>플라시도 도밍고</option><option>호세 카레라스</option><option>조수미</option><option>고성현</option><option>마리아 칼라스</option><option>요나스 카우프만</option><option>나</option></datalist>
             <label class="f">곡·장면<input type="text" id="libSong" placeholder="예: 공주는 잠 못 이루고"></label>
           </div>
           <div class="row" style="margin-top:12px">
-            <button class="btn primary" id="libTab"><svg class="i"><use href="#i-monitor"/></svg>탭 소리 (PC)</button>
+            <button class="btn primary" id="libTab"><svg class="i"><use href="#i-monitor"/></svg>탭 소리 (컴퓨터)</button>
             <button class="btn" id="libMic"><svg class="i"><use href="#i-mic"/></svg>마이크</button>
-            <label class="btn"><svg class="i"><use href="#i-file"/></svg>음원 파일<input type="file" id="libFile" accept="audio/*,video/*" hidden></label>
-            <button class="btn rec" id="libStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추고 저장</button>
+            <label class="btn"><svg class="i"><use href="#i-file"/></svg>노래 파일<input type="file" id="libFile" accept="audio/*,video/*" hidden></label>
+            <button class="btn rec" id="libStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추고 간직하기</button>
             <span class="hint" id="libStat"></span>
           </div>
           <div class="scroll" style="margin-top:16px"><table id="libTable"></table></div>
@@ -419,51 +627,84 @@
     </section>
 
     <!-- ================= 측정·보정 ================= -->
+    <!-- ================= 내 소리 거울 ================= -->
+    <section class="view" id="t-mirror" data-view="mirror">
+      <div class="page">
+        <div class="card">
+          <h2>내 노래 고치기</h2>
+          <p class="lede">아는 노래를 한 번 부르면, 잘못 난 곳을 찾아 <b>내 목소리를 고친 소리</b>로 들려 드려요.</p>
+          <div class="mr-steps">
+            <div class="vz-h"><span class="vz-num">1</span><b>노래 고르기</b></div>
+            <div class="mr-ctrl">
+              <select id="mrSong" aria-label="노래"></select>
+              <button class="btn" id="mrListen"><svg class="i"><use href="#i-music"/></svg>피아노로 먼저 듣기</button>
+            </div>
+            <div class="hint" id="mrMeta"></div>
+            <div class="vz-h"><span class="vz-num">2</span><b>부르기</b></div>
+            <p class="mr-how">단추를 누르면 "하나, 둘, 셋, 넷" 박자 뒤에 가사가 크게 나와요. 가사를 보며 따라 부르세요.</p>
+            <div class="mr-ctrl">
+              <button class="btn primary mr-go" id="mrStart"><svg class="i"><use href="#i-mic"/></svg>부르기</button>
+              <button class="btn" id="mrStop" disabled><svg class="i"><use href="#i-stop"/></svg>멈추기</button>
+            </div>
+          </div>
+          <details class="mr-opt"><summary>설정</summary>
+            <label class="f">따라 부를 때<select id="mrGuide"><option value="soft" selected>멜로디 피아노 작게 (이어폰)</option><option value="none">박만 (스피커로 할 때)</option></select></label>
+            <button class="btn ghost" id="mrDemo">마이크 없이 예시로 보기</button>
+          </details>
+          <div class="mr-live" id="mrLive" hidden><div class="mr-ly" id="mrLy">—</div><div class="hint" id="mrNext"></div><div class="mr-bar"><i id="mrProg"></i></div></div>
+          <div class="mr-strip" id="mrStrip"></div>
+          <div class="status" id="mrStatus">이어폰을 끼면 피아노 소리가 녹음에 섞이지 않아 더 정확해요. 녹음은 이 기기 밖으로 나가지 않아요.</div>
+        </div>
+        <div id="mrOut"></div>
+        <details class="mr-more mr-modelbox"><summary>모범 소리 맞추기</summary><div class="card" id="mrModel"></div></details>
+      </div>
+    </section>
+
     <section class="view" id="t-setup" data-view="setup">
       <div class="page page-grid">
         <div class="card">
-          <div class="eyebrow">나의 목소리</div><h2>음역 · 성부 측정</h2>
-          <div class="row" style="margin:8px 0 12px"><label class="f">성대 기준 성별<select id="rgSex"><option value="m">남성</option><option value="f">여성</option></select></label></div>
+          <div class="eyebrow">내 목소리</div><h2>음역 · 목소리 종류 재기</h2>
+          <div class="row" style="margin:8px 0 12px"><label class="f">목소리 성별<select id="rgSex"><option value="m">남성</option><option value="f">여성</option></select></label></div>
           <div class="steps" style="grid-template-columns:1fr">
-            <div class="step"><b>가장 낮은 음</b><p>"아"로 천천히 내려가 가장 낮은 음에서 0.5초 (8초)</p><button class="btn sm" id="rgLow">시작</button><div class="res" id="rgLowRes"></div></div>
-            <div class="step"><b>가장 높은 음</b><p>무리 없는 가장 높은 음에서 0.5초 (8초)</p><button class="btn sm" id="rgHigh">시작</button><div class="res" id="rgHighRes"></div></div>
-            <div class="step"><b>사이렌</b><p>가장 낮은 음에서 높은 음까지 "우"로 10초 동안</p><button class="btn sm" id="rgSiren">시작</button><div class="res" id="rgSirenRes"></div></div>
+            <div class="step"><b>가장 낮은 음</b><p>"아"로 천천히 내려가서 가장 낮은 음에 잠깐 머물러요 (8초 동안)</p><button class="btn sm" id="rgLow">시작</button><div class="res" id="rgLowRes"></div></div>
+            <div class="step"><b>가장 높은 음</b><p>힘들지 않게 낼 수 있는 가장 높은 음에 잠깐 머물러요 (8초 동안)</p><button class="btn sm" id="rgHigh">시작</button><div class="res" id="rgHighRes"></div></div>
+            <div class="step"><b>낮은 데서 높은 데까지</b><p>가장 낮은 음에서 높은 음까지 "우"로 끊지 말고 쭉 올려요 (10초 동안)</p><button class="btn sm" id="rgSiren">시작</button><div class="res" id="rgSirenRes"></div></div>
           </div>
           <div class="status" id="rgLive"></div>
-          <div id="rgResult" style="display:none"><div class="coach" id="rgCoach"></div><div class="scroll"><table id="rgTable"></table></div><button class="btn primary" id="rgApply" style="margin-top:12px">추천 성부 적용</button></div>
+          <div id="rgResult" style="display:none"><div class="coach" id="rgCoach"></div><div class="scroll"><table id="rgTable"></table></div><button class="btn primary" id="rgApply" style="margin-top:12px">권하는 목소리 종류로 맞추기</button></div>
         </div>
         <div class="card" id="vmCard">
-          <div class="eyebrow">음별 소리 상태</div><h2>보이스 맵</h2>
-          <p class="lede">한 음 진단과 발성 레슨에서 부른 음마다 점수·울림·문제를 쌓습니다. 어디까지 편하게 나고 어디서 무너지는지가 보이고, 시간이 지나며 고음이 안정되는지 볼 수 있습니다. 테너/바리톤을 정하는 증거로도 씁니다.</p>
+          <div class="eyebrow">음마다 소리가 어떤지</div><h2>보이스 맵</h2>
+          <p class="lede">한 음 자세히와 단계별 레슨에서 부른 음마다 점수·울림·고칠 점을 쌓아요. 어디까지 편하게 나고 어디서 무너지는지가 보이고, 날이 갈수록 높은 음이 든든해지는지도 볼 수 있어요. 테너인지 바리톤인지 가리는 근거로도 써요.</p>
           <div id="vmMap"></div><div id="vmText" class="coach" style="margin-top:10px"></div>
         </div>
         <div class="card">
-          <div class="eyebrow">정확도</div><h2>마이크 · 목소리 보정</h2>
-          <p class="lede">한 번 해 두면 이 기기 마이크에 맞게 측정값을 보정합니다.</p>
+          <div class="eyebrow">더 바르게 재기</div><h2>마이크 · 목소리 맞추기</h2>
+          <p class="lede">한 번 해 두면 이 기기 마이크에 맞게 잰 값을 바로잡아요.</p>
           <div class="steps" style="grid-template-columns:1fr">
             <div class="step"><b>방 소음</b><p>3초 동안 조용히 있어 주세요.</p><button class="btn sm" id="calNoise">시작</button><div class="res" id="calNoiseRes"></div></div>
-            <div class="step"><b>마이크 색깔</b><p>이어폰을 빼고 볼륨을 중간으로. 기준 소리를 틀어 마이크로 다시 받습니다.</p><button class="btn sm" id="calMic">시작</button><div class="res" id="calMicRes"></div></div>
-            <div class="step"><b>내 기준 소리</b><p>편한 높이에서 "아"를 4초.</p><button class="btn sm" id="calVoice">시작</button><div class="res" id="calVoiceRes"></div></div>
+            <div class="step"><b>마이크 버릇</b><p>이어폰을 빼고 소리 크기를 중간으로 맞추세요. 기준 소리를 틀어 마이크로 다시 받아요.</p><button class="btn sm" id="calMic">시작</button><div class="res" id="calMicRes"></div></div>
+            <div class="step"><b>내 기준 소리</b><p>편한 높이에서 "아"를 5초 동안 내세요.</p><button class="btn sm" id="calVoice">시작</button><div class="res" id="calVoiceRes"></div></div>
           </div>
-          <div class="row" style="margin-top:12px;justify-content:space-between"><span class="hint" id="calState"></span><button class="btn sm ghost" id="calReset">보정 초기화</button></div>
+          <div class="row" style="margin-top:12px;justify-content:space-between"><span class="hint" id="calState"></span><button class="btn sm ghost" id="calReset">맞춘 것 지우기</button></div>
         </div>
         <div class="card">
-          <div class="eyebrow">내 녹음</div><h2>녹음 파일 분석</h2>
+          <div class="eyebrow">내 녹음</div><h2>녹음 파일 살펴보기</h2>
           <div class="row">
             <input type="file" id="fileIn" accept="audio/*,video/*">
-            <label class="f">파일 성격<select id="fileMode"><option value="profile">노래·여러 음</option><option value="take">한 음 길게</option></select></label>
-            <button class="btn primary" id="fileGo" disabled>분석</button><span class="hint" id="fileStat"></span>
+            <label class="f">파일 종류<select id="fileMode"><option value="profile">노래·여러 음</option><option value="take">한 음 길게</option></select></label>
+            <button class="btn primary" id="fileGo" disabled>살펴보기</button><span class="hint" id="fileStat"></span>
           </div>
           <div id="fileRes" style="display:none">
-            <h3 id="fileTitle" style="margin-top:16px">분석 결과</h3><div class="coach" id="fileCoach"></div><div id="fileFind"></div>
-            <h3>나의 마지막 레슨과 비교</h3><div class="scroll"><table id="cmpTable"></table></div>
-            <div class="row" style="margin-top:10px"><button class="btn" id="pinRef">나의 목표 소리로 저장</button><span class="hint" id="pinStat"></span></div>
+            <h3 id="fileTitle" style="margin-top:16px">살펴본 결과</h3><div class="coach" id="fileCoach"></div><div id="fileFind"></div>
+            <h3>내 마지막 녹음과 견주기</h3><div class="scroll"><table id="cmpTable"></table></div>
+            <div class="row" style="margin-top:10px"><button class="btn" id="pinRef">내 목표 소리로 간직하기</button><span class="hint" id="pinStat"></span></div>
           </div>
         </div>
         <div class="card">
-          <div class="eyebrow">앱</div><h2>설정</h2>
+          <div class="eyebrow">앱</div><h2>앱 맞추기</h2>
           <div class="row"><button class="btn sm" id="themeBtn2"><svg class="i"><use href="#i-moon"/></svg>밝기 바꾸기</button><button class="btn sm" id="onbAgain">처음 안내 다시 보기</button></div>
-          <details style="margin-top:14px"><summary>분석기 자가진단</summary><button class="btn sm" id="selfTest" style="margin-top:8px">자가진단 실행</button><div class="scroll" style="margin-top:10px"><table id="selfTable"></table></div></details>
+          <details style="margin-top:14px"><summary>앱이 제대로 듣는지 점검</summary><button class="btn sm" id="selfTest" style="margin-top:8px">점검하기</button><div class="scroll" style="margin-top:10px"><table id="selfTable"></table></div></details>
         </div>
       </div>
     </section>
@@ -473,36 +714,36 @@
       <div class="page">
         <div class="card" id="earCard">
           <div class="eyebrow">귀 훈련</div><h2>어느 쪽이 옳은 소리일까?</h2>
-          <p class="lede">같은 음을 A, B 두 번 들려줍니다. 하나는 좋은 성악 소리, 하나는 문제 소리입니다. 음정은 똑같으니 <b>음색</b>만 들으세요. 테너는 파사지오 근처 음으로 냅니다.</p>
-          <div class="row"><button class="btn primary" id="earPlay"><svg class="i"><use href="#i-play"/></svg>들려주기 · 다시 듣기</button>
-            <label class="f" style="flex-direction:row;align-items:center;gap:8px">난이도<select id="earLv"><option value="easy">쉬움 — 뚜렷한 문제</option><option value="hard">어려움 — 미묘한 문제</option></select></label></div>
-          <div class="ear-ans-row"><button class="btn" data-ear="A">A가 옳다</button><button class="btn" data-ear="B">B가 옳다</button></div>
+          <p class="lede">같은 음을 A, B 두 번 들려드려요. 하나는 좋은 성악 소리, 하나는 고칠 데가 있는 소리예요. 음 높이는 똑같으니 <b>음색</b>만 들으세요. 테너는 소리가 바뀌는 구간 가까운 음으로 들려드려요.</p>
+          <div class="row"><button class="btn primary" id="earPlay"><svg class="i"><use href="#i-play"/></svg>듣기 · 다시 듣기</button>
+            <label class="f" style="flex-direction:row;align-items:center;gap:8px">어렵기<select id="earLv"><option value="easy">쉬움 (뚜렷하게 달라요)</option><option value="hard">어려움 (조금만 달라요)</option></select></label></div>
+          <div class="ear-ans-row"><button class="btn" data-ear="A">A가 좋은 소리</button><button class="btn" data-ear="B">B가 좋은 소리</button></div>
           <div id="earRes" style="margin-top:12px"></div><div class="hint" id="earScore" style="margin-top:6px"></div>
         </div>
         <div class="card">
-          <div class="eyebrow">귀로 배우기</div><h2>예시음 — 좋은 소리와 문제 소리</h2>
-          <p class="lede">성대 진동 모형으로 만든 목소리입니다. 성대가 닫히는 방식, 숨소리, 울림 공간을 문제마다 실제로 바꿔 만듭니다.</p>
+          <div class="eyebrow">귀로 배우기</div><h2>들어 보기: 좋은 소리와 고칠 소리</h2>
+          <p class="lede">성대가 떠는 모양을 본떠 앱이 만든 목소리예요. 성대가 닫히는 방식, 숨소리, 울림 자리를 소리마다 진짜로 바꿔서 만들었어요.</p>
           <div class="kinds" id="kinds"></div>
           
         </div>
         <div class="card theory">
-          <h2>성악 음향의 기초</h2>
-          <h3>싱어즈 포먼트 (2.5–3.5 kHz 울림대)</h3>
-          <p>훈련된 성악가는 3·4·5번째 공명을 한데 모아 강한 봉우리를 만듭니다. 오케스트라가 약한 대역이라 마이크 없이도 소리가 뚫고 나갑니다. 후두를 약간 낮추고 인두를 넓히되 후두 입구를 좁히면 생깁니다.</p>
-          <h3>비브라토</h3><p>초당 5–7회, 폭 ±0.5~1반음, 규칙적일 때 좋습니다. 7회를 넘고 좁으면 목·턱 긴장, 4.5회보다 느리고 넓으면 지지 부족입니다.</p>
-          <h3>발성 유형</h3><p>성대를 누르면 첫 배음이 약해지고(눌린 소리), 덜 닫히면 첫 배음만 강하고 숨이 섞입니다(바람 섞인 소리). 성악은 그 사이의 흐르는 발성을 지향합니다. 앱은 모음 공명을 빼는 보정(Iseli–Alwan)을 거쳐 판정합니다.</p>
-          <h3>호흡과 목 긴장</h3><p>마이크는 몸을 볼 수 없어 소리의 흔적(음 끝 처짐, 불규칙 비브라토, 눌린 발성 등)으로 추정하고, 카메라를 켜면 어깨 상승·턱 들림·입 모양을 직접 잽니다.</p>
-          <h3>판정 기준</h3>
+          <h2>성악 소리의 바탕</h2>
+          <h3>멀리 가는 금빛 울림</h3>
+          <p>오래 배운 성악가는 높은 쪽 울림 여러 개를 한데 모아 센 울림 하나를 만들어요. 오케스트라 소리가 약한 높이라서 마이크 없이도 소리가 뚫고 나가요. 목을 편하게 낮추고 목 안을 넓게 열면 생겨요.</p>
+          <h3>떨림</h3><p>1초에 5~7번, 위아래로 반음의 절반에서 반음 하나쯤 고르게 떨릴 때 좋아요. 7번보다 빠르고 좁으면 목이나 턱에 힘이 든 것이고, 4.5번보다 느리고 넓으면 숨 받침이 모자란 거예요.</p>
+          <h3>소리 내는 세 가지 모양</h3><p>성대를 세게 누르면 소리가 눌리고(눌린 소리), 덜 닫히면 숨이 섞여요(바람 섞인 소리). 성악은 그 사이에서 숨이 고르게 흐르는 소리를 바라요. 앱은 모음마다 다른 울림을 빼고 나서 가려요.</p>
+          <h3>숨과 목에 든 힘</h3><p>마이크는 몸을 볼 수 없어서 소리에 남은 자국(음 끝이 처짐, 고르지 않은 떨림, 눌린 소리 같은 것)으로 짐작해요. 카메라를 켜면 어깨가 올라가는지, 턱이 들리는지, 입 모양이 어떤지를 바로 재요.</p>
+          <h3>좋고 나쁨을 가리는 기준</h3>
           <div class="scroll"><table>
-            <tr><th>측정값</th><th>좋은 범위</th><th>벗어나면</th></tr>
-            <tr><td>음정</td><td>±15 cent</td><td>높음 목으로 밀기 · 낮음 지지 부족</td></tr>
-            <tr><td>비브라토</td><td>4.8–6.8 Hz, ±30–110 cent</td><td>빠르고 좁음 긴장 · 느리고 넓음 워블</td></tr>
-            <tr><td>H1−H2 (보정)</td><td>−2 ~ +9 dB</td><td>낮음 눌림 · 높음 바람</td></tr>
-            <tr><td>울림대</td><td>−15 dB 이상 (여성·오/우는 낮게)</td><td>−25 dB 이하 울림 없음</td></tr>
-            <tr><td>들숨 때 어깨</td><td>1.5 cm 미만</td><td>그 이상 가슴·어깨 호흡</td></tr>
-            <tr><td>노래할 때 턱</td><td>기준 자세 유지</td><td>들리면 후두 상승·목 긴장</td></tr>
+            <tr><th>재는 것</th><th>좋은 범위</th><th>벗어나면</th></tr>
+            <tr><td>음정</td><td>한 음 자세히에서는 ±15센트, 노래와 발성 연습에서는 ±20센트 안이면 맞은 음으로 봐요 (센트는 반음을 100칸으로 나눈 눈금이에요)</td><td>높으면 목으로 미는 것 · 낮으면 숨 받침이 모자란 것</td></tr>
+            <tr><td>떨림</td><td>1초에 5~7번쯤, 폭 ±30~110센트</td><td>빠르고 좁으면 힘이 든 것 · 느리고 넓으면 숨 받침이 모자란 것</td></tr>
+            <tr><td>눌림·바람 균형</td><td>−2에서 +9 사이</td><td>낮으면 눌린 소리 · 높으면 바람 섞인 소리</td></tr>
+            <tr><td>멀리 가는 울림</td><td>−15보다 높게 (여성과 "오·우" 모음은 조금 낮아도 돼요)</td><td>−25보다 낮으면 울림이 없는 것</td></tr>
+            <tr><td>숨 들이쉴 때 어깨</td><td>손가락 한 마디보다 적게 움직임</td><td>더 올라가면 가슴과 어깨로 쉬는 숨</td></tr>
+            <tr><td>노래할 때 턱</td><td>처음 자세 그대로</td><td>들리면 후두가 올라가고 목에 힘이 들어요</td></tr>
           </table></div>
-          <p class="hint" style="margin-top:10px">이 앱은 의료 진단이 아닙니다. 쉰 목소리나 통증이 2주 이상 가면 이비인후과(음성 클리닉)를 찾으세요.</p>
+          <p class="hint" style="margin-top:10px">이 앱은 병원 진찰이 아니에요. 쉰 목소리나 아픔이 2주 넘게 가면 이비인후과에 가 보세요.</p>
         </div>
       </div>
     </section>
@@ -510,9 +751,9 @@
     <!-- ================= 기록 ================= -->
     <section class="view" id="t-hist" data-view="hist">
       <div class="page"><div class="card">
-        <div class="eyebrow">성장</div><h2>레슨 기록</h2>
+        <div class="eyebrow">늘어 가는 모습</div><h2>내 기록</h2>
         <div class="hint" id="histCourses" style="margin-top:4px"></div>
-        <div class="row" style="margin-top:10px"><label class="f" style="flex-direction:row;align-items:center;gap:8px">보기<select id="histFilter"><option value="all">전체</option><option value="take">한 음 진단</option><option value="lesson">발성 레슨</option><option value="song">곡 연습</option><option value="breath">호흡</option></select></label></div>
+        <div class="row" style="margin-top:10px"><label class="f" style="flex-direction:row;align-items:center;gap:8px">보기<select id="histFilter"><option value="all">전체</option><option value="take">한 음 자세히</option><option value="lesson">단계별 레슨</option><option value="song">노래</option><option value="breath">호흡</option><option value="vz">발성 연습</option><option value="mirror">내 노래 고치기</option></select></label></div>
         <div class="daily" id="dailyHist"></div>
         <canvas id="histChart" width="900" height="200" style="height:180px;margin:6px 0 14px"></canvas>
         <div class="scroll"><table id="histTable"></table></div>
@@ -524,65 +765,67 @@
     <section class="view" id="t-notes" data-view="notes">
       <div class="page">
         <div class="card nb-how">
-          <div class="eyebrow">귀로 판단하기 어려울 때</div><h2>"이 소리가 맞다"를 세 단계로</h2>
-          <ol class="hero-steps nb-steps"><li><span><b>귀 훈련</b> — 좋은 소리와 문제 소리의 차이를 블라인드로 익힙니다.</span></li>
-            <li><span><b>기준 소리 저장</b> — 앱이 좋다고 잰 내 테이크를, 그때 몸의 느낌과 함께 남깁니다.</span></li>
-            <li><span><b>매번 비교</b> — 부를 때마다 기준과 같은 소리인지, 어디가 달라졌는지 알려 줍니다.</span></li></ol>
-          <div class="row" style="margin-top:12px"><button class="btn sm primary" data-goto="guide">귀 훈련 하기</button><button class="btn sm" data-goto="studio">한 음 진단에서 기준 만들기</button><span class="hint" id="nbEar"></span></div>
+          <div class="eyebrow">귀로 가리기 어려울 때</div><h2>"이 소리가 맞다"를 세 단계로</h2>
+          <ol class="hero-steps nb-steps"><li><span><b>귀 훈련</b> — 좋은 소리와 고칠 소리가 어떻게 다른지 귀로만 듣고 익혀요.</span></li>
+            <li><span><b>기준 소리 간직하기</b> — 앱이 좋다고 잰 내 녹음을, 그때 몸의 느낌과 함께 남겨요.</span></li>
+            <li><span><b>부를 때마다 견주기</b> — 부를 때마다 기준과 같은 소리인지, 어디가 달라졌는지 알려 줘요.</span></li></ol>
+          <div class="row" style="margin-top:12px"><button class="btn sm primary" data-goto="guide">귀 훈련 하기</button><button class="btn sm" data-goto="studio">한 음 자세히에서 기준 만들기</button><span class="hint" id="nbEar"></span></div>
         </div>
 <div class="card">
           <div class="eyebrow">이 소리가 맞다</div><h2>내 기준 소리</h2>
-          <p class="lede">녹음은 이 기기 안에만 저장됩니다. 다음에 같은 모음·비슷한 음(±2반음)을 부르거나 같은 곡·구절을 부르면 이 기준과 비교합니다.</p>
+          <p class="lede">녹음은 이 기기 안에만 간직해요. 다음에 같은 모음으로 비슷한 높이의 음을 부르거나 같은 곡·구절을 부르면 이 기준과 견줘요.</p>
           <div id="nbRefs"></div>
         </div>
 <div class="card">
           <div class="eyebrow">부르기 전에 읽는 것</div><h2>내 발성 규칙</h2>
-          <p class="lede">켜 둔 규칙은 한 음 진단·발성 레슨·곡 연습 위의 <b>부르기 전에</b>에 늘 같은 자리로 뜹니다. 선생님께 들은 말을 그대로 적어 두세요.</p>
+          <p class="lede">켜 둔 규칙은 한 음 자세히·단계별 레슨·노래 화면 위쪽 <b>부르기 전에</b> 칸에 늘 같은 자리로 떠요. 선생님께 들은 말을 그대로 적어 두세요.</p>
           <div id="nbRules"></div>
           <div class="nb-add"><input type="text" id="nbRuleT" placeholder="짧은 제목 (예: 세로로)" maxlength="20"><input type="text" id="nbRuleD" placeholder="어떻게 하는지 (예: 입꼬리 말고 입 안을 위아래로)" maxlength="160">
-            <select id="nbRuleW" aria-label="언제 띄울지"><option value="all">언제나</option><option value="high">고음에서</option><option value="song">곡에서</option></select><button class="btn sm primary" id="nbRuleAdd">더하기</button></div>
+            <select id="nbRuleW" aria-label="언제 띄울지"><option value="all">언제나</option><option value="high">높은 음에서</option><option value="song">노래에서</option></select><button class="btn sm primary" id="nbRuleAdd">더하기</button></div>
           <div class="row" style="margin-top:8px"><span class="hint">자주 듣는 말</span><span id="nbQuick" class="feel-chips" style="margin:0"></span></div>
           <button class="btn sm ghost" id="nbRuleReset" style="margin-top:10px">기본 규칙으로 되돌리기</button>
         </div>
-<div class="card" id="myRec">
+<div class="card" id="myRec" hidden>
           <div class="eyebrow">레슨 녹음 1~3회차 분석 (고정된 기록)</div><h2>레슨 녹음에서 나온 것</h2>
           <p class="lede">세 레슨 녹음에서 피아노를 빼고, 이어 부른 음계 422음을 잰 결과입니다. 선생님 말은 참고만 하고 소리 숫자를 근거로 삼았습니다.</p>
           <p class="hint" style="margin:0 0 8px">지금 상태는 진단 → 내 음역 · 마이크의 <b>보이스 맵</b>에 쌓입니다.</p>
           <details><summary><b>분석 결과 자세히</b></summary><div class="rec-grid" style="margin-top:8px">
-            <div class="rec-f bad"><b>올라갈수록 음이 처짐</b><span>A2–B3 평균 −10~−13 cent → <b>E4–F#4 −35 cent</b>, 3음 중 2음이 30 cent 넘게 낮음. 귀가 아니라 숨·목의 문제.</span></div>
+            <div class="rec-f bad"><b>올라갈수록 음이 처짐</b><span>A2–B3 평균 −10~−13센트 → <b>E4–F#4 −35센트</b>, 3음 중 2음이 30센트 넘게 낮음. 귀가 아니라 숨·목의 문제.</span></div>
             <div class="rec-f bad"><b>E4부터 울림이 빠짐</b><span>울림대 −12 dB(E3–B3) → −15 dB(E4–F#4) → −19.5 dB(G4 위). "올라가면 닫힌다"는 바로 이 자리.</span></div>
-            <div class="rec-f warn"><b>비브라토 없는 곧은 소리</b><span>긴 음의 흔들림 ±10~30 cent. 목을 잡고 내는 소리에 가까움. 힘이 빠지면 저절로 생깁니다.</span></div>
+            <div class="rec-f warn"><b>비브라토 없는 곧은 소리</b><span>긴 음의 흔들림 ±10~30센트. 목을 잡고 내는 소리에 가까움. 힘이 빠지면 저절로 생깁니다.</span></div>
             <div class="rec-f warn"><b>올라가며 커짐 · "작게"가 안 됨</b><span>반음마다 +1.2 dB. 3회차 "작게 해" 뒤에도 크기는 그대로였고 C4–D#4 음정이 더 흔들림. 크기는 귀 말고 앱 숫자로 확인.</span></div>
             <div class="rec-f good"><b>잘 되는 것</b><span>음을 아래서 끌어올리지 않음(깨끗한 시작), 한 음을 안정적으로 버팀, 중음 울림이 좋음 — "악기가 좋다"는 말은 숫자로도 맞습니다.</span></div>
           </div></details>
-          <p class="hint" style="margin:10px 0 0">성부: 이 녹음만으로는 정할 수 없어요(훈련 전 남성은 테너든 바리톤이든 E4 근처에서 막힘). 보이스 맵에 G4–A4가 쌓이며 안정되는지가 테너 가능성의 증거입니다.</p>
+          <p class="hint" style="margin:10px 0 0">목소리 종류: 이 녹음만으로는 정할 수 없어요(훈련 전 남성은 테너든 바리톤이든 E4 근처에서 막힘). 보이스 맵에 G4–A4가 쌓이며 안정되는지가 테너 가능성의 증거입니다.</p>
           <div class="row" style="margin-top:12px"><button class="btn primary" id="myRecGo"><svg class="i"><use href="#i-play"/></svg>숙제 코스 시작</button><button class="btn" id="myRecRules">선생님의 틀 + 분석을 내 규칙에 넣기</button></div>
         </div>
       </div>
     </section>
     </div>
+    <div class="f3-dock" id="f3Dock" hidden><p class="f3-hint" id="dkHint" hidden></p><button class="f3-btn weak" id="dkB" type="button" hidden></button><button class="f3-btn solid" id="dkA" type="button" hidden></button></div>
+    <div class="f3-strip" id="f3Strip" hidden><button class="f3-quit" id="f3Quit" type="button">그만하기</button><span class="f3-dots" id="f3Dots" aria-hidden="true"></span><span class="f3-cnt" id="f3Cnt"></span></div>
+    <nav class="f3-nav" id="f3Nav" aria-label="메뉴"><button type="button" data-n="today">오늘</button><button type="button" data-n="free">자유 연습</button><button type="button" data-n="me">나</button></nav>
   </div>
 
-  <aside class="bodyside" id="bodySide" aria-label="실시간 몸 속 그림">
-    <div class="bs-head"><b>지금 내 소리</b><span class="bs-live" id="bsLive">대기</span><button class="bs-x" id="bsHide" aria-label="몸 그림 숨기기">×</button></div>
+  <aside class="bodyside" id="bodySide" aria-label="지금 내 몸 속 그림">
+    <div class="bs-head"><b>지금 내 소리</b><span class="bs-live" id="bsLive">쉬는 중</span><button class="bs-x" id="bsHide" aria-label="몸 그림 숨기기">×</button></div>
     <div class="xfig bs-fig" id="xrS"></div>
     <div class="bs-chips" id="bsChips"></div>
-    <p class="bs-cap" id="bsCap">마이크를 켜고 소리를 내면 성대·목·울림이 이 그림에서 실시간으로 움직여요.</p>
+    <p class="bs-cap" id="bsCap">마이크를 켜고 소리를 내면 성대·목·울림이 이 그림에서 바로 움직여요.</p>
   </aside>
 
   <div class="rotate" id="rotate" role="alertdialog" aria-labelledby="rotT">
     <div class="rot-phone" aria-hidden="true"><i></i></div>
     <h2 id="rotT">휴대폰을 가로로 돌려 주세요</h2>
-    <p>벨칸토 코치는 가로 화면 전용이에요. 오른쪽에 내 몸 속 그림이 크게 보이고, 소리를 내면 바로 움직여요.</p>
+    <p>벨칸토 코치는 가로 화면으로만 써요. 오른쪽에 내 몸 속 그림이 크게 보이고, 소리를 내면 바로 움직여요.</p>
     <button class="btn primary" id="rotLock" hidden>전체 화면으로 가로 고정</button>
-    <p class="hint" id="rotIos" hidden>화면 회전 잠금이 켜져 있으면 제어 센터에서 꺼 주세요.</p>
+    <p class="hint" id="rotIos" hidden>화면 돌리기 잠금이 켜져 있으면 휴대폰 설정에서 꺼 주세요.</p>
   </div>
 
   <nav class="tabbar" aria-label="메뉴">
-    <button class="nav-b on" data-g="home"><svg class="i"><use href="#i-home"/></svg>홈</button>
+    <button class="nav-b on" data-g="stage"><svg class="i"><use href="#i-mic"/></svg>발성</button>
     <button class="nav-b" data-g="practice"><svg class="i"><use href="#i-music"/></svg>연습</button>
-    <button class="nav-b" data-g="diag"><svg class="i"><use href="#i-mic"/></svg>진단</button>
-    <button class="nav-b" data-g="learn"><svg class="i"><use href="#i-book"/></svg>배우기</button>
+    <button class="nav-b" data-g="tools"><svg class="i"><use href="#i-book"/></svg>배우기</button>
     <button class="nav-b" data-g="hist"><svg class="i"><use href="#i-history"/></svg>기록</button>
   </nav>
 </div>
@@ -590,20 +833,28 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 
-<script src="js/engine.js?v=39"></script>
-<script src="js/voice.js?v=39"></script>
-<script src="js/app.js?v=39"></script>
-<script src="js/tools.js?v=39"></script>
-<script src="js/xray.js?v=39"></script>
-<script src="js/masters.js?v=39"></script>
-<script src="js/lessons.js?v=39"></script>
-<script src="js/songs.js?v=39"></script>
-<script src="js/notebook.js?v=39"></script>
-<script src="js/score.js?v=39"></script>
-<script src="js/courses.js?v=39"></script>
-<script src="js/tutorial.js?v=39"></script>
-<script src="js/main.js?v=39"></script>
-<script type="module" src="js/camera.js?v=39"></script>
-<script type="module" src="js/coach.js?v=39"></script>
+<script src="js/soundguard.js?v=60"></script>
+<script src="js/engine.js?v=60"></script>
+<script src="js/voice.js?v=60"></script>
+<script src="js/app.js?v=61"></script>
+<script src="js/tools.js?v=61"></script>
+<script src="js/xray.js?v=61"></script>
+<script src="js/vocalise.js?v=61"></script>
+<script src="js/masters.js?v=61"></script>
+<script src="js/lessons.js?v=61"></script>
+<script src="js/songs.js?v=61"></script>
+<script src="js/choir-sound.js?v=60"></script>
+<script src="js/choirmode.js?v=61"></script>
+<script src="js/notebook.js?v=61"></script>
+<script src="js/mirror.js?v=61"></script>
+<script src="js/score.js?v=61"></script>
+<script src="js/courses.js?v=61"></script>
+<script src="js/plan12.js?v=60"></script>
+<script src="js/tutorial.js?v=61"></script>
+<script src="js/main.js?v=61"></script>
+<script src="js/runguard.js?v=60"></script>
+<script src="js/final.js?v=50"></script>
+<script type="module" src="js/camera.js?v=60"></script>
+<script type="module" src="js/coach.js?v=60"></script>
 </body>
 </html>

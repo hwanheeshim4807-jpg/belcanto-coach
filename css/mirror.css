@@ -1,0 +1,73 @@
+/* 벨칸토 코치 — 내 소리 거울 화면 */
+.mr-ctrl{align-items:flex-end;gap:10px}
+.mr-live{margin:14px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);text-align:center}
+.mr-ly{font-size:34px;font-weight:800;color:var(--gold);line-height:1.2;min-height:40px}
+.mr-bar{height:6px;border-radius:3px;background:var(--surface3);margin-top:10px;overflow:hidden}.mr-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.mr-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.mr-n{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:5px 6px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text2);cursor:default;font:inherit}
+.mr-n b{font-size:12.5px;font-weight:700;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mr-n small{font-size:10.5px;color:var(--text3)}
+.mr-n.cur{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
+.mr-n.good,.mr-n.warn,.mr-n.bad{cursor:pointer}
+.mr-n.good{background:color-mix(in srgb,var(--green) 16%,transparent);border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.mr-n.warn{background:color-mix(in srgb,var(--amber) 16%,transparent);border-color:color-mix(in srgb,var(--amber) 45%,transparent)}
+.mr-n.bad{background:color-mix(in srgb,var(--rose) 16%,transparent);border-color:color-mix(in srgb,var(--rose) 45%,transparent)}
+.mr-n.miss{opacity:.45}
+.mr-n.unk{cursor:pointer;border-style:dashed}
+#mrOut .card{margin-top:16px}
+.mr-nums{display:flex;gap:24px}.mr-nums div{display:flex;flex-direction:column}.mr-nums b{font-size:30px;font-weight:800;line-height:1.1}.mr-nums span{font-size:12.5px;color:var(--text3);font-weight:650}
+.mr-ch{display:flex;align-items:center;gap:8px}.mr-ch h3{margin:0}
+.mr-ab{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.mr-clip{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;cursor:pointer;text-align:left;min-height:52px}
+.mr-clip span:nth-child(2){display:flex;flex-direction:column}.mr-clip b{font-size:13.5px}.mr-clip small{font-size:12px;color:var(--text3)}
+.mr-clip .mr-num{font-size:18px;font-weight:800;color:var(--text3)}
+.mr-clip.bad{border-color:color-mix(in srgb,var(--rose) 50%,transparent)}.mr-clip.good{border-color:color-mix(in srgb,var(--green) 50%,transparent)}.mr-clip.warn{border-color:color-mix(in srgb,var(--amber) 50%,transparent)}
+.mr-clip:hover{background:var(--surface3)}
+.mr-diff{margin:12px 0 0;font-size:13.5px;font-weight:650}
+.mr-ear,.mr-fix{margin:8px 0 0;font-size:13.5px;color:var(--text2);line-height:1.6}.mr-ear b,.mr-fix b{color:var(--text);margin-right:6px}
+.mr-goods{display:flex;flex-wrap:wrap;gap:6px}
+.lnk{background:none;border:0;padding:0 2px;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.mr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mr-clip.fix{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.mr-row2{margin-top:10px;gap:10px;align-items:center}
+.mr-amt{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--text3)}.mr-amt input{width:110px;accent-color:var(--gold)}.mr-amt b{color:var(--text);min-width:34px}
+.mr-say{margin:10px 0 0;font-size:14.5px;line-height:1.6}.mr-say b{color:var(--text)}
+.mr-fixnote{margin:8px 0 0}
+.mr-try{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:13.5px;line-height:1.6}
+.mr-prev{margin:10px 0 0;font-size:13.5px;color:var(--text2)}
+.mr-list{margin-top:12px}.mr-list summary{cursor:pointer;font-weight:700;font-size:13.5px}.mr-list ol{margin:8px 0 0;padding-left:22px;font-size:13.5px;line-height:1.9;color:var(--text2)}
+.mr-order{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.8;color:var(--text3)}.mr-order li.ok{color:var(--text)}
+.mr-sw{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}.mr-sw input{accent-color:var(--gold);width:18px;height:18px}
+@media (max-width:520px){.mr-clip{flex:1 1 100%}.mr-nums{gap:16px}}
+
+/* ---------- 6·70대도 쓰기 쉽게: 단추 48px 이상, 글씨 16px 이상 ---------- */
+#t-mirror{font-size:16px}
+#t-mirror .btn,#t-mirror .btn.sm{min-height:48px;font-size:16px;padding:0 18px}
+#t-mirror select{min-height:48px;font-size:16px}
+#t-mirror .hint,#t-mirror .muted,#t-mirror .status,#t-mirror .lede,#t-mirror .coach{font-size:16px}
+.mr-steps{display:grid;gap:10px;margin-top:12px}
+.mr-steps .vz-h{margin-top:12px;font-size:19px}.mr-steps .vz-h:first-child{margin-top:0}
+.mr-steps .vz-num{width:32px;height:32px;font-size:17px}
+.mr-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mr-ctrl select{flex:1 1 240px;max-width:440px}
+#t-mirror .mr-go{min-width:170px;min-height:56px;font-size:19px}
+.mr-how{margin:0;color:var(--text2);line-height:1.6}
+.mr-opt,.mr-more{margin-top:16px}
+.mr-opt>summary,.mr-more>summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48px;display:flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.mr-opt[open]>summary,.mr-more[open]>summary{margin-bottom:10px}
+.mr-opt .f{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px;font-size:16px}
+.mr-modelbox .card{margin-top:0}
+.mr-top .mr-big{font-size:25px;font-weight:800;line-height:1.35;margin:8px 0 0;text-wrap:balance}
+.mr-also{margin:6px 0 0;color:var(--text2)}
+.mr-do{margin:14px 0 0;font-size:18px;line-height:1.6}.mr-do b{display:block;font-size:16px;color:var(--gold);margin-bottom:2px}
+#t-mirror .mr-hear{display:flex;justify-content:center;width:100%;max-width:440px;margin-top:18px;min-height:64px;font-size:21px;padding:0 28px}
+#t-mirror .mr-hear .i{width:24px;height:24px}
+.mr-small{margin:8px 0 0;color:var(--text3)}
+#t-mirror .mr-hear2{margin-top:16px}
+/* 자세히 보기 안의 작은 글씨도 16px로 */
+.mr-clip b,.mr-clip small,.mr-say,.mr-ear,.mr-fix,.mr-try,.mr-prev,.mr-list summary,.mr-list ol,.mr-order,.mr-sw,.mr-amt,.mr-nums span,.mr-diff{font-size:16px}
+.mr-amt input{width:150px;height:32px}
+.mr-n{min-width:52px;padding:6px 8px}.mr-n b{font-size:16px}.mr-n small{font-size:16px}
+.lnk{min-height:48px;display:inline-flex;align-items:center}
+.mr-list>summary{min-height:48px;display:flex;align-items:center}
+.mr-strip[hidden]{display:none}
+#t-mirror .tag{font-size:16px}#t-mirror h3{font-size:19px}
