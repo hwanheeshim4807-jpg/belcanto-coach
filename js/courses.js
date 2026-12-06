@@ -122,10 +122,12 @@ function crsBar(){const b=$('courseBar');if(!CRS.act){b.hidden=true;return;}cons
       <div class="cb-s"><b>${s.t}</b> — ${s.why}${here?' <span class="tag good">이 화면에서 진행하세요</span>':''}</div></div></div>
     <div class="cb-r">${here?'':'<button class="btn sm primary" id="cbGo">이 단계 하기</button>'}<button class="btn sm ghost" id="cbSkip">건너뛰기</button><button class="btn sm ghost" id="cbStop" title="코스 그만두기">그만</button></div>`;
   if($('cbGo'))$('cbGo').onclick=crsGoStep;
-  $('cbSkip').onclick=()=>{CRS.act.done[i]=true;if(s.k==='take')crsRestoreHold();crsSave();crsAfter(i,true);};
+  $('cbSkip').onclick=()=>{CRS.act.done[i]=true;(CRS.act.sk=CRS.act.sk||[])[i]=true;if(s.k==='take')crsRestoreHold();crsSave();crsAfter(i,true);};
   $('cbStop').onclick=()=>{if(dn&&!confirm('코스를 그만둘까요? 진행 상황이 지워집니다.'))return;crsRestoreHold();CRS.act=null;crsSave();crsBar();if(document.querySelector('.app').dataset.v==='home')renderHome();};}
 function crsAfter(i,skipped){const c=crsFind(CRS.act.id),nx=crsCur();
-  if(nx<0){CRS.act.finished=true;crsSave();const H=load('bc_course_hist',[]);H.unshift({id:c.id,date:dayKey(),pre:CRS.act.pre??null,post:CRS.act.post??null});store('bc_course_hist',H.slice(0,100));toast(`${c.name} 코스를 모두 마쳤어요!`,'good',4000);}
+  const real=c.steps.filter((_,j)=>CRS.act.done[j]&&!(CRS.act.sk||[])[j]).length;
+  if(nx<0&&real<Math.ceil(c.steps.length/2)){CRS.act.finished=true;CRS.act.skippedMost=true;crsSave();toast('건너뛴 단계가 많아서 완료 기록에는 남기지 않았어요','info',4000);}
+  else if(nx<0){CRS.act.finished=true;crsSave();const H=load('bc_course_hist',[]);H.unshift({id:c.id,date:dayKey(),pre:CRS.act.pre??null,post:CRS.act.post??null});store('bc_course_hist',H.slice(0,100));toast(`${c.name} 코스를 모두 마쳤어요!`,'good',4000);}
   else if(!skipped)toast(`${i+1}단계 완료 → 다음: ${c.steps[nx].t}`,'good',3500);
   crsBar();if(document.querySelector('.app').dataset.v==='home')renderHome();}
 document.addEventListener('bc:done',e=>{if(!CRS.act||CRS.act.finished)return;const c=crsFind(CRS.act.id),i=crsCur();if(i<0)return;const s=c.steps[i],d=e.detail;

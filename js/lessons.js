@@ -88,9 +88,10 @@ function lvIssues(K,B,ex){const I=[];const hasQ=!!K.st;
     if(B){// 모음 보정은 음높이에 따라 출렁일 수 있어, 보정값과 원래 값의 변화가 같은 방향일 때만 판정
       const dC=B.topH!=null&&K.topH!=null?K.topH-B.topH:null,dR=B.topHraw!=null&&K.topHraw!=null?K.topHraw-B.topHraw:null;
       if(dC!=null&&dC<=-4&&K.topH<3&&(dR==null||dR<=-3))I.push('push');
-      if(B.rise!=null&&K.rise!=null&&K.rise-B.rise>=5)I.push('loud');
+      if(B.rise!=null&&K.rise!=null&&K.rise-B.rise>=3)I.push('loud');
       if(dC!=null&&dC>=6&&(dR==null||dR>=4))I.push('thin');
-      if(B.topRing!=null&&K.topRing!=null&&K.topRing-B.topRing<=-6)I.push('ring');}
+      if(B.topRing!=null&&K.topRing!=null&&K.topRing-B.topRing<=-3.5)I.push('ring');}
+    if(K.rise!=null&&K.rise>=4)I.push('loud');
     if(ex.messa&&K.dyn!=null){if(K.dyn<6)I.push('flatDyn');if(K.pd!=null&&K.pd>4)I.push('pitchDyn');}}
   return [...new Set(I)];}
 const LV_SEV={break:15,push:15,thin:12,loud:10,ring:10,flat:8,sharp:6,flatDyn:5,pitchDyn:6};
@@ -116,7 +117,7 @@ const LV_PRIO=['push','break','thin','loud','ring','flat','sharp','pitchDyn','fl
 function lvComment(I,zone,score,k){if(!I.length)return LV_GOOD[zone][k%LV_GOOD[zone].length];const top=LV_PRIO.find(x=>I.includes(x));return LV_SAY[top][zone];}
 
 /* ---------- 선생님 음성 (기기 내장 음성) ---------- */
-function lvSay(text){if(!$('lvVoice').checked||!window.speechSynthesis||!LZ.running)return Promise.resolve();return new Promise(res=>{try{speechSynthesis.cancel();
+function lvSay(text,force){if(!$('lvVoice').checked||!window.speechSynthesis||(!LZ.running&&!force))return Promise.resolve();return new Promise(res=>{try{speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text.replace(/["“”]/g,''));u.lang='ko-KR';u.rate=1.0;u.pitch=1.0;const ko=ttsVoice();if(ko)u.voice=ko;LZ.utt=u;
   let done=false,started=false;const fin=()=>{if(!done){done=true;res();}};u.onstart=()=>{started=true;};u.onend=fin;u.onerror=fin;
   setTimeout(()=>speechSynthesis.speak(u),60);setTimeout(()=>{if(!started)fin();},2500);setTimeout(fin,Math.min(12000,1200+text.length*80));}catch(e){res();}});}
@@ -211,7 +212,7 @@ function lvSummary(stopAt,stopped){const ex=LZ.ex,z=lvZone();
   store('bc_routine_last',S.lastRoutine);
   if(!stopped){const hist=load('bc_hist',[]);hist.unshift({t:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),v:VOICES[$('voice').value].name,vw:'레슨',n:`Lv${L.n} ${ex.name}`.slice(0,18),sc:avg,dur:R.length,c:null,vr:null,ring:null,h:null,top:top?LV_LABEL[top]:'—'});store('bc_hist',hist.slice(0,200));
   window.markLesson&&markLesson('routine',{ex:ex.id,passed,score:avg});}
-  lvSay(`${avg}점. ${top?LV_LABEL[top]+'부터 고쳐 봐요.':passed?'통과입니다.':''}`);
+  if(!stopped)lvSay(`${avg}점. ${top?LV_LABEL[top]+'부터 고쳐 봐요.':passed?'통과입니다.':''}`,true);
   lvPick(L,ex.id,true);LZ.res=R;lvLadder();}
 function ttsRowSync(){const r=$('lvTtsRow');if(!r)return;r.hidden=!$('lvVoice').checked;$('lvTtsLbl').hidden=ttsVoices().length<2;}
 $('lvVoice').addEventListener('change',ttsRowSync);ttsRowSync();if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',ttsRowSync);

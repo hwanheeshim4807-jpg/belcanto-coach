@@ -6,9 +6,18 @@
 <meta name="theme-color" content="#090B0E">
 <title>벨칸토 코치</title>
 <meta name="description" content="내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="벨칸토 코치">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="벨칸토 코치">
+<meta property="og:description" content="내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치">
+<meta property="og:image" content="icons/icon-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4B45E'/%3E%3Cpath d='M14 34c4 0 4-10 8-10s4 18 8 18 4-26 8-26 4 18 8 18 4-6 4-6' stroke='%231A1205' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=36">
+<link rel="stylesheet" href="css/app.css?v=37">
 <script>try{const t=localStorage.getItem('bc_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -86,6 +95,19 @@
           <div class="card"><div class="card-h"><h3>최근 결과</h3><button class="btn sm ghost" data-goto="hist">전체 기록</button></div><div id="homeRecent"></div></div>
           <div class="card" id="homeMe"></div>
         </div>
+        <div class="card install" id="installCard" hidden>
+          <div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>홈 화면에 앱으로 두기</b><p class="hint" id="installHint" style="margin:4px 0 0">설치하면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면이 뜹니다.</p></div>
+          <div class="row"><button class="btn primary" id="installBtn">앱으로 설치</button><button class="btn ghost" id="installNo">닫기</button></div></div>
+        </div>
+        <details class="card health"><summary><b>목 건강 지키기</b> <span class="hint">연습 전에 한 번 읽어 주세요</span></summary>
+          <ul class="checklist">
+            <li>하루 연습은 <b>20~30분</b>부터. 10~15분마다 1~2분 쉬고 물을 마시세요.</li>
+            <li>목이 <b>아프거나, 쉰 소리가 나거나, 따끔하면 그날은 그만</b>하세요. 이틀 넘게 쉰 소리가 계속되면 이비인후과에 가 보세요.</li>
+            <li>높은 음은 <b>몸을 푼 뒤에만</b>. 허밍·립트릴로 5분 풀고 시작하세요.</li>
+            <li>감기·목감기일 때, 크게 소리친 다음 날은 쉬는 것이 연습입니다.</li>
+            <li>앱 점수는 참고용입니다. 아픈데 점수를 올리려고 무리하지 마세요.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -563,7 +585,7 @@
     <div class="onb-step on" data-s="0">
       <div class="logo" style="margin:0"><svg><use href="#i-logo"/></svg></div>
       <h2 id="onbT">벨칸토 코치에 오신 걸 환영해요</h2>
-      <p>한 음만 불러도 음정·울림·비브라토를 재고, 숨과 성대와 목이 어떻게 움직였는지 몸 속 그림으로 보여 드립니다. 카루소 같은 거장의 실제 소리와도 비교해요.</p>
+      <p>한 음만 불러도 음정·울림·비브라토를 재고, 숨과 성대와 목이 어떻게 움직였는지 몸 속 그림으로 보여 드립니다. 위대한 성악가들의 소리 습관과도 비교해요.</p>
       <ul class="checklist">
         <li><svg class="i"><use href="#i-target"/></svg>소리를 0.02초 단위로 분석해 문제의 원인을 짚어요</li>
         <li><svg class="i"><use href="#i-body"/></svg>카메라로 어깨·턱·입 움직임까지 함께 봐요</li>
@@ -590,19 +612,19 @@
   </div>
 </div>
 
-<script src="js/engine.js?v=36"></script>
-<script src="js/voice.js?v=36"></script>
-<script src="js/app.js?v=36"></script>
-<script src="js/tools.js?v=36"></script>
-<script src="js/xray.js?v=36"></script>
-<script src="js/masters.js?v=36"></script>
-<script src="js/lessons.js?v=36"></script>
-<script src="js/songs.js?v=36"></script>
-<script src="js/notebook.js?v=36"></script>
-<script src="js/score.js?v=36"></script>
-<script src="js/courses.js?v=36"></script>
-<script src="js/main.js?v=36"></script>
-<script type="module" src="js/camera.js?v=36"></script>
-<script type="module" src="js/coach.js?v=36"></script>
+<script src="js/engine.js?v=37"></script>
+<script src="js/voice.js?v=37"></script>
+<script src="js/app.js?v=37"></script>
+<script src="js/tools.js?v=37"></script>
+<script src="js/xray.js?v=37"></script>
+<script src="js/masters.js?v=37"></script>
+<script src="js/lessons.js?v=37"></script>
+<script src="js/songs.js?v=37"></script>
+<script src="js/notebook.js?v=37"></script>
+<script src="js/score.js?v=37"></script>
+<script src="js/courses.js?v=37"></script>
+<script src="js/main.js?v=37"></script>
+<script type="module" src="js/camera.js?v=37"></script>
+<script type="module" src="js/coach.js?v=37"></script>
 </body>
 </html>

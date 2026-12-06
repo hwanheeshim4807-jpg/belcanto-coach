@@ -54,6 +54,7 @@ const GROUPS={
 const groupOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].views.includes(v));
 const lastInGroup=load('bc_gview',{});
 function go(v){if(v==='lib')v='masters';if(!VIEWS[v])return;const g=groupOf(v);
+  if(v!=='studio'&&window.BodyCam&&BodyCam.on){BodyCam.stop();toast('진단 화면을 떠나서 카메라를 껐어요','info',2500);}
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.dataset.view===v));
   document.querySelectorAll('.nav-b[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));
   document.querySelector('.app').dataset.v=v;
@@ -128,16 +129,27 @@ function drawTrace(){const cv=$('trace'),g=cv.getContext('2d'),W=cv.width,H=cv.h
    ========================================================= */
 function setMicUI(on){$('micBtn').classList.toggle('on',on);$('micLabel').textContent=on?'마이크 켜짐':'마이크 켜기';$('recBtn').disabled=!on;
   $('recTitle').textContent=on?'녹음 준비 완료':'녹음 준비';$('recHint').textContent=on?'버튼을 누르고 목표음을 길게 부르세요':'위에서 마이크를 켜 주세요';}
-async function startMic(){
-  try{const c=ensureCtx();
-    S.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+async function startMic(){if(S.stream)return true;if(S.micStarting)return S.micStarting;S.micStarting=startMic2().finally(()=>{S.micStarting=null;});return S.micStarting;}
+async function startMic2(){let st=null;
+  try{const c=ensureCtx();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Object.assign(new Error('nomedia'),{name:'NoMedia'});
+    st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});S.stream=st;
     const src=c.createMediaStreamSource(S.stream);S.A=new Analyzer(c.sampleRate);S.A.adaptive=true;
     if(CAL.noiseDb!=null)S.A.floor=Math.max(-58,CAL.noiseDb+8);
     S.analyser=c.createAnalyser();S.analyser.fftSize=S.A.N;S.analyser.smoothingTimeConstant=0;src.connect(S.analyser);
     S.buf=new Float32Array(S.A.N);let lat=0.01;try{const st=S.stream.getAudioTracks()[0].getSettings();if(st.latency)lat=st.latency;}catch(e){}
     S.tOff=(S.A.N/4)/c.sampleRate+lat;S.timer=setInterval(tick,20);setMicUI(true);return true;
-  }catch(e){toast('마이크를 켤 수 없습니다. 주소창 왼쪽의 권한 설정에서 마이크를 허용해 주세요.','bad',5000);return false;}
+  }catch(e){if(st)st.getTracks().forEach(t=>t.stop());S.stream=null;clearInterval(S.timer);setMicUI(false);toast(micErrText(e),'bad',7000);return false;}
 }
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function micErrText(e){const n=e&&e.name;
+  if(n==='NoMedia'||!window.isSecureContext)return '이 화면에서는 마이크를 쓸 수 없어요. https:// 로 시작하는 앱 주소로 열어 주세요.';
+  if(n==='NotFoundError'||n==='OverconstrainedError')return '마이크를 찾지 못했어요. 이어폰·마이크 연결을 확인해 주세요.';
+  if(n==='NotReadableError'||n==='AbortError')return '다른 앱(통화·녹음·화상회의)이 마이크를 쓰고 있어요. 그 앱을 닫고 다시 눌러 주세요.';
+  if(IS_IOS)return '마이크가 막혀 있어요. 아이폰 설정 → Safari(또는 쓰는 브라우저) → 마이크를 "허용"으로 바꾸고, 주소창의 "가가" → 웹사이트 설정에서도 마이크를 허용해 주세요.';
+  return '마이크가 막혀 있어요. 주소창 왼쪽 자물쇠(또는 설정) 아이콘에서 마이크를 "허용"으로 바꾸고 다시 눌러 주세요.';}
+/* 다른 앱으로 가거나 화면이 꺼지면 마이크를 끔: 멈춘 소리가 채점되거나 배터리가 닳지 않게 */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.stream){S.micPaused=true;stopMic();}
+  else if(!document.hidden&&S.micPaused){S.micPaused=false;toast('화면을 벗어나서 마이크를 껐어요. 다시 하려면 마이크를 켜 주세요.','info',4500);}});
 async function ensureMic(){return S.stream?true:await startMic();}
 $('micBtn').onclick=()=>{if(S.stream)stopMic();else startMic();};
 function stopMic(){S.abort=true;if(S.sinkEnd)S.sinkEnd();if(typeof LZ!=='undefined')LZ.running=false;if(typeof SG!=='undefined')SG.running=false;if(typeof R!=='undefined')R.running=false;if(typeof TR!=='undefined')TR.running=false;
@@ -302,7 +314,7 @@ function renderHist(){const f=$('histFilter')?$('histFilter').value:'all',h=load
   const CH=load('bc_course_hist',[]);if($('histCourses')){const cc={};CH.forEach(x=>cc[x.id]=(cc[x.id]||0)+1);$('histCourses').textContent=CH.length?'완료한 코스: '+Object.entries(cc).map(([id,n])=>{const c=typeof COURSES!=='undefined'&&COURSES.find(c=>c.id===id);return (c?c.name:id)+' ×'+n;}).join(' · '):'';}
   $('histTable').innerHTML='<tr><th>시각</th><th>설정</th><th>점수</th><th>길이</th><th>음정</th><th>비브라토</th><th>울림대</th><th>가장 큰 과제</th></tr>'+
    (h.length?h.map(r=>`<tr><td>${r.t}</td><td>${escH(r.v)} · ${escH(r.vw)} · ${escH(r.n)}</td><td><b style="color:${r.sc>=85?'var(--green)':r.sc>=60?'var(--gold)':'var(--rose)'}">${r.sc}</b></td><td>${r.dur}초</td><td>${r.c!=null?r.c+'c':'–'}</td><td>${r.vr??'–'}</td><td>${r.ring??'–'}</td><td>${escH(r.top)}</td></tr>`).join(''):'<tr><td colspan=8 class="hint">아직 기록이 없습니다. 스튜디오에서 한 음을 녹음해 보세요.</td></tr>');
-  const cv=$('histChart'),g=cv.getContext('2d'),W=cv.width,H=cv.height,pts=h.slice(0,30).reverse();g.clearRect(0,0,W,H);
+  const cv=$('histChart'),g=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth||900,H=cv.clientHeight||200;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);const pts=h.slice(0,30).reverse();g.clearRect(0,0,W,H);
   const css=getComputedStyle(document.documentElement),line=css.getPropertyValue('--line').trim(),gold=css.getPropertyValue('--gold').trim(),sub=css.getPropertyValue('--text3').trim();
   g.fillStyle=css.getPropertyValue('--surface2').trim();g.fillRect(0,0,W,H);g.strokeStyle=line;g.fillStyle=sub;g.font='600 12px Pretendard Variable, sans-serif';
   [0,50,100].forEach(v=>{const y=H-16-(v/100)*(H-32);g.beginPath();g.moveTo(34,y);g.lineTo(W-10,y);g.stroke();g.fillText(v,8,y+4);});
