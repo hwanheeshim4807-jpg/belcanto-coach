@@ -84,14 +84,14 @@ toast=window.toast=function(msg,type,ms){const inFlow=app.dataset.flow==='run'||
   if(type==='good'&&/주차를 \d+일 했어요|끝 · 다음은/.test(String(msg))){note(String(msg),ms||4500);return;}
   if(/마이크/.test(String(msg))&&/허용|권한|자물쇠|켜지지|켠 뒤|찾지 못/.test(String(msg))&&(app.dataset.flow==='run'||app.dataset.flow==='hello'))return;return toast0(msg,type,ms);};
 /* ---------- 화면 등록 ---------- */
-Object.assign(VIEWS,{today:['오늘',''],lesson:['레슨',''],hello:['처음 안내',''],weeks:['12주 과정',''],free:['자유 연습',''],me:['나','']});
+Object.assign(VIEWS,{sing:['그냥 부르기',''],today:['오늘',''],lesson:['레슨',''],hello:['처음 안내',''],weeks:['12주 과정',''],free:['자유 연습',''],me:['나','']});
 VIEWS.home=['고치고 싶은 것부터','목적에 맞춰 연습을 순서대로 이어 줘요.'];
-GROUPS.f3={name:'레슨실',views:['today','lesson','hello','weeks','free','me'],hide:['today','lesson','hello','weeks','free','me'],labels:{}};
-const HUB={today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
+GROUPS.f3={name:'레슨실',views:['today','lesson','hello','weeks','free','me','sing'],hide:['today','lesson','hello','weeks','free','me','sing'],labels:{}};
+const HUB={sing:'free',today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
 const BACK={weeks:['today','오늘'],hist:['me','나'],notes:['me','나'],setup:['me','나']};
-const BODY={breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
+const BODY={sing:'full',breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
 const KVIEW={breath:'breath',vz:'stage',routine:'routine',song:'song',take:'studio'};
-const FREE=[['#','소리 내기'],['stage','발성 연습','피아노 예시를 듣고 따라 불러요'],['breath','호흡','"스—" 하고 길게, 고르게 내쉬어요'],['routine','단계별 레슨','쉬운 것부터 차례로 올라가요'],
+const FREE=[['#','소리 내기'],['sing','그냥 부르기','마이크만 켜고 불러요. 고칠 점이 바로 떠요'],['stage','발성 연습','피아노 예시를 듣고 따라 불러요'],['breath','호흡','"스—" 하고 길게, 고르게 내쉬어요'],['routine','단계별 레슨','쉬운 것부터 차례로 올라가요'],
   ['song','노래','악보를 따라 부르면 음마다 봐 줘요'],['mirror','내 노래 고치기','30초 부르면 틀린 곳을 고쳐서 들려줘요'],['studio','한 음 자세히','한 음을 길게 내고 소리를 자세히 재요'],
   ['#','듣고 배우기'],['guide','좋은 소리 듣기','좋은 소리와 고칠 소리를 귀로 가려요'],['learn','성악 이야기','역사와 용어, 한국어 가사 부르는 법'],['masters','거장의 소리','옛 거장들은 무엇이 달랐는지 들어요'],
   ['#','내게 맞춘 연습'],['home','고치고 싶은 것부터','목 힘 빼기, 높은 음, 울림처럼 목적에 맞춘 묶음 연습']];
@@ -131,7 +131,7 @@ function sync(v){const hub=HUB[v]||'free';const sc=document.querySelector('#app 
   document.querySelectorAll('#f3Nav [data-n]').forEach(b=>{const on=b.dataset.n===hub;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const bk=BACK[v]||['free','자유 연습'];$('f3BackL').textContent=bk[1];$('f3Back').onclick=()=>go(bk[0]);
   app.dataset.flow=R.on?'run':HL.on?'hello':'';
-  if(v==='today')renderToday();else if(v==='free'){tone('rest');dock(null);strip(null);}else if(v==='me')renderMe();else if(v==='weeks')renderWeeks();
+  if(v==='sing')singView();else if(v==='today')renderToday();else if(v==='free'){tone('rest');dock(null);strip(null);}else if(v==='me')renderMe();else if(v==='weeks')renderWeeks();
   else if(v==='lesson'||v==='hello'){/* 카드가 스스로 그림 */}
   else if(R.on)runBar();else{strip(null);if(LEG[v]){legSig='';legPoll(true);}else{dock(null);tone(v==='stage'?vzTone():'rest');}}
   if(v==='hist')histEmpty();
@@ -535,6 +535,33 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.open||!d.close
 document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target.closest('.nb-rule .nb-rt'):null;if(!t)return;const c=t.parentElement.querySelector('input[type=checkbox][data-on]');if(c){c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}));t.parentElement.classList.toggle('off',!c.checked);}});
 window.F3last=()=>{try{return !!(R.on&&R.i===Plan.today().steps.length-1);}catch(e){return false;}};
 window.F3={hello,runStart,run:R,dock,tone,preStop};
+/* ---------- 그냥 부르기: 마이크만 켜고 부르면 몸 속 그림과 고칠 점이 바로 뜬다 ---------- */
+const SG2={t:0,mic:null};
+function singDock(){const on=!!S.stream;SG2.mic=on;dock({a:[on?'마이크 끄기':'마이크 켜기',()=>{$('micBtn').click();}],hint:on?'듣고 있어요. 편하게 불러 보세요':''});}
+function singView(){tone('rest');strip(null);singDock();singTick();}
+function singTick(){if(app.dataset.v!=='sing')return;const on=!!S.stream;if(on!==SG2.mic)singDock();
+  const src=$('stProb'),dst=$('f3SingProb');if(src&&dst&&dst.innerHTML!==src.innerHTML)dst.innerHTML=src.innerHTML;
+  let lv=null;try{lv=on&&typeof liveCore==='function'&&liveCore();}catch(e){}tone(lv?'sing':'rest');setTimeout(singTick,300);}
+/* ---------- 시작 안내(글): 가로로 돌리기 · 홈 화면에 고정 ---------- */
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!$('f3Start').hidden)startFill();});
+const isApp2=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
+const phonePortrait=()=>matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:820px)').matches;
+const canLock=()=>!!(document.documentElement.requestFullscreen&&screen.orientation&&screen.orientation.lock);
+function startFill(){const rot=phonePortrait(),inst=!isApp2();$('f3StRot').hidden=!rot;$('f3StApp').hidden=!inst;$('f3StLock').hidden=!(rot&&canLock());
+  const sam=/SamsungBrowser/.test(navigator.userAgent);
+  $('f3StAppHow').innerHTML=IS_IOS?'Safari 아래쪽 <b>공유 단추(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 누르세요. 카카오톡 안이라면 먼저 <b>Safari로 열기</b>를 눌러 주세요.'
+    :bip?'아래 단추를 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 화면 전체로 열려요.'
+    :sam?'아래쪽 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.':'오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르세요. 카카오톡 안이라면 먼저 <b>다른 브라우저로 열기</b>를 눌러 주세요.';
+  $('f3StInst').hidden=!bip;return rot||inst;}
+function startShow(){try{if(sessionStorage.getItem('f3_start')==='1'||localStorage.getItem('f3_start_no')==='1')return;}catch(e){}
+  if(!startFill())return;$('f3Start').hidden=false;setTimeout(()=>$('f3StOk').focus(),50);}
+function startClose(no){$('f3Start').hidden=true;try{sessionStorage.setItem('f3_start','1');if(no)localStorage.setItem('f3_start_no','1');}catch(e){}}
+$('f3StOk').onclick=()=>startClose(false);$('f3StNo').onclick=()=>startClose(true);
+$('f3Start').addEventListener('keydown',e=>{if(e.key==='Escape')startClose(false);});
+$('f3StLock').onclick=async()=>{try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape');startClose(false);}catch(e){toast('이 휴대폰은 자동 고정이 안 돼요. 직접 가로로 돌려 주세요','info',4000);}};
+$('f3StInst').onclick=async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice;bip=null;if(r.outcome==='accepted'){toast('홈 화면에 추가했어요. 이제 아이콘으로 여세요','good',4000);}startFill();if(!phonePortrait())startClose(false);};
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{if($('f3Start').hidden)return;if(!startFill())startClose(false);});
+setTimeout(startShow,700);
 /* ---------- 시작 ---------- */
 if(!hello(false))go('today');
 })();

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/app.css?v=40">
 <link rel="stylesheet" href="css/easy.css?v=40">
 <link rel="stylesheet" href="css/mirror.css?v=40">
-<link rel="stylesheet" href="css/final.css?v=58">
+<link rel="stylesheet" href="css/final.css?v=61">
 <script>document.documentElement.dataset.theme='light';</script>
 </head>
 <body>
@@ -115,6 +115,11 @@
       <div class="f3-page"><h2 class="f3-big">석 달, 열두 주</h2><p class="f3-say">하루 10분, 한 주에 나흘. 지금 주가 쉽거나 어려우면 다른 주로 옮겨도 돼요.</p><div id="wkList"></div></div>
     </section>
     <!-- ===== 자유 연습 ===== -->
+    <section class="view" id="f3-sing" data-view="sing">
+      <div class="f3-page"><h2 class="f3-big">그냥 부르기</h2><p class="f3-say">마이크를 켜고 아무 노래나 편하게 불러 보세요. 몸 속 그림이 같이 움직이고, 고칠 점이 바로 떠요.</p>
+        <ul class="st-prob f3-singprob" id="f3SingProb" aria-live="polite"></ul>
+        <p class="f3-singnote">녹음하지 않고, 기록에도 남기지 않아요.</p></div>
+    </section>
     <section class="view" id="f3-free" data-view="free">
       <div class="f3-page"><h2 class="f3-big">자유 연습</h2><p class="f3-say">하고 싶은 것을 하나 고르세요.</p><ul class="f3-list" id="frList"></ul></div>
     </section>
@@ -814,6 +819,14 @@
     <p class="bs-cap" id="bsCap">마이크를 켜고 소리를 내면 성대·목·울림이 이 그림에서 바로 움직여요.</p>
   </aside>
 
+  <div class="f3-start" id="f3Start" role="dialog" aria-modal="true" aria-labelledby="f3StartT" hidden>
+    <div class="f3-start-card">
+      <h2 id="f3StartT">시작하기 전에</h2>
+      <div class="f3-start-item" id="f3StRot" hidden><b>휴대폰을 가로로 돌려 주세요</b><p>가로로 들면 왼쪽에 몸 속 그림이 크게 보여요. 화면이 안 돌아가면 휴대폰의 ‘화면 자동 회전’을 켜 주세요.</p><button class="f3-start-btn" id="f3StLock" type="button" hidden>전체 화면으로 가로 고정</button></div>
+      <div class="f3-start-item" id="f3StApp" hidden><b>홈 화면에 추가해 앱처럼 고정해 주세요</b><p id="f3StAppHow">홈 화면에 아이콘이 생기고, 주소창 없이 화면 전체로 열려요.</p><button class="f3-start-btn" id="f3StInst" type="button" hidden>홈 화면에 추가</button></div>
+      <div class="f3-start-row"><button class="f3-start-no" id="f3StNo" type="button">다시 보지 않기</button><button class="f3-start-ok" id="f3StOk" type="button">확인</button></div>
+    </div>
+  </div>
   <div class="rotate" id="rotate" role="alertdialog" aria-labelledby="rotT">
     <div class="rot-phone" aria-hidden="true"><i></i></div>
     <h2 id="rotT">휴대폰을 가로로 돌려 주세요</h2>
@@ -853,7 +866,7 @@
 <script src="js/tutorial.js?v=61"></script>
 <script src="js/main.js?v=61"></script>
 <script src="js/runguard.js?v=60"></script>
-<script src="js/final.js?v=50"></script>
+<script src="js/final.js?v=51"></script>
 <script type="module" src="js/camera.js?v=60"></script>
 <script type="module" src="js/coach.js?v=60"></script>
 </body>
