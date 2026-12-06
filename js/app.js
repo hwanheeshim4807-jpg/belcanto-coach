@@ -365,15 +365,3 @@ $('calVoice').onclick=async()=>{if(!await ensureMic())return;const r=$('calVoice
   CAL.voice=s;store('bc_cal',CAL);refreshCal();r.innerHTML=`기준: ${noteName(s.midi)} · 울림대 ${f1(s.ring)} dB · H1−H2 ${f1(s.h1h2)} dB · 맑기 ${f1(s.hnr)} dB`;};
 $('calReset').onclick=()=>{CAL={};store('bc_cal',CAL);refreshCal();['calNoiseRes','calMicRes','calVoiceRes'].forEach(i=>$(i).textContent='');toast('보정을 초기화했습니다');};
 
-/* =========================================================
-   처음 방문 안내
-   ========================================================= */
-function onboarding(force){if(!force&&load('bc_onb'))return;const m=$('onb');m.classList.add('on');let s=0;
-  const show=i=>{s=i;m.querySelectorAll('.onb-step').forEach(x=>x.classList.toggle('on',+x.dataset.s===i));m.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));};
-  $('vcards').innerHTML=Object.entries(VOICES).map(([k,V])=>`<button class="vcard ${$('voice').value===k?'on':''}" data-k="${k}"><b>${V.name}</b><span>${noteName(V.lo)}–${noteName(V.hi)}</span></button>`).join('');
-  $('vcards').querySelectorAll('.vcard').forEach(b=>b.onclick=()=>{$('vcards').querySelectorAll('.vcard').forEach(x=>x.classList.toggle('on',x===b));$('voice').value=b.dataset.k;$('voice').dispatchEvent(new Event('change'));});
-  m.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(s+1));
-  const close=()=>{m.classList.remove('on');store('bc_onb',1);};
-  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
-  $('onbMic').onclick=async()=>{close();if(await startMic())toast('준비됐어요. 모범 소리를 듣고 녹음 버튼을 눌러 보세요','good',4500);};
-  show(0);}

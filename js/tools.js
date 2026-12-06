@@ -81,7 +81,7 @@ function routineSummary(P,stopped){if(!stopped&&window.markLesson)markLesson("ro
 /* =========================================================
    음역 · 성부 측정
    ========================================================= */
-const TYPES={bass:{lo:40,hi:64,p1:57,sex:'m'},baritone:{lo:43,hi:67,p1:59,sex:'m'},tenor:{lo:48,hi:72,p1:62,sex:'m'},mezzo:{lo:57,hi:81,p1:64,sex:'f'},soprano:{lo:60,hi:84,p1:65,sex:'f'}};
+const TYPES={bass:{lo:40,hi:64,p1:57,sex:'m'},baritone:{lo:43,hi:67,p1:59,sex:'m'},tenor:{lo:48,hi:72,p1:62,sex:'m'},mezzo:{lo:57,hi:81,p1:64,sex:'f'},alto:{lo:53,hi:77,p1:62,sex:'f'},soprano:{lo:60,hi:84,p1:65,sex:'f'}};
 const RG=load('bc_range',{});
 function stableRuns(fr){const runs=[];let cur=[];const flush=()=>{if(cur.length>=10)runs.push(median(cur.map(f=>hzToMidi(f.f0))));cur=[];};
   fr.forEach(f=>{if(!f.voiced||f.clarity<0.8){flush();return;}const m=hzToMidi(f.f0);if(cur.length&&Math.abs(m-median(cur.map(x=>hzToMidi(x.f0))))>0.6)flush();cur.push(f);});flush();return runs;}

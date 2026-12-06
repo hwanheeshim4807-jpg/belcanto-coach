@@ -77,7 +77,7 @@ function streak(){const D=load('bc_daily',{}),d=new Date();let n=0;if(!D[dayKey(
 /* ---------- 홈 ---------- */
 function renderHome(){const R=crsRecommend(),A=CRS.act&&!CRS.act.finished&&crsFind(CRS.act.id);
   const c=A||R.c,doneN=A?CRS.act.done.filter(Boolean).length:0,st=streak();
-  $('homeHero').innerHTML=`<div class="hero-l"><div class="eyebrow">${A?'진행 중인 코스':'오늘의 추천'}${st?` · <span style="color:var(--gold)">연속 ${st}일째</span>`:''}</div><h2>${c.name}</h2><p class="lede" style="margin:4px 0 6px">${c.for}</p>
+  $('homeHero').innerHTML=`<div class="hero-l"><div class="eyebrow">${A?'진행 중인 코스':'오늘의 추천'}${st?` · <span style="color:var(--gold)">연속 ${st}일째</span>`:''}${load('bc_dgoal')?` · 하루 ${load('bc_dgoal')}분 목표`:''}</div><h2>${c.name}</h2><p class="lede" style="margin:4px 0 6px">${c.for}</p>
       <p class="hint" style="margin:0">${A?`${doneN}/${c.steps.length}단계 완료`:R.why}</p></div>
     <ol class="hero-steps">${c.steps.map((s,i)=>`<li class="${A&&CRS.act.done[i]?'ok':''}"><span>${s.t}</span></li>`).join('')}</ol>
     <div class="hero-r"><button class="btn primary" id="heroGo"><svg class="i"><use href="#i-play"/></svg>${A?'이어서 하기':'코스 시작'}</button><span class="hint">약 ${c.min}분</span></div>`;
@@ -137,7 +137,7 @@ document.addEventListener('bc:done',e=>{if(!CRS.act||CRS.act.finished)return;con
   CRS.act.done[i]=true;crsSave();setTimeout(()=>crsAfter(i,false),600);});
 // 화면이 바뀌면 바의 "여기서 진행" 표시를 갱신
 new MutationObserver(()=>crsBar()).observe(document.querySelector('.app'),{attributes:true,attributeFilter:['data-v']});
-$('onbAgain').onclick=()=>onboarding(true);
+$('onbAgain').onclick=()=>onboarding(true);$('tutAgain').onclick=()=>onboarding(true);
 $('calBadge').style.cursor='pointer';$('calBadge').title='마이크 보정하러 가기';$('calBadge').onclick=()=>go('setup');
 $('voice').addEventListener('change',()=>{if(document.querySelector('.app').dataset.v==='home')renderHome();});
 function crsInit(){const a=CRS.act;if(a){const c=crsFind(a.id);if(!c||!Array.isArray(a.done))CRS.act=null;else{a.done=c.steps.map((_,i)=>!!a.done[i]);}crsSave();}crsBar();renderHome();}

@@ -4,7 +4,7 @@
    판단은 같은 레슨 안의 '편한 아래 음들'을 기준으로 한 변화량(울림·눌림·음량 밀기·바람)으로 함. */
 "use strict";
 // 레슨에서 다루는 파사지오 구간(대략값, Miller 『The Structure of Singing』 기준). 남성은 음역 측정의 전환점이 있으면 그것을 씀.
-const LV_PASS={tenor:[62,67],baritone:[59,64],bass:[57,62],mezzo:[72,76],soprano:[74,78]};
+const LV_PASS={tenor:[62,67],baritone:[59,64],bass:[57,62],mezzo:[72,76],alto:[69,73],soprano:[74,78]};
 const TENOR_FACH={
   leggero:{name:'레제로 (가볍고 높은 테너)',p:[64,69],top:72,ex:'로시니·도니체티의 가벼운 역'},
   lirico:{name:'리리코 (서정적 테너)',p:[62,67],top:71,ex:'로돌포·네모리노·알프레도'},
