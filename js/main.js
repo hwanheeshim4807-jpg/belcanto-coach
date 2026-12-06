@@ -6,6 +6,13 @@ boot('range',()=>{if(RG.low!=null||RG.high!=null){if(RG.low!=null)$('rgLowRes').
 boot('song',sgInit);boot('lesson',lvInit);boot('course',crsInit);boot('notes',()=>nbInit().then(()=>{if(typeof scInit==='function')scInit();}));
 boot('view',()=>{const v=load('bc_view');go(VIEWS[v]?v:'home');});
 boot('onb',onboarding);
+/* 가로 고정: 앱·전체 화면이면 잠그고, 아니면 세로일 때 덮개로 돌리라고 안내 */
+const lockLand=()=>{try{const o=screen.orientation;if(o&&o.lock)return o.lock('landscape').then(()=>true).catch(()=>false);}catch(e){}return Promise.resolve(false);};
+boot('rotate',()=>{const canFs=!!(document.documentElement.requestFullscreen&&screen.orientation&&screen.orientation.lock);
+  if(canFs)$('rotLock').hidden=false;if(IS_IOS)$('rotIos').hidden=false;
+  $('rotLock').onclick=async()=>{try{await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){}if(!await lockLand())toast('이 기기는 자동 고정이 안 돼요. 직접 가로로 돌려 주세요','info',4000);};
+  if(matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)lockLand();
+  document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lockLand();});});
 /* 홈 화면 앱 */
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

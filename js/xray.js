@@ -97,6 +97,19 @@ class XRay{
       <line class="vf" x1="180" x2="203" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="air"></g><g class="waves" fill="none" stroke-linecap="round"></g>
+    <!-- 문제 효과: 소리에 문제가 들리면 그 자리가 바로 빛남 -->
+    <radialGradient id="${id}neckg"><stop offset="0" stop-color="#ff4b3e" stop-opacity=".85"/><stop offset="1" stop-color="#ff4b3e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}mistg"><stop offset="0" stop-color="#8fc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#8fc4ff" stop-opacity="0"/></radialGradient>
+    <g class="fx" pointer-events="none">
+      <ellipse class="fx-neck" cx="196" rx="34" ry="46" fill="url(#${id}neckg)" opacity="0"/>
+      <path class="fx-neckline" fill="none" stroke="#ff5a4f" stroke-width="3" stroke-dasharray="5 4" opacity="0"/>
+      <ellipse class="fx-mist" cx="196" rx="26" ry="18" fill="url(#${id}mistg)" opacity="0"/>
+      <path class="fx-dia" fill="none" stroke="#ff5a4f" stroke-width="16" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
+      <g class="fx-arrows" fill="none" stroke="#ff7a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0">
+        <path class="fa0"/><path class="fa1"/><path class="fa2"/></g>
+      <path class="fx-sh" fill="none" stroke="#ff5a4f" stroke-width="10" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
+      <g class="fx-sharr" fill="none" stroke="#ff7a6e" stroke-width="2.6" stroke-linecap="round" opacity="0"><path d="M150,226 l0,-14 m-5,5 l5,-5 l5,5"/><path d="M220,226 l0,-14 m-5,5 l5,-5 l5,5"/></g>
+    </g>
     <g class="labels" font-size="10.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif"></g>
     <g font-size="10.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">
       <line class="ld-dia" stroke="${AN.lead}" stroke-width=".8"/><circle class="ldd-dia" r="1.6" fill="${AN.txt}"/><text class="l-dia" x="276">횡격막</text>
@@ -114,6 +127,18 @@ class XRay{
       <text x="300" y="98" font-size="9" text-anchor="middle" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif">성대 (후두경 시야)</text>
       <text x="300" y="12" font-size="8" text-anchor="middle" fill="rgba(223,231,238,.6)" font-family="Pretendard Variable, sans-serif">앞</text>
       <text class="fstate" x="300" y="110" font-size="9" text-anchor="middle" fill="#ffd36b" font-family="Pretendard Variable, sans-serif"></text></g>
+    <!-- 음정 나침반: 머리 위 반원. 가운데(맨 위)가 정확한 음, 왼쪽은 낮음, 오른쪽은 높음 -->
+    <g class="cmp" opacity="0" font-family="Pretendard Variable, sans-serif" pointer-events="none">
+      <path class="cmp-arc" fill="none" stroke="rgba(223,231,238,.16)" stroke-width="7" stroke-linecap="round"/>
+      <path class="cmp-ok" fill="none" stroke="rgba(61,213,152,.55)" stroke-width="7"/>
+      <g class="cmp-ticks" stroke="rgba(223,231,238,.45)" stroke-width="1.2"></g>
+      <text class="cmp-lo" font-size="9" fill="rgba(223,231,238,.6)" text-anchor="middle">낮음</text>
+      <text class="cmp-hi" font-size="9" fill="rgba(223,231,238,.6)" text-anchor="middle">높음</text>
+      <line class="cmp-needle" stroke-width="3" stroke-linecap="round"/>
+      <circle class="cmp-dot" r="7"/>
+      <text class="cmp-note" x="334" y="30" font-size="26" font-weight="800" text-anchor="end" fill="#ECEEF1"></text>
+      <text class="cmp-cent" x="334" y="46" font-size="11" font-weight="700" text-anchor="end"></text>
+    </g>
     </svg>`;
     const s=host.querySelector('svg');this.q=sel=>s.querySelector(sel);const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e;};
     // 척추: 경추 7 + 흉추 12 (+요추 일부)
@@ -130,8 +155,23 @@ class XRay{
     XR_LABELS.forEach(([t,tx,ty,px,py,an])=>{const w=t.length*10.6;const x1=an==='start'?(tx<100?tx+w+3:tx-3):tx;
       const ln=mk('line',{x1,y1:ty-3.5,x2:px,y2:py,stroke:AN.lead,'stroke-width':1},lg),dt=mk('circle',{cx:px,cy:py,r:1.9,fill:AN.txt},lg);
       mk('text',{x:tx,y:ty,'text-anchor':an},lg).textContent=t;this.lab[t]={ln,dt,x1};});
-    this.el={};['body','organs','lung','fiss','heart','stern','eso','clav','diaph','trach','ringglow','phar','oral','tongue','tongueF','scm','lar','vf','l-dia','ld-dia','ldd-dia','l-lar','ld-lar','ldd-lar','l-hy','ld-hy','ldd-hy','l-epi','ld-epi','ldd-epi','l-tense','lf','rf','fstate'].forEach(k=>this.el[k]=this.q('.'+k));
+    this.el={};['body','organs','lung','fiss','heart','stern','eso','clav','diaph','trach','ringglow','phar','oral','tongue','tongueF','scm','lar','vf','l-dia','ld-dia','ldd-dia','l-lar','ld-lar','ldd-lar','l-hy','ld-hy','ldd-hy','l-epi','ld-epi','ldd-epi','l-tense','lf','rf','fstate','fx-neck','fx-neckline','fx-mist','fx-dia','fx-arrows','fa0','fa1','fa2','fx-sh','fx-sharr','cmp','cmp-arc','cmp-ok','cmp-ticks','cmp-lo','cmp-hi','cmp-needle','cmp-dot','cmp-note','cmp-cent'].forEach(k=>this.el[k]=this.q('.'+k));
+    this.cmpInit();
   }
+  /* 나침반: 머리 중심(190,96), 반지름 92, 위쪽 130도. -50~+50 cent */
+  cmpPt(c,r){const a=(270+c*1.3)*Math.PI/180;return[190+r*Math.cos(a),96+r*Math.sin(a)];}
+  cmpInit(){const E=this.el,arc=(c0,c1,r)=>{const[a,b]=this.cmpPt(c0,r),[x,y]=this.cmpPt(c1,r);return`M${a.toFixed(1)},${b.toFixed(1)} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;};
+    E['cmp-arc'].setAttribute('d',arc(-50,50,92));E['cmp-ok'].setAttribute('d',arc(-10,10,92));
+    let h='';for(let c=-50;c<=50;c+=10){const[a,b]=this.cmpPt(c,c===0?80:85),[x,y]=this.cmpPt(c,99);h+=`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"${c===0?' stroke="#3DD598" stroke-width="2.4"':''}/>`;}
+    E['cmp-ticks'].innerHTML=h;const[lx,ly]=this.cmpPt(-50,108),[hx,hy]=this.cmpPt(50,108);
+    this.el['cmp-lo'].setAttribute('x',lx);this.el['cmp-lo'].setAttribute('y',ly+3);this.el['cmp-hi'].setAttribute('x',hx);this.el['cmp-hi'].setAttribute('y',hy+3);this.cmpC=0;}
+  cmpDraw(p){const E=this.el;if(!p){E.cmp.setAttribute('opacity',0);return;}E.cmp.setAttribute('opacity',1);
+    this.cmpC+=(Math.max(-50,Math.min(50,p.cents))-this.cmpC)*0.35;const c=this.cmpC,ac=Math.abs(p.cents),col=ac<=10?'#3DD598':ac<=25?'#F6B94B':'#F2705F';
+    const[x0,y0]=this.cmpPt(c,70),[x1,y1]=this.cmpPt(c,92);
+    E['cmp-needle'].setAttribute('x1',x0);E['cmp-needle'].setAttribute('y1',y0);E['cmp-needle'].setAttribute('x2',x1);E['cmp-needle'].setAttribute('y2',y1);E['cmp-needle'].setAttribute('stroke',col);
+    E['cmp-dot'].setAttribute('cx',x1);E['cmp-dot'].setAttribute('cy',y1);E['cmp-dot'].setAttribute('fill',col);
+    E['cmp-note'].textContent=p.name;E['cmp-cent'].setAttribute('fill',col);
+    E['cmp-cent'].textContent=ac<=10?'딱 맞아요':(p.cents>0?'+':'')+Math.round(p.cents)+' '+(p.cents>0?'높아요':'낮아요');}
   update(P,t){const E=this.el,A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);};
     const Ly=192+P.lo,shy=P.sh*10,ex=P.r*7,bf=250+P.b*22,cf=250+ex*0.6+P.sh*4;
     A(E.body,{d:`M150,192 C140,170 118,150 118,100 C118,48 155,22 196,24 C238,26 258,58 255,92 L266,114 L256,120 L258,134 L250,140 L252,152 C250,164 240,168 228,170 L214,176 C212,186 214,196 220,206 C${cf-8},${226-shy} ${cf},${250-shy} ${cf+2},300 C${cf+2},330 ${bf-6},350 ${bf},400 C${bf+2},440 245,462 238,505 L108,505 C100,450 92,400 94,340 C95,290 90,250 97,224 C108,204 140,202 150,192 Z`});
@@ -178,6 +218,20 @@ class XRay{
     const a=P.gap+(P.amp>0?P.amp*Math.abs(Math.sin(t*2*Math.PI*7)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
     A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
     A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
+    /* 문제 효과 */
+    const fx=P.fx||{},pu=0.55+0.45*Math.abs(Math.sin(t*4.2));
+    const nk=fx.neck||0;A(E['fx-neck'],{cy:Ly-6,opacity:nk*pu});A(E['fx-neckline'],{d:`M166,${Ly-50} Q160,${Ly} 170,${Ly+40} M226,${Ly-46} Q232,${Ly} 222,${Ly+40}`,opacity:nk*0.9});
+    A(E.scm,{stroke:nk?`rgba(255,90,79,${0.5+0.5*pu})`:E.scm.getAttribute('stroke')});
+    A(E['fx-mist'],{cy:Ly+2,rx:22+8*Math.sin(t*3),opacity:(fx.breathy||0)*(0.5+0.4*Math.sin(t*5))});
+    const dz=fx.dia||0;A(E['fx-dia'],{d:E.diaph.getAttribute('d'),opacity:dz*0.75*pu});
+    if(dz){A(E.diaph,{stroke:'#ff6b5e'});for(let i=0;i<3;i++){const ph=((t*0.9+i/3)%1),x=140+i*30,y=top+40-ph*34;A(E['fa'+i],{d:`M${x-7},${y+6} L${x},${y} L${x+7},${y+6}`,opacity:Math.sin(Math.PI*ph)});}A(E['fx-arrows'],{opacity:dz});}
+    else{A(E.diaph,{stroke:`url(#${this.id}dia)`});A(E['fx-arrows'],{opacity:0});}
+    const sz=fx.sh||0;A(E['fx-sh'],{d:E.clav.getAttribute('d'),opacity:sz*0.8*pu});A(E['fx-sharr'],{opacity:sz*pu,transform:`translate(0,${-shy-4*Math.abs(Math.sin(t*4))})`});
+    /* 이름표가 문제를 직접 말함 */
+    if(dz)E['l-dia'].innerHTML='<tspan>횡격막 ↑</tspan><tspan x="276" dy="12">덜 내려감</tspan>';else E['l-dia'].textContent='횡격막';E['l-dia'].setAttribute('fill',dz?'#ff7a6e':AN.txt);E['l-dia'].setAttribute('font-weight',dz?'800':'400');
+    E['l-lar'].textContent=nk?'목 조임!':fx.breathy?'숨 샘':'후두·성대';E['l-lar'].setAttribute('fill',nk?'#ff7a6e':fx.breathy?'#8fc4ff':AN.txt);E['l-lar'].setAttribute('font-weight',nk||fx.breathy?'800':'400');
+    if(nk)E['l-tense'].textContent='';
+    this.cmpDraw(P.pitch);
     E.fstate.textContent=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 진동';
   }
 }
@@ -215,7 +269,14 @@ function liveCore(){if(!S.stream)return null;const now=performance.now()/1000;co
   if(bc&&bc.rise!=null){P.sh=Math.max(0,Math.min(1,bc.rise/3));if(bc.chinUp>=6){P.ten=1;P.lo=-10;}}
   P.wave=Math.max(0.2,Math.min(1.2,(mean(rec.map(f=>f.db))+50)/30));
   P.ring=st.folds==='breathy'?0.12:Math.max(0.1,Math.min(1,(rg+30)/18));
-  return{P,h,rg,st,f0:f0m,bc};}
+  /* 숨 지지: 횡격막은 소리로 직접 볼 수 없어서, 최근 1.5초 소리 세기가 출렁이는 정도(+카메라의 어깨)로 추정 */
+  const lng=S.live.filter(f=>f.voiced&&now-f.t<1.5),dbs=lng.map(f=>f.db),span=lng.length?lng[lng.length-1].t-lng[0].t:0;
+  const wob=span>=0.8&&dbs.length>12?std(dbs):0,shUp=bc&&bc.rise!=null&&bc.rise>=1.5;
+  const fx={neck:st.folds==='pressed'?Math.min(1,0.45+(-2-h)/8):0,breathy:st.folds==='breathy'?Math.min(1,0.4+(h-10)/10):0,dia:Math.max(wob>3.5?Math.min(1,(wob-3.5)/3+0.4):0,shUp?0.8:0),sh:shUp?1:0};
+  if(bc&&bc.chinUp>=6)fx.neck=1;
+  if(fx.dia){P.dd=Math.min(P.dd,0.15);P.b=Math.min(P.b,0.1);}
+  P.fx=fx;const mf=hzToMidi(f0m),mr=Math.round(mf);P.pitch={name:noteName(mr),cents:(mf-mr)*100};
+  return{P,h,rg,st,f0:f0m,bc,fx,wob};}
 /* 옆 패널: 어느 화면에서든 실시간 */
 const BS={txt:0,was:null};
 function sideParams(now){const r=liveCore();
@@ -225,9 +286,9 @@ function sideParams(now){const r=liveCore();
       else{const{st,rg,f0,bc}=r,c=(lv,t)=>`<span class="chip ${lv}">${t}</span>`;
         const fo=st.folds==='pressed'?c('bad','성대 눌림'):st.folds==='breathy'?c('warn','바람 섞임'):c('good','성대 균형');
         const ph=st.pharynx==='narrow'?c('warn','목 공간 좁음'):c('good','목 열림');const rn=rg>-14?c('good','울림 강함'):rg>-22?c('warn','울림 보통'):c('bad','울림 약함');
-        const sh=bc&&bc.rise!=null&&bc.rise>=1.5?c('bad','어깨 들림'):'';
-        $('bsChips').innerHTML=`<span class="bs-note">${noteHTML(hzToMidi(f0))}</span>`+fo+ph+rn+sh;
-        $('bsCap').textContent=st.folds==='pressed'?'성대를 세게 붙이고 있어요. 하품하듯 목을 열고 숨을 조금 더 흘려 보세요.':st.folds==='breathy'?'성대가 덜 닫혀 숨이 새요. 가볍게 "응" 하듯 성대를 모아 보세요.':st.pharynx==='narrow'?'울림이 약해요. 입 안 뒤쪽을 하품 시작처럼 넓혀 보세요.':'좋아요. 이 느낌을 기억하세요.';}}}
+        const sh=bc&&bc.rise!=null&&bc.rise>=1.5?c('bad','어깨 들림'):'';const sp=r.fx.dia?c('bad','숨 지지 약함'):'';
+        $('bsChips').innerHTML=fo+ph+rn+sp+sh;
+        $('bsCap').textContent=r.fx.sh?'어깨가 올라갔어요. 숨이 가슴 위로만 들어가 횡격막이 덜 내려가요. 어깨를 내리고 옆구리·등으로 들이쉬세요.':r.fx.dia&&st.folds!=='pressed'?'소리 세기가 출렁여요. 숨 지지가 약해서 횡격막이 덜 내려간 상태로 보여요(소리로 추정). 들숨을 배·옆구리로 낮게 채우고, 옆구리를 넓게 버틴 채 내보내세요.':st.folds==='pressed'?'성대를 세게 붙이고 있어요. 하품하듯 목을 열고 숨을 조금 더 흘려 보세요.':st.folds==='breathy'?'성대가 덜 닫혀 숨이 새요. 가볍게 "응" 하듯 성대를 모아 보세요.':st.pharynx==='narrow'?'울림이 약해요. 입 안 뒤쪽을 하품 시작처럼 넓혀 보세요.':'좋아요. 이 느낌을 기억하세요.';}}}
   return r?r.P:bodyParams(GOOD_ST,'set',1);}
 /* 호흡 훈련 */
 const TR={running:false,ph:'idle',t0:0,dur:1,results:[]};
@@ -284,5 +345,4 @@ function sideSet(on){document.querySelector('.app').classList.toggle('noside',!o
 $('sideBtn').onclick=()=>sideSet(document.querySelector('.app').classList.contains('noside'));
 $('bsHide').onclick=()=>sideSet(false);
 try{if(localStorage.getItem('bc_side')==='0')sideSet(false);}catch(e){}
-/* 세로로 든 휴대폰: 한 번만 가로로 돌리라고 안내 */
-setTimeout(()=>{try{if(matchMedia('(orientation:portrait) and (max-width:820px)').matches&&!localStorage.getItem('bc_rot')){localStorage.setItem('bc_rot','1');toast('휴대폰을 가로로 돌리면 옆에 내 몸 속 그림이 실시간으로 보여요','info',6000);}}catch(e){}},1500);
+
