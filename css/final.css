@@ -817,3 +817,35 @@ body{font-feature-settings:"ss01","tnum" 0;word-break:keep-all;overflow-wrap:any
 #rgResult .scroll{max-width:100%;overflow-x:auto}
 #rgTable th{white-space:normal}
 #t-setup .res{font-size:14.5px;line-height:1.5}
+
+/* ===== 가로 기준 (2026-12-07 사용자 피드백): 휴대폰·태블릿을 가로로 들면 몸 속 그림이 화면 왼쪽 절반을 크게 차지한다 ===== */
+@media (orientation:landscape) and (min-width:560px){
+  #app[data-body=full],#app[data-body=desk]{flex-direction:row}
+  #app:is([data-body=full],[data-body=desk]) .f3-body{display:flex!important;flex-direction:column;height:100dvh!important;min-height:0!important;width:50vw!important;max-width:760px;padding:0!important}
+  #app:is([data-body=full],[data-body=desk]) .f3-body .st-fig{flex:1;min-height:0;display:flex!important;justify-content:center;align-items:center;padding:34px 10px 0!important}
+  #app:is([data-body=full],[data-body=desk]) .f3-body .st-fig .xfig{height:100%!important;width:100%!important}
+  #app:is([data-body=full],[data-body=desk]) .f3-body .st-fig .xfig svg{height:100%!important;width:100%!important;max-width:none!important}
+  #app:is([data-body=full],[data-body=desk]) .f3-body .f3-hl{display:block}
+  #app:is([data-body=full],[data-body=desk]) .f3-live{flex:none;min-height:0!important;padding:4px 22px 14px!important}
+  .f3-brand{top:12px}
+}
+/* 낮은 가로 화면(휴대폰 가로): 그림 아래 글은 한 줄만 남겨 그림을 더 크게 */
+@media (orientation:landscape) and (min-width:560px) and (max-height:520px){
+  #app .f3-live small,#app .f3-live .st-head{display:none}
+  #app .f3-part b{font-size:20px}
+  #app:is([data-body=full],[data-body=desk]) .f3-body .st-fig{padding-top:30px!important}
+}
+/* 세로 화면: 그림 띠를 조금 키운다(오늘·연습 고르기처럼 내용이 짧은 화면) */
+@media (orientation:portrait) and (max-width:999px) and (min-height:721px){
+  #app[data-v=free][data-body=full] .f3-body,#app[data-v=me][data-body=full] .f3-body,#app[data-v=weeks][data-body=full] .f3-body{height:44dvh}
+  #app[data-v=free][data-body=full] .f3-body .xfig svg,#app[data-v=me][data-body=full] .f3-body .xfig svg,#app[data-v=weeks][data-body=full] .f3-body .xfig svg{width:min(78vw,calc(44dvh * .84))}
+}
+/* 낮은 가로 화면: 그림 아래 글을 그림 위 왼쪽 아래 구석에 얹어, 그림이 높이를 다 쓴다 */
+@media (orientation:landscape) and (min-width:560px) and (max-height:600px){
+  #app:is([data-body=full],[data-body=desk]) .f3-body .st-fig{padding:6px 6px 4px!important}
+  #app:is([data-body=full],[data-body=desk]) .f3-live{position:absolute;left:0;bottom:0;max-width:46%;padding:0 0 10px 16px!important;z-index:2;text-shadow:0 1px 6px #0A1320}
+  .f3-brand{z-index:3}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:600px){
+  #app .f3-live b,#app .f3-part b{font-size:18px!important;line-height:1.3}
+}
