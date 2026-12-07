@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/app.css?v=40">
 <link rel="stylesheet" href="css/easy.css?v=40">
 <link rel="stylesheet" href="css/mirror.css?v=40">
-<link rel="stylesheet" href="css/final.css?v=62">
+<link rel="stylesheet" href="css/final.css?v=63">
 <script>document.documentElement.dataset.theme='light';</script>
 </head>
 <body>
@@ -122,6 +122,16 @@
     </section>
     <section class="view" id="f3-free" data-view="free">
       <div class="f3-page"><h2 class="f3-big">자유 연습</h2><p class="f3-say">하고 싶은 것을 하나 고르세요.</p><ul class="f3-list" id="frList"></ul></div>
+    </section>
+    <section class="view" id="f3-fb" data-view="fb">
+      <div class="f3-page f3-fb"><h2 class="f3-big">의견 보내기</h2><p class="f3-say">써 보신 느낌을 알려 주세요. 다 고르면 아래 단추로 카톡에 보낼 수 있어요.</p>
+        <fieldset class="fb-q" data-q="acc"><legend><span>1</span>앱이 말한 고칠 점, 실제로 맞았나요?</legend><div class="fb-ch"></div></fieldset>
+        <fieldset class="fb-q" data-q="like" data-multi="1"><legend><span>2</span>좋았던 것을 모두 골라 주세요</legend><div class="fb-ch"></div></fieldset>
+        <fieldset class="fb-q" data-q="pay"><legend><span>3</span>돈을 낸다면 얼마까지 괜찮으세요?</legend><div class="fb-ch"></div></fieldset>
+        <label class="fb-t"><span><i>4</i>헤맨 곳이나 이상했던 곳</span><textarea id="fbBug" rows="3" placeholder="예: 노래 연습에서 마이크가 안 켜졌어요"></textarea></label>
+        <label class="fb-t"><span><i>5</i>더 있었으면 하는 것, 하고 싶은 말</span><textarea id="fbWish" rows="3" placeholder="자유롭게 적어 주세요"></textarea></label>
+        <div class="fb-auto"><b>같이 보내지는 정보</b><ul id="fbAuto"></ul><small>이름이나 녹음은 보내지 않아요. 보내기 전에 카톡 창에서 내용을 직접 확인할 수 있어요.</small></div>
+      </div>
     </section>
     <!-- ===== 나 ===== -->
     <section class="view" id="f3-me" data-view="me">
@@ -866,7 +876,7 @@
 <script src="js/tutorial.js?v=61"></script>
 <script src="js/main.js?v=61"></script>
 <script src="js/runguard.js?v=60"></script>
-<script src="js/final.js?v=52"></script>
+<script src="js/final.js?v=53"></script>
 <script type="module" src="js/camera.js?v=60"></script>
 <script type="module" src="js/coach.js?v=60"></script>
 </body>

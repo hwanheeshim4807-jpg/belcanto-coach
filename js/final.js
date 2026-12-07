@@ -84,12 +84,12 @@ toast=window.toast=function(msg,type,ms){const inFlow=app.dataset.flow==='run'||
   if(type==='good'&&/주차를 \d+일 했어요|끝 · 다음은/.test(String(msg))){note(String(msg),ms||4500);return;}
   if(/마이크/.test(String(msg))&&/허용|권한|자물쇠|켜지지|켠 뒤|찾지 못/.test(String(msg))&&(app.dataset.flow==='run'||app.dataset.flow==='hello'))return;return toast0(msg,type,ms);};
 /* ---------- 화면 등록 ---------- */
-Object.assign(VIEWS,{sing:['그냥 부르기',''],today:['오늘',''],lesson:['레슨',''],hello:['처음 안내',''],weeks:['12주 과정',''],free:['자유 연습',''],me:['나','']});
+Object.assign(VIEWS,{sing:['그냥 부르기',''],today:['오늘',''],lesson:['레슨',''],hello:['처음 안내',''],weeks:['12주 과정',''],free:['자유 연습',''],me:['나',''],fb:['의견 보내기','']});
 VIEWS.home=['고치고 싶은 것부터','목적에 맞춰 연습을 순서대로 이어 줘요.'];
-GROUPS.f3={name:'레슨실',views:['today','lesson','hello','weeks','free','me','sing'],hide:['today','lesson','hello','weeks','free','me','sing'],labels:{}};
-const HUB={sing:'free',today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
-const BACK={weeks:['today','오늘'],hist:['me','나'],notes:['me','나'],setup:['me','나']};
-const BODY={sing:'full',breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
+GROUPS.f3={name:'레슨실',views:['today','lesson','hello','weeks','free','me','sing','fb'],hide:['today','lesson','hello','weeks','free','me','sing','fb'],labels:{}};
+const HUB={fb:'me',sing:'free',today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
+const BACK={fb:['me','나'],weeks:['today','오늘'],hist:['me','나'],notes:['me','나'],setup:['me','나']};
+const BODY={fb:'desk',sing:'full',breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
 const KVIEW={breath:'breath',vz:'stage',routine:'routine',song:'song',take:'studio'};
 const FREE=[['#','소리 내기'],['sing','그냥 부르기','마이크만 켜고 불러요. 고칠 점이 바로 떠요'],['stage','발성 연습','피아노 예시를 듣고 따라 불러요'],['breath','호흡','"스—" 하고 길게, 고르게 내쉬어요'],['routine','단계별 레슨','쉬운 것부터 차례로 올라가요'],
   ['song','노래','악보를 따라 부르면 음마다 봐 줘요'],['mirror','내 노래 고치기','30초 부르면 틀린 곳을 고쳐서 들려줘요'],['studio','한 음 자세히','한 음을 길게 내고 소리를 자세히 재요'],
@@ -131,7 +131,7 @@ function sync(v){const hub=HUB[v]||'free';const sc=document.querySelector('#app 
   document.querySelectorAll('#f3Nav [data-n]').forEach(b=>{const on=b.dataset.n===hub;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   const bk=BACK[v]||['free','자유 연습'];$('f3BackL').textContent=bk[1];$('f3Back').onclick=()=>go(bk[0]);
   app.dataset.flow=R.on?'run':HL.on?'hello':'';
-  if(v==='sing')singView();else if(v==='today')renderToday();else if(v==='free'){tone('rest');dock(null);strip(null);}else if(v==='me')renderMe();else if(v==='weeks')renderWeeks();
+  if(v==='sing')singView();else if(v==='fb')fbView();else if(v==='today')renderToday();else if(v==='free'){tone('rest');dock(null);strip(null);}else if(v==='me')renderMe();else if(v==='weeks')renderWeeks();
   else if(v==='lesson'||v==='hello'){/* 카드가 스스로 그림 */}
   else if(R.on)runBar();else{strip(null);if(LEG[v]){legSig='';legPoll(true);}else{dock(null);tone(v==='stage'?vzTone():'rest');}}
   if(v==='hist')histEmpty();
@@ -254,7 +254,7 @@ function renderMe(){tone('rest');dock(null);strip(null);const st=typeof streak==
   facts($('meFacts'),[[st,'일째','이어서 연습한 날'],[`${Math.min(n,Plan.need)}<i>/${Plan.need}</i>`,'일',`${Plan.state.week}주차 레슨`],[Math.round(Plan.progress()*100),'%','석 달 과정']]);
   const dark=document.documentElement.dataset.theme!=='light';
   $('meList').innerHTML=listHTML([['hist','내 기록','연습이 쌓일수록 얼마나 늘었는지 보여 줘요'],['notes','소리 노트','지킬 규칙과 마음에 든 내 녹음을 모아 둬요'],['setup','음역 · 마이크','내 목소리 높이를 재고 마이크를 맞춰요'],
-    ['@hello','처음 안내 다시 보기','목소리 종류 고르기부터 첫 소리까지']]);
+    ['@hello','처음 안내 다시 보기','목소리 종류 고르기부터 첫 소리까지'],['fb','의견 보내기','써 보신 느낌을 카톡으로 알려 주세요']]);
   $('meList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='@theme'){f3Theme();renderMe();}else if(k==='@hello')hello(true);else go(k);});}
 /* 테마는 이 최종본만의 키(f3_theme)에 둔다: 세 최종본이 저장소를 같이 써서 서로의 밝기를 바꾸지 않게 */
 function f3Theme(){let prev=null;try{prev=localStorage.getItem('bc_theme');}catch(e){}toggleTheme();
@@ -548,6 +548,35 @@ function singTick(){if(app.dataset.v!=='sing')return;const on=!!S.stream;if(on!=
   setTimeout(singTick,300);}
 function singMix(x){const C=[[255,131,104],[246,190,63],[95,200,146]],i=x<0.5?0:1,k=x<0.5?x/0.5:(x-0.5)/0.5,a=C[i],b=C[i+1];
   return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*k)).join(',')+')';}
+/* ---------- 의견 보내기: 서버 없이, 고른 답을 글로 묶어 카톡(공유 창)으로 보낸다 ---------- */
+const FB={acc:['잘 맞았어요','반쯤 맞았어요','잘 안 맞았어요','아직 잘 모르겠어요'],
+  like:['그냥 부르기','몸 속 그림','오늘 레슨(12주)','발성 연습','호흡','노래 · 성가대','내 노래 고치기','한 음 자세히'],
+  pay:['안 낼래요','월 3,000원','월 5,000원','평생 3만 원','평생 5만 원']};
+const fbA={acc:[],like:[],pay:[]};let fbDev='';
+function fbInfo(){const ua=navigator.userAgent,ios=/iPhone|iPad/.test(ua),and=/Android/.test(ua);
+  let dev=fbDev||(ios?'아이폰':and?((ua.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||'안드로이드'):'컴퓨터');
+  if(ios){const v=(ua.match(/OS (\d+)_/)||[])[1];if(v)dev+=' (iOS '+v+')';}
+  const br=/SamsungBrowser/.test(ua)?'삼성 인터넷':/CriOS|Chrome/.test(ua)?'크롬':/Safari/.test(ua)?'사파리':'기타';
+  const vo=$('voice')&&$('voice').selectedOptions[0]?$('voice').selectedOptions[0].text:'-';
+  let st=0;try{st=typeof streak==='function'?streak():0;}catch(e){}
+  return [['휴대폰',dev],['브라우저',br+(isApp2()?' · 앱으로 설치함':'')],['목소리',vo],['과정',Plan.state.week+'주차, 이번 주 '+Plan.days()+'일'],['이어서 연습',st+'일째']];}
+function fbView(){tone('rest');strip(null);
+  if(!fbDev&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['model']).then(h=>{if(h.model){fbDev=h.model;if(app.dataset.v==='fb')fbFill();}}).catch(()=>{});
+  document.querySelectorAll('#f3-fb .fb-q').forEach(fs=>{const q=fs.dataset.q,multi=!!fs.dataset.multi,box=fs.querySelector('.fb-ch');
+    box.innerHTML=FB[q].map(t=>`<button type="button" class="fb-c" aria-pressed="${fbA[q].includes(t)}">${t}</button>`).join('');
+    box.querySelectorAll('.fb-c').forEach(b=>b.onclick=()=>{const t=b.textContent,on=fbA[q].includes(t);
+      if(multi)fbA[q]=on?fbA[q].filter(x=>x!==t):fbA[q].concat(t);else fbA[q]=on?[]:[t];
+      box.querySelectorAll('.fb-c').forEach(x=>x.setAttribute('aria-pressed',fbA[q].includes(x.textContent)));fbDock();});});
+  fbFill();fbDock();}
+function fbFill(){$('fbAuto').innerHTML=fbInfo().map(([k,v])=>`<li><span>${k}</span>${String(v).replace(/[<>&]/g,'')}</li>`).join('');}
+function fbText(){const L=['[벨칸토 코치 의견]','1. 고칠 점이 맞았나: '+(fbA.acc[0]||'-'),'2. 좋았던 것: '+(fbA.like.join(', ')||'-'),'3. 낼 수 있는 돈: '+(fbA.pay[0]||'-')];
+  const b=$('fbBug').value.trim(),w=$('fbWish').value.trim();L.push('4. 헤맨 곳: '+(b||'-'),'5. 하고 싶은 말: '+(w||'-'),'',...fbInfo().map(([k,v])=>'· '+k+': '+v));return L.join('\n');}
+function fbDock(){const n=(fbA.acc.length?1:0)+(fbA.like.length?1:0)+(fbA.pay.length?1:0);
+  dock({a:['카톡으로 보내기',fbSend],hint:n<3?'1~3번을 고르면 더 도움이 돼요 ('+n+'/3)':'고마워요! 단추를 누르고 카톡을 고르세요'});}
+async function fbSend(){const t=fbText();
+  if(navigator.share){try{await navigator.share({text:t});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(t);note('내용을 복사했어요. 카톡 대화창에 붙여 넣어 주세요.',5000);}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');note('내용을 복사했어요. 카톡 대화창에 붙여 넣어 주세요.',5000);}catch(_){}ta.remove();}}
 /* ---------- 시작 안내(글): 가로로 돌리기 · 홈 화면에 고정 ---------- */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!$('f3Start').hidden)startFill();});
 const isApp2=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
