@@ -541,7 +541,13 @@ function singDock(){const on=!!S.stream;SG2.mic=on;dock({a:[on?'마이크 끄기
 function singView(){tone('rest');strip(null);singDock();singTick();}
 function singTick(){if(app.dataset.v!=='sing')return;const on=!!S.stream;if(on!==SG2.mic)singDock();
   const src=$('stProb'),dst=$('f3SingProb');if(src&&dst&&dst.innerHTML!==src.innerHTML)dst.innerHTML=src.innerHTML;
-  let lv=null;try{lv=on&&typeof liveCore==='function'&&liveCore();}catch(e){}tone(lv?'sing':'rest');setTimeout(singTick,300);}
+  let lv=null;try{lv=on&&typeof liveCore==='function'&&liveCore();}catch(e){}tone(lv?'sing':'rest');
+  /* 바탕색: 고칠 점이 적을수록 산호색 → 꿀색 → 풀색으로 천천히 옮겨 감 */
+  if(lv){let t=1;try{probs(lv).forEach(([g])=>{t-=g==='bad'?0.55:g==='warn'?0.28:0;});}catch(e){}t=Math.max(0,Math.min(1,t));
+    SG2.sc=SG2.sc==null?t:SG2.sc*0.65+t*0.35;app.style.setProperty('--sing-mix',singMix(SG2.sc));}else SG2.sc=null;
+  setTimeout(singTick,300);}
+function singMix(x){const C=[[255,131,104],[246,190,63],[95,200,146]],i=x<0.5?0:1,k=x<0.5?x/0.5:(x-0.5)/0.5,a=C[i],b=C[i+1];
+  return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*k)).join(',')+')';}
 /* ---------- 시작 안내(글): 가로로 돌리기 · 홈 화면에 고정 ---------- */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!$('f3Start').hidden)startFill();});
 const isApp2=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;

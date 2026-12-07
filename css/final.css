@@ -885,3 +885,6 @@ body{font-feature-settings:"ss01","tnum" 0;word-break:keep-all;overflow-wrap:any
   #f3-sing .f3-singprob .pb b{font-size:20px}
   #f3-sing .f3-singprob .pb small{font-size:16px}
 }
+
+/* 그냥 부르기: 소리가 좋을수록 바탕이 풀색에 가까워짐(js가 --sing-mix를 정함) */
+#app[data-v=sing][data-tone=sing]{--field:var(--sing-mix,var(--coral))}
