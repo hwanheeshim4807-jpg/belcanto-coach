@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EDEFE9">
+<meta name="theme-color" content="#E9EEF3">
 <title>벨칸토 코치</title>
 <meta name="description" content="내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,22 +17,11 @@
 <meta property="og:image" content="icons/icon-512.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4B45E'/%3E%3Cpath d='M14 34c4 0 4-10 8-10s4 18 8 18 4-26 8-26 4 18 8 18 4-6 4-6' stroke='%231A1205' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@500;600;800&display=swap">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/tokens-s2.css">
-<link rel="stylesheet" href="css/tokens-s1.css">
 <link rel="stylesheet" href="css/app.css?v=40">
 <link rel="stylesheet" href="css/easy.css?v=40">
 <link rel="stylesheet" href="css/mirror.css?v=40">
 <link rel="stylesheet" href="css/final.css?v=63">
-<link rel="stylesheet" href="css/redesign.css">
-<link rel="stylesheet" href="css/final2.css">
-<script>document.documentElement.dataset.theme='light';
-/* 디자인 안(오선지 s2 · 종이 s1)을 그리기 전에 붙여 깜박임을 막는다. 바꾸기는 js/design.js */
-(function(){var d='s2';try{var v=localStorage.getItem('bc_design');/* R5: 사용자 확정 — 디자인 2(오선지)만 쓴다. s1 값은 남겨 두되 고르지 않음 */void v;}catch(e){}var r=document.documentElement;r.dataset.design=d;
-var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'#F5F1E8':'#EDEFE9';})();</script>
+<script>document.documentElement.dataset.theme='light';</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -113,8 +102,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
         <h2 class="f3-big" id="tdTitle"></h2>
         <p class="f3-say" id="tdGoal"></p>
         <dl class="f3-facts" id="tdFacts"></dl>
-        <p class="bc-meta" id="tdMeta"></p>
-        <details class="bc-steps"><summary id="tdStepsS">오늘 할 일</summary><ol class="f3-steps" id="tdSteps"></ol></details>
+        <ol class="f3-steps" id="tdSteps"></ol>
         <button class="f3-line" id="tdLine" type="button"><span class="f3-segs" id="tdSegs" aria-hidden="true"></span><span class="f3-line-t" id="tdLineT"></span></button>
       </div>
     </section>
@@ -124,7 +112,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
     <section class="view" id="f3-hello" data-view="hello"><div class="f3-page" id="hlBody" aria-live="polite"></div></section>
     <!-- ===== 12주 전체 ===== -->
     <section class="view" id="f3-weeks" data-view="weeks">
-      <div class="f3-page"><h2 class="f3-big bc-sr">석 달, 열두 주</h2><div id="wkList"></div><p class="f3-note bc-wk-note">하루 10분, 한 주에 나흘. 지금 주가 쉽거나 어려우면 다른 주로 옮겨도 돼요.</p></div>
+      <div class="f3-page"><h2 class="f3-big">석 달, 열두 주</h2><p class="f3-say">하루 10분, 한 주에 나흘. 지금 주가 쉽거나 어려우면 다른 주로 옮겨도 돼요.</p><div id="wkList"></div></div>
     </section>
     <!-- ===== 자유 연습 ===== -->
     <section class="view" id="f3-sing" data-view="sing">
@@ -145,26 +133,13 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
         <div class="fb-auto"><b>같이 보내지는 정보</b><ul id="fbAuto"></ul><small>이름이나 녹음은 보내지 않아요. 보내기 전에 카톡 창에서 내용을 직접 확인할 수 있어요.</small></div>
       </div>
     </section>
-    <!-- ===== bc-final 곡 연습 (D1 반주·D2 딕션·D3 레퍼토리·D4 보고서) ===== -->
-    <section class="view" id="f3-accomp" data-view="accomp"><div class="f3-page" id="accRoot"></div></section>
-    <section class="view" id="f3-rep" data-view="rep"><div class="f3-page" id="repRoot"></div></section>
-    <section class="view" id="f3-diction" data-view="diction"><div class="f3-page" id="dicRoot"></div></section>
-    <section class="view" id="f3-report" data-view="report"><div class="f3-page" id="rptRoot"></div></section>
     <!-- ===== 나 ===== -->
     <section class="view" id="f3-me" data-view="me">
       <div class="f3-page"><h2 class="f3-big">나</h2>
-        <div class="bc-me-sum" id="meFacts"></div>
+        <dl class="f3-facts" id="meFacts"></dl>
         <div class="f3-row"><div><b>내 목소리 종류</b><small>연습할 음의 높이가 여기에 맞춰져요</small></div><label class="sel f3-sel"><select id="voice" aria-label="성부"></select></label></div>
         <ul class="f3-list" id="meList"></ul>
-        <div class="bc-design" id="bcDesign"><p class="bc-design-l">화면 모양 <small>(디자인)</small></p><div class="bc-seg" role="radiogroup" aria-label="화면 모양"><button type="button" role="radio" data-d="s2" aria-checked="true">오선지</button><button type="button" role="radio" data-d="s1" aria-checked="false">종이</button></div><p class="bc-design-s" id="bcDesignS">악보처럼 가는 선, 붉은 단추 하나</p></div>
         <div id="meHealth"></div>
-        <details class="card" id="meCredits" style="margin-top:16px"><summary><b>자료 출처</b> — 판정을 맞춘 녹음·음원·악보</summary>
-          <ul class="hint" style="padding-left:18px;margin:8px 0 0;overflow-wrap:anywhere">
-            <li>판정 기준을 맞추고 잰 녹음(앱에 소리는 없고 잰 숫자만 있어요): <b>Phonation Modes Dataset</b> — Proutskova et al. (2012), CC BY-NC-SA, https://osf.io/pa3ha · <b>VocalSet</b> — Wilkins, Seetharaman, Wahl, Pardo (2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1203819</li>
-            <li>반주 피아노 음원: Salamander Grand Piano V3 — Alexander Holm, CC-BY 3.0</li>
-            <li>곡 악보: OpenScore Lieder, CC0 1.0</li>
-            <li>판정마다 근거 논문(doi)은 전문가 모드에서 '왜?'에 보여요. 판정이 얼마나 맞는지는 나 › 판정 믿음도 점검에서 봐요.</li>
-          </ul></details>
       </div>
     </section>
     <!-- ================= 내 몸 (메인): 해부도를 가장 크게 ================= -->
@@ -180,7 +155,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
 
             <div class="vz-h"><span class="vz-num">2</span><b>시작 음 정하기</b><span class="vz-start" id="vzStartL"></span></div>
             <div class="vz-kb"><button class="btn sm" id="vzLo" aria-label="반음 내리기">낮게</button><div class="vz-keys" id="vzKeys"></div><button class="btn sm" id="vzHi" aria-label="반음 올리기">높게</button></div>
-            <p class="hint" style="margin:4px 0 0">건반을 누르면 그 음부터 시작해요. 진한 건반이 시작 음, 연한 건반이 부를 음, 줄무늬 건반은 소리가 바뀌는 구간이에요.</p>
+            <p class="hint" style="margin:4px 0 0">건반을 누르면 그 음부터 시작해요. 하늘색 건반이 시작 음, 연한 건반이 부를 음이에요.</p>
 
             <div class="vz-h"><span class="vz-num">3</span><b>듣고 따라 부르기</b></div>
             <div class="vz-go"><button class="btn" id="vzHear"><svg class="i"><use href="#i-vol"/></svg>예시 듣기</button><button class="btn primary" id="vzGo"><svg class="i"><use href="#i-play"/></svg>시작</button></div>
@@ -336,10 +311,10 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
     <section class="view" id="t-breath" data-view="breath">
       <div class="page"><div class="card">
         <div class="eyebrow">기초</div><h2>호흡부터 배우기</h2>
-        <p class="lede">4초 들이쉬고, 잠깐 멈췄다가 "스—" 하고 내쉬어요. 내쉬기는 8초, 12초, 16초로 세 번 해요. 마이크는 "스" 소리가 끝까지 고른지 듣고, 카메라를 켜 두면 어깨가 올라가는지도 함께 봐요. 한 손은 배꼽 위에, 한 손은 가슴에 얹고 가슴 쪽 손이 거의 움직이지 않는지 살펴보세요.</p>
+        <p class="lede">4초 들이쉬고, 2초 멈추고, "스—" 하고 내쉬어요. 내쉬기는 8초, 12초, 16초로 세 번 해요. 마이크는 "스" 소리가 끝까지 고른지 듣고, 카메라를 켜 두면 어깨가 올라가는지도 함께 봐요. 한 손은 배꼽 위에, 한 손은 가슴에 얹고 가슴 쪽 손이 거의 움직이지 않는지 살펴보세요.</p>
         <div class="breath">
           <div class="xfig" id="xrT"></div>
-          <div><div class="pacer tr-pacer" id="trPacer" aria-live="polite">준비되면 시작하세요</div>
+          <div><div class="pacer" id="trPacer">준비되면 시작하세요</div>
             <button class="btn primary" id="trStart"><svg class="i"><use href="#i-play"/></svg>시작</button>
             <div class="scroll" style="margin-top:14px"><table id="trRes"></table></div></div>
         </div>
@@ -424,7 +399,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
           </div>
           </details>
           <div class="sg-score" id="sgScoreBox" hidden>
-            <div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:var(--fs-small)">악보</b><div class="row"><button class="btn sm icon" id="scZout" aria-label="작게">−</button><button class="btn sm icon" id="scZin" aria-label="크게">+</button><button class="btn sm ghost" id="scRemove">떼기</button></div></div>
+            <div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:13.5px">악보</b><div class="row"><button class="btn sm icon" id="scZout" aria-label="작게">−</button><button class="btn sm icon" id="scZin" aria-label="크게">+</button><button class="btn sm ghost" id="scRemove">떼기</button></div></div>
             <div class="sg-score-v" id="sgScoreView"></div>
           </div>
           <div class="lane-wrap">
@@ -857,7 +832,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
   <div class="f3-start" id="f3Start" role="dialog" aria-modal="true" aria-labelledby="f3StartT" hidden>
     <div class="f3-start-card">
       <h2 id="f3StartT">시작하기 전에</h2>
-      <div class="f3-start-item" id="f3StRot" hidden><b>가로로 돌리면 그림이 더 커져요</b><p>가로로 들면 왼쪽에 몸 속 그림이 크게 보여요. 화면이 안 돌아가면 휴대폰의 ‘화면 자동 회전’을 켜 주세요.</p><button class="f3-start-btn" id="f3StLock" type="button" hidden>전체 화면으로 가로 고정</button></div>
+      <div class="f3-start-item" id="f3StRot" hidden><b>휴대폰을 가로로 돌려 주세요</b><p>가로로 들면 왼쪽에 몸 속 그림이 크게 보여요. 화면이 안 돌아가면 휴대폰의 ‘화면 자동 회전’을 켜 주세요.</p><button class="f3-start-btn" id="f3StLock" type="button" hidden>전체 화면으로 가로 고정</button></div>
       <div class="f3-start-item" id="f3StApp" hidden><b>홈 화면에 추가해 앱처럼 고정해 주세요</b><p id="f3StAppHow">홈 화면에 아이콘이 생기고, 주소창 없이 화면 전체로 열려요.</p><button class="f3-start-btn" id="f3StInst" type="button" hidden>홈 화면에 추가</button></div>
       <div class="f3-start-row"><button class="f3-start-no" id="f3StNo" type="button">다시 보지 않기</button><button class="f3-start-ok" id="f3StOk" type="button">확인</button></div>
     </div>
@@ -883,7 +858,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
 
 <script src="js/soundguard.js?v=60"></script>
 <script src="js/engine.js?v=60"></script>
-<script src="js/parts.js"></script>
 <script src="js/voice.js?v=60"></script>
 <script src="js/app.js?v=61"></script>
 <script src="js/tools.js?v=61"></script>
@@ -903,21 +877,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d==='s1'?'
 <script src="js/main.js?v=61"></script>
 <script src="js/runguard.js?v=60"></script>
 <script src="js/final.js?v=53"></script>
-<script src="js/redesign.js"></script>
-<script src="js/design.js"></script>
-<script src="js/breath2.js"></script>
-<script src="js/analysis2.js"></script>
-<script src="js/fixes.js"></script>
-<script src="js/diction.js"></script>
-<script src="js/repdata.js"></script>
-<script src="js/repertoire.js"></script>
-<script src="js/accomp.js"></script>
-<script src="js/teacher.js"></script>
-<script src="js/routine.js"></script>
-<script src="js/tuning.js"></script>
-<script src="js/calib.js"></script>
-<script src="js/trust.js"></script>
-<script src="js/videorx.js"></script>
 <script type="module" src="js/camera.js?v=60"></script>
 <script type="module" src="js/coach.js?v=60"></script>
 <script>if(location.hostname.endsWith('github.io')){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://belcanto.goatcounter.com/count';document.body.appendChild(g);}</script>

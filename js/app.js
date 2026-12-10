@@ -262,7 +262,7 @@ function showFeedback(s,opt){
   const fault=sorted.find(f=>f.level!=='good'&&f.demo);$('playFault').disabled=!fault;$('playFault').dataset.kind=fault?fault.demo:'';
   saveHist(s,d,opt);if(typeof nbAfterTake==='function')nbAfterTake(s,d,opt);if(typeof vmAdd==='function'&&opt.mode==='take')vmAdd(opt.targetMidi,d.score,s.ring,d.F.filter(f=>f.level!=='good').map(f=>f.key),'take');$('xrPreset').value='last';xrRefresh();renderLib();
   if(matchMedia('(max-width:820px),(orientation:portrait) and (max-width:1000px)').matches)$('fbCard').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-  else{const c=$('fbCard').closest('.col');if(c)c.scrollTop=0;} /* bc-redesign: 레슨실 화면에선 .col이 없어 가로 화면에서 오류가 났다 */
+  else $('fbCard').closest('.col').scrollTop=0;
 }
 $('playTarget').onclick=()=>play('good');
 $('playGood').onclick=()=>play('good',S.lastOpt?S.lastOpt.targetMidi:undefined);

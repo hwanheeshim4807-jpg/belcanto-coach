@@ -266,8 +266,7 @@ function evalPhrase(P,ph,fr,Z){const ns=P.notes.slice(ph.i0,ph.i1+1),flags=[];
   const st={h1h2:hc.length?median(hc):null,ring:medOf(win,'ring'),hnr:medOf(win,'hnr'),cpp:medOf(win,'cpp')};calApply(st);
   const raw=medOf(win,'h1h2'),rawC=raw!=null&&CAL.mic?raw-CAL.mic.h1h2:raw;st.h1h2Raw=rawC;
   // 모음 추정이 틀려도 오판하지 않도록: 보정값과 원래 값이 함께 낮을 때만 '눌림'
-  const alf=medOf(win,'alpha');/* 피드백 13: H1−H2 낮음 + 알파비 높음 = 조인 소리 */
-  if(st.h1h2!=null&&((st.h1h2<-2&&(rawC==null||rawC<5))||(st.h1h2<1&&alf!=null&&alf>-6)))flags.push('pressed');
+  if(st.h1h2!=null&&st.h1h2<-2&&(rawC==null||rawC<5))flags.push('pressed');
   else if(st.h1h2!=null&&((st.h1h2>10&&(st.hnr==null||st.hnr<25))||(st.cpp!=null&&st.cpp<0.6&&st.h1h2>6)))flags.push('breathy');
   const RL=ringLimits(vc,'a'),highF=VOICES[vc].female&&win.length&&median(win.map(f=>f.f0))>600;
   if(st.ring!=null&&!highF&&st.ring<RL.bad)flags.push('ring');

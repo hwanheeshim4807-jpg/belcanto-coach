@@ -20,7 +20,7 @@
 
   // 가장 가까운 녹음음을 골라 재생 빠르기로 음높이를 맞춤. 부드럽게: 음량 0.55배, 손 뗀 뒤 0.5초에 걸쳐 사라짐, 2200Hz 위를 깎음
   CS.note=(ctx,out,midi,t0,dur,vel,rev)=>{if(!CS.ok||CS.ctx!==ctx)return null;
-    const s=near(midi),src=ctx.createBufferSource();src.buffer=s.b;src.playbackRate.value=window.BCTuning?BCTuning.hz(midi)/(440*Math.pow(2,(s.m-69)/12)):Math.pow(2,(midi-s.m)/12);   /* E3: 녹음음(A=440 평균율)을 기준음·조율에 맞춰 재생 */
+    const s=near(midi),src=ctx.createBufferSource();src.buffer=s.b;src.playbackRate.value=Math.pow(2,(midi-s.m)/12);
     const g=ctx.createGain(),end=t0+Math.max(dur,0.25);g.gain.setValueAtTime(0.55*(vel||0.5),t0);g.gain.setTargetAtTime(0,end,0.5);
     const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;lp.Q.value=0.5;
     src.connect(g);g.connect(lp);lp.connect(out);if(rev)lp.connect(rev);src.start(t0);src.stop(end+2.5);return [src];};

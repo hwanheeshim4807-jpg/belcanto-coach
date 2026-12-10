@@ -1,6 +1,2 @@
 piano/  Salamander Grand Piano V3 (Yamaha C5) — Alexander Holm — CC-BY 3.0
         https://archive.org/details/SalamanderGrandPianoV3 (mp3 판: https://tonejs.github.io/audio/salamander/)
-
-곡 악보 72곡(audio/scores/*.musicxml): OpenScore Lieder (CC0 1.0), https://github.com/OpenScore/Lieder — 작곡가 모두 1953년 이전 사망
-
-판정 기준·시험(소리 파일은 앱에 없음, 잰 숫자만 — data/calib.json, js/engine.js JUDGE_CRIT phrase_v1 = m2-bc-sounddata 판정기준.json @3ce97f7): VocalSet — Wilkins, Seetharaman, Wahl, Pardo (2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1203819 · Phonation Modes Dataset — Proutskova (2012), CC BY-NC-SA, https://osf.io/pa3ha
