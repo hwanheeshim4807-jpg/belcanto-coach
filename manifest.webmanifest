@@ -1,16 +1,16 @@
 {
  "name": "벨칸토 코치",
  "short_name": "벨칸토 코치",
- "description": "내 목소리를 듣고, 몸 속까지 보여 주며 가르치는 성악 코치",
+ "description": "마이크로 노래를 듣고 숨·발성·음정을 알려 주는 성악 연습 앱",
  "lang": "ko",
  "dir": "ltr",
  "start_url": "./",
  "scope": "./",
  "id": "./",
  "display": "standalone",
- "orientation": "landscape",
- "background_color": "#090B0E",
- "theme_color": "#090B0E",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
  "categories": [
   "education",
   "music"

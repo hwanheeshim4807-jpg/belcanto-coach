@@ -5,7 +5,11 @@
    ========================================================= */
 // 성대 진동 모형(Rosenberg 성문 파형) + 주기마다 흔들리는 지터·시머 + 숨소리 + 성도 공명 5개(Klatt 공명기) + 살아 있는 비브라토
 // oq: 성대가 열려 있는 비율, cq: 열린 시간 중 닫히는 구간 비율(작을수록 '탁' 닫힘 = 눌린 소리), asp: 숨소리, cluster: 싱어즈 포먼트 모임 정도
-const GOODV={oq:0.66,cq:0.32,asp:0.018,vibR:6.0,vibE:50,jit:0.004,shim:0.025,cluster:1,lar:1,att:0.07,scoop:30,tilt:0,b1:0};
+/* 소리 준비(2026-12-10): 예시 목소리를 앱 엔진으로 다시 판정(test/V8_refvoice.mjs, 6성부×7종류×3음) — 시작 0.07초는 '딱딱한 시작'으로 잡혀(11/18) 0.12초로,
+   여성 저·중음은 울림 모임이 모자라 '울림 약함'으로 잡혀 REF_TUNE으로 모임을 키움. 고친 뒤 좋은 소리 18/18 지적 없음. */
+/* fs: 성부 음색(성도 길이) — 같은 음을 불러도 베이스는 어둡고 소프라노는 밝게. 성인 성도 길이 차이(대략 ±7%)에 맞춤. 판정 엔진의 VOICES는 그대로. */
+const REF_TUNE={soprano:{cluster:1.5,fs:1.04},mezzo:{cluster:1.5,fs:1.0},alto:{cluster:1.3,fs:0.96},tenor:{fs:1.06},baritone:{fs:0.98},bass:{fs:0.94}};
+const GOODV={oq:0.66,cq:0.32,asp:0.018,vibR:6.0,vibE:50,jit:0.004,shim:0.025,cluster:1,lar:1,att:0.12,scoop:30,tilt:0,b1:0};
 const KINDS={
   good:{name:'좋은 성악 소리',desc:'성대가 부드럽게 끝까지 닫히는 흐르는 발성, 2.5–3.5 kHz에 모인 울림(싱어즈 포먼트), 초당 5.6회 비브라토, 균형 잡힌 시작.',p:{...GOODV}},
   pressed:{name:'목을 누른 소리',desc:'성대를 세게 눌러 짧게 열리고 "탁" 닫힘. 후두가 올라가 소리가 좁고 거칠며, 딱딱한 시작에 비브라토가 거의 없음.',p:{...GOODV,oq:0.34,cq:0.1,asp:0.006,vibR:7.2,vibE:8,jit:0.009,shim:0.05,cluster:0.3,lar:1.1,att:0.004,scoop:0,sharp:12}},
@@ -17,13 +21,13 @@ const KINDS={
   straight:{name:'직선음 (비브라토 없음)',desc:'후두를 고정해 흔들림이 전혀 없는 소리.',p:{...GOODV,vibE:0,jit:0.002}}
 };
 function renderVoice(o,sr){
-  const V=VOICES[o.voice],P={...KINDS[o.kind].p,...(o.pmod||{})},f0=midiToHz(o.midi),fem=V.female,pre=P.pre||0,dur=o.dur;
+  const V=VOICES[o.voice],P={...KINDS[o.kind].p,...(o.pmod||{})},RT=REF_TUNE[o.voice],_rt=RT&&RT.cluster&&P.cluster&&!(o.pmod&&'cluster' in o.pmod)?(P.cluster*=RT.cluster):0,f0=midiToHz(o.midi),fem=V.female,pre=P.pre||0,dur=o.dur;
   const N=Math.ceil(sr*(pre+dur+0.35)),out=new Float32Array(N);
   let seed=(o.midi*7919+o.kind.length*104729+(o.vowel.charCodeAt(0)*31))>>>0||1;
   const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+0.5)/4294967296;};
   const gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.283185307*rnd());
   // 성도 공명 (포먼트)
-  const fsc=V.fs||1,vw=VOW[fem?'f':'m'][o.vowel].map(f=>f*fsc),c=(P.cluster||0)*(fem?0.6:1),sf=V.sf;
+  const fsc=(RT&&RT.fs)||V.fs||1,vw=VOW[fem?'f':'m'][o.vowel].map(f=>f*fsc),c=Math.min(1,(P.cluster||0)*(fem?0.6:1))/* 1을 넘으면 대역폭이 음수 쪽으로 가 소리가 깨짐(시험에서 확인) */,sf=V.sf;
   const spread=[vw[2],vw[2]+(fem?900:950),vw[2]+(fem?1700:1650)],clus=[sf-220,sf,sf+220];
   let F=[vw[0],vw[1],...spread.map((s,i)=>s*(1-c)+clus[i]*c)].map(f=>f*(P.lar||1));
   let B=[75+(P.b1||0),90,140*(1-c)+48*c,240*(1-c)+52*c,300*(1-c)+68*c];
