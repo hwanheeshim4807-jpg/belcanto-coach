@@ -22,7 +22,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
    낱말 치환이 아니라 문장 전체를 바꾸므로 토씨가 틀어지지 않는다. */
 try{
   Object.assign(EX,{
-    breath:'숨 받침 연습: 누워서 배 위에 책을 올리고 코로 4초 들이쉬어요(책이 올라가요). 2초 멈췄다가 "스—" 하고 8초 내쉬어요. 다음에는 서서 두 손을 옆구리 아래 갈비뼈에 대고, 들이쉴 때 옆과 뒤로 넓어지는지 느껴 보세요. 내쉬는 동안 갈비뼈가 바로 꺼지지 않게 버텨요. 하루 5분이면 돼요.',
+    breath:'누워서 배에 책을 올려요. 코로 4초 들이쉬면 책이 올라가요. "스—" 8초 내쉬는 동안 책이 천천히 내려가게 해요. 하루 5분.',
     sovt:'목 풀기: 가는 빨대를 물고 "우—" 소리로 낮은 데서 높은 데까지 오르내리기를 1분 해요. 이어서 입술 떨기 "부르르"로 다섯 음을 오르내려요. 입술 쪽이 간질간질하면 성대가 눌리지 않고 잘 떨리는 거예요. 바로 같은 느낌으로 "우, 오, 아"를 내 보세요.',
     onset:'첫소리 연습: "하"(바람 먼저), "아"(숨과 소리가 같이), "읍아"(막았다 터뜨리기) 세 가지를 번갈아 내 보고, 가운데 것의 느낌을 익혀요. 숨을 들이쉰 뒤 멈추지 말고 곧바로 소리로 이어 가요.',
     larynx:'목 낮추기: 하품이 막 나오려 할 때처럼 목 안을 열고, 한숨 쉬듯 "호—" 하며 높은 데서 낮은 데로 내려와요. 거울을 보며 높은 음에서 목울대와 턱이 올라가지 않는지 봐요. 혀끝은 아랫니 뒤에 둬요. 억지로 누르지 말고 열어 두기만 해요.',
@@ -85,17 +85,19 @@ toast=window.toast=function(msg,type,ms){const inFlow=app.dataset.flow==='run'||
   if(/마이크/.test(String(msg))&&/허용|권한|자물쇠|켜지지|켠 뒤|찾지 못/.test(String(msg))&&(app.dataset.flow==='run'||app.dataset.flow==='hello'))return;return toast0(msg,type,ms);};
 /* ---------- 화면 등록 ---------- */
 Object.assign(VIEWS,{sing:['그냥 부르기',''],today:['오늘',''],lesson:['레슨',''],hello:['처음 안내',''],weeks:['12주 과정',''],free:['자유 연습',''],me:['나',''],fb:['의견 보내기','']});
+Object.assign(VIEWS,{accomp:['반주 연습실',''],rep:['레퍼토리',''],diction:['딕션·IPA',''],report:['선생님께 보내기','']});
 VIEWS.home=['고치고 싶은 것부터','목적에 맞춰 연습을 순서대로 이어 줘요.'];
 GROUPS.f3={name:'레슨실',views:['today','lesson','hello','weeks','free','me','sing','fb'],hide:['today','lesson','hello','weeks','free','me','sing','fb'],labels:{}};
-const HUB={fb:'me',sing:'free',today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
-const BACK={fb:['me','나'],weeks:['today','오늘'],hist:['me','나'],notes:['me','나'],setup:['me','나']};
-const BODY={fb:'desk',sing:'full',breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
+const HUB={trust:'me',report:'me',fb:'me',sing:'free',today:'today',lesson:'today',hello:'today',weeks:'today',free:'free',me:'me',hist:'me',notes:'me',setup:'me'};
+const BACK={trust:['me','나'],report:['me','나'],fb:['me','나'],weeks:['today','오늘'],hist:['me','나'],notes:['me','나'],setup:['me','나']};
+const BODY={trust:'desk',myrt:'desk',vchk:'full',report:'desk',fb:'desk',sing:'full',breath:'full',today:'full',lesson:'full',hello:'full',stage:'full',free:'desk',me:'desk',weeks:'desk',routine:'full',song:'full',mirror:'full',guide:'desk',learn:'desk',masters:'desk',hist:'desk',notes:'desk',setup:'desk',home:'desk',studio:'full'};
 const KVIEW={breath:'breath',vz:'stage',routine:'routine',song:'song',take:'studio'};
-const FREE=[['#','소리 내기'],['sing','그냥 부르기','마이크만 켜고 불러요. 고칠 점이 바로 떠요'],['stage','발성 연습','피아노 예시를 듣고 따라 불러요'],['breath','호흡','"스—" 하고 길게, 고르게 내쉬어요'],['routine','단계별 레슨','쉬운 것부터 차례로 올라가요'],
+const FREE=[['#','루틴 · 목 관리'],['myrt','내 워밍업 루틴','순서대로 묶어 한 단추로 이어 해요'],['vchk','아침 목 점검','짧게 불러 평소 내 목과 견줘요'],['#','소리 내기'],['sing','그냥 부르기','마이크만 켜고 불러요. 고칠 점이 바로 떠요'],['stage','발성 연습','피아노 예시를 듣고 따라 불러요'],['breath','호흡','"스—" 길고 고르게'],['routine','단계별 레슨','쉬운 것부터 차례로 올라가요'],
   ['song','노래','악보를 따라 부르면 음마다 봐 줘요'],['mirror','내 노래 고치기','30초 부르면 틀린 곳을 고쳐서 들려줘요'],['studio','한 음 자세히','한 음을 길게 내고 소리를 자세히 재요'],
+  ['#','곡 연습'],['accomp','반주 연습실','내 MR·악보를 올려 반주 위에서 불러요'],['rep','레퍼토리','내 성부에 맞는 곡을 찾아요'],['diction','딕션·IPA','이탈리아어·독일어·프랑스어 발음'],
   ['#','듣고 배우기'],['guide','좋은 소리 듣기','좋은 소리와 고칠 소리를 귀로 가려요'],['learn','성악 이야기','역사와 용어, 한국어 가사 부르는 법'],['masters','거장의 소리','옛 거장들은 무엇이 달랐는지 들어요'],
   ['#','내게 맞춘 연습'],['home','고치고 싶은 것부터','목 힘 빼기, 높은 음, 울림처럼 목적에 맞춘 묶음 연습']];
-const HOW={breath:'코로 4초 들이쉬고, "스—" 하고 끝까지 고르게 내쉬어요.',routine:'예시를 먼저 듣고 같은 음을 따라 불러요. 한 번 할 때마다 조금씩 올라가요.',
+const HOW={breath:'코로 들이쉬고, "스—" 가늘게 끝까지.',routine:'예시를 먼저 듣고 같은 음을 따라 불러요. 한 번 할 때마다 조금씩 올라가요.',
   song:'악보를 따라 끝까지 불러요. 모음은 길게, 받침은 맨 끝에 붙여요.',take:'한 음을 길게 내면 지금 내 소리를 자세히 재 줘요.'};
 
 /* ---------- 아래 띠: 강조 단추는 늘 같은 자리 ---------- */
@@ -197,7 +199,7 @@ window.F3cue=function(k){const li=(b,s)=>`<li class="pb idle"><b>${b}</b><small>
   if(k!=='quiet')return li('마이크가 꺼져 있어요','마이크를 켜면 몸 속 그림이 같이 움직여요');
   const s=R.on&&R.card==='work'?stepOf(R.i):null,k2=s?s.k:v==='stage'?'vz':v==='breath'?'breath':v==='routine'?'routine':v==='song'||v==='mirror'?'song':v==='studio'?'take':v==='hello'?'hello':'';
   if(k2==='vz'){const e=(s&&VZ_EX.find(x=>x.id===s.ex))||vzEx();return li(e.name+' 차례예요',e.say);}
-  if(k2==='breath')return li('"스—" 하고 내쉬어요','숨이 나가면 횡격막이 같이 움직여요');
+  if(k2==='breath')return li('"스—" 가늘게 내쉬어요','숨 따라 횡격막이 움직여요');
   if(k2==='routine')return li('듣고 따라 불러요','소리를 내면 바로 몸 속이 움직여요');
   if(k2==='song')return li('노래를 불러 보세요','소리를 내면 바로 몸 속이 움직여요');
   if(k2==='take'||k2==='hello')return li('"아—" 해 보세요','소리를 내면 바로 몸 속이 움직여요');
@@ -221,6 +223,9 @@ function renderToday(){const T=Plan.today(),W=T.week,n=Plan.days(),st=typeof str
   $('tdW').textContent=W.w;$('tdPhase').textContent=Plan.phase().name;$('tdTitle').textContent=W.title;$('tdGoal').textContent=W.goal+'.';
   facts($('tdFacts'),[[W.min,'분','걸리는 시간'],[T.steps.length,'가지','오늘 할 일'],[`${Math.min(n,Plan.need)}<i>/${Plan.need}</i>`,'일','이번 주 레슨'],[st,'일째','이어서 연습한 날']]);
   $('tdSteps').innerHTML=T.steps.map(s=>`<li class="${s.done?'done':''}"><span>${esc(s.t)}</span><small>${s.done?'했어요':s.m+'분'}</small></li>`).join('');
+  /* bc-redesign 가독성: 숫자 넷(큰 글씨)은 한 줄 보조글로, 단계 목록은 접기 */
+  $('tdMeta').textContent=`${W.min}분 · 이번 주 ${Math.min(n,Plan.need)}/${Plan.need}일${st?` · ${st}일째 이어서`:''}`;
+  $('tdStepsS').textContent=`오늘 할 일 ${T.steps.length}가지 보기`;
   $('tdSegs').innerHTML=Plan.weeks.map(w=>`<i class="${w.w<W.w?'done':w.w===W.w?'on':''}"></i>`).join('');
   $('tdLineT').innerHTML=`열두 주 가운데 <b>${W.w}</b>주째 <span>전체 보기</span>`;
   strip(null);
@@ -237,23 +242,37 @@ $('tdLine').onclick=()=>go('weeks');
 function gapWeek(){if(Plan.state.week!==12||Plan.days(12)<Plan.need||Plan.finished())return null;return Plan.weeks.find(w=>w.w<12&&Plan.days(w.w)<2)||null;}
 
 /* ---------- 12주 전체 ---------- */
-function renderWeeks(){tone('rest');dock(null);strip(null);const cur=Plan.state.week;
-  $('wkList').innerHTML=Plan.phases.map(p=>`<section class="f3-ph"><h3><b>${p.weeks[0]}–${p.weeks[1]}주</b>${esc(p.name)}</h3><p>${esc(p.say)}</p>`+
+function renderWeeks(){tone('rest');strip(null);const cur=Plan.state.week,N=Plan.weeks.length,C=Plan.weeks.find(w=>w.w===cur)||Plan.weeks[0],nx=Plan.weeks.find(w=>w.w===cur+1),dc=Math.min(Plan.need,Plan.days(cur));
+  /* bc-final(W1) 가독성: 표본의 '12주 과정 카드' — 위: 12마디 줄(지금 주만 색) + 한 줄, 주인공: 'N주차 / 제목' 큰 제목 하나, 비유 한 줄,
+     '자세히' 접기(연습 목록·까닭·다 되면), 채운 단추는 아래 띠의 하나뿐. 다른 주는 아래 목록(번호 · 제목 · 한 날)으로, 옮기기는 펼친 안의 글자 단추 */
+  const seg=Plan.weeks.map(w=>`<i class="${w.w<cur?'done':w.w===cur?'on':''}"></i>`).join('');
+  const steps=w=>`<ul class="bc-wk-list">${w.steps.map(s=>`<li>${esc(s.t)}<small>${s.m}분</small></li>`).join('')}</ul>`;
+  const curHTML=`<section class="bc-wk-cur" aria-label="이번 주">
+    <span class="f3-segs" aria-hidden="true">${seg}</span><p class="bc-aux">${N}주 중 ${cur}주차예요 · 이번 주 ${dc}/${Plan.need}일 했어요</p>
+    <h3 class="bc-wk-h">${cur}주차<br>${esc(C.title)}</h3><p class="f3-say">${esc(C.feel||C.goal)}</p>
+    <details class="f3-fold"><summary><b>자세히</b><span class="bc-aux">연습 ${C.steps.length}가지 · 하루 ${C.min}분</span></summary><div class="f3-fold-b"><p class="bc-wk-body">${esc(C.body)}에 집중</p><p class="bc-wk-one">${esc(C.goal)}</p>${steps(C)}<p class="bc-small">${esc(C.why)}</p><p class="bc-small">다 되면: ${esc(C.pass)}</p></div></details></section>`;
+  const allHTML=`<h3 class="f3-folds-h bc-wk-allh">열두 주 전체</h3>`+Plan.phases.map(p=>`<section class="f3-ph"><h3><b>${p.weeks[0]}–${p.weeks[1]}주</b>${esc(p.name)}</h3><p>${esc(p.say)}</p><div class="bc-wk-all">`+
     Plan.weeks.filter(w=>w.phase===p.n).map(w=>{const d=Math.min(Plan.need,Plan.days(w.w));
-      return `<details class="f3-wk${w.w===cur?' now':''}"${w.w===cur?' open':''}><summary><b class="f3-num">${w.w}</b><span><strong>${esc(w.title)}</strong><small>${esc(w.body)}${w.w===cur?' · 지금 하는 주':''}</small></span><em aria-label="${d}일 함">${'<i class="on"></i>'.repeat(d)}${'<i></i>'.repeat(Plan.need-d)}</em></summary>
-        <div class="f3-wk-b"><p><b>할 일</b>${esc(w.goal)}</p><p><b>느낌</b>${esc(w.feel)}</p><p><b>까닭</b>${esc(w.why)}</p><p><b>다 되면</b>${esc(w.pass)}</p>
-        <ol>${w.steps.map(s=>`<li>${esc(s.t)} <small>${s.m}분</small></li>`).join('')}</ol>
-        ${w.w===cur?'<button class="f3-btn solid" data-start="1" type="button">이 주 레슨 시작</button>':`<button class="f3-btn weak" data-w="${w.w}" type="button">${w.w}주차로 옮기기</button>`}</div></details>`;}).join('')+'</section>').join('');
+      return `<details class="f3-wk${w.w===cur?' now':''}${d>=Plan.need?' done':''}"><summary><b class="f3-num">${w.w}</b><span><strong>${esc(w.title)}</strong><small class="bc-wk-part">${esc(w.body)}</small></span><small class="bc-wk-days">${w.w===cur?'지금':d?`${d}/${Plan.need}일`:''}</small></summary>
+        <div class="f3-wk-b"><p class="bc-wk-body">${esc(w.body)}에 집중</p><p class="bc-wk-one">${esc(w.goal)}</p><p class="bc-wk-like">${esc(w.feel)}</p>
+        <details class="f3-fold"><summary><b>자세히 · 하루 ${w.min}분</b></summary><div class="f3-fold-b">${steps(w)}<p class="bc-small">${esc(w.why)}</p><p class="bc-small">다 되면: ${esc(w.pass)}</p></div></details>
+        ${w.w===cur?'<p class="bc-aux">지금 하는 주예요. 아래 단추로 시작해요.</p>':`<button class="bc-tl" data-w="${w.w}" type="button">${w.w}주차로 옮기기</button>`}</div></details>`;}).join('')+'</div></section>').join('');
+  $('wkList').innerHTML=curHTML+allHTML;
   $('wkList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{Plan.setWeek(+b.dataset.w);toast(`${b.dataset.w}주차로 옮겼어요`,'good');go('today');});
-  $('wkList').querySelectorAll('[data-start]').forEach(b=>b.onclick=runStart);}
+  dock({a:['이번 주 시작하기',runStart],hint:nx?`다음 주 · ${nx.w}주차 ${nx.title}`:''});}
 
 /* ---------- 자유 연습 · 나 ---------- */
 const listHTML=L=>L.map(([k,t,d])=>k==='#'?`<li class="f3-grp">${t}</li>`:`<li><button type="button" data-k="${k}"><b>${t}</b><small>${d}</small></button></li>`).join('');
 $('frList').innerHTML=listHTML(FREE);$('frList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(b.dataset.k));
-function renderMe(){tone('rest');dock(null);strip(null);const st=typeof streak==='function'?streak():0,n=Plan.days();
-  facts($('meFacts'),[[st,'일째','이어서 연습한 날'],[`${Math.min(n,Plan.need)}<i>/${Plan.need}</i>`,'일',`${Plan.state.week}주차 레슨`],[Math.round(Plan.progress()*100),'%','석 달 과정']]);
+function renderMe(){tone('rest');strip(null);
+  /* bc-final(W1): '나' 화면의 채운 단추 하나 = 오늘 연습으로 돌아가기 */
+  {let pro=false;try{pro=/^"?pro"?$/.test(localStorage.getItem('bc_mode')||'');}catch(e){}dock({a:[pro?'분석 열기':'오늘 연습 이어가기',()=>go('today')]});}const st=typeof streak==='function'?streak():0,n=Plan.days();
+  /* bc-final(W1): 숫자 셋 표(이름표-값) 대신 주인공 문장 하나 + 보조 한 줄 */
+  const wd=Math.min(n,Plan.need),pc=Math.round(Plan.progress()*100);
+  $('meFacts').innerHTML=wd?`<h3 class="bc-me-h">이번 주 ${wd}일<br>연습하셨어요</h3><p class="bc-aux">${Plan.state.week}주차 레슨 ${wd}/${Plan.need}일${st?` · ${st}일째 이어서`:''} · 석 달 과정 ${pc}%</p>`
+    :`<h3 class="bc-me-h">이번 주는<br>아직 쉬는 중이에요</h3><p class="bc-aux">${Plan.state.week}주차 레슨 0/${Plan.need}일 · 석 달 과정 ${pc}%</p>`;
   const dark=document.documentElement.dataset.theme!=='light';
-  $('meList').innerHTML=listHTML([['hist','내 기록','연습이 쌓일수록 얼마나 늘었는지 보여 줘요'],['notes','소리 노트','지킬 규칙과 마음에 든 내 녹음을 모아 둬요'],['setup','음역 · 마이크','내 목소리 높이를 재고 마이크를 맞춰요'],
+  $('meList').innerHTML=listHTML([['hist','내 기록','연습이 쌓일수록 얼마나 늘었는지 보여 줘요'],['notes','소리 노트','지킬 규칙과 마음에 든 내 녹음을 모아 둬요'],['setup','음역 · 마이크','내 목소리 높이를 재고 마이크를 맞춰요'],['report','선생님께 보내기','연습 보고서 한 장을 만들어 보내요'],['trust','판정 믿음도 점검','앱 판정이 내 귀와 맞는지 재고 맞춰요'],
     ['@hello','처음 안내 다시 보기','목소리 종류 고르기부터 첫 소리까지'],['fb','의견 보내기','써 보신 느낌을 카톡으로 알려 주세요']]);
   $('meList').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='@theme'){f3Theme();renderMe();}else if(k==='@hello')hello(true);else go(k);});}
 /* 테마는 이 최종본만의 키(f3_theme)에 둔다: 세 최종본이 저장소를 같이 써서 서로의 밝기를 바꾸지 않게 */
@@ -261,7 +280,7 @@ function f3Theme(){let prev=null;try{prev=localStorage.getItem('bc_theme');}catc
   try{localStorage.setItem('f3_theme',document.documentElement.dataset.theme);if(prev==null)localStorage.removeItem('bc_theme');else localStorage.setItem('bc_theme',prev);}catch(e){}themeMeta();}
 /* 이 최종본은 밝은 화면 하나로 다듬었다: 밝기 단추는 지우지 않고 숨겨 두며, 눌려도 바뀌지 않게 둔다 */
 $('themeBtn').onclick=$('themeBtn2').onclick=()=>{};$('themeBtn2').hidden=true;
-function themeMeta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.dataset.theme==='light'?'#E9EEF3':'#0B1626';}
+function themeMeta(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
 (function(){const h=document.querySelector('#t-home details.health');if(h)$('meHealth').appendChild(h);const p=document.querySelector('#t-home .pick');if(p)p.hidden=true;themeMeta();})();
 
 /* =========================================================
@@ -343,7 +362,7 @@ function helloSkip(){helloOff();go('today');toast('"나"에서 처음 안내를 
 function helloStep(i){HL.on=true;HL.i=i;app.dataset.hl=i;clearInterval(HL.timer);HL.timer=null;if(app.dataset.v!=='hello')go('hello');app.dataset.flow='hello';
   const el=$('hlBody'),st=o=>strip({quit:['건너뛰기',helloSkip],n:4,i,cnt:`${i+1}/4`});st();
   if(i===0){tone('rest');page(el,{big:'어떤 목소리에 가까운가요',say:'잘 모르겠으면 남자는 테너, 여자는 소프라노를 고르세요. 나중에 "나"에서 바꿀 수 있어요.',
-      more:`<div class="f3-voices" role="radiogroup" aria-label="목소리 종류">${Object.entries(VOICES).map(([k,V])=>`<button type="button" role="radio" aria-checked="${$('voice').value===k}" data-voice="${k}"><b>${V.name}</b><small>${({soprano:'여자 · 높은 소리',mezzo:'여자 · 가운데 소리',alto:'여자 · 낮은 소리',tenor:'남자 · 높은 소리',baritone:'남자 · 가운데 소리',bass:'남자 · 낮은 소리'})[k]||(noteKo(V.lo)+'–'+noteKo(V.hi))}</small></button>`).join('')}</div>`});
+      more:`<div class="f3-voices" role="radiogroup" aria-label="목소리 종류">${Object.entries(VOICES).map(([k,V])=>`<button type="button" role="radio" aria-checked="${$('voice').value===k}" data-voice="${k}"><b>${V.name}</b><small>${({soprano:'여자 · 높은 소리',mezzo:'여자 · 가운데 소리',alto:'여자 · 낮은 소리',tenor:'남자 · 높은 소리',baritone:'남자 · 가운데 소리',bass:'남자 · 낮은 소리'})[k]||V.desc||(noteKo(V.lo)+'–'+noteKo(V.hi))}</small></button>`).join('')}</div>`});
     el.querySelectorAll('[data-voice]').forEach(b=>b.onclick=()=>{$('voice').value=b.dataset.voice;$('voice').dispatchEvent(new Event('change'));el.querySelectorAll('[data-voice]').forEach(x=>x.setAttribute('aria-checked',x===b));});
     dock({a:['다음',()=>helloStep(1)]});}
   else if(i===1){if(S.stream)return helloStep(2);tone('listen');page(el,{big:'마이크를 허락해 주세요',say:'소리를 들어야 몸 속 그림이 움직여요. 단추를 누르고, 브라우저가 물으면 "허용"을 눌러 주세요.',more:'<p class="f3-note">녹음은 이 기기 밖으로 나가지 않아요. 이어폰을 끼면 더 정확해요.</p>'});
@@ -379,7 +398,7 @@ const kids=(el,skip)=>el?[...el.children].filter(n=>!n.matches(skip||'.eyebrow,h
 const cardTitle=c=>{const h=c.querySelector('h2,h3');return h?h.textContent.trim():'';};
 
 const LEG={
-  breath:{dock:()=>TR.running?{b:['멈추기',press('trStart')],solid:'none'}:{a:[(TR.results&&TR.results.length)||brCut()?'한 번 더 하기':'시작',press('trStart'),!TR.running&&TR.ph!=='idle']}},
+  breath:{dock:()=>TR.running?(TR.wait?{a:[TR.wait,()=>{if(TR.go)TR.go();}],b:['멈추기',press('trStart')]}:{b:['멈추기',press('trStart')],solid:'none'}):{a:[(TR.results&&TR.results.length)||brCut()?'한 번 더 하기':'시작',press('trStart'),!TR.running&&TR.ph!=='idle']}},
   routine:{dock:()=>RT.running?{b:['멈추기',press('rtStop')],solid:'none',hint:/지금 부르세요/.test($('rtStatus').textContent)?'부르는 중':'듣는 중'}:LZ.running?{b:['멈추기',press('lvStop')],solid:'none',hint:/지금 부르세요/.test($('lvNow').textContent)?'부르는 중':'듣는 중'}:{a:[LZ.res&&LZ.res.length?'한 번 더 하기':'시작',press('lvStart')],b:!$('lvSum').hidden?['다른 연습 고르기',()=>{fresh('routine');legPoll(true);}]:null}},
   song:{dock:()=>SG.running?{b:['멈추기',press('sgStop')],solid:'none',hint:'부르는 중'}:{a:[$('sgBody').hidden?'부르기':'한 번 더 부르기',press('sgStart')],b:['먼저 듣기',press('sgDemoPiano')]}},
   mirror:{dock:()=>MR.running?{b:['멈추기',press('mrStop')],solid:'none',hint:($('mrStatus').textContent||'부르는 중').replace(/!$/,'')}:MR.res&&$('mrHearFix')?{a:['고친 내 소리 듣기',press('mrHearFix')],b:['한 번 더 부르기',press('mrStart')]}:{a:[MR.res?'한 번 더 부르기':'부르기',press('mrStart')],b:['먼저 듣기',press('mrListen')]}},
@@ -429,7 +448,7 @@ function legPoll(force){const v=app.dataset.v,L=LEG[v];if(!L){if(app.dataset.bus
   /* 결과가 막 나왔을 때는 맨 위 한 줄이 보이게 화면을 위로 올린다(내 노래 고치기는 결과 뒤 화면이 맨 아래로 밀려 있었다) */
   if(!bz&&rs&&!res0){const sc=document.querySelector('#app .views');const up=()=>{if(sc&&app.dataset.v===v&&app.dataset.res)sc.scrollTop=0;};up();setTimeout(up,120);setTimeout(up,450);}if(v==='breath')breathRes();tone(t);
   if(run){const T=Plan.today(),last=R.i===T.steps.length-1,nx=nxOf(s,last);
-    if(bz)dock({b:D.b||D.a,solid:'none',hint:D.hint||''});
+    if(bz)dock(D.a&&D.b?{a:D.a,b:D.b,hint:D.hint||''}:{b:D.b||D.a,solid:'none',hint:D.hint||''}); /* 호흡: 기다리는 동안 "준비됐어요"와 "멈추기"를 같이 */
     else if(rs&&s.done)dock({a:nx,b:D.a?['한 번 더',D.a[1]]:null,hint:rs==='fix'?(last?'고칠 곳이 보여요. 한 번 더 하거나 마쳐요':'고칠 곳이 보여요. 한 번 더 하거나 넘어가요'):(last?'잘했어요. 오늘 레슨을 마쳐요':'잘했어요. 다음으로 넘어가요')});
     else if(rs)dock({a:D.a?['한 번 더',D.a[1]]:null,b:nx,hint:'한 번 더 해 보거나 넘어가요'});
     else dock({a:D.a?[s.done?'한 번 더 하기':'시작',D.a[1]]:null,b:nx,hint:D.hint||''});}
@@ -437,7 +456,7 @@ function legPoll(force){const v=app.dataset.v,L=LEG[v];if(!L){if(app.dataset.bus
 setInterval(()=>legPoll(false),200);
 
 function legBuild(){const B={};
-  B.breath=()=>{const v=$('t-breath'),h=mkHead(v,'숨을 길게, 고르게','코로 4초 들이쉬고 2초 멈춘 뒤, "스—" 하고 끝까지 고르게 내쉬어요. 8초, 12초, 16초로 세 번 해요.');
+  B.breath=()=>{const v=$('t-breath'),h=mkHead(v,'숨을 길게, 고르게','풍선처럼 들이쉬고, 바늘구멍으로 바람 빼듯 "스—" 내쉬어요. 8·12·16초 세 번. 말로 알려 주니 눈 감고 해도 돼요.');
     const r=mk('div','f3-page f3-res','<h2 class="f3-big sm"></h2><p class="f3-say"></p>');r.id='f3BrRes';r.hidden=true;h.after(r);
     const F=mkFolds(v,[['자세히 보기',[$('trRes').closest('.scroll')||$('trRes')]]],'');F.id='f3BrMore';F.hidden=true;};
   B.routine=()=>{const v=$('t-routine'),h=mkHead(v,'','피아노가 먼저 들려주면 같은 음을 따라 불러요. 한 번 부를 때마다 듣고 바로 말해 줘요.');
@@ -546,8 +565,9 @@ function singTick(){if(app.dataset.v!=='sing')return;const on=!!S.stream;if(on!=
   if(lv){let t=1;try{probs(lv).forEach(([g])=>{t-=g==='bad'?0.55:g==='warn'?0.28:0;});}catch(e){}t=Math.max(0,Math.min(1,t));
     SG2.sc=SG2.sc==null?t:SG2.sc*0.65+t*0.35;app.style.setProperty('--sing-mix',singMix(SG2.sc));}else SG2.sc=null;
   setTimeout(singTick,300);}
-function singMix(x){const C=[[255,131,104],[246,190,63],[95,200,146]],i=x<0.5?0:1,k=x<0.5?x/0.5:(x-0.5)/0.5,a=C[i],b=C[i+1];
-  return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*k)).join(',')+')';}
+/* bc-redesign: 색은 tokens.css의 --coral → --honey → --leaf 사이를 섞는다 */
+function singMix(x){const C=['--coral','--honey','--leaf'],i=x<0.5?0:1,k=x<0.5?x/0.5:(x-0.5)/0.5;
+  return `color-mix(in srgb, var(${C[i+1]}) ${Math.round(k*100)}%, var(${C[i]}))`;}
 /* ---------- 의견 보내기: 서버 없이, 고른 답을 글로 묶어 카톡(공유 창)으로 보낸다 ---------- */
 const FB={acc:['잘 맞았어요','반쯤 맞았어요','잘 안 맞았어요','아직 잘 모르겠어요'],
   like:['그냥 부르기','몸 속 그림','오늘 레슨(12주)','발성 연습','호흡','노래 · 성가대','내 노래 고치기','한 음 자세히'],
@@ -573,10 +593,20 @@ function fbText(){const L=['[벨칸토 코치 의견]','1. 고칠 점이 맞았�
   const b=$('fbBug').value.trim(),w=$('fbWish').value.trim();L.push('4. 헤맨 곳: '+(b||'-'),'5. 하고 싶은 말: '+(w||'-'),'',...fbInfo().map(([k,v])=>'· '+k+': '+v));return L.join('\n');}
 function fbDock(){const n=(fbA.acc.length?1:0)+(fbA.like.length?1:0)+(fbA.pay.length?1:0);
   dock({a:['카톡으로 보내기',fbSend],hint:n<3?'1~3번을 고르면 더 도움이 돼요 ('+n+'/3)':'고마워요! 단추를 누르고 카톡을 고르세요'});}
+/* bc-final(W1, 피드백 2 '공유 단추가 잘 안 돼요'): 공유 창 → 실패·미지원이면 복사 → 그것도 안 되면 글 상자 + 파일로 받기.
+   아이폰 카톡 안 브라우저처럼 share가 없거나 거절되는 곳, 클립보드가 막힌 곳에서도 끝까지 보낼 길을 남긴다 */
+async function copyText(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;}}catch(e){}
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';document.body.appendChild(ta);
+  let ok=false;try{ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');}catch(_){ok=false;}ta.remove();return ok;}
+function fbManual(t){let box=$('fbManual');if(!box){box=document.createElement('div');box.id='fbManual';box.className='bc-manual';q('#f3-fb .f3-page').appendChild(box);}
+  box.hidden=false;box.innerHTML='<p class="bc-aux">이 기기에선 바로 보내기가 안 돼요. 아래 글을 길게 눌러 모두 고른 뒤 복사해 카톡에 붙여 넣거나, 파일로 받아 보내 주세요.</p><textarea readonly rows="8" aria-label="보낼 글"></textarea><button type="button" class="bc-tl" id="fbFile">파일로 받기</button>';
+  const ta=box.querySelector('textarea');ta.value=t;
+  $('fbFile').onclick=()=>{const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='벨칸토_의견.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);};
+  box.scrollIntoView({block:'center'});try{ta.focus();ta.select();}catch(e){}}
 async function fbSend(){const t=fbText();
   if(navigator.share){try{await navigator.share({text:t});return;}catch(e){if(e&&e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(t);note('내용을 복사했어요. 카톡 대화창에 붙여 넣어 주세요.',5000);}
-  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');note('내용을 복사했어요. 카톡 대화창에 붙여 넣어 주세요.',5000);}catch(_){}ta.remove();}}
+  if(await copyText(t)){note('내용을 복사했어요. 카톡 대화창에 붙여 넣어 주세요.',5000);return;}
+  fbManual(t);}
 /* ---------- 시작 안내(글): 가로로 돌리기 · 홈 화면에 고정 ---------- */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(!$('f3Start').hidden)startFill();});
 const isApp2=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
@@ -587,7 +617,7 @@ function startFill(){const rot=phonePortrait(),inst=!isApp2();$('f3StRot').hidde
   $('f3StAppHow').innerHTML=IS_IOS?'Safari 아래쪽 <b>공유 단추(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>를 누르세요. 카카오톡 안이라면 먼저 <b>Safari로 열기</b>를 눌러 주세요.'
     :bip?'아래 단추를 누르면 홈 화면에 아이콘이 생기고, 주소창 없이 화면 전체로 열려요.'
     :sam?'아래쪽 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.':'오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르세요. 카카오톡 안이라면 먼저 <b>다른 브라우저로 열기</b>를 눌러 주세요.';
-  $('f3StInst').hidden=!bip;return rot||inst;}
+  $('f3StInst').hidden=!bip;return inst;}
 function startShow(){try{if(sessionStorage.getItem('f3_start')==='1'||localStorage.getItem('f3_start_no')==='1')return;}catch(e){}
   if(!startFill())return;$('f3Start').hidden=false;setTimeout(()=>$('f3StOk').focus(),50);}
 function startClose(no){$('f3Start').hidden=true;try{sessionStorage.setItem('f3_start','1');if(no)localStorage.setItem('f3_start_no','1');}catch(e){}}

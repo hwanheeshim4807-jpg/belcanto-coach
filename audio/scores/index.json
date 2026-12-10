@@ -1,0 +1,2860 @@
+[
+ {
+  "id": "schubert_an_die_musik",
+  "title": "An die Musik",
+  "composer": "Franz Schubert",
+  "work": "",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_an_die_musik.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/_/An_die_Musik,_D.547/lc6180725.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Franz von Schober",
+  "composerDied": 1828,
+  "range": [
+   61,
+   78
+  ],
+  "measures": 23,
+  "time": "2/2",
+  "tempo": 52.5,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/6180725",
+  "imslp": "#364857"
+ },
+ {
+  "id": "schubert_staendchen",
+  "title": "Ständchen",
+  "composer": "Franz Schubert",
+  "work": "Schwanengesang, D.957",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_staendchen.musicxml",
+  "key": "라단조 (D minor)",
+  "keyFifths": -1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Schwanengesang,_D.957/04_Ständchen/lc5004835.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Ludwig Rellstab",
+  "composerDied": 1828,
+  "range": [
+   62,
+   79
+  ],
+  "measures": 59,
+  "time": "3/4",
+  "tempo": 62,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5004835",
+  "imslp": "#60828"
+ },
+ {
+  "id": "schubert_forelle",
+  "title": "Die Forelle",
+  "composer": "Franz Schubert",
+  "work": "",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_forelle.musicxml",
+  "key": "내림라장조 (Db major)",
+  "keyFifths": -5,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/_/Die_Forelle,_Op.32,_D550d/lc6900961.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Christian Friedrich Daniel Schubart",
+  "composerDied": 1828,
+  "range": [
+   63,
+   78
+  ],
+  "measures": 53,
+  "time": "2/4",
+  "tempo": 81.5,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/6900961",
+  "imslp": "#10602"
+ },
+ {
+  "id": "schubert_du_bist_die_ruh",
+  "title": "Du bist die Ruh",
+  "composer": "Franz Schubert",
+  "work": "Op.59",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_du_bist_die_ruh.musicxml",
+  "key": "내림마장조 (Eb major)",
+  "keyFifths": -3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Op.59/3_Du_bist_die_Ruh/lc4919879.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1828,
+  "range": [
+   63,
+   80
+  ],
+  "measures": 82,
+  "time": "3/8",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4919879",
+  "imslp": "#61112"
+ },
+ {
+  "id": "schubert_das_wandern",
+  "title": "Das Wandern",
+  "composer": "Franz Schubert",
+  "work": "Die schöne Müllerin, D.795",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_das_wandern.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": false,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Die_schöne_Müllerin,_D.795/01_Das_Wandern/lc5004731.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Wilhelm Müller",
+  "composerDied": 1828,
+  "range": [
+   65,
+   77
+  ],
+  "measures": 20,
+  "time": "2/4",
+  "tempo": 100,
+  "tempoAdded": true,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5004731",
+  "imslp": "#03233"
+ },
+ {
+  "id": "schubert_ave_maria",
+  "title": "Ellens Gesang III (Ave Maria)",
+  "composer": "Franz Schubert",
+  "work": "Op.52",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_ave_maria.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Op.52/6_Ellens_Gesang_III,_D.839_(Ave_Maria)/lc6389103.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Adam Storck",
+  "composerDied": 1828,
+  "range": [
+   65,
+   77
+  ],
+  "measures": 17,
+  "time": "4/4",
+  "tempo": 44,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 3,
+  "musescore": "https://musescore.com/score/6389103",
+  "imslp": "#16400"
+ },
+ {
+  "id": "schubert_gretchen",
+  "title": "Gretchen am Spinnrade",
+  "composer": "Franz Schubert",
+  "work": "",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_gretchen.musicxml",
+  "key": "라단조 (D minor)",
+  "keyFifths": -1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/_/Gretchen_am_Spinnrade,_D.118/lc7111114.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Johann Wolfgang von Goethe",
+  "composerDied": 1828,
+  "range": [
+   64,
+   81
+  ],
+  "measures": 120,
+  "time": "6/8",
+  "tempo": 50,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/7111114",
+  "imslp": "#13971"
+ },
+ {
+  "id": "schubert_lindenbaum",
+  "title": "Der Lindenbaum",
+  "composer": "Franz Schubert",
+  "work": "Winterreise, D.911",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_lindenbaum.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Winterreise,_D.911/05_Der_Lindenbaum/lc5016466.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Wilhelm Müller",
+  "composerDied": 1828,
+  "range": [
+   59,
+   76
+  ],
+  "measures": 82,
+  "time": "3/4",
+  "tempo": 70,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5016466",
+  "imslp": "#60822"
+ },
+ {
+  "id": "schubert_leiermann",
+  "title": "Der Leiermann",
+  "composer": "Franz Schubert",
+  "work": "Winterreise, D.911",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_leiermann.musicxml",
+  "key": "가단조 (A minor)",
+  "keyFifths": 0,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Winterreise,_D.911/24_Der_Leiermann_(Spätere_Fassung)/lc5014023.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Wilhelm Müller",
+  "composerDied": 1828,
+  "range": [
+   64,
+   77
+  ],
+  "measures": 61,
+  "time": "3/4",
+  "tempo": 63,
+  "tempoAdded": true,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5014023",
+  "imslp": "#60822"
+ },
+ {
+  "id": "schubert_doppelgaenger",
+  "title": "Der Doppelgänger",
+  "composer": "Franz Schubert",
+  "work": "Schwanengesang, D.957",
+  "lang": "de",
+  "voice": [
+   "mezzo",
+   "baritone"
+  ],
+  "file": "scores/schubert_doppelgaenger.musicxml",
+  "key": "나단조 (B minor)",
+  "keyFifths": 2,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Schwanengesang,_D.957/13_Der_Doppelgänger/lc4985964.mxl",
+  "shift": {
+   "soprano": 2,
+   "alto": -1,
+   "tenor": 2,
+   "bass": -2
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1828,
+  "range": [
+   59,
+   79
+  ],
+  "measures": 63,
+  "time": "3/4",
+  "tempo": 40,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4985964",
+  "imslp": "#60828"
+ },
+ {
+  "id": "schubert_atlas",
+  "title": "Der Atlas",
+  "composer": "Franz Schubert",
+  "work": "Schwanengesang, D.957",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_atlas.musicxml",
+  "key": "사단조 (G minor)",
+  "keyFifths": -2,
+  "mode": "minor",
+  "keyGuess": false,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Schwanengesang,_D.957/08_Der_Atlas/lc4985985.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1828,
+  "range": [
+   62,
+   80
+  ],
+  "measures": 56,
+  "time": "3/4",
+  "tempo": 90,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4985985",
+  "imslp": "#60828"
+ },
+ {
+  "id": "schubert_wandrers_nachtlied",
+  "title": "Wandrers Nachtlied",
+  "composer": "Franz Schubert",
+  "work": "4 Lieder, Op.96",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_wandrers_nachtlied.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/4_Lieder,_Op.96/3_Wandrers_Nachtlied,_D.768/lc6486443.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Johann Wolfgang von Goethe",
+  "composerDied": 1828,
+  "range": [
+   65,
+   77
+  ],
+  "measures": 14,
+  "time": "4/4",
+  "tempo": 38.5,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6486443",
+  "imslp": "#16364"
+ },
+ {
+  "id": "schubert_auf_dem_wasser",
+  "title": "Auf dem Wasser zu singen",
+  "composer": "Franz Schubert",
+  "work": "",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schubert_auf_dem_wasser.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/_/Auf_dem_Wasser_zu_singen,_D.774/lc29589203.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Friedrich Leopold",
+  "composerDied": 1828,
+  "range": [
+   63,
+   78
+  ],
+  "measures": 36,
+  "time": "6/8",
+  "tempo": 96,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 3,
+  "musescore": "https://musescore.com/score/29589203",
+  "imslp": "#16372"
+ },
+ {
+  "id": "schubert_greisengesang",
+  "title": "Greisengesang",
+  "composer": "Franz Schubert",
+  "work": "Op.60",
+  "lang": "de",
+  "voice": [
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schubert_greisengesang.musicxml",
+  "key": "나단조 (B minor)",
+  "keyFifths": 2,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Op.60/1_Greisengesang,_D.778/lc4982505.mxl",
+  "shift": {
+   "bass": -1
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1828,
+  "range": [
+   47,
+   63
+  ],
+  "measures": 102,
+  "time": "2/2",
+  "tempo": 88,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4982505",
+  "imslp": "#61117"
+ },
+ {
+  "id": "schubert_dithyrambe",
+  "title": "Dithyrambe",
+  "composer": "Franz Schubert",
+  "work": "Op.60",
+  "lang": "de",
+  "voice": [
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/schubert_dithyrambe.musicxml",
+  "key": "가장조 (A major)",
+  "keyFifths": 3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schubert,_Franz/Op.60/2_Dithyrambe,_D.801/lc4982465.mxl",
+  "shift": {
+   "tenor": 2
+  },
+  "lyricist": "Friedrich Schiller",
+  "composerDied": 1828,
+  "range": [
+   45,
+   62
+  ],
+  "measures": 34,
+  "time": "6/8",
+  "tempo": 120,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 3,
+  "musescore": "https://musescore.com/score/4982465",
+  "imslp": "#61537"
+ },
+ {
+  "id": "schumann_widmung",
+  "title": "Widmung",
+  "composer": "Robert Schumann",
+  "work": "Myrthen, Op.25",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schumann_widmung.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Myrthen,_Op.25/01_Widmung/lc6885211.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1856,
+  "range": [
+   59,
+   78
+  ],
+  "measures": 44,
+  "time": "3/2",
+  "tempo": 120,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6885211",
+  "imslp": "#270905"
+ },
+ {
+  "id": "schumann_im_wunderschoenen",
+  "title": "Im wunderschönen Monat Mai",
+  "composer": "Robert Schumann",
+  "work": "Dichterliebe, Op.48",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schumann_im_wunderschoenen.musicxml",
+  "key": "올림바단조 (F# minor)",
+  "keyFifths": 3,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Dichterliebe,_Op.48/01_Im_wunderschönen_Monat_Mai/lc4976777.mxl",
+  "shift": {
+   "mezzo": -3,
+   "alto": -6,
+   "baritone": -3,
+   "bass": -6
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1856,
+  "range": [
+   66,
+   79
+  ],
+  "measures": 27,
+  "time": "2/4",
+  "tempo": 35,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4976777",
+  "imslp": "#51736"
+ },
+ {
+  "id": "schumann_ich_grolle_nicht",
+  "title": "Ich grolle nicht",
+  "composer": "Robert Schumann",
+  "work": "Dichterliebe, Op.48",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schumann_ich_grolle_nicht.musicxml",
+  "key": "다장조 (C major)",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Dichterliebe,_Op.48/07_Ich_grolle_nicht/lc4978382.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -3,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1856,
+  "range": [
+   60,
+   81
+  ],
+  "measures": 36,
+  "time": "4/4",
+  "tempo": 65,
+  "tempoAdded": false,
+  "divisiFixed": 3,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4978382",
+  "imslp": "#51736"
+ },
+ {
+  "id": "schumann_mondnacht",
+  "title": "Mondnacht",
+  "composer": "Robert Schumann",
+  "work": "Liederkreis, Op.39",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schumann_mondnacht.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Liederkreis,_Op.39/05_Mondnacht/lc4987640.mxl",
+  "shift": {
+   "mezzo": -3,
+   "alto": -6,
+   "baritone": -3,
+   "bass": -6
+  },
+  "lyricist": "Joseph von Eichendorff",
+  "composerDied": 1856,
+  "range": [
+   64,
+   78
+  ],
+  "measures": 68,
+  "time": "3/8",
+  "tempo": 32,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4987640",
+  "imslp": "#270920"
+ },
+ {
+  "id": "schumann_lotosblume",
+  "title": "Die Lotosblume",
+  "composer": "Robert Schumann",
+  "work": "Myrthen, Op.25",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schumann_lotosblume.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Myrthen,_Op.25/07_Die_Lotosblume/lc6909797.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1856,
+  "range": [
+   60,
+   79
+  ],
+  "measures": 27,
+  "time": "6/4",
+  "tempo": 85,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6909797",
+  "imslp": "#270905"
+ },
+ {
+  "id": "schumann_du_bist_wie_eine_blume",
+  "title": "Du bist wie eine Blume",
+  "composer": "Robert Schumann",
+  "work": "Myrthen, Op.25",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schumann_du_bist_wie_eine_blume.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Myrthen,_Op.25/24_Du_bist_wie_ein_Blume/lc6982729.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Heinrich Heine",
+  "composerDied": 1856,
+  "range": [
+   67,
+   77
+  ],
+  "measures": 20,
+  "time": "2/4",
+  "tempo": 55,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6982729",
+  "imslp": "#270905"
+ },
+ {
+  "id": "schumann_nussbaum",
+  "title": "Der Nussbaum",
+  "composer": "Robert Schumann",
+  "work": "Myrthen, Op.25",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/schumann_nussbaum.musicxml",
+  "key": "사장조 (G major)",
+  "keyFifths": 1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Myrthen,_Op.25/03_Der_Nussbaum/lc6891758.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Julius Mosen",
+  "composerDied": 1856,
+  "range": [
+   62,
+   78
+  ],
+  "measures": 66,
+  "time": "6/8",
+  "tempo": 116,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6891758",
+  "imslp": "#270905"
+ },
+ {
+  "id": "schumann_seit_ich_ihn",
+  "title": "Seit ich ihn gesehen",
+  "composer": "Robert Schumann",
+  "work": "Frauenliebe und Leben, Op.42",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/schumann_seit_ich_ihn.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Frauenliebe_und_Leben,_Op.42/1_Seit_ich_ihn_gesehen/lc4978468.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Adelbert von Chamisso",
+  "composerDied": 1856,
+  "range": [
+   63,
+   75
+  ],
+  "measures": 36,
+  "time": "3/4",
+  "tempo": 66,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4978468",
+  "imslp": "#51733"
+ },
+ {
+  "id": "schumann_du_ring",
+  "title": "Du Ring an meinem Finger",
+  "composer": "Robert Schumann",
+  "work": "Frauenliebe und Leben, Op.42",
+  "lang": "de",
+  "voice": [
+   "mezzo",
+   "alto",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/schumann_du_ring.musicxml",
+  "key": "내림마장조 (Eb major)",
+  "keyFifths": -3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Robert/Frauenliebe_und_Leben,_Op.42/4_Du_Ring_an_meinem_Finger/lc4978488.mxl",
+  "shift": {
+   "soprano": 1,
+   "tenor": 1
+  },
+  "lyricist": "Adelbert von Chamisso",
+  "composerDied": 1856,
+  "range": [
+   60,
+   77
+  ],
+  "measures": 45,
+  "time": "4/4",
+  "tempo": 66,
+  "tempoAdded": true,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/4978488",
+  "imslp": "#51733"
+ },
+ {
+  "id": "brahms_wiegenlied",
+  "title": "Wiegenlied",
+  "composer": "Johannes Brahms",
+  "work": "5 Lieder, Op.49",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/brahms_wiegenlied.musicxml",
+  "key": "내림마장조 (Eb major)",
+  "keyFifths": -3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/5_Lieder,_Op.49/4_Wiegenlied/lc5701612.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Georg Scherer",
+  "composerDied": 1897,
+  "range": [
+   63,
+   75
+  ],
+  "measures": 19,
+  "time": "3/4",
+  "tempo": 75,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5701612",
+  "imslp": "#81909"
+ },
+ {
+  "id": "brahms_mainacht",
+  "title": "Die Mainacht",
+  "composer": "Johannes Brahms",
+  "work": "4 Songs, Op.43",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/brahms_mainacht.musicxml",
+  "key": "내림마장조 (Eb major)",
+  "keyFifths": -3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/4_Songs,_Op.43/2_Die_Mainacht/lc5153947.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Ludwig Christoph Heinrich Hölty",
+  "composerDied": 1897,
+  "range": [
+   58,
+   76
+  ],
+  "measures": 52,
+  "time": "4/4",
+  "tempo": 66,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5153947",
+  "imslp": "#79666"
+ },
+ {
+  "id": "brahms_von_ewiger_liebe",
+  "title": "Von ewiger Liebe",
+  "composer": "Johannes Brahms",
+  "work": "4 Songs, Op.43",
+  "lang": "de",
+  "voice": [
+   "mezzo",
+   "baritone"
+  ],
+  "file": "scores/brahms_von_ewiger_liebe.musicxml",
+  "key": "나단조 (B minor)",
+  "keyFifths": 2,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/4_Songs,_Op.43/1_Von_ewiger_Liebe/lc5153813.mxl",
+  "shift": {
+   "soprano": 1,
+   "alto": -2,
+   "tenor": 1,
+   "bass": -2
+  },
+  "lyricist": "Josef Wenzig",
+  "composerDied": 1897,
+  "range": [
+   57,
+   78
+  ],
+  "measures": 121,
+  "time": "3/4",
+  "tempo": 95,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5153813",
+  "imslp": "#79666"
+ },
+ {
+  "id": "brahms_sonntag",
+  "title": "Sonntag",
+  "composer": "Johannes Brahms",
+  "work": "5 Lieder, Op.47",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/brahms_sonntag.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/5_Lieder,_Op.47/3_Sonntag/lc5654342.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Ludwig Uhland",
+  "composerDied": 1897,
+  "range": [
+   60,
+   77
+  ],
+  "measures": 28,
+  "time": "3/4",
+  "tempo": 85,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5654342",
+  "imslp": "#81904"
+ },
+ {
+  "id": "brahms_ernste2",
+  "title": "Ich wandte mich und sahe",
+  "composer": "Johannes Brahms",
+  "work": "4 Serious Songs, Op.121",
+  "lang": "de",
+  "voice": [
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/brahms_ernste2.musicxml",
+  "key": "사단조 (G minor)",
+  "keyFifths": -2,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/4_Serious_Songs,_Op.121/2_Ich_wandte_mich_und_sahe/lc6686901.mxl",
+  "shift": {
+   "tenor": 3
+  },
+  "lyricist": "Martin Luther",
+  "composerDied": 1897,
+  "range": [
+   43,
+   64
+  ],
+  "measures": 76,
+  "time": "3/4",
+  "tempo": 92,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6686901",
+  "imslp": "#85424"
+ },
+ {
+  "id": "brahms_ernste3",
+  "title": "O Tod, wie bitter bist du!",
+  "composer": "Johannes Brahms",
+  "work": "4 Serious Songs, Op.121",
+  "lang": "de",
+  "voice": [
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/brahms_ernste3.musicxml",
+  "key": "마단조 (E minor)",
+  "keyFifths": 1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/4_Serious_Songs,_Op.121/3_O_Tod,_wie_bitter_bist_du!/lc6686980.mxl",
+  "shift": {
+   "bass": -2
+  },
+  "lyricist": "Martin Luther",
+  "composerDied": 1897,
+  "range": [
+   47,
+   66
+  ],
+  "measures": 41,
+  "time": "3/2",
+  "tempo": 90,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6686980",
+  "imslp": "#85424"
+ },
+ {
+  "id": "beethoven_ehre_gottes",
+  "title": "Die Ehre Gottes aus der Natur",
+  "composer": "Ludwig van Beethoven",
+  "work": "6 Lieder, Op.48",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/beethoven_ehre_gottes.musicxml",
+  "key": "다장조 (C major)",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Beethoven,_Ludwig_van/6_Lieder,_Op.48/4_Die_Ehre_Gottes_aus_der_Natur/lc5121134.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Christian Fürchtegott Gellert",
+  "composerDied": 1827,
+  "range": [
+   60,
+   79
+  ],
+  "measures": 43,
+  "time": "2/2",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5121134",
+  "imslp": "#26415"
+ },
+ {
+  "id": "mendelssohn_der_mond",
+  "title": "Der Mond",
+  "composer": "Felix Mendelssohn",
+  "work": "6 Gesänge, Op.86",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/mendelssohn_der_mond.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Mendelssohn,_Felix/6_Gesänge,_Op.86/5_Der_Mond,_MWV_K_122/lc6995255.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Emanuel Geibel",
+  "composerDied": 1847,
+  "range": [
+   64,
+   80
+  ],
+  "measures": 29,
+  "time": "3/4",
+  "tempo": 92,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6995255",
+  "imslp": "#09356"
+ },
+ {
+  "id": "hensel_du_bist_die_ruh",
+  "title": "Du bist die Ruh",
+  "composer": "Fanny Hensel",
+  "work": "6 Lieder, Op.7",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/hensel_du_bist_die_ruh.musicxml",
+  "key": "나장조 (B major)",
+  "keyFifths": 5,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Hensel,_Fanny/6_Lieder,_Op.7/4_Du_bist_die_Ruh/lc5987937.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1847,
+  "range": [
+   63,
+   78
+  ],
+  "measures": 32,
+  "time": "4/4",
+  "tempo": 114,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5987937",
+  "imslp": "#558449"
+ },
+ {
+  "id": "cschumann_liebst_du",
+  "title": "Liebst du um Schönheit",
+  "composer": "Clara Schumann",
+  "work": "Lieder, Op.12",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/cschumann_liebst_du.musicxml",
+  "key": "내림라장조 (Db major)",
+  "keyFifths": -5,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Schumann,_Clara/Lieder,_Op.12/04_Liebst_du_um_Schönheit/lc5000397.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1896,
+  "range": [
+   65,
+   75
+  ],
+  "measures": 41,
+  "time": "4/4",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5000397",
+  "imslp": "#454110"
+ },
+ {
+  "id": "wolf_verschwiegene_liebe",
+  "title": "Verschwiegene Liebe",
+  "composer": "Hugo Wolf",
+  "work": "Eichendorff-Lieder",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/wolf_verschwiegene_liebe.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Wolf,_Hugo/Eichendorff-Lieder/03_Verschwiegene_Liebe/lc4946077.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Joseph von Eichendorff",
+  "composerDied": 1903,
+  "range": [
+   61,
+   78
+  ],
+  "measures": 27,
+  "time": "12/8",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 80,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/4946077",
+  "imslp": "#23172"
+ },
+ {
+  "id": "rstrauss_morgen",
+  "title": "Morgen!",
+  "composer": "Richard Strauss",
+  "work": "4 Lieder, Op.27",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/rstrauss_morgen.musicxml",
+  "key": "사장조 (G major)",
+  "keyFifths": 1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Strauss,_Richard/4_Lieder,_Op.27/4_Morgen!/lc6199578.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "John Henry Mackay",
+  "composerDied": 1949,
+  "range": [
+   66,
+   79
+  ],
+  "measures": 43,
+  "time": "4/4",
+  "tempo": 50,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6199578",
+  "imslp": "#135548"
+ },
+ {
+  "id": "rstrauss_ruhe_meine_seele",
+  "title": "Ruhe, meine Seele!",
+  "composer": "Richard Strauss",
+  "work": "4 Lieder, Op.27",
+  "lang": "de",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/rstrauss_ruhe_meine_seele.musicxml",
+  "key": "다장조 (C major)",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Strauss,_Richard/4_Lieder,_Op.27/1_Ruhe,_meine_Seele!/lc6183554.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Karl Henckell",
+  "composerDied": 1949,
+  "range": [
+   60,
+   78
+  ],
+  "measures": 43,
+  "time": "4/4",
+  "tempo": 53,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6183554",
+  "imslp": "#135548"
+ },
+ {
+  "id": "mahler_gieng_heut",
+  "title": "Gieng heut morgen übers Feld",
+  "composer": "Gustav Mahler",
+  "work": "Lieder eines fahrenden Gesellen",
+  "lang": "de",
+  "voice": [
+   "mezzo",
+   "baritone"
+  ],
+  "file": "scores/mahler_gieng_heut.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Mahler,_Gustav/Lieder_eines_fahrenden_Gesellen/2_Gieng_heut_morgen_übers_Feld/lc5026309.mxl",
+  "shift": {
+   "soprano": 1,
+   "alto": -4,
+   "tenor": 1,
+   "bass": -4
+  },
+  "lyricist": "Gustav Mahler",
+  "composerDied": 1911,
+  "range": [
+   57,
+   80
+  ],
+  "measures": 127,
+  "time": "2/2",
+  "tempo": 112,
+  "tempoAdded": true,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5026309",
+  "imslp": "#20510"
+ },
+ {
+  "id": "mahler_wenn_dein_muetterlein",
+  "title": "Wenn dein Mütterlein",
+  "composer": "Gustav Mahler",
+  "work": "Kindertotenlieder",
+  "lang": "de",
+  "voice": [
+   "mezzo",
+   "alto",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/mahler_wenn_dein_muetterlein.musicxml",
+  "key": "다단조 (C minor)",
+  "keyFifths": -3,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Mahler,_Gustav/Kindertotenlieder/3_Wenn_dein_Mütterlein/lc5052787.mxl",
+  "shift": {
+   "soprano": 3,
+   "tenor": 3
+  },
+  "lyricist": "Friedrich Rückert",
+  "composerDied": 1911,
+  "range": [
+   55,
+   77
+  ],
+  "measures": 70,
+  "time": "4/4",
+  "tempo": 50,
+  "tempoAdded": true,
+  "divisiFixed": 0,
+  "translationDropped": 144,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5052787",
+  "imslp": "#37187"
+ },
+ {
+  "id": "brahms_ernste1",
+  "title": "Denn es gehet dem Menschen wie dem Vieh",
+  "composer": "Johannes Brahms",
+  "work": "4 Serious Songs, Op.121",
+  "lang": "de",
+  "voice": [
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/brahms_ernste1.musicxml",
+  "key": "라단조 (D minor)",
+  "keyFifths": -1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Brahms,_Johannes/4_Serious_Songs,_Op.121/1_Denn_es_gehet_dem_Menschen_wie_dem_Vieh/lc6686592.mxl",
+  "shift": {
+   "tenor": 1
+  },
+  "lyricist": "Martin Luther",
+  "composerDied": 1897,
+  "range": [
+   45,
+   65
+  ],
+  "measures": 98,
+  "time": "4/4",
+  "tempo": 66,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6686592",
+  "imslp": "#85424"
+ },
+ {
+  "id": "faure_apres_un_reve",
+  "title": "Après un rêve",
+  "composer": "Gabriel Fauré",
+  "work": "3 Songs, Op.7",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/faure_apres_un_reve.musicxml",
+  "key": "다단조 (C minor)",
+  "keyFifths": -3,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Fauré,_Gabriel/3_Songs,_Op.7/1_Après_un_rêve/lc6810863.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Romain Bussine",
+  "composerDied": 1924,
+  "range": [
+   60,
+   77
+  ],
+  "measures": 48,
+  "time": "3/4",
+  "tempo": 52,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 126,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/6810863",
+  "imslp": "#24047"
+ },
+ {
+  "id": "faure_roses_ispahan",
+  "title": "Les roses d’Ispahan",
+  "composer": "Gabriel Fauré",
+  "work": "Op.39",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/faure_roses_ispahan.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Fauré,_Gabriel/Op.39/4_Les_roses_d’Ispahan/lc29989154.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Leconte de Lisle",
+  "composerDied": 1924,
+  "range": [
+   62,
+   78
+  ],
+  "measures": 81,
+  "time": "2/4",
+  "tempo": 60,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29989154",
+  "imslp": "#24117"
+ },
+ {
+  "id": "faure_lydia",
+  "title": "Lydia",
+  "composer": "Gabriel Fauré",
+  "work": "Op.4",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/faure_lydia.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Fauré,_Gabriel/Op.4/2_Lydia/lc30299786.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Leconte de Lisle",
+  "composerDied": 1924,
+  "range": [
+   65,
+   77
+  ],
+  "measures": 41,
+  "time": "4/4",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/30299786",
+  "imslp": "#24045"
+ },
+ {
+  "id": "faure_mandoline",
+  "title": "Mandoline",
+  "composer": "Gabriel Fauré",
+  "work": "Cinq Mélodies, Op.58",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/faure_mandoline.musicxml",
+  "key": "사장조 (G major)",
+  "keyFifths": 1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Fauré,_Gabriel/Cinq_Mélodies,_Op.58/1_Mandoline/lc5598547.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Paul Verlaine",
+  "composerDied": 1924,
+  "range": [
+   62,
+   76
+  ],
+  "measures": 39,
+  "time": "4/4",
+  "tempo": 84,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5598547",
+  "imslp": "#24127"
+ },
+ {
+  "id": "faure_adieu",
+  "title": "Adieu",
+  "composer": "Gabriel Fauré",
+  "work": "Poème d’un jour, Op.21",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/faure_adieu.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Fauré,_Gabriel/Poème_d’un_jour,_Op.21/3_Adieu/lc7346606.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Charles Grandmougin",
+  "composerDied": 1924,
+  "range": [
+   64,
+   76
+  ],
+  "measures": 34,
+  "time": "4/4",
+  "tempo": 72,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/7346606",
+  "imslp": "#24113"
+ },
+ {
+  "id": "debussy_ame_evaporee",
+  "title": "L’âme évaporée",
+  "composer": "Claude Debussy",
+  "work": "2 Romances",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/debussy_ame_evaporee.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Debussy,_Claude/2_Romances/1_L’âme_évaporée/lc7163829.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Paul Bourget",
+  "composerDied": 1918,
+  "range": [
+   62,
+   80
+  ],
+  "measures": 28,
+  "time": "4/4",
+  "tempo": 60,
+  "tempoAdded": false,
+  "divisiFixed": 1,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/7163829",
+  "imslp": "#14816"
+ },
+ {
+  "id": "debussy_les_cloches",
+  "title": "Les cloches",
+  "composer": "Claude Debussy",
+  "work": "2 Romances",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/debussy_les_cloches.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Debussy,_Claude/2_Romances/2_Les_cloches/lc7086632.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -3
+  },
+  "lyricist": "Paul Bourget",
+  "composerDied": 1918,
+  "range": [
+   63,
+   80
+  ],
+  "measures": 41,
+  "time": "4/4",
+  "tempo": 100,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/7086632",
+  "imslp": "#14816"
+ },
+ {
+  "id": "hahn_heure_exquise",
+  "title": "L’Heure exquise",
+  "composer": "Reynaldo Hahn",
+  "work": "7 Chansons grises",
+  "lang": "fr",
+  "voice": [
+   "alto",
+   "bass"
+  ],
+  "file": "scores/hahn_heure_exquise.musicxml",
+  "key": "나장조 (B major)",
+  "keyFifths": 5,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Hahn,_Reynaldo/7_Chansons_grises/5_L’Heure_exquise/lc32165894.mxl",
+  "shift": {
+   "soprano": 5,
+   "mezzo": 1,
+   "tenor": 5,
+   "baritone": 1
+  },
+  "lyricist": "Paul Verlaine",
+  "composerDied": 1947,
+  "range": [
+   59,
+   75
+  ],
+  "measures": 49,
+  "time": "6/8",
+  "tempo": 94,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/32165894",
+  "imslp": "#91215"
+ },
+ {
+  "id": "hahn_a_chloris",
+  "title": "À Chloris",
+  "composer": "Reynaldo Hahn",
+  "work": "",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/hahn_a_chloris.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Hahn,_Reynaldo/_/À_Chloris/lc32165951.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Théophile de Viau",
+  "composerDied": 1947,
+  "range": [
+   63,
+   78
+  ],
+  "measures": 22,
+  "time": "4/2",
+  "tempo": 56,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/32165951",
+  "imslp": "#92334"
+ },
+ {
+  "id": "gounod_serenade",
+  "title": "Sérénade",
+  "composer": "Charles Gounod",
+  "work": "",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/gounod_serenade.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Gounod,_Charles/_/Sérénade,_CG_437/lc29588081.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Victor Hugo",
+  "composerDied": 1893,
+  "range": [
+   60,
+   79
+  ],
+  "measures": 71,
+  "time": "6/8",
+  "tempo": 72.5,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/29588081",
+  "imslp": "#258732"
+ },
+ {
+  "id": "massenet_elegie",
+  "title": "Élégie",
+  "composer": "Jules Massenet",
+  "work": "",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/massenet_elegie.musicxml",
+  "key": "마단조 (E minor)",
+  "keyFifths": 1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Massenet,_Jules/_/Élégie/lc29026391.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Louis Gallet",
+  "composerDied": 1912,
+  "range": [
+   59,
+   77
+  ],
+  "measures": 27,
+  "time": "4/4",
+  "tempo": 54,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29026391",
+  "imslp": "#19184"
+ },
+ {
+  "id": "chausson_colibri",
+  "title": "Le Colibri",
+  "composer": "Ernest Chausson",
+  "work": "7 Mélodies, Op.2",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/chausson_colibri.musicxml",
+  "key": "내림라장조 (Db major)",
+  "keyFifths": -5,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Chausson,_Ernest/7_Mélodies,_Op.2/7_Le_Colibri/lc5077780.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Leconte de Lisle",
+  "composerDied": 1899,
+  "range": [
+   65,
+   78
+  ],
+  "measures": 40,
+  "time": "5/4",
+  "tempo": 120,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5077780",
+  "imslp": "#16897"
+ },
+ {
+  "id": "chausson_hebe",
+  "title": "Hébé",
+  "composer": "Ernest Chausson",
+  "work": "7 Mélodies, Op.2",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/chausson_hebe.musicxml",
+  "key": "다장조 (C major)",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Chausson,_Ernest/7_Mélodies,_Op.2/6_Hébé/lc5161599.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Louise-Victorine Ackermann",
+  "composerDied": 1899,
+  "range": [
+   64,
+   74
+  ],
+  "measures": 39,
+  "time": "6/4",
+  "tempo": 110,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/5161599",
+  "imslp": "#16897"
+ },
+ {
+  "id": "bizet_pastorale",
+  "title": "Pastorale",
+  "composer": "Georges Bizet",
+  "work": "20 Mélodies, Op.21",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/bizet_pastorale.musicxml",
+  "key": "마단조 (E minor)",
+  "keyFifths": 1,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Bizet,_Georges/20_Mélodies,_Op.21/09_Pastorale/lc6898041.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Jean-François Regnard",
+  "composerDied": 1875,
+  "range": [
+   61,
+   78
+  ],
+  "measures": 68,
+  "time": "6/8",
+  "tempo": 78,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6898041",
+  "imslp": "#342985"
+ },
+ {
+  "id": "viardot_filles_de_cadix",
+  "title": "Les filles de Cadix",
+  "composer": "Pauline Viardot",
+  "work": "6 Mélodies",
+  "lang": "fr",
+  "voice": [
+   "mezzo",
+   "baritone"
+  ],
+  "file": "scores/viardot_filles_de_cadix.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Viardot,_Pauline/6_Mélodies,_VWV_1133-11371176/6_Les_filles_de_Cadix,_VWV_1135/lc5975897.mxl",
+  "shift": {
+   "soprano": 1,
+   "alto": -1,
+   "tenor": 1,
+   "bass": -1
+  },
+  "lyricist": "Alfred de Musset",
+  "composerDied": 1910,
+  "range": [
+   57,
+   76
+  ],
+  "measures": 95,
+  "time": "3/8",
+  "tempo": 128,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/5975897",
+  "imslp": "#580411"
+ },
+ {
+  "id": "berlioz_absence",
+  "title": "Absence",
+  "composer": "Hector Berlioz",
+  "work": "Les nuits d’été, Op.7",
+  "lang": "fr",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/berlioz_absence.musicxml",
+  "key": "올림바장조 (F# major)",
+  "keyFifths": 6,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Berlioz,_Hector/Les_nuits_d’été,_Op.7/4_Absence/lc31239911.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Théophile Gautier",
+  "composerDied": 1869,
+  "range": [
+   61,
+   78
+  ],
+  "measures": 68,
+  "time": "3/4",
+  "tempo": 44,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 167,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/31239911",
+  "imslp": "#421429"
+ },
+ {
+  "id": "flegier_le_cor",
+  "title": "Le cor",
+  "composer": "Ange Flégier",
+  "work": "",
+  "lang": "fr",
+  "voice": [
+   "bass"
+  ],
+  "file": "scores/flegier_le_cor.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Flégier,_Ange/_/Le_cor/lc30346709.mxl",
+  "shift": {
+   "baritone": 3
+  },
+  "lyricist": "Alfred de Vigny",
+  "composerDied": 1927,
+  "range": [
+   38,
+   62
+  ],
+  "measures": 99,
+  "time": "6/8",
+  "tempo": 144,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 210,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/30346709",
+  "imslp": "#756787"
+ },
+ {
+  "id": "donaudy_spirate_pur",
+  "title": "Spirate pur, spirate",
+  "composer": "Stefano Donaudy",
+  "work": "36 Arie di Stile Antico",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/donaudy_spirate_pur.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Donaudy,_Stefano/36_Arie_di_Stile_Antico/10_Spirate_pur,_spirate/lc29420288.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -2
+  },
+  "lyricist": "Alberto Donaudy",
+  "composerDied": 1925,
+  "range": [
+   63,
+   79
+  ],
+  "measures": 67,
+  "time": "3/4",
+  "tempo": 150,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29420288",
+  "imslp": "#857572"
+ },
+ {
+  "id": "tosti_ideale",
+  "title": "Ideale",
+  "composer": "Francesco Paolo Tosti",
+  "work": "",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/tosti_ideale.musicxml",
+  "key": "가장조 (A major)",
+  "keyFifths": 3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Tosti,_Francesco_Paolo/_/Ideale/lc29381987.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Carmelo Errico",
+  "composerDied": 1916,
+  "range": [
+   64,
+   78
+  ],
+  "measures": 42,
+  "time": "4/4",
+  "tempo": 58,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29381987",
+  "imslp": "#252752"
+ },
+ {
+  "id": "tosti_sogno",
+  "title": "Sogno",
+  "composer": "Francesco Paolo Tosti",
+  "work": "",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/tosti_sogno.musicxml",
+  "key": "내림사장조 (Gb major)",
+  "keyFifths": -6,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Tosti,_Francesco_Paolo/_/Sogno/lc29748842.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Lorenzo Stecchetti (Olindo Guerrini)",
+  "composerDied": 1916,
+  "range": [
+   61,
+   75
+  ],
+  "measures": 53,
+  "time": "6/8",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29748842",
+  "imslp": "#130362"
+ },
+ {
+  "id": "leoncavallo_mattinata",
+  "title": "Mattinata",
+  "composer": "Ruggero Leoncavallo",
+  "work": "",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/leoncavallo_mattinata.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Leoncavallo,_Ruggero/_/Mattinata/lc29421746.mxl",
+  "shift": {
+   "mezzo": -1,
+   "alto": -4,
+   "baritone": -1,
+   "bass": -4
+  },
+  "lyricist": "Ruggero Leoncavallo",
+  "composerDied": 1919,
+  "range": [
+   61,
+   81
+  ],
+  "measures": 32,
+  "time": "6/8",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29421746",
+  "imslp": "#482691"
+ },
+ {
+  "id": "rossini_invito",
+  "title": "L’invito",
+  "composer": "Gioachino Rossini",
+  "work": "Soirées musicales",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "tenor"
+  ],
+  "file": "scores/rossini_invito.musicxml",
+  "key": "가단조 (A minor)",
+  "keyFifths": 0,
+  "mode": "minor",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Rossini,_Gioachino/Soirées_musicales/5_L’invito/lc30064748.mxl",
+  "shift": {
+   "mezzo": -2,
+   "alto": -5,
+   "baritone": -2,
+   "bass": -5
+  },
+  "lyricist": "Carlo Pepoli",
+  "composerDied": 1868,
+  "range": [
+   64,
+   79
+  ],
+  "measures": 92,
+  "time": "3/4",
+  "tempo": 104,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/30064748",
+  "imslp": "#655830"
+ },
+ {
+  "id": "verdi_solitaria_stanza",
+  "title": "In solitaria stanza",
+  "composer": "Giuseppe Verdi",
+  "work": "6 Romanze",
+  "lang": "it",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/verdi_solitaria_stanza.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Verdi,_Giuseppe/6_Romanze/3_In_solitaria_stanza/lc29477486.mxl",
+  "shift": {
+   "alto": -3,
+   "bass": -3
+  },
+  "lyricist": "Jacopo Vittorelli",
+  "composerDied": 1901,
+  "range": [
+   63,
+   78
+  ],
+  "measures": 55,
+  "time": "4/4",
+  "tempo": 70,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29477486",
+  "imslp": "#04701"
+ },
+ {
+  "id": "liszt_pace_non_trovo",
+  "title": "Pace non trovo",
+  "composer": "Franz Liszt",
+  "work": "3 sonetti di Petrarca, S.270b",
+  "lang": "it",
+  "voice": [
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/liszt_pace_non_trovo.musicxml",
+  "key": "다장조 (C major)",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Liszt,_Franz/3_sonetti_di_Petrarca,_S.270b/2_Pace_non_trovo/lc30065840.mxl",
+  "shift": {
+   "bass": -1
+  },
+  "lyricist": "Francesco Petrarca",
+  "composerDied": 1886,
+  "range": [
+   50,
+   63
+  ],
+  "measures": 111,
+  "time": "4/4",
+  "tempo": 187,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 177,
+  "repeat": false,
+  "verses": 2,
+  "musescore": "https://musescore.com/score/30065840",
+  "imslp": "#60386"
+ },
+ {
+  "id": "quilter_come_away_death",
+  "title": "Come Away, Death",
+  "composer": "Roger Quilter",
+  "work": "3 Shakespeare Songs, Op.6",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/quilter_come_away_death.musicxml",
+  "key": "내림마장조 (Eb major)",
+  "keyFifths": -3,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Quilter,_Roger/3_Shakespeare_Songs,_Op.6/1_Come_Away,_Death/lc29199584.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "William Shakespeare",
+  "composerDied": 1953,
+  "range": [
+   60,
+   75
+  ],
+  "measures": 46,
+  "time": "4/4",
+  "tempo": 63,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/29199584",
+  "imslp": "#444590"
+ },
+ {
+  "id": "arne_blow_blow",
+  "title": "Blow, Blow, Thou Winter Wind",
+  "composer": "Thomas Arne",
+  "work": "",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/arne_blow_blow.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Arne,_Thomas/_/Blow,_Blow,_Thou_Winter_Wind/lc8835588.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "William Shakespeare",
+  "composerDied": 1778,
+  "range": [
+   59,
+   79
+  ],
+  "measures": 55,
+  "time": "4/4",
+  "tempo": 92,
+  "tempoAdded": false,
+  "divisiFixed": 43,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/8835588",
+  "imslp": "#184189"
+ },
+ {
+  "id": "butterworth_loveliest_of_trees",
+  "title": "Loveliest of trees, the Cherry now",
+  "composer": "George Butterworth",
+  "work": "6 Songs from A Shropshire Lad",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/butterworth_loveliest_of_trees.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Butterworth,_George/6_Songs_from_A_Shropshire_Lad/1_Loveliest_of_trees,_the_Cherry_now/lc6214840.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "Alfred Edward Housman",
+  "composerDied": 1916,
+  "range": [
+   61,
+   76
+  ],
+  "measures": 48,
+  "time": "4/4",
+  "tempo": 75,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6214840",
+  "imslp": "#239744"
+ },
+ {
+  "id": "butterworth_one_and_twenty",
+  "title": "When I was one and twenty",
+  "composer": "George Butterworth",
+  "work": "6 Songs from A Shropshire Lad",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/butterworth_one_and_twenty.musicxml",
+  "key": "라장조 (D major)",
+  "keyFifths": 2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Butterworth,_George/6_Songs_from_A_Shropshire_Lad/2_When_I_was_one_and_twenty/lc6214844.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Alfred Edward Housman",
+  "composerDied": 1916,
+  "range": [
+   62,
+   76
+  ],
+  "measures": 40,
+  "time": "2/2",
+  "tempo": 140,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6214844",
+  "imslp": "#239744"
+ },
+ {
+  "id": "butterworth_is_my_team",
+  "title": "Is my team ploughing",
+  "composer": "George Butterworth",
+  "work": "6 Songs from A Shropshire Lad",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/butterworth_is_my_team.musicxml",
+  "key": "내림나장조 (Bb major)",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Butterworth,_George/6_Songs_from_A_Shropshire_Lad/6_Is_my_team_ploughing/lc6214848.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "Alfred Edward Housman",
+  "composerDied": 1916,
+  "range": [
+   63,
+   75
+  ],
+  "measures": 40,
+  "time": "4/4",
+  "tempo": 104,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6214848",
+  "imslp": "#239744"
+ },
+ {
+  "id": "haydn_she_never_told",
+  "title": "She never told her love",
+  "composer": "Joseph Haydn",
+  "work": "10 Canzonets",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/haydn_she_never_told.musicxml",
+  "key": "내림가장조 (Ab major)",
+  "keyFifths": -4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Haydn,_Joseph/10_Canzonets/09_She_never_told_her_love,_Hob.XXVIa34/lc6474469.mxl",
+  "shift": {
+   "alto": -1,
+   "bass": -1
+  },
+  "lyricist": "William Shakespeare",
+  "composerDied": 1809,
+  "range": [
+   62,
+   77
+  ],
+  "measures": 39,
+  "time": "4/4",
+  "tempo": 60,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6474469",
+  "imslp": "#292750"
+ },
+ {
+  "id": "bishop_home_sweet_home",
+  "title": "Home, Sweet Home",
+  "composer": "Henry Bishop",
+  "work": "",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "tenor",
+   "baritone"
+  ],
+  "file": "scores/bishop_home_sweet_home.musicxml",
+  "key": "마장조 (E major)",
+  "keyFifths": 4,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Bishop,_Henry/_/Home,_Sweet_Home/lc6486038.mxl",
+  "shift": {
+   "alto": -2,
+   "bass": -2
+  },
+  "lyricist": "John Howard Payne",
+  "composerDied": 1855,
+  "range": [
+   64,
+   76
+  ],
+  "measures": 99,
+  "time": "2/4",
+  "tempo": 80,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": true,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6486038",
+  "imslp": "#119287"
+ },
+ {
+  "id": "sullivan_lost_chord",
+  "title": "The Lost Chord",
+  "composer": "Arthur Sullivan",
+  "work": "",
+  "lang": "en",
+  "voice": [
+   "mezzo",
+   "alto",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/sullivan_lost_chord.musicxml",
+  "key": "바장조 (F major)",
+  "keyFifths": -1,
+  "mode": "major",
+  "keyGuess": true,
+  "license": "CC0 1.0 (OpenScore Lieder 전사) · 작곡 퍼블릭 도메인",
+  "source": "https://github.com/OpenScore/Lieder/blob/main/scores/Sullivan,_Arthur/_/The_Lost_Chord/lc6205441.mxl",
+  "shift": {
+   "soprano": 2,
+   "tenor": 2
+  },
+  "lyricist": "Adelaide A. Procter",
+  "composerDied": 1900,
+  "range": [
+   60,
+   77
+  ],
+  "measures": 85,
+  "time": "4/4",
+  "tempo": 92,
+  "tempoAdded": false,
+  "divisiFixed": 0,
+  "translationDropped": 0,
+  "repeat": false,
+  "verses": 1,
+  "musescore": "https://musescore.com/score/6205441",
+  "imslp": "#75214"
+ }
+]

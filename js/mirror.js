@@ -148,7 +148,7 @@ function mrNoteStats(n,fr,Z,vc,pcm){const ts=Z+n.x0,te=Z+n.x1,dur=te-ts,a=ts+Mat
   r.c=median(fs.map(f=>frameCents(f,n.m)));r.f0=median(fs.map(f=>f.f0));
   const hc=fs.filter(f=>f.h1h2!=null).map(f=>h1h2Corr(f.h1h2,f.f0,vc,n.vw));
   const st={h1h2:hc.length?median(hc):null,ring:medOf(fs,'ring')};calApply(st);
-  const raw=medOf(fs,'h1h2');r.h1h2=st.h1h2;r.h1h2Raw=raw!=null&&CAL.mic?raw-CAL.mic.h1h2:raw;r.ring=st.ring;
+  const raw=medOf(fs,'h1h2');r.h1h2=st.h1h2;r.h1h2Raw=raw!=null&&CAL.mic?raw-CAL.mic.h1h2:raw;r.ring=st.ring;r.alpha=medOf(fs,'alpha');
   r.hnr=medOf(fs,'hnr');r.cpp=medOf(fs,'cpp');r.db=medOf(fs,'db');r.F1=medOf(fs,'F1');r.F2=medOf(fs,'F2');
   // 원음으로 잰 음높이와 60 cent 넘게 다르면 원음 쪽을 믿고, 틀린 높이로 잰 성대 닫힘·맑기 값은 판정에 쓰지 않음
   const pp=mrPcmPitch(pcm,a,b,n.m);
@@ -158,7 +158,8 @@ function mrNoteStats(n,fr,Z,vc,pcm){const ts=Z+n.x0,te=Z+n.x1,dur=te-ts,a=ts+Mat
   return r;}
 function mrFlags(r,n,vc,ctx){if(r.miss)return r;const F=r.flags=[],fem=VOICES[vc].female;
   if(r.c>35)F.push('sharp');else if(r.c<-35)F.push('flat');
-  if(r.h1h2!=null&&r.h1h2<-2&&(r.h1h2Raw==null||r.h1h2Raw<5))F.push('pressed');
+  /* 피드백 13: H1−H2 낮음 + 알파비 높음 = 조인 소리 */
+  if(r.h1h2!=null&&((r.h1h2<-2&&(r.h1h2Raw==null||r.h1h2Raw<5))||(r.h1h2<1&&r.alpha!=null&&r.alpha>-6)))F.push('pressed');
   else if(r.h1h2!=null&&((r.h1h2>10&&(r.hnr==null||r.hnr<25))||(r.cpp!=null&&r.cpp<0.6&&r.h1h2>6)))F.push('breathy');
   const RL=ringLimits(vc,n.vw);if(r.ring!=null&&!(fem&&r.f0>600)&&r.ring<RL.bad)F.push('noring');
   if(ctx.base!=null&&r.db!=null&&n.m>=ctx.hi-3&&n.m>ctx.mMed){r.up=r.db-ctx.base;if(r.up>=6)F.push('louder');}

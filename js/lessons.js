@@ -4,6 +4,8 @@
    판단은 같은 레슨 안의 '편한 아래 음들'을 기준으로 한 변화량(울림·눌림·음량 밀기·바람)으로 함. */
 "use strict";
 // 레슨에서 다루는 소리가 바뀌는 구간 구간(대략값, Miller 『The Structure of Singing』 기준). 남성은 음역 측정의 전환점이 있으면 그것을 씀.
+// bc-final H15 (적용안 H 5): 파사지오 표는 parts.js PASSAGGIO 하나 — lvZone은 PartCfg.lessonZone(세부 성부·내 전환 음 포함)을 먼저 쓴다.
+// 아래 표는 지우지 않고 남긴다: 어린이·청소년(routine.js가 더함)과 PartCfg가 없을 때의 예비값(여섯 성부 값은 lessonZone과 같게 나온다).
 const LV_PASS={tenor:[62,67],baritone:[59,64],bass:[57,62],mezzo:[72,76],alto:[69,73],soprano:[74,78]};
 const TENOR_FACH={
   leggero:{name:'가볍고 높은 테너 (레제로)',p:[64,69],top:72,ex:'로시니·도니체티의 가벼운 역'},
@@ -12,7 +14,7 @@ const TENOR_FACH={
   drammatico:{name:'무겁고 굵은 테너 (드라마티코)',p:[60,65],top:69,ex:'오텔로·칼라프'}};
 const isTenor=()=>$('voice').value==='tenor';
 function tenorFach(){return TENOR_FACH[load('bc_fach','lirico')]||TENOR_FACH.lirico;}
-function lvZone(){const v=$('voice').value;let [p1,p2]=v==='tenor'?tenorFach().p:LV_PASS[v];
+function lvZone(){const v=$('voice').value;const pz=window.PartCfg&&PartCfg.lessonZone?PartCfg.lessonZone(v):null;let [p1,p2]=v==='tenor'?tenorFach().p:(pz||LV_PASS[v]);
   if(!VOICES[v].female&&RG.siren&&RG.siren.trans!=null&&Math.abs(RG.siren.trans-p1)<=(v==='tenor'?2:3)){p1=RG.siren.trans;p2=p1+5;}
   const top=v==='tenor'?tenorFach().top:p2+4;return{p1,p2,top};}
 const FIVE=[0,2,4,5,7,5,4,2,0];
@@ -77,14 +79,14 @@ function lvEvalKey(fr,root,ex,t0,beat){const hasQ=!'mr'.includes(ex.vowel),vc=$(
   if(hasQ){const corr=n=>n.fs.filter(f=>f.h1h2!=null).map(f=>h1h2Corr(f.h1h2,f.f0,vc,n.vw)),allF=got.flatMap(n=>n.fs),topF=topN.flatMap(n=>n.fs);
     const hc=got.flatMap(corr),th=topN.flatMap(corr);
     const st={h1h2:hc.length?median(hc):null,ring:medOf(allF,'ring'),hnr:medOf(allF,'hnr'),cpp:medOf(allF,'cpp')};calApply(st);K.st=st;
-    const tq={h1h2:th.length?median(th):null,ring:medOf(topF,'ring')};calApply(tq);K.topH=tq.h1h2;K.topRing=tq.ring;{const rw=medOf(topF,'h1h2');K.topHraw=rw!=null&&CAL.mic?rw-CAL.mic.h1h2:rw;}K.topCpp=medOf(topF,'cpp');
+    const tq={h1h2:th.length?median(th):null,ring:medOf(topF,'ring')};calApply(tq);K.topH=tq.h1h2;K.topRing=tq.ring;{const rw=medOf(topF,'h1h2');K.topHraw=rw!=null&&CAL.mic?rw-CAL.mic.h1h2:rw;}K.topCpp=medOf(topF,'cpp');K.topAlpha=medOf(topF,'alpha');
     if(ex.messa){const fs=got[0]?got[0].fs:[];if(fs.length>40){const dbs=fs.map(f=>f.db),cs=fs.map(f=>1200*Math.log2(f.f0/midiToHz(root)));K.dyn=Math.max(...dbs)-Math.min(...dbs);K.pd=Math.abs(slope(dbs,cs));}}}
   return K;}
 // 같은 레슨 안의 편한 아래 키들과 비교해 무엇이 변했는지
 function lvIssues(K,B,ex){const I=[];const hasQ=!!K.st;
   if(K.breaks>=Math.max(1,Math.ceil(K.notes.length*0.25)))I.push('break');
   if(K.topC!=null&&K.topC<-30)I.push('flat');else if(K.topC!=null&&K.topC>35)I.push('sharp');
-  if(hasQ){if(K.topH!=null&&K.topH<-3)I.push('push');if(K.topCpp!=null&&K.topCpp<0.55)I.push('thin');
+  if(hasQ){if(K.topH!=null&&(K.topH<-3||(K.topH<1&&K.topAlpha!=null&&K.topAlpha>-6)))I.push('push');/* 피드백 13: 알파비 높은 조인 소리도 잡음 */if(K.topCpp!=null&&K.topCpp<0.55)I.push('thin');
     if(B){// 모음 보정은 음높이에 따라 출렁일 수 있어, 보정값과 원래 값의 변화가 같은 방향일 때만 판정
       const dC=B.topH!=null&&K.topH!=null?K.topH-B.topH:null,dR=B.topHraw!=null&&K.topHraw!=null?K.topHraw-B.topHraw:null;
       if(dC!=null&&dC<=-4&&K.topH<3&&(dR==null||dR<=-3))I.push('push');

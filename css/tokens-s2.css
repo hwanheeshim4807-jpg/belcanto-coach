@@ -1,0 +1,81 @@
+/* =====================================================================
+   벨칸토 코치 — 디자인 표본 2 「오선지」 (투표 1위, 기본안)
+   출처: belcanto/디자인표본/s2/index.html (Anthropic frontend-design)
+   서늘한 오선지 회백 위에 잉크 남색 활자, 오페라 막의 붉은색은 채운 단추와 핵심 한 곳에만.
+   제목 Noto Serif KR(악보 인쇄 활자), 본문 Noto Sans KR. 글자 30 · 18 · 14 + 큰 숫자.
+   모서리는 거의 없음(단추 4px), 그림자 없음, 가는 선과 여백으로 위계를 만든다.
+   tokens.css의 이름을 그대로 덮어쓴다. html[data-design="s2"]일 때만 쓰인다.
+   ===================================================================== */
+:root[data-design="s2"]{
+  /* --- 글꼴 --- */
+  --font:"Noto Sans KR","Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-body:var(--font);
+  --font-head:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --font-num:var(--font-head);
+  /* --- 글자 크기 3단계 + 큰 숫자 (표본: --t1 30 / --t2 18 / --t3 14, 큰 숫자 56·120) --- */
+  --fs-big:30px; --fs-body:18px; --fs-small:14px;
+  --fs-num:clamp(40px,12vw,56px); --fs-hero:clamp(72px,26vw,120px);
+  --fw-big:800; --fw-head:800; --fw-body:400; --fw-key:700; --fw-btn:700;
+  --lh-body:1.5; --lh-head:1.3; --ls-head:-.02em;
+  /* --- 간격 (표본: 화면 옆 24, 덩어리 사이 16) --- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --pad-x:24px;
+  /* --- 모서리 (표본: 단추 4px, 나머지 직각에 가까움) --- */
+  --r1:2px; --r2:4px; --r3:4px; --r-pill:999px; --r-round:50%;
+  /* --- 단추 --- */
+  --btn-h:60px; --btn-h2:48px;
+  /* --- 그림자 (없음. 떠 있는 창만 아주 옅게) --- */
+  --shadow:none; --shadow-pop:0 12px 32px -12px rgba(28,37,54,.35);
+  /* --- 카드 모양: 상자 대신 위쪽 잉크 선 + 아래 연한 선 --- */
+  --card-bg:transparent; --card-bd:0; --card-top:1px solid #1C2536; --card-bot:1px solid #B7BEC4; --card-pad:14px 0;
+
+  /* --- 바탕 팔레트 --- */
+  --navy:#1C2536;          /* 잉크 남색: 몸 속 그림 바탕 */
+  --wall:#EDEFE9;          /* 오선지 회백: 쉬는 화면 */
+  --sky:#DCE2E9;           /* 듣기: 회청 엷은 빛 */
+  --coral:#EFE3E2;         /* 부르기: 막 붉은색 엷은 빛 */
+  --leaf:#DFE7DD;          /* 잘했어요 */
+  --honey:#EFE7D2;         /* 고칠 것 */
+  --accent-ink:#8F1D2C;    /* 막 붉은색 */
+  --white:#FFFFFF;
+  --paper:#EDEFE9; --ink:#1C2536; --mute:#566170; --rule:#B7BEC4; --tint:#D9DFE7; --red:#8F1D2C;
+  --btn:#8F1D2C; --btn-ink:#FFFFFF;
+  --fig-bg:#1C2536; --fig-line:#EDEFE9; --fig-sub:#B7BEC4;
+  /* --- 그래프 --- */
+  --accent-data:#8F1D2C; --accent-2:#566170; --band:rgba(86,97,112,.16);
+
+  /* --- 밝은 테마 --- */
+  --bg:#EDEFE9; --bg2:#DCDFD8; --surface:#F6F7F3; --surface2:#E6E9E3; --surface3:#D9DFE7;
+  --line:#B7BEC4; --line2:#1C2536;
+  --text:#1C2536; --text2:#2E3A4C; --text3:#566170;
+  --gold:#8F1D2C; --gold2:#A33343; --gold-ink:#FFFFFF;
+  --rose:#8F1D2C; --green:#2D6A45; --amber:#7A5410; --blue:#2E4A66;
+  --good:var(--green); --bad:var(--rose); --warn:var(--amber); --accent:var(--gold); --accent2:var(--gold2);
+  --sub:var(--text3); --chip:var(--surface2); --panel:var(--surface); --meterbg:var(--surface3);
+  color-scheme:light;
+
+  /* --- 예전 CSS의 색 자리 (잉크·종이 계열만 이 안의 색으로) --- */
+  --c-07090B:#121825; --c-0A1320:#1C2536; --c-111111:#1C2536; --c-17191D:#1A2232;
+  --c-1A56B0:#8F1D2C; --c-1B2A40:#2E3A4C; --c-2A3A52:#566170; --c-334155:#3B4658;
+  --c-0B4A2E:#1F4A33; --c-0E5B39:#2D6A45; --c-14774B:#2D6A45; --c-9E2410:#8F1D2C; --c-C2341C:#8F1D2C;
+  --c-6B4500:#7A5410; --c-8A5A00:#7A5410;
+  --c-EEF2F6:#EDEFE9; --c-BCC7D4:#B7BEC4; --c-97A5B7:#9AA3AE; --c-C9DCF3:#D9DFE7; --c-D6DEE8:#D9DFE7;
+  --c-E9EEF3:#EDEFE9; --c-F4F1EA:#F6F7F3; --c-FBFCFD:#F6F7F3;
+  --c-a08:rgba(217,223,231,.16);
+  --c-a12:rgba(28,37,54,.22); --c-a13:rgba(28,37,54,.4); --c-a14:rgba(28,37,54,.45); --c-a15:rgba(28,37,54,.28);
+  --c-a16:rgba(28,37,54,.25); --c-a18:rgba(28,37,54,.12); --c-a19:rgba(28,37,54,.55); --c-a20:rgba(28,37,54,.32);
+  --c-a21:rgba(28,37,54,.35); --c-a22:rgba(28,37,54,.06); --c-a23:rgba(28,37,54,.62);
+}
+:root[data-design="s2"][data-theme="dark"]{
+  --bg:#141A26; --bg2:#10151F; --surface:#1C2536; --surface2:#232D40; --surface3:#2C374C;
+  --line:#3A4558; --line2:#C9CFD6;
+  --text:#EDEFE9; --text2:#C9CFD6; --text3:#9AA3AE;
+  --gold:#D46A76; --gold2:#E08690; --gold-ink:#141A26;
+  --rose:#E08690; --green:#8FC59F; --amber:#E2C07A; --blue:#AFC1D4;
+  /* 듣기·부르기·잘함·고칠 것 바탕은 어두운 테마에서도 엷은 색 + 잉크 글자 그대로 둔다(final.css가 잉크를 강제) */
+  --btn:#B23A4A; --btn-ink:#FFFFFF;
+  --accent-data:#E08690; --accent-2:#C9CFD6; --band:rgba(201,207,214,.16);
+  --card-top:1px solid #C9CFD6; --card-bot:1px solid #3A4558;
+  --shadow-pop:0 12px 32px -12px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
