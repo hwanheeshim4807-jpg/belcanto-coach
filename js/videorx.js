@@ -9,6 +9,8 @@
    기존 함수는 감싸기만 하고 지우지 않는다. */
 "use strict";
 (function(){
+/* 보류(2026-12-10 사용자 결정): 실제 카메라로 검증 전인 기능은 공개판에서 끈다. 켜려면 localStorage bc_exp="1" */
+const EXP=(()=>{try{return localStorage.getItem('bc_exp')==='1';}catch(e){return false;}})();
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isPro=()=>{try{return JSON.parse(localStorage.getItem('bc_mode'))==='pro';}catch(e){return false;}};
 const DOI=d=>`<a href="https://doi.org/${d}" target="_blank" rel="noopener">doi ${d}</a>`;
@@ -103,7 +105,7 @@ function bodySigns(cam){const S=[];if(!cam||!cam.ok)return null;
 const scoreOf=F=>Math.max(5,Math.min(100,100-F.filter(f=>f.level==='bad').length*14-F.filter(f=>f.level==='warn').length*5));
 const isPress=f=>f.level!=='good'&&(PRESS_KEYS.includes(f.key)||(f.key==='phon'&&groupOf(f)==='press'));
 function judgeWithBody(r,s){const F=((r&&r.F)||[]).map(f=>({...f}));let changed=false;
-  const B=bodySigns(s&&s.cam);const P=F.filter(isPress);
+  const B=EXP?bodySigns(s&&s.cam):null;const P=F.filter(isPress);
   if(P.length&&B&&B.seen>=2){
     if(B.S.length>=2){P.forEach(f=>{if(f.level==='warn'){f.level='bad';f.ev=(f.ev?f.ev+' · ':'')+'몸 신호 '+B.S.length+'개가 함께 보여 올림';changed=true;}});}
     else if(B.S.length===0){P.forEach(f=>{if(f.src==='phrase_v1'&&f.level==='bad'){f.level='warn';f.ev=(f.ev?f.ev+' · ':'')+'몸은 편해 보여 참고로 낮춤';changed=true;}});}
@@ -125,7 +127,7 @@ if(typeof window.mergeCam==='function'){const orig=window.mergeCam;
 let VL=null;
 fetch('data/video_labels.json').then(r=>r.ok?r.json():null).then(j=>{VL=j;paint();}).catch(()=>{});
 const LN={press:'조임',good:'바른 소리',breathy:'숨 섞임',inGood:'바른 들숨',inBad:'잘못된 들숨',larHi:'높은 후두',larLo:'낮은 후두',vibGood:'고른 비브라토',wobble:'흔들림',straight:'곧은 소리'};
-function paint(){const root=document.getElementById('trustRoot');if(!root||!VL||root.querySelector('.vrx-trust'))return;
+function paint(){if(!EXP)return;const root=document.getElementById('trustRoot');if(!root||!VL||root.querySelector('.vrx-trust'))return;
   const c={};VL.items.forEach(o=>{c[o.l]=(c[o.l]||0)+1;});const v=VL.items.filter(o=>o.v).length;
   const pairs=new Set(VL.items.filter(o=>o.pair).map(o=>o.pair)).size;
   root.insertAdjacentHTML('beforeend',`<div class="vrx-trust"><h4>코치 영상 이름표 (모으는 중)</h4>
