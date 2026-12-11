@@ -69,7 +69,7 @@
     a:{att:0.06,attN:0.035,vibG:0.45,swell:0.12},
     u:{att:0.035,glide:-70,vibG:0.4,swell:0.1},
     d:{att:0.035,glide:70,vibG:0.4,swell:0.1},
-    r:{att:0.05,attN:0.015,vibG:0.4,swell:0.1}};
+    r:{att:0.04,attN:0.03,vibG:0.4,swell:0.1}};/* 12-11 끊어 부르기: 같은 음 다시는 앞 음을 잠깐 비운 뒤라 시작에 숨을 조금 더 섞어 '다시 낸 소리'로 들리게 */
   const voice={
     order:ORDER,
     types:()=>ORDER.map(id=>{const V=VOICES[id];return{id,name:V.name,female:V.female,lo:V.lo,hi:V.hi,def:V.def,range:`${noteName(V.lo)}–${noteName(V.hi)}`,rangeKo:`${noteKo(V.lo)}–${noteKo(V.hi)}`,desc:RANGE_KO[id],timbre:TIMBRE[id]};}),
@@ -79,7 +79,7 @@
     /* 예시 소리 만들기(재생 없이) → {data:Float32Array, sr} */
     render(id,o={}){const V=VOICES[id];const sr=o.sr||ctx().sampleRate;const r=renderVoice({kind:o.kind||'good',midi:o.midi!=null?o.midi:V.def,vowel:o.vowel||'a',voice:id,dur:o.dur||2.4,pmod:o.pmod||morph(o.kind||'good',o.sev)||undefined,sing:o.sing||undefined},sr);return{data:r.data,sr,pre:r.pre};},
     /* 합창 파트 목소리(노래방 12-11): 파트마다 조금 다른 음색(SING) + 음 잇기(art). 반환 {data, sr, pre(소리 앞 숨 길이 — 이만큼 먼저 틀기)}
-       art: 'b' 숨 쉬고 시작(악구 첫 음) · 'a' 짧게 끊고 다시 · 'u' 아래 음에서 이어 올라옴 · 'd' 위 음에서 이어 내려옴 · 'r' 같은 음 다시(부드럽게) */
+       art: 'b' 숨 쉬고 시작(악구 첫 음) · 'a' 짧게 끊고 다시 · 'u' 아래 음에서 이어 올라옴 · 'd' 위 음에서 이어 내려옴 · 'r' 같은 음 다시(앞 음을 잠깐 끊고 다시 냄) */
     sing(id,o){o=o||{};var V=VOICES[id],k=SING[id]?id:'tenor',pm={},q;for(q in SING[k])pm[q]=SING[k][q];
       var A=ART[o.art]||ART.a,sg={};for(q in A)sg[q]=A[q];sg.vibD=pm.vibD;delete pm.vibD;
       return voice.render(id,{midi:o.midi!=null?o.midi:V.def,dur:o.dur||1,vowel:o.vowel||'a',sr:o.sr,pmod:pm,sing:sg});},

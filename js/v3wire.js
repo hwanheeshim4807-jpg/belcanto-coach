@@ -18,7 +18,9 @@ window.ensureCtx=function(){
     comp.connect(vol);vol.connect(c.destination);S.master=comp;S.vol=vol;
     var len=Math.floor(c.sampleRate*1.6),ir=c.createBuffer(2,len,c.sampleRate);
     for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++){var t=i/c.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-t/0.42)*(t<0.012?t/0.012:1);}}
-    var conv=c.createConvolver();conv.buffer=ir;var wet=c.createGain();wet.gain.value=0.2;var bus=c.createGain();bus.connect(comp);bus.connect(conv);conv.connect(wet);wet.connect(comp);S.voiceBus=bus;}
+    var conv=c.createConvolver();conv.buffer=ir;var wet=c.createGain();wet.gain.value=0.2;var bus=c.createGain();bus.connect(comp);bus.connect(conv);conv.connect(wet);wet.connect(comp);S.voiceBus=bus;
+    /* 고침 12-11 마이크: 오디오가 멈추면(전화·알림·잠금) 마이크를 쓰는 중일 때 바로 다시 깨움 */
+    c.addEventListener('statechange',function(){if(c.state!=='running'&&typeof MIC!=='undefined'&&MIC&&MIC.on)setTimeout(function(){if(c.state!=='running')c.resume().catch(function(){});},60);});}
   if(S.ctx.state!=='running')S.ctx.resume().catch(function(){});return S.ctx;};
 window.analyzeBuffer=window.analyzeBuffer||async function(data,sr){var A=new Analyzer(sr),hop=Math.round(sr*0.02),fr=[],n=0;
   for(var end=A.N;end<=data.length;end+=hop){var f=A.frame(data.subarray(end-A.N,end));f.t=end/sr;fr.push(f);if(++n%150===0)await new Promise(function(r){setTimeout(r,0);});}return fr;};
@@ -26,30 +28,116 @@ window.analyzeBuffer=window.analyzeBuffer||async function(data,sr){var A=new Ana
 /* =========================================================
    2. 마이크 실시간 분석 (0.05초마다 한 조각, 앱 엔진 Analyzer 그대로)
    ========================================================= */
-var MIC={on:false,frames:[],cbs:[]};
+var MIC={on:false,frames:[],cbs:[],ev:[]};
 var HOP=0.05;
-MIC.gen=0;MIC.start=function(){if(MIC.on)return Promise.resolve(true);if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */return MIC.pending.then(function(){return MIC.start();});}MIC.pgen=MIC.gen;MIC.pending=MIC._start().then(function(r){MIC.pending=null;return r;},function(){MIC.pending=null;return false;});return MIC.pending;};
-MIC._start=async function(){var c=ensureCtx(),g0=MIC.gen;
-  try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
-  catch(e){MIC.denied=!!(e&&e.name==='NotAllowedError');MIC.err=MIC.denied?'마이크를 쓰도록 허락해 주세요.':'마이크를 찾지 못했어요.';
+/* 고침 12-11 마이크: 공용 MIC 손질
+   - MIC.start(opts): getUserMedia 제약을 넘길 수 있음(기본은 지금처럼 셋 다 false). 켜져 있는데 트랙이 죽었거나 다른 제약을 달라면 끄고 다시 켬(콜백은 이어 줌)
+   - 오류 이름별 안내(MIC.err 긴 글 · MIC.errShort 짧은 글 · MIC.errName), Overconstrained는 {audio:true}로 한 번 더
+   - AudioContext가 멈추면(suspended·interrupted) 다시 깨우고, 1초 넘게 안 깨면 '소리가 멈췄어요 · 화면을 한 번 눌러 주세요'
+   - 트랙 끊김(onended)·음소거(onmute) 알림, 화면을 떠나면(hidden·pagehide) 마이크 정리
+   - 알림 받기: BCMic.listen(fn) → fn({type:'dead'|'muted'|'unmuted'|'stalled'|'resumed'|'hidden'|'restarted'})
+   - 소리 들어옴 점검: BCMic.level() / 화면에 회색 안내 띄우기: BCMic.watch({host|after, onRetry, onChange}) */
+var MIC_DEF={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
+function micNorm(opts){var o={},k;for(k in MIC_DEF)o[k]=MIC_DEF[k];if(opts&&typeof opts==='object')for(k in opts)if(opts[k]!==undefined)o[k]=opts[k];return o;}
+function micKey(o){return JSON.stringify(o);}
+function micLive(){var t=MIC.stream&&MIC.stream.getAudioTracks&&MIC.stream.getAudioTracks()[0];return !!(t&&t.readyState==='live'&&!t.muted);}
+function micEmit(type,x){MIC.ev.slice().forEach(function(fn){try{fn({type:type,x:x});}catch(e){console.warn(e);}});}
+MIC.listen=function(fn){MIC.ev.push(fn);return function(){var i=MIC.ev.indexOf(fn);if(i>=0)MIC.ev.splice(i,1);};};
+var MIC_ERR={
+  denied:['마이크를 쓰도록 허락해 주세요.','마이크 허락이 필요해요'],
+  busy:['다른 앱이 마이크를 쓰고 있어요. 통화·녹음 앱을 닫고 다시 눌러 주세요.','다른 앱이 마이크를 써요'],
+  none:['마이크를 찾지 못했어요. 이어폰이나 휴대폰 마이크가 연결돼 있는지 봐 주세요.','마이크를 찾지 못했어요'],
+  insecure:['안전한 주소(https)에서만 마이크를 쓸 수 있어요.','안전한 주소가 아니에요'],
+  other:['마이크를 켜지 못했어요. 다시 눌러 주세요.','마이크를 켜지 못했어요']};
+function micErrKind(nm){if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'insecure';
+  return (nm==='NotAllowedError'||nm==='SecurityError'||nm==='PermissionDeniedError')?'denied':(nm==='NotReadableError'||nm==='AbortError'||nm==='TrackStartError')?'busy':(nm==='NotFoundError'||nm==='DevicesNotFoundError')?'none':'other';}
+MIC.gen=0;MIC.start=function(opts){var want=micNorm(opts);
+  if(MIC.on){if(micLive()&&(!opts||micKey(want)===MIC.optKey))return Promise.resolve(true);
+    /* 트랙이 끊겼거나 다른 제약(예: 노래방 echoCancellation)을 원함: 끄고 다시 켬. 듣던 콜백은 그대로 이어 줌 */
+    var keep=MIC.cbs.slice();MIC.stop();return MIC.start(opts).then(function(ok){if(ok)keep.forEach(function(cb){if(MIC.cbs.indexOf(cb)<0)MIC.cbs.push(cb);});return ok;});}
+  if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */return MIC.pending.then(function(){return MIC.start(opts);});}
+  MIC.pgen=MIC.gen;MIC.pending=MIC._start(opts).then(function(r){MIC.pending=null;return r;},function(e){MIC.pending=null;console.warn(e);return false;});return MIC.pending;};
+MIC._start=async function(opts){var c=ensureCtx(),g0=MIC.gen,want=micNorm(opts),st=null,err=null;
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='play-and-record';}catch(e){}/* 아이폰(17.4~): 녹음과 재생을 함께 */
+  try{st=await navigator.mediaDevices.getUserMedia({audio:want});}catch(e){err=e;}
+  if(!st&&err&&(err.name==='OverconstrainedError'||err.name==='ConstraintNotSatisfiedError')){try{st=await navigator.mediaDevices.getUserMedia({audio:true});err=null;}catch(e2){err=e2;}}
+  if(!st){var nm=(err&&err.name)||'',kd=micErrKind(nm);MIC.errName=nm||kd;MIC.denied=kd==='denied';MIC.err=MIC_ERR[kd][0];MIC.errShort=MIC_ERR[kd][1];
     if(MIC.denied)setTimeout(function(){if(window.BCMicGate&&BCMicGate.autoSheet)BCMicGate.autoSheet();},0);/* 더함(디자인 11차 D30): 거부되면 기기별 안내 + 다시 켜기 시트 */
     return false;}
-  MIC.denied=false;
-  if(g0!==MIC.gen){MIC.stream.getTracks().forEach(function(t){t.stop();});MIC.stream=null;MIC.err='멈췄어요.';return false;}/* 켜는 동안 멈춤을 눌렀으면 바로 끔 */
+  MIC.denied=false;MIC.err=null;MIC.errShort=null;MIC.errName=null;
+  /* getUserMedia 뒤에 오디오가 멈춰 있으면(아이폰에서 흔함) 여기서 깨움 */
+  if(c.state!=='running'){try{await Promise.race([c.resume(),new Promise(function(r){setTimeout(r,800);})]);}catch(e){}}
+  if(g0!==MIC.gen){st.getTracks().forEach(function(t){t.stop();});MIC.err='멈췄어요.';return false;}/* 켜는 동안 멈춤을 눌렀으면 바로 끔 */
+  MIC.stream=st;MIC.optKey=micKey(want);MIC.optsIn=opts||null;
+  var tr=st.getAudioTracks()[0];MIC.track=tr||null;MIC.dead=false;MIC.muted=!!(tr&&tr.muted);
+  if(tr){tr.onended=function(){if(MIC.track!==tr||!MIC.on)return;MIC.dead=true;MIC.err='마이크가 끊겼어요. 다시 켜 주세요.';MIC.errShort='마이크가 끊겼어요';micEmit('dead');if(MIC.track===tr)MIC.stop();};
+    tr.onmute=function(){if(MIC.track!==tr)return;MIC.muted=true;micEmit('muted');};
+    tr.onunmute=function(){if(MIC.track!==tr)return;MIC.muted=false;micEmit('unmuted');};}
   MIC.src=c.createMediaStreamSource(MIC.stream);MIC.A=new Analyzer(c.sampleRate);MIC.an=c.createAnalyser();MIC.an.fftSize=MIC.A.N;MIC.an.smoothingTimeConstant=0;
-  MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.A.N);MIC.frames=[];MIC.on=true;MIC.t0=performance.now()/1000;
+  MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.A.N);MIC.frames=[];MIC.on=true;MIC.t0=performance.now()/1000;MIC.stall0=0;MIC.stallShown=false;
   /* 판정용 원본: 최근 2.5초를 그대로 모음(앱 자체 점검과 같은 0.02초 분석을 하려고) */
   MIC.sr=c.sampleRate;MIC.ring=new Float32Array(Math.round(c.sampleRate*2.5));MIC.rw=0;MIC.rn=0;
   MIC.sp=c.createScriptProcessor(2048,1,1);MIC.sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0),R=MIC.ring,L=R.length;for(var i=0;i<d.length;i++){R[MIC.rw]=d[i];MIC.rw=(MIC.rw+1)%L;}MIC.rn=Math.min(L,MIC.rn+d.length);};
   MIC.mute=c.createGain();MIC.mute.gain.value=0;MIC.src.connect(MIC.sp);MIC.sp.connect(MIC.mute);MIC.mute.connect(c.destination);
-  MIC.iv=setInterval(function(){if(!MIC.on)return;MIC.an.getFloatTimeDomainData(MIC.buf);var f=MIC.A.frame(MIC.buf);f.t=performance.now()/1000-MIC.t0;
+  MIC.iv=setInterval(function(){if(!MIC.on)return;
+    if(c.state!=='running'){micStall(c);return;}/* 멈춘 AnalyserNode의 옛 버퍼를 새 소리로 넣지 않음 */
+    if(MIC.stall0){MIC.stall0=0;MIC.stale=false;if(MIC.stallShown){MIC.stallShown=false;micToast(false);}micEmit('resumed');}
+    MIC.an.getFloatTimeDomainData(MIC.buf);var f=MIC.A.frame(MIC.buf);f.t=performance.now()/1000-MIC.t0;
+    if(f.voiced&&f.f0&&f.f0<70){f.voiced=false;f.low=true;}/* 고침 12-11 마이크: 70 Hz 아래(전기 웅웅·바람 소리)는 목소리로 세지 않음 */
     var pk=0;for(var i=MIC.buf.length-2048;i<MIC.buf.length;i++)pk=Math.max(pk,Math.abs(MIC.buf[i]));f.pk=pk;
     MIC.frames.push(f);if(MIC.frames.length>400)MIC.frames.shift();MIC.cbs.forEach(function(cb){try{cb(f);}catch(e){console.warn(e);}});},HOP*1000);
   wake(true);return true;};
+/* 오디오가 멈춤: 0.4초마다 깨워 보고, 1초 넘으면 '화면을 한 번 눌러 주세요' */
+function micStall(c){var now=performance.now();if(!MIC.stall0){MIC.stall0=now;MIC.stale=true;}
+  if(now-(MIC.lastRes||0)>400){MIC.lastRes=now;try{c.resume().catch(function(){});}catch(e){}}
+  if(now-MIC.stall0>1000&&!MIC.stallShown){MIC.stallShown=true;micToast(true);micEmit('stalled');}}
+var MIC_TOAST=null;
+function micToast(on){if(on&&!MIC_TOAST){var st=document.createElement('style');st.textContent='.bcmic-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 18px;border:0;border-radius:999px;background:#333D4B;color:#fff;font:600 15px/1.35 Pretendard,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;display:none;text-align:center}.bcmic-toast.on{display:block}';document.head.appendChild(st);
+    MIC_TOAST=document.createElement('button');MIC_TOAST.type='button';MIC_TOAST.className='bcmic-toast';MIC_TOAST.textContent='소리가 멈췄어요 · 화면을 한 번 눌러 주세요';document.body.appendChild(MIC_TOAST);}
+  if(!MIC_TOAST)return;MIC_TOAST.classList.toggle('on',!!on);
+  if(on)document.addEventListener('pointerdown',micWakeTap,true);else document.removeEventListener('pointerdown',micWakeTap,true);}
+function micWakeTap(){document.removeEventListener('pointerdown',micWakeTap,true);if(S.ctx&&S.ctx.state!=='running'){try{S.ctx.resume().catch(function(){});}catch(e){}}
+  setTimeout(function(){if(MIC.stallShown&&S.ctx&&S.ctx.state!=='running')document.addEventListener('pointerdown',micWakeTap,true);},300);}
 MIC.stop=function(){MIC.gen++;if(window.BCVib&&BCVib._on&&BCVib._on())BCVib.stop();if(!MIC.on)return;MIC.on=false;clearInterval(MIC.iv);try{MIC.src.disconnect();MIC.sp.disconnect();MIC.sp.onaudioprocess=null;}catch(e){}
-  if(MIC.stream)MIC.stream.getTracks().forEach(function(t){t.stop();});MIC.stream=null;MIC.cbs=[];wake(false);};
+  if(MIC.stream)MIC.stream.getTracks().forEach(function(t){t.stop();});MIC.stream=null;MIC.track=null;MIC.cbs=[];MIC.stall0=0;if(MIC.stallShown){MIC.stallShown=false;micToast(false);}wake(false);};
+/* 다시 켜기: 듣던 콜백은 그대로 두고 마이크만 새로 엶(새 MIC.src는 'restarted' 알림으로 알려 줌) */
+MIC.restart=function(){var keep=MIC.cbs.slice(),o=MIC.optsIn;if(MIC.on||MIC.pending)MIC.stop();
+  return MIC.start(o).then(function(ok){if(ok){keep.forEach(function(cb){if(MIC.cbs.indexOf(cb)<0)MIC.cbs.push(cb);});micEmit('restarted');}return ok;});};
 MIC.raw=function(sec){var n=Math.min(MIC.rn||0,Math.round((MIC.sr||48000)*sec));if(!n)return null;var R=MIC.ring,L=R.length,o=new Float32Array(n);for(var i=0;i<n;i++)o[i]=R[(MIC.rw-n+i+L)%L];return o;};
 MIC.recent=function(sec){var t=MIC.frames.length?MIC.frames[MIC.frames.length-1].t:0;return MIC.frames.filter(function(f){return t-f.t<=sec;});};
+/* 소리 들어옴 점검(공용): 최근 win초(기본 3.5초)를 봄. 켠 뒤 after초(기본 3초)가 지나야 '안 들어옴'을 말함
+   state: 'ok'(목소리 있음) · 'wait'(아직 모름) · 'silent'(소리가 아예 안 들어옴, -80 dB 아래 또는 트랙 음소거) · 'noise'(소리는 있는데 목소리로 안 읽힘)
+          · 'stalled'(오디오 멈춤) · 'dead'(트랙 끊김) · 'off'(마이크 꺼짐) */
+MIC.SILENT_DB=-80;
+MIC.level=function(o){o=o||{};var W=o.win||3.5,after=o.after!=null?o.after:3;
+  if(!MIC.on)return MIC.dead?{state:'dead',text:'마이크가 끊겼어요',sub:'다시 켜 주세요',act:'다시 켜기'}:{state:'off',text:'',sub:''};
+  if(MIC.stall0&&MIC.stallShown)return{state:'stalled',text:'소리가 멈췄어요',sub:'화면을 한 번 눌러 주세요'};
+  var F=MIC.frames;if(!F.length)return{state:'wait',text:'',sub:''};
+  var tl=F[F.length-1].t,mx=-999,nv=0,n=0;for(var i=F.length-1;i>=0&&tl-F[i].t<=W;i--){n++;var d=F[i].db;if(isFinite(d)&&d>mx)mx=d;if(F[i].voiced)nv++;}
+  if(nv>=2)return{state:'ok',db:mx,voiced:nv,n:n,text:'',sub:''};
+  if(tl<after)return{state:'wait',db:mx,voiced:nv,n:n,text:'',sub:''};
+  if(MIC.muted||mx<MIC.SILENT_DB)return{state:'silent',db:mx,voiced:nv,n:n,text:'마이크에 소리가 안 들어와요',sub:'다시 켜기를 눌러 주세요',act:'다시 켜기'};
+  return{state:'noise',db:mx,voiced:nv,n:n,text:'소리는 들려요',sub:'한 음을 길게 내 주세요'};};
+/* 회색 안내 줄: o.host(그 안 끝에) 또는 o.after(그 바로 뒤에) 붙임. o.wait(켠 뒤 기다릴 초, 기본 3) · o.win(볼 초, 기본 3.5). 0.25초마다 level을 보고 silent·noise·dead·stalled일 때만 보임
+   o.onRetry: '다시 켜기'를 누르면 부를 일(없으면 BCMic.restart) · o.onChange(L): 상태가 바뀔 때 · 돌려받은 것.stop()으로 치움 */
+var MIC_HCSS=false;
+MIC.watch=function(o){o=o||{};if(!MIC_HCSS){MIC_HCSS=true;var st=document.createElement('style');st.textContent='.bcmic-hint{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F2F4F6;color:#4E5968;font:600 14px/1.4 Pretendard,sans-serif;text-align:left;box-sizing:border-box;max-width:100%}.bcmic-hint.on{display:flex}.bcmic-hint span{flex:1 1 auto;min-width:0}.bcmic-hint button{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #18A5A5;background:#fff;color:#0E7C7C;font:700 14px Pretendard,sans-serif;cursor:pointer;white-space:nowrap}';document.head.appendChild(st);}
+  var el=document.createElement('div');el.className='bcmic-hint';el.setAttribute('role','status');el.innerHTML='<span></span><button type="button">다시 켜기</button>';
+  if(o.host)o.host.appendChild(el);else if(o.after&&o.after.parentNode)o.after.parentNode.insertBefore(el,o.after.nextSibling);
+  var sp=el.firstChild,bt=el.lastChild,last='',W={el:el,L:null};
+  bt.addEventListener('click',function(e){e.stopPropagation();if(window.buzz)try{buzz();}catch(x){}bt.disabled=true;sp.textContent='마이크를 다시 켜는 중이에요';
+    Promise.resolve(o.onRetry?o.onRetry():MIC.restart()).then(function(){bt.disabled=false;},function(){bt.disabled=false;});});
+  function tick(){var L=MIC.level({win:o.win,after:o.wait});W.L=L;var show=L.state==='silent'||L.state==='noise'||L.state==='dead'||L.state==='stalled';
+    if(L.state!==last){last=L.state;if(o.onChange)try{o.onChange(L);}catch(e){console.warn(e);}}
+    el.classList.toggle('on',show);if(show){var t=L.text+(L.sub&&!L.act?' · '+L.sub:'');if(!bt.disabled&&sp.textContent!==t)sp.textContent=t;bt.style.display=L.act?'':'none';}}
+  W.iv=setInterval(tick,250);W.stop=function(){clearInterval(W.iv);if(el.parentNode)el.parentNode.removeChild(el);};W.tick=tick;return W;};
+/* 화면을 떠나면(잠금·앱 전환) 마이크 정리, 돌아오면 오디오 깨움 */
+function micHidden(){if(!(MIC.on||MIC.pending))return;micEmit('hidden');
+  try{if(V3.real&&voicePlaying&&V3.ready&&!V3.analyzing)window.finishSinging();else if(V3.real)window.stopVoice();}catch(e){console.warn(e);}
+  try{if(typeof soundPlaying!=='undefined'&&soundPlaying)window.stopSound();}catch(e){console.warn(e);}
+  if(MIC.on||MIC.pending)MIC.stop();}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')micHidden();else if(S.ctx&&S.ctx.state!=='running')ensureCtx();});
+window.addEventListener('pagehide',micHidden);
 window.BCMic=MIC;
 
 /* 성부: 노래 연습에서 고른 파트를 따르고, 없으면 부른 높이로 짐작 */
@@ -69,11 +157,23 @@ window.bcPressed=function(F,female,midi,free,f0,voice){var hi=female&&((typeof h
     if(f.key==='throat'){if(f.level==='bad')return true;var ev=String(f.ev||'').split(' · ').filter(function(x){return x&&x.indexOf('비브라토 없음')!==0&&!(free&&x.indexOf('음정이 위로 뜸')===0)&&!(hi&&(x.indexOf('H1')===0||x.indexOf('알파비')===0));});if(ev.length)return true;}}
   return false;};
 var PRESS_K=['pressed','pressGuard','throat'],BREATH_K=['breathy','noisy','onsetB'],PITCH_K=['wobble','bleat'];
-async function judgeRecent(sec,targetMidi,data,sr){data=data||MIC.raw(sec);sr=sr||MIC.sr;if(!data||!window.BCSound)return{q:'none'};
+/* 고침 12-11 마이크: 무음과 소리 시작이 섞인 창을 그대로 분석하면 깨끗한 '아—'도 시작마다 '목이 조여요'가 뜸.
+   유성 비율이 0.6 아래면(총괄 절충: 틈 0.25초까지 이음, 앞 0.15초 뺌), 그 안에서 0.45초 넘게 이어진 가장 긴 유성 구간만 잘라 분석하고, 그런 구간이 없으면 none(partial)을 돌려줌(앞 판정 유지는 부르는 쪽에서) */
+function voicedRun(all,sec){var best=null,cur=null;for(var i=0;i<all.length;i++){var f=all[i];
+    if(f.voiced){if(cur&&f.t-cur.b<=0.25)cur.b=f.t;/* 총괄 절충 12-11: 가사 자음으로 끊긴 틈 0.25초까지 이어 붙임 */else{cur={a:f.t,b:f.t};}if(!best||cur.b-cur.a>best.b-best.a)best={a:cur.a,b:cur.b};}}
+  return best;}
+async function judgeRecent(sec,targetMidi,data,sr){var own=!data;data=data||MIC.raw(sec);sr=sr||MIC.sr;if(!data||!window.BCSound)return{q:'none'};
   var pk=0;for(var i=0;i<data.length;i+=4)pk=Math.max(pk,Math.abs(data[i]));if(pk<0.004)return{q:'none'};
+  if(own){var all=MIC.recent(sec),nv=all.filter(function(f){return f.voiced;}).length;
+    /* 유성 비율 0.6 미만: 가장 긴 유성 구간만(없으면 none). 0.6 이상이어도 무성(무음·소리 시작) 조각이 섞였으면 같은 방법으로 잘라 냄(못 자르면 창 전체) */
+    var lowV=nv/all.length<0.6;
+    if(all.length>=6&&nv<all.length){var run=voicedRun(all,sec),tl=all[all.length-1].t,cutOk=!!(run&&run.b-run.a>=0.45);
+      if(!cutOk&&lowV)return{q:'none',partial:nv>0};
+      var i0=cutOk?Math.max(0,Math.round(data.length-(tl-run.a+0.05)*sr)):0,i1=cutOk?Math.min(data.length,Math.round(data.length-(tl-run.b)*sr)):data.length;
+      if(cutOk)i0+=Math.round(sr*0.15);if(i1-i0<sr*0.4){if(lowV)return{q:'none',partial:true};i0=0;i1=data.length;}/* 총괄 절충 12-11: 소리 시작 0.15초는 빼고 분석(시작마다 '목이 조여요' 오판 막기) */data=data.subarray(i0,i1);}}
   var fr=MIC.recent(sec).filter(function(f){return f.voiced;}),f0g=fr.length?median(fr.map(function(f){return f.f0;})):null,voice=voiceGuess(f0g);
-  var a;try{a=await BCSound.analyze(data,sr,{voice:voice,midi:targetMidi!=null?targetMidi:undefined,free:targetMidi==null});}catch(e){return{q:'none'};}
-  if(!a||!a.ok)return{q:'none'};var s=a.s,bad=a.bad||[],has=function(K){return bad.some(function(k){return K.indexOf(k)>=0;});};
+  var a,pt=!!(own&&fr.length);/* 유성 조각이 있는데 분석이 못 하면 partial(소리는 들어옴) */try{a=await BCSound.analyze(data,sr,{voice:voice,midi:targetMidi!=null?targetMidi:undefined,free:targetMidi==null});}catch(e){return{q:'none',partial:pt};}
+  if(!a||!a.ok)return{q:'none',partial:pt};var s=a.s,bad=a.bad||[],has=function(K){return bad.some(function(k){return K.indexOf(k)>=0;});};
   if(!f0g&&s.f0)voice=voiceGuess(s.f0);
   var kind='good';
   /* 순서: 확실한 눌림(pressed·pressGuard) → 숨 섞임 → 목 힘(throat, 숨 섞인 소리에도 함께 붙는 경우가 있어 뒤로) */
@@ -158,9 +258,17 @@ window.startVoice=function(issue){
   _dStartVoice(null);V3.real=true;V3.ready=false;V3.cnt={good:0,warn:0,bad:0};V3.take=null;
   voiceSay('마이크를 켜는 중이에요.');setQuality('none','마이크 켜는 중','잠깐만요',false);
   MIC.start().then(function(ok){if(!V3.real||!voicePlaying)return;
-    if(!ok){voiceSay(MIC.err||'마이크를 쓸 수 없어요.');window.stopVoice();return;}
-    BCTake.start().then(function(){});V3.ready=true;voiceStart=Date.now();wake(true);
-    voiceSay('듣고 있어요. 편하게 불러 보세요.');MIC.cbs.push(voiceFrame);});};
+    if(!ok){window.stopVoice();voiceMicFail();return;}/* 고침 12-11 마이크: stopVoice가 '아직 안 불렀어요'로 덮으므로, 끈 다음에 이유를 다시 씀 */
+    BCTake.start().then(function(){});V3.ready=true;voiceStart=Date.now();wake(true);V3.lastJ=null;V3.gap=0.5;
+    voiceSay('듣고 있어요. 편하게 불러 보세요.');MIC.cbs.push(voiceFrame);voiceWatch(true);});};
+function voiceMicFail(){setQuality('bad','마이크가 안 켜졌어요',MIC.errShort||'마이크를 확인해 주세요',false);voiceSay(MIC.err||'마이크를 쓸 수 없어요.');}
+/* 고침 12-11 마이크: 공용 점검(BCMic.watch) — 소리가 아예 안 들어오면 회색 '마이크에 소리가 안 들어와요 · 다시 켜기', 소리는 있는데 목소리가 아니면 '한 음을 길게' */
+function voiceWatch(on){if(V3.watch){V3.watch.stop();V3.watch=null;}if(!on)return;var qc=$('voiceChipTxt');qc=qc&&qc.parentNode;
+  V3.watch=MIC.watch({after:qc,onRetry:function(){return MIC.restart().then(function(ok){if(!ok&&V3.real){window.stopVoice();voiceMicFail();}return ok;});},
+    onChange:function(L){if(!V3.real||!voicePlaying||V3.analyzing)return;if(L.state==='ok'&&V3.lvlSaid){V3.lvlSaid=false;setQuality('none','듣고 있어요','소리를 듣는 중이에요',false);voiceSay('듣고 있어요. 편하게 불러 보세요.');return;}
+      if(L.state==='silent'||L.state==='noise'||L.state==='stalled'){V3.lvlSaid=true;setQuality('none',L.text,L.sub,false);voiceSay(L.state==='silent'?'마이크에 소리가 안 들어와요. 다시 켜기를 누르거나 휴대폰 마이크를 막지 않았는지 봐 주세요.':L.state==='noise'?'소리는 들려요. 한 음을 길게 “아—” 해 보세요.':'소리가 멈췄어요. 화면을 한 번 눌러 주세요.');}}});}
+MIC.listen(function(e){if(!V3.real||!voicePlaying)return;
+  if(e.type==='dead'){if(V3.ready&&!V3.analyzing&&BCTake.recording()){window.finishSinging();}else{window.stopVoice();voiceMicFail();}}});
 /* 디자인 데모 tick 대신: 실시간일 때는 마이크 콜백이 화면을 바꿈 */
 window.voiceTick=function(){if(!V3.real)return _dVoiceTick.apply(this,arguments);};
 function voiceFrame(f){if(!V3.real||!voicePlaying||V3.analyzing)return;var now=performance.now()/1000;
@@ -171,10 +279,15 @@ function voiceFrame(f){if(!V3.real||!voicePlaying||V3.analyzing)return;var now=p
     $('voiceHzNote').textContent='기준 '+nn.n+' '+nn.f.toFixed(1)+' Hz 근처';
     var p=$('voiceHzPath');if(p){p.setAttribute('d',tracePath(MIC.recent(3),nn.f));p.classList.add('on');}}
   else voiceGauge.idle();
-  if(now-V3.last<0.5||V3.busy)return;V3.last=now;V3.busy=true;
-  judgeRecent(2.0,null).then(function(J){V3.busy=false;if(V3.real&&voicePlaying&&!V3.analyzing)voiceJudged(J);},function(){V3.busy=false;});}
+  if(now-V3.last<(V3.gap||0.5)||V3.busy)return;V3.last=now;V3.busy=true;var t0=performance.now();
+  judgeRecent(2.0,null).then(function(J){V3.busy=false;V3.gap=Math.max(0.5,3*(performance.now()-t0)/1000);/* 고침 12-11 마이크: 느린 폰은 분석 간격을 걸린 시간의 3배로 */
+    if(V3.real&&voicePlaying&&!V3.analyzing)voiceJudged(J);},function(){V3.busy=false;});}
 function voiceJudged(J){
-  if(J.q==='none'){setQuality('none','듣고 있어요','소리를 듣는 중이에요',false);VOICE_ST=null;tlPush('');draw2(0,'');return;}
+  if(J.q==='none'){/* 고침 12-11 마이크: 소리 시작·끝이 섞인 창(partial)은 앞 판정을 3초까지 유지. 소리가 안 들어오면 공용 안내 */
+    if(J.partial&&V3.lastJ&&performance.now()-V3.lastJ<3000)return;
+    var L=MIC.level();if(L.state==='silent'||L.state==='noise'||L.state==='stalled')setQuality('none',L.text,L.sub,false);else if(J.partial)setQuality('none','소리가 잘 들어와요','계속 불러요',false);/* 총괄 절충 12-11: 소리는 들어오는데 아직 판정 전 — 마이크가 듣고 있다는 걸 보여 줌 */else setQuality('none','듣고 있어요','소리를 듣는 중이에요',false);
+    VOICE_ST=null;tlPush('');draw2(0,'');return;}
+  V3.lastJ=performance.now();
   var I=ISSUES[J.kind];
   if(J.kind==='good'){setQuality('good','좋은 소리예요','목에 힘이 안 들어가요',false);voiceSay('좋아요. 이대로 계속 불러요.');V3.cnt.good++;}
   else{setQuality(I.q,I.word,I.chip,J.kind==='throat');voiceSay(I.say);V3.cnt[I.q]++;}
@@ -192,16 +305,19 @@ window.finishSinging=function(){
   if(voiceFallback){clearInterval(voiceFallback);voiceFallback=null;}if(voiceTimer)cancelAnimationFrame(voiceTimer);voiceTimer=null;
   setQuality('none','녹음을 나누는 중이에요','잘한 곳·고칠 곳을 찾고 있어요',false);voiceSay('잠깐만요. 녹음을 2초씩 들어 보고 있어요.');
   ctaBtn.classList.add('weak');
-  function fail(msg){if(gen!==V3.gen)return;V3.analyzing=false;V3.real=false;window.stopVoice();voiceSay(msg);}
-  if(!take||take.dur<2.5){fail('녹음이 너무 짧아요. 3초 넘게 불러 주세요.');return;}
+  voiceWatch(false);
+  /* 고침 12-11 마이크: stopVoice가 '아직 안 불렀어요'로 덮으므로, 끈 다음에 진짜 이유를 큰 글로 다시 씀 */
+  function fail(msg,chip){if(gen!==V3.gen)return;V3.analyzing=false;V3.real=false;window.stopVoice();setQuality('warn','다시 불러 주세요',chip||'녹음을 쓰지 못했어요',false);voiceSay(msg);}
+  if(!take||take.dur<2.5){fail('녹음이 너무 짧아요. 3초 넘게 불러 주세요.','녹음이 너무 짧아요');return;}
   BCTake.analyze(take,{voice:voiceGuess(null)}).then(function(seg){if(gen!==V3.gen)return;
-    if(!seg.length){fail('소리가 잘 안 잡혔어요. 휴대폰을 입 가까이 두고 다시 불러 주세요.');return;}
-    V3.take=take;V3.segs=seg.map(toDesignSeg);
+    var unk=!seg.length;
+    V3.take=take;V3.segs=unk?[{from:0,to:Math.round(take.dur*10)/10,q:'none',hz:'none',f0:null,title:'판정 모름',desc:'소리를 또렷하게 잡지 못했어요. 녹음은 다시 들을 수 있어요.'}]:seg.map(toDesignSeg);/* 고침 12-11 마이크: 구간이 0개여도 녹음은 버리지 않고 '판정 모름' 한 구간으로 다시 듣게 함 */
     if((V3.cnt.good+V3.cnt.warn+V3.cnt.bad)>=4)logPractice('voice',V3.cnt);
     BCTake.save(take).catch(function(){});
     voiceStart=Date.now()-take.dur*1000;V3.analyzing=false;
     _dFinishSinging();
-    var G={good:0,warn:0,bad:0};voiceSegments.forEach(function(x){G[x.q]++;});voiceSay('수고했어요. 잘한 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 고칠 점 '+G.bad+'곳이에요.');
+    if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
+    var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 잘한 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 고칠 점 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});};
 window.buildSegments=function(el){return V3.real&&V3.segs?mergeSegments(V3.segs.map(function(g){return Object.assign({},g);})):_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
 window.segMs=function(g){return V3.real&&V3.take?Math.max(400,(g.to-g.from)*1000):_dSegMs.apply(this,arguments);};
@@ -210,8 +326,11 @@ window.reviewTone=function(hz){if(!(V3.real&&V3.take))return _dReviewTone.apply(
   if(g.f0){var nn=noteOf(g.f0);voiceGauge.set(g.f0,nn.f,nn.n,true);$('voiceHzNote').textContent='기준 '+nn.n+' '+nn.f.toFixed(1)+' Hz 근처';}};
 window.stopReviewTone=function(){if(V3.real&&V3.take){if(BCTake._src&&BCTake._src.length)BCTake.stop();return;}return _dStopReviewTone.apply(this,arguments);};
 window.voiceHzDraw=function(el,mode){if(V3.real&&V3.take)return;return _dVoiceHzDraw.apply(this,arguments);};
+/* 고침 12-11 마이크: '판정 모름' 묶음(회색) — 구간이 0개일 때 녹음을 버리지 않고 여기 하나로 보여 줌 */
+(function(){if(typeof VR_GROUPS!=='undefined'&&VR_GROUPS.push&&!VR_GROUPS.some(function(g){return g.q==='none';}))VR_GROUPS.push({q:'none',title:'판정 모름',desc:'소리를 또렷하게 잡지 못했어요. 다시 들어 봐요.'});
+  var st=document.createElement('style');st.textContent='.vr-group.none .vr-group-dot{background:#B0B8C1}.vr-group.none .vr-group-play{color:#4E5968}.vr-moment.none{background:#F2F4F6}.vr-moment.none.on{background:#F2F4F6;box-shadow:inset 0 0 0 2.5px #B0B8C1}';document.head.appendChild(st);})();
 window.stopVoice=function(){if(BCTake.recording())BCTake.finish();if(V3.take&&BCTake._src&&BCTake._src.length)BCTake.stop();
-  V3.gen++;if(MIC.on||MIC.pending)MIC.stop();wake(false);V3.real=false;V3.take=null;V3.segs=null;V3.analyzing=false;VOICE_ST=null;
+  V3.gen++;voiceWatch(false);if(MIC.on||MIC.pending)MIC.stop();wake(false);V3.real=false;V3.take=null;V3.segs=null;V3.analyzing=false;VOICE_ST=null;
   return _dStopVoice.apply(this,arguments);};
 
 /* =========================================================
@@ -224,16 +343,22 @@ var _dStartSound=window.startSound,_dStopSound=window.stopSound,_dFinishSound=wi
 window.playPianoTone=function(midi){if(window.BCSound){ensureCtx();try{BCSound.piano.note(midi,{dur:1.6,vel:0.75});return;}catch(e){}}return _dPlayPianoTone.apply(this,arguments);};
 /* 음 이름을 시작음에 맞게: 반음 올리고 내리면 아래 칩·큰 글자도 실제 음(도♯·레…)으로 바뀜(디자인은 도레미 고정이었음) */
 function srSol(){var keys=Object.keys(SOUND_PATTERNS);for(var i=0;i<keys.length;i++){var p=SOUND_PATTERNS[keys[i]];p.sol=p.notes.map(function(n){var m=soundStartMidi+n;return ABS_SOL[((m%12)+12)%12];});}}
-var _dRenderSound=window.renderSoundSetup;window.renderSoundSetup=function(){srSol();return _dRenderSound.apply(this,arguments);};
+var _dRenderSound=window.renderSoundSetup;window.renderSoundSetup=function(){srSol();srAfterShow(false);return _dRenderSound.apply(this,arguments);};/* 고침 12-11 스케일 끝까지: 다시 그리면 끝난 뒤 단추는 숨김 */
 var _dGuidePrev=window.playGuidePreview;window.playGuidePreview=function(){srSol();var r=_dGuidePrev.apply(this,arguments);if(soundPattern==='long')$('noteBig').textContent=SOUND_PATTERNS.long.sol[0];return r;};
 /* 롱톤: 누르는 동안 이어지게 — 피아노로 치고(자연 감쇠) 아래에 아주 작은 사인 지속음을 깔아 떼기 전까지 음이 남음 */
 window.startSustainTone=function(midi){_dStopSustain();if(window.BCSound){ensureCtx();try{BCSound.piano.note(midi,{dur:12,vel:0.55});}catch(e){}}
   _dStartSustain(midi);try{if(soundHoldGain)soundHoldGain.gain.cancelScheduledValues(soundAudio.currentTime),soundHoldGain.gain.setValueAtTime(0.0001,soundAudio.currentTime),soundHoldGain.gain.exponentialRampToValueAtTime(0.05,soundAudio.currentTime+0.6);}catch(e){}};
 window.stopSustainTone=function(){_dStopSustain();if(window.BCSound&&!SR.real)BCSound.stop();};
-window.startSound=function(){_dStartSound();SR.real=false;SR.idx=-1;SR.res=[];
+window.startSound=function(){_dStartSound();SR.real=false;SR.idx=-1;SR.res=[];SR.tempo=srIsTempo();SR.rres=[];SR.nf={};SR.lastFt=-1;SR.muteAt=0;SR.rpUntil=0;SR.r0=null;srAfterShow(false);/* 고침 12-11 스케일 끝까지 */
   $('soundSay').textContent='마이크를 켜는 중이에요.';
-  MIC.start().then(function(ok){if(!soundPlaying)return;if(!ok){$('soundSay').textContent=MIC.err||'마이크를 쓸 수 없어요.';window.stopSound();return;}
-    srIntro();});};
+  MIC.start().then(function(ok){if(!soundPlaying)return;if(!ok){window.stopSound();soundMicFail();return;}/* 고침 12-11 마이크: stopSound가 원래 글로 되돌리므로 끈 다음에 이유를 씀 */
+    soundWatch(true);srIntro();});};
+function soundMicFail(msg,short){$('soundSay').textContent=msg||MIC.err||'마이크를 쓸 수 없어요.';$('toneCard').className='tone-card q-bad';
+  $('toneStatus').textContent='마이크가 안 켜졌어요';$('toneFix').textContent=short||MIC.errShort||'마이크를 확인해 주세요.';}
+/* 고침 12-11 마이크: 공용 점검 — 소리가 안 들어오면 회색 안내 줄(다시 켜기) */
+function soundWatch(on){if(SR.watch){SR.watch.stop();SR.watch=null;}if(!on)return;
+  SR.watch=MIC.watch({after:$('toneFix'),onRetry:function(){return MIC.restart().then(function(ok){if(!ok&&soundPlaying){window.stopSound();soundMicFail();}return ok;});}});}
+MIC.listen(function(e){if(e.type==='dead'&&typeof soundPlaying!=='undefined'&&soundPlaying&&(SR.real||SR.intro)){window.stopSound();soundMicFail(MIC.err,MIC.errShort);}});
 /* 시작하면 먼저 불러야 할 음을 피아노로 한 번 들려줌(마이크는 아직 판정 안 함) → '이제 따라 불러요' → 한 음씩 */
 function srIntro(){srSol();var pat=SOUND_PATTERNS[soundPattern],ms=patternMidis(),i=0,gap=soundPattern==='long'?1600:620;SR.intro=true;wake(true);
   $('soundSay').textContent='먼저 불러야 할 음을 들어요. 시작음은 '+absName(startMidi())+'예요.';$('toneStatus').textContent='듣기만 해요';$('toneFix').textContent='';
@@ -246,6 +371,8 @@ function srIntro(){srSol();var pat=SOUND_PATTERNS[soundPattern],ms=patternMidis(
 (function(){var b=document.getElementById('soundReplay');if(b)b.addEventListener('click',function(){buzz();srReplay();});})();
 function srReplay(){ensureCtx();srSol();var pat=SOUND_PATTERNS[soundPattern];
   if(soundPlaying&&(soundRestUntil||SR.idx>=pat.notes.length))return;
+  if(soundPlaying&&SR.real&&SR.idx>=0&&SR.tempo){var m2=startMidi()+pat.notes[SR.idx],pn=performance.now();try{BCSound.piano.note(m2,{dur:TP.piano,vel:0.7});}catch(e){}
+    SR.muteAt=pn+TP.cut*1000;SR.rpUntil=pn+(TP.cut+0.12)*1000;return;}/* 고침 12-11 스케일 끝까지: 박자는 그대로, 다시 듣는 동안의 소리는 판정에서 뺌 */
   if(soundPlaying&&SR.real&&SR.idx>=0){var m=startMidi()+pat.notes[SR.idx];SR.muted=false;try{BCSound.piano.note(m,{dur:1.0,vel:0.75});}catch(e){}SR.t0=Date.now();SR.hold=0;SR.cents=[];
     $('toneStatus').textContent='피아노 음을 듣고 같은 음을 내요';return;}
   if(!soundPlaying)window.playGuidePreview();}
@@ -255,7 +382,7 @@ function srNext(now){var pat=SOUND_PATTERNS[soundPattern];SR.idx++;
       for(var c=0;c<scaleChips.length;c++)scaleChips[c].className='done';$('toneStatus').textContent='2초 쉬어요';
       $('toneFix').textContent='다음은 반음 올려서 '+absName(soundNextStart)+'부터 불러요.';$('soundPos').textContent='쉬는 중';markPiano(soundNextStart);buzz();return;}
     window.finishSound();return;}
-  var idx=SR.idx,midi=startMidi()+pat.notes[idx];SR.t0=now;SR.muted=false;SR.hold=0;SR.cents=[];SR.offT=0;SR.fixed=false;soundIdx=idx;
+  var idx=SR.idx,midi=startMidi()+pat.notes[idx];SR.t0=now;SR.muted=false;SR.hold=0;SR.cents=[];SR.offT=0;SR.fixed=false;soundIdx=idx;SR.qShown='none';SR.qCand=null;SR.quietT=0;
   $('noteBig').textContent=pat.sol[idx];
   $('soundPos').textContent=soundPattern==='range'?'+'+transposeSemi+'반음 · '+(idx+1)+' / '+pat.notes.length:(idx+1)+' / '+pat.notes.length;
   for(var i=0;i<scaleChips.length;i++)scaleChips[i].className=i<idx?'done':(i===idx?'now':'');
@@ -263,8 +390,102 @@ function srNext(now){var pat=SOUND_PATTERNS[soundPattern];SR.idx++;
   $('toneCard').className='tone-card q-none';document.querySelector('.phone').setAttribute('data-q','');
   $('toneStatus').textContent='피아노 음을 듣고 같은 음을 내요';$('toneFix').textContent='';
   $('soundTarget').textContent='목표 '+pat.sol[idx]+' '+midiFreq(midi).toFixed(1)+' Hz';}
+/* ---------- 고침 12-11 스케일 끝까지 ----------
+   롱톤(한 음)만 '맞아야 다음 음'. 5도 스케일·아르페지오·음역대 이어 부르기는 박자(패턴의 sec: 스케일 1.7초, 아르페지오 1.9초)대로
+   맞든 틀리든 다음 음으로 넘어가고, 피아노도 그 박자에 한 음씩 짚어 줌. 부르는 동안은 음마다 판정만 모으고(칩은 지금 음만 'now'),
+   한 바퀴 끝나면 칩마다 색(초록 맞음·노랑 조금·빨강 많이·회색 소리 없음) + 한 줄 요약 + '다시 부르기'·'다음 높이로'.
+   판정 기준은 기존과 같음: 한 옥타브 아래·위로 불러도 같은 음, ±20¢ 맞음, ±50¢ 넘으면 많이, 15¢ 넘으면 연습할 음.
+   음마다 그 음 구간에서 음이 바뀌는 첫 0.12초와, 피아노가 울리는 동안(+0.12초, 스피커 소리를 노래로 잘못 듣지 않게)을 빼고
+   가운데 안정된 부분의 가운데값(중앙값)으로 봄. 끝 0.05초도 뺌. */
+var TP={piano:0.38,cut:0.45,skip:0.12,tail:0.05,minF:4,good:20,big:50};
+function srIsTempo(){return typeof soundPattern!=='undefined'&&soundPattern!=='long';}
+/* 끝난 뒤 단추: '다시 부르기'(같은 높이) · '다음 높이로'(반음 올려 다음 판). 칩 색 CSS도 여기서 */
+var SRA=null;
+(function(){var st=document.createElement('style');st.textContent='#view-sound .scale-row{flex-wrap:nowrap}#view-sound .scale-row span{min-width:0}';document.head.appendChild(st);})();/* 고침 12-11 스케일 끝까지: 가로 화면에서 9음 칩이 두 줄로 갈라지지 않게 */
+function srAfterMake(){if(SRA)return SRA;var row=$('scaleRow');if(!row)return null;
+  var st=document.createElement('style');st.textContent='#view-sound .scale-row span.sr-good{background:var(--good,#16B364);color:#fff}#view-sound .scale-row span.sr-warn{background:var(--warn,#F5A400);color:#fff}'+
+    '#view-sound .scale-row span.sr-bad{background:var(--bad,#E5484D);color:#fff}#view-sound .scale-row span.sr-none{background:#B0B8C1;color:#fff}'+
+    '.sr-after{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.sr-after.on{display:flex}.sr-after button{flex:1 1 0;min-width:0;min-height:44px;padding:0 12px;border-radius:999px;font:700 15px Pretendard,sans-serif;cursor:pointer;white-space:nowrap}'+
+    '.sr-after .sr-again{border:1.5px solid #18A5A5;background:#fff;color:#0E7C7C}.sr-after .sr-up{border:1.5px solid #18A5A5;background:#18A5A5;color:#fff}.sr-after button:disabled{opacity:.45;cursor:default}';
+  document.head.appendChild(st);
+  var d=document.createElement('div');d.className='sr-after';d.id='srAfter';
+  d.innerHTML='<button type="button" class="sr-again press" id="srAgain">다시 부르기</button><button type="button" class="sr-up press" id="srUp">다음 높이로</button>';
+  row.parentNode.insertBefore(d,row.nextSibling);
+  d.querySelector('#srAgain').addEventListener('click',function(){buzz();if(soundPlaying)return;window.startSound();});
+  d.querySelector('#srUp').addEventListener('click',function(){buzz();if(soundPlaying||soundStartMidi>=maxStartMidi())return;
+    soundStartMidi=soundStartMidi+1;transposeSemi=soundStartMidi-soundBaseMidi;soundRangeDone=false;window.startSound();});
+  SRA=d;return d;}
+function srAfterShow(on){var d=on?srAfterMake():SRA;if(!d)return;d.classList.toggle('on',!!on);if(!on)return;
+  var up=d.querySelector('#srUp'),top=soundStartMidi>=maxStartMidi();up.style.display=soundPattern==='range'?'none':'';up.disabled=top;
+  up.textContent=top?'가장 높은 음이에요':'다음 높이로';d.querySelector('#srAgain').textContent=soundPattern==='range'?'처음부터 다시':'다시 부르기';}
+function srPull(){var F=MIC.frames;if(!F||!F.length||SR.r0==null)return;var i=F.length-1;while(i>=0&&F[i].t>SR.lastFt)i--;
+  var secMs=SOUND_PATTERNS[soundPattern].sec*1000;
+  for(var j=i+1;j<F.length;j++){var f=F[j];SR.lastFt=f.t;var ft=(MIC.t0+f.t)*1000;if(ft<SR.r0)continue;if(SR.rpUntil&&ft<SR.rpUntil)continue;
+    var k=Math.floor((ft-SR.r0)/secMs),rt=(ft-SR.r0-k*secMs)/1000;(SR.nf[k]=SR.nf[k]||[]).push({rt:rt,v:!!f.voiced,f0:f.f0});}}
+function srJudge(idx){var pat=SOUND_PATTERNS[soundPattern],sec=pat.sec,midi=startMidi()+pat.notes[idx],tf=midiFreq(midi),lo=Math.max(TP.skip,TP.cut+0.12),hi=sec-TP.tail;
+  var fs=(SR.nf[idx]||[]).filter(function(x){return x.v&&x.f0&&x.rt>=lo&&x.rt<=hi;}).map(function(x){return x.f0;});
+  var r={n:pat.sol[idx],midi:midi,c:null,q:'none'};
+  if(fs.length>=TP.minF){var f0=median(fs),k=Math.round(Math.log2(f0/tf)),c=1200*Math.log2(f0/(tf*Math.pow(2,k)));r.c=Math.round(c);
+    r.q=Math.abs(c)<=TP.good?'good':Math.abs(c)<=TP.big?'warn':'bad';}
+  delete SR.nf[idx];return r;}
+function srBeat(idx,pnow){var pat=SOUND_PATTERNS[soundPattern],midi=startMidi()+pat.notes[idx];SR.idx=idx;soundIdx=idx;SR.t0=pnow;
+  $('noteBig').textContent=pat.sol[idx];
+  $('soundPos').textContent=soundPattern==='range'?'+'+transposeSemi+'반음 · '+(idx+1)+' / '+pat.notes.length:(idx+1)+' / '+pat.notes.length;
+  for(var i=0;i<scaleChips.length;i++)scaleChips[i].className=i===idx?'now':'';/* 부르는 동안은 지금 음만 표시 — 맞고 틀림은 끝나고 */
+  markPiano(midi);if(window.BCSound){try{BCSound.stop();BCSound.piano.note(midi,{dur:TP.piano,vel:0.75});}catch(e){playPianoTone(midi);}}else playPianoTone(midi);
+  SR.muteAt=pnow+TP.cut*1000;
+  $('toneCard').className='tone-card q-none';document.querySelector('.phone').setAttribute('data-q','');
+  $('toneStatus').textContent='박자대로 쭉 불러요';$('toneFix').textContent='틀려도 멈추지 말고 이어 불러요. 끝나고 알려 줄게요.';
+  $('soundTarget').textContent='목표 '+pat.sol[idx]+' '+midiFreq(midi).toFixed(1)+' Hz';$('soundHzNote').textContent='끝나고 음마다 알려 줄게요';}
+function srPaint(list){for(var i=0;i<scaleChips.length;i++){var r=list[i];scaleChips[i].className=r?'sr-'+r.q:'';
+  if(r)scaleChips[i].setAttribute('title',r.n+' '+SR_QW[r.q]);}}
+var SR_QW={good:'맞음',warn:'조금 어긋남',bad:'많이 어긋남',none:'소리 없음'};
+function srBase(n){return String(n||'').replace('♯','');}
+function srJosa(w,a,b){var c=srBase(w),ch=c.charCodeAt(c.length-1)-0xAC00;return ch>=0&&ch<11172&&ch%28?a:b;}
+function srNames(arr){var u=[];arr.forEach(function(n){if(u.indexOf(n)<0)u.push(n);});if(u.length===2)return u[0]+srJosa(u[0],'과','와')+' '+u[1];return u.length>3?u.slice(0,3).join(', ')+' 등':u.join(', ');}
+/* 한 줄 요약: '9음 중 7음 맞았어요 · 파와 솔이 조금 낮았어요' */
+function srSummary(res){var n=res.length,ok=res.filter(function(r){return r.q==='good';}).length;
+  if(!n)return{line:'소리가 안 들렸어요',tip:'휴대폰을 입 가까이 두고 다시 불러요.',ok:0,n:0};
+  var G={},order=[];res.forEach(function(r){if(r.q==='good')return;var key=r.q==='none'?'none':(r.q==='bad'?'많이 ':'조금 ')+(r.c<0?'낮':'높');
+    if(!G[key]){G[key]=[];order.push(key);}G[key].push(r.n);});
+  var parts=order.slice(0,2).map(function(key){var nm=srNames(G[key]),last=G[key][G[key].length-1];
+    if(key==='none')return nm+'에서 소리가 안 들렸어요';return nm+srJosa(nm,'이','가')+' '+key+'았어요';});
+  var line=ok===n?n+'음 모두 맞았어요':(ok===0&&!res.some(function(r){return r.c!=null;}))?'소리가 안 들렸어요':n+'음 중 '+ok+'음 맞았어요'+(parts.length?' · '+parts.join(' · '):'');
+  var low=res.filter(function(r){return r.c!=null&&r.q!=='good'&&r.c<0;}).length,high=res.filter(function(r){return r.c!=null&&r.q!=='good'&&r.c>0;}).length,none=res.filter(function(r){return r.q==='none';}).length;
+  /* 기존 낮음·높음 문구 그대로 */
+  var tip=ok===n?'좋아요. 반음 올려서 더 해 봐요.':low>high?'낮은 음이 많아요. 숨을 더 채우고, 소리를 위에서 내려 받듯 생각해요.':high>low?'높은 음이 많아요. 힘을 빼고, 숨을 천천히 내보내요.':(low||high)?'피아노 음을 한 번 더 듣고 가운데에 맞춰 불러요.':none?'휴대폰을 입 가까이 두고, 끊지 말고 이어 불러요.':'';
+  return{line:line,tip:tip,ok:ok,n:n};}
+function srRoundEnd(now){var R=SR.rres;srPaint(R);SR.idx=SOUND_PATTERNS[soundPattern].notes.length;if(window.BCSound)BCSound.stop();
+  if(soundPattern==='range'&&soundStartMidi<maxStartMidi()){var S1=srSummary(R);soundNextStart=soundStartMidi+1;soundRestUntil=now+2600;
+    $('toneStatus').textContent=S1.line;$('toneFix').textContent='쉬어요. 다음은 반음 올려서 '+absName(soundNextStart)+'부터 불러요.';$('soundPos').textContent='쉬는 중';
+    $('toneCard').className='tone-card '+(S1.ok===S1.n?'q-good':'q-warn');markPiano(soundNextStart);buzz();return;}
+  window.finishSound();}
+function srTempoTick(){var pat=SOUND_PATTERNS[soundPattern],now=Date.now(),pn=performance.now();srPull();
+  if(SR.muteAt&&pn>=SR.muteAt){SR.muteAt=0;if(window.BCSound)BCSound.stop();}/* 피아노는 박자 앞부분만 — 스피커 소리를 노래로 잘못 듣지 않게 */
+  if(soundRestUntil){if(now>=soundRestUntil){soundRestUntil=0;soundStartMidi=soundNextStart;transposeSemi=soundStartMidi-soundBaseMidi;SR.idx=-1;renderSoundSetup();
+      $('soundSay').textContent='반음 올려서 '+absName(soundStartMidi)+'부터 다시 불러요.';}
+    else{$('soundPos').textContent=Math.max(1,Math.ceil((soundRestUntil-now)/1000))+'초 쉬어요';return;}}
+  if(SR.idx<0){SR.r0=pn;SR.rres=[];SR.nf={};srBeat(0,pn);return;}
+  if(SR.idx>=pat.notes.length)return;
+  var secMs=pat.sec*1000,idx=Math.floor((pn-SR.r0)/secMs);
+  if(idx>SR.idx){/* 앞 음 판정을 모아 둠(멈춘 탭 등으로 건너뛴 음은 소리 없음) */
+    for(var j=SR.idx;j<idx&&j<pat.notes.length;j++){var r=srJudge(j);SR.rres.push(r);SR.res.push(r);}
+    if(idx>=pat.notes.length){srRoundEnd(now);return;}
+    srBeat(idx,SR.r0+idx*secMs);}
+  var el=(pn-SR.t0)/1000,midi=startMidi()+pat.notes[SR.idx],tf=midiFreq(midi);
+  var live=$('soundHzLive');if(live){live.classList.add('on');live.innerHTML='<i></i>듣는 중';}
+  if(el<TP.cut+0.12)return;/* 피아노가 울리는 동안은 게이지도 쉼 */
+  var rec=MIC.recent(0.2).filter(function(x){return x.voiced;});if(!rec.length)return;
+  var f0=median(rec.map(function(x){return x.f0;})),k=Math.round(Math.log2(f0/tf)),T=tf*Math.pow(2,k);
+  soundGauge.set(f0,T,absName(midi+12*k));/* 음높이 게이지는 그대로 */
+  var p=$('soundHzPath');if(p){p.setAttribute('d',tracePath(MIC.recent(3),T));p.classList.add('on');}}
 window.soundTick=function(){
   if(!soundPlaying)return;if(!SR.real)return;
+  /* 고침 12-11 마이크: 오디오가 멈춘 동안은 굳은 옛 소리로 판정하지 않음(롱톤이 혼자 '끝까지 냈어요'가 되던 것) */
+  if(MIC.stall0){SR.lt=Date.now();if(!SR.stA){SR.stA=Date.now();SR.stP=performance.now();}if(MIC.stallShown){var ts=$('toneStatus');if(ts.textContent!=='소리가 멈췄어요'){ts.textContent='소리가 멈췄어요';$('toneFix').textContent='화면을 한 번 눌러 주세요.';}}return;}
+  if(SR.stA){/* 멈췄던 시간만큼 박자·시간을 뒤로 미룸 */var dP=performance.now()-SR.stP,dD=Date.now()-SR.stA;SR.stA=0;
+    if(SR.tempo){if(SR.r0!=null)SR.r0+=dP;SR.t0+=dP;if(SR.muteAt)SR.muteAt+=dP;}else{SR.t0+=dD;SR.qShown='stall';SR.qCand=null;}}
+  if(SR.tempo){srTempoTick();return;}/* 고침 12-11 스케일 끝까지: 롱톤만 아래 '맞아야 다음 음' 흐름 */
   var pat=SOUND_PATTERNS[soundPattern],now=Date.now(),dt=Math.min(0.2,(now-SR.lt)/1000);SR.lt=now;
   if(soundRestUntil){if(now>=soundRestUntil){soundRestUntil=0;soundStartMidi=soundNextStart;transposeSemi=soundStartMidi-soundBaseMidi;SR.idx=-1;renderSoundSetup();
       $('soundSay').textContent='반음 올려서 '+absName(soundStartMidi)+'부터 다시 불러요.';}
@@ -275,20 +496,31 @@ window.soundTick=function(){
   if(el>=1.0&&!SR.muted){SR.muted=true;_dStopSustain();if(window.BCSound)BCSound.stop();}/* 피아노를 1초 들려준 뒤 끔 — 스피커 잔향을 노래로 잘못 듣지 않게 */
   if(el<1.25)return;/* 듣기 시작하면 가이드 음을 끔 — 스피커 소리를 노래로 잘못 듣지 않게 */
   var live=$('soundHzLive');if(live){live.classList.add('on');live.innerHTML='<i></i>듣는 중';}
-  var rec=MIC.recent(0.2).filter(function(x){return x.voiced;});
-  if(!rec.length){if(el>maxT){SR.res.push({n:pat.sol[idx],c:null});srNext(now);}return;}
+  /* 고침 12-11 마이크: 판정 창 0.45초(비브라토 한 주기보다 길게), 유성 조각 3개 이상일 때만. 소리가 끊기면 0.4초 뒤 회색, 2초 넘으면 안내 */
+  var rec=MIC.recent(0.45).filter(function(x){return x.voiced;});
+  if(rec.length<3){if(!SR.quietT)SR.quietT=now;var qd=(now-SR.quietT)/1000;
+    if(qd>=0.4&&SR.qShown!=='none'){SR.qShown='none';SR.qCand=null;$('toneCard').className='tone-card q-none';document.querySelector('.phone').setAttribute('data-q','');
+      $('toneStatus').textContent='피아노 음을 듣고 같은 음을 내요';$('toneFix').textContent='';}
+    if(qd>=2&&SR.qShown==='none'){var L=MIC.level({after:0,win:2});
+      if(L.state==='silent'||L.state==='stalled'){$('toneStatus').textContent=L.text;$('toneFix').textContent=L.sub;}
+      else{$('toneStatus').textContent=L.state==='noise'?'목소리가 안 들려요':'소리가 안 들려요';$('toneFix').textContent='더 크게, 입 가까이에서 불러요.';}}
+    if(el>maxT){SR.res.push({n:pat.sol[idx],c:null});srNext(now);}return;}
+  SR.quietT=0;
   var f0=median(rec.map(function(x){return x.f0;})),k=Math.round(Math.log2(f0/tf)),T=tf*Math.pow(2,k),c=1200*Math.log2(f0/T);/* 남성이 한 옥타브 아래로 불러도 같은 음으로 봄 */
   soundGauge.set(f0,T,absName(midi+12*k));SR.cents.push(c);
   $('soundTarget').textContent='목표 '+pat.sol[idx]+' '+T.toFixed(1)+' Hz';
   var p=$('soundHzPath');if(p){p.setAttribute('d',tracePath(MIC.recent(3),T));p.classList.add('on');}
   $('soundHzNote').textContent=Math.abs(c)<=15?'목표에 가깝게 유지 중이에요':'목표보다 '+(Math.abs(c)<=50?'조금 ':'많이 ')+(c<0?'낮아요':'높아요');/* 더함(디자인 11차 D2) */
-  var ok=Math.abs(c)<=20;
-  if(ok){SR.hold+=dt;$('toneCard').className='tone-card q-good';document.querySelector('.phone').setAttribute('data-q','good');
-    $('toneStatus').textContent=SR.fixed?'좋아졌어요. 이제 맞아요.':'음이 맞아요';$('toneFix').textContent=soundPattern==='long'?'그대로 길게 이어요.':'좋아요. 다음 음으로 가요.';}
-  else{SR.hold=Math.max(0,SR.hold-dt*0.5);SR.offT+=dt;if(SR.offT>0.6)SR.fixed=true;var big=Math.abs(c)>50;
-    $('toneCard').className='tone-card '+(big?'q-bad':'q-warn');document.querySelector('.phone').setAttribute('data-q',big?'bad':'warn');
-    $('toneStatus').textContent=c<0?(big?'많이 낮아요':'조금 낮아요'):(big?'많이 높아요':'조금 높아요');
-    $('toneFix').textContent=c<0?'숨을 더 채우고, 소리를 위에서 내려 받듯 생각해요.':'힘을 빼고, 숨을 천천히 내보내요.';}
+  var ok=Math.abs(c)<=20,big=Math.abs(c)>50;
+  if(ok)SR.hold+=dt;else{SR.hold=Math.max(0,SR.hold-dt*0.5);SR.offT+=dt;if(SR.offT>0.6)SR.fixed=true;}
+  /* 고침 12-11 마이크: 색·글은 같은 판정이 0.4초 이어져야 바뀜(넓은 비브라토로 0.5초마다 깜빡이지 않게) */
+  var qk=ok?'good':(big?'bad':'warn')+(c<0?'L':'H');
+  if(qk===SR.qShown)SR.qCand=null;else if(SR.qCand!==qk){SR.qCand=qk;SR.qCandT=now;}else if(now-SR.qCandT>=400){SR.qShown=qk;SR.qCand=null;
+    if(ok){$('toneCard').className='tone-card q-good';document.querySelector('.phone').setAttribute('data-q','good');
+      $('toneStatus').textContent=SR.fixed?'좋아졌어요. 이제 맞아요.':'음이 맞아요';$('toneFix').textContent=soundPattern==='long'?'그대로 길게 이어요.':'좋아요. 다음 음으로 가요.';}
+    else{$('toneCard').className='tone-card '+(big?'q-bad':'q-warn');document.querySelector('.phone').setAttribute('data-q',big?'bad':'warn');
+      $('toneStatus').textContent=c<0?(big?'많이 낮아요':'조금 낮아요'):(big?'많이 높아요':'조금 높아요');
+      $('toneFix').textContent=c<0?'숨을 더 채우고, 소리를 위에서 내려 받듯 생각해요.':'힘을 빼고, 숨을 천천히 내보내요.';}}
   var jw=Math.min(2.4,el-1.35);/* 가이드 피아노를 끈 뒤의 소리만 판정 */
   if(jw>=1&&now/1000-SR.lastJ>1&&!SR.busy){SR.lastJ=now/1000;SR.busy=true;var i0=idx;judgeRecent(jw,midi+12*k).then(function(J){SR.busy=false;if(!soundPlaying||SR.idx!==i0)return;
     if(J.s&&jw>=1.5)$('soundVib1').textContent=J.s.vibRate!=null&&J.s.vibExt>=20?'비브라토 1초에 '+J.s.vibRate.toFixed(1)+'번':'비브라토 거의 없음';
@@ -296,13 +528,28 @@ window.soundTick=function(){
     else if(J.kind==='breath'&&ok)$('toneFix').textContent='음은 맞아요. 숨 소리가 섞이니 성대를 살짝 더 붙여요("응" 하듯).';},function(){SR.busy=false;});}
   if(SR.hold>=need){SR.res.push({n:pat.sol[idx],c:Math.round(median(SR.cents.slice(-30)))});buzz();srNext(now);}
   else if(el>maxT){SR.res.push({n:pat.sol[idx],c:Math.round(median(SR.cents.slice(-30))),miss:true});srNext(now);}};
-window.finishSound=function(){var real=SR.real;SR.real=false;SR.intro=false;clearTimeout(SR.introT);MIC.stop();wake(false);_dFinishSound.apply(this,arguments);if(!real)return;
-  var got=SR.res.filter(function(r){return r.c!=null&&!r.miss;}),off=SR.res.filter(function(r){return r.c!=null&&(r.miss||Math.abs(r.c)>15);});
-  $('toneCard').className='tone-card '+(off.length?'q-warn':'q-good');document.querySelector('.phone').setAttribute('data-q',off.length?'warn':'good');
-  $('toneFix').textContent=off.length?'더 연습할 음: '+off.slice(0,6).map(function(r){return r.n+'('+(r.miss&&Math.abs(r.c)<=15?'흔들려요':(Math.abs(r.c)>50?'많이 ':'조금 ')+(r.c>0?'높아요':'낮아요'))+')';}).join(', '):'모든 음을 거의 맞게 불렀어요.';/* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */
+window.finishSound=function(){var real=SR.real;SR.real=false;SR.intro=false;clearTimeout(SR.introT);soundWatch(false);MIC.stop();wake(false);_dFinishSound.apply(this,arguments);if(!real)return;
+  if(SR.tempo){/* 고침 12-11 스케일 끝까지: 한 바퀴 다 들은 뒤 피드백 */
+    if(window.BCSound)BCSound.stop();srPaint(SR.rres);var Sm=srSummary(SR.res),allOk=Sm.n&&Sm.ok===Sm.n;
+    $('toneCard').className='tone-card '+(allOk?'q-good':'q-warn');document.querySelector('.phone').setAttribute('data-q',allOk?'good':'warn');
+    $('toneStatus').textContent=Sm.line;$('toneFix').textContent=Sm.tip;
+    $('soundSay').textContent=soundPattern==='range'?'음역대 끝까지 이어 불렀어요. 색은 마지막 높이예요. 초록 맞음 · 노랑 조금 · 빨강 많이 · 회색 소리 없음.':'초록 맞음 · 노랑 조금 어긋남 · 빨강 많이 어긋남 · 회색 소리 없음';
+    $('soundVib1').textContent='비브라토 —';$('soundHzNote').textContent='끝났어요';var lv=$('soundHzLive');if(lv){lv.classList.remove('on');lv.innerHTML='<i></i>대기 중';}
+    var got2=SR.res.filter(function(r){return r.q==='good';});
+    logPractice('sound',{ok:got2.length,n:SR.res.length,pat:soundPattern,res:SR.res.map(function(r){return r.c==null?null:r.c;})});
+    srAfterShow(true);if(ctaBtn){ctaBtn.textContent='한 번 더 하기';ctaBtn.classList.remove('weak');}return;}
+  var got=SR.res.filter(function(r){return r.c!=null&&!r.miss;}),off=SR.res.filter(function(r){return r.c!=null&&(r.miss||Math.abs(r.c)>15);}),none=SR.res.filter(function(r){return r.c==null;});
+  /* 고침 12-11 마이크: 소리가 하나도 안 들렸으면 칭찬하지 않음 */
+  if(!SR.res.length||(!got.length&&!off.length)){$('toneCard').className='tone-card q-warn';document.querySelector('.phone').setAttribute('data-q','warn');
+    $('toneStatus').textContent='소리가 안 들렸어요';$('toneFix').textContent='마이크가 켜져 있는지 보고, 입 가까이에서 다시 불러요.';
+    try{soundGauge.reset();if(typeof hzReset==='function')hzReset('sound');}catch(e){}
+    $('soundSay').textContent='소리가 안 들려서 판정하지 못했어요.';$('soundVib1').textContent='비브라토 —';$('soundHzNote').textContent='끝났어요';
+    logPractice('sound',{ok:0,n:SR.res.length,pat:soundPattern,none:none.length});return;}
+  $('toneCard').className='tone-card '+(off.length||none.length?'q-warn':'q-good');document.querySelector('.phone').setAttribute('data-q',off.length||none.length?'warn':'good');
+  $('toneFix').textContent=off.length?'더 연습할 음: '+off.slice(0,6).map(function(r){return r.n+'('+(r.miss&&Math.abs(r.c)<=15?'흔들려요':(Math.abs(r.c)>50?'많이 ':'조금 ')+(r.c>0?'높아요':'낮아요'))+')';}).join(', '):(none.length?'소리가 안 들린 음이 있어요: '+none.slice(0,6).map(function(r){return r.n;}).join(', '):'모든 음을 거의 맞게 불렀어요.');/* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */
   $('soundSay').textContent=SR.res.length+'음 중 '+got.length+'음을 맞췄어요.';$('soundVib1').textContent='비브라토 —';
   $('soundHzNote').textContent='끝났어요';logPractice('sound',{ok:got.length,n:SR.res.length,pat:soundPattern});};
-window.stopSound=function(){SR.real=false;SR.intro=false;clearTimeout(SR.introT);MIC.stop();wake(false);if(window.BCSound)BCSound.stop();return _dStopSound.apply(this,arguments);};
+window.stopSound=function(){SR.real=false;SR.intro=false;clearTimeout(SR.introT);soundWatch(false);MIC.stop();wake(false);if(window.BCSound)BCSound.stop();return _dStopSound.apply(this,arguments);};
 /* =========================================================
    7. 노래 연습 — 악보(MusicXML) 읽기 · 피아노 반주 · 내 파트 목소리 · 마스터 팁 · 곡 전체 피드백
    ========================================================= */

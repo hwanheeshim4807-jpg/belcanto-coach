@@ -218,11 +218,18 @@ function rfMeasure(which){if(!window.BCMic){openSheet('마이크를 쓸 수 없�
   if(window.ensureCtx)ensureCtx();rfStop();RF.on=true;RF.which=which;RF.vals=[];var tok=RF.tok=(RF.tok||0)+1;
   openSheet(which==='lo'?'낮은 음 듣는 중':'높은 음 듣는 중','“아—” 길게 내요','','그만하기',function(){rfStop();});
   BCMic.start().then(function(ok){if(tok!==RF.tok||!RF.on){return;}
-    if(!ok){rfStop();openSheet('마이크를 쓸 수 없어요',BCMic.err||'마이크를 확인해 주세요.','','닫기',function(){});return;}
+    if(!ok){rfStop();openSheet(BCMic.errShort||'마이크를 쓸 수 없어요',BCMic.err||'마이크를 확인해 주세요.','','닫기',function(){});return;}
+    /* 고침 12-11 마이크: 안내는 '3초'인데 예전엔 40조각(2초)이면 끝났음 → 처음 8조각(0.4초, 소리 시작 흔들림)은 버리고 60조각(3초)을 모음.
+       소리가 안 들어오면 공용 점검(BCMic.level) 글을 보여 줌 */
+    RF.skip=0;RF.lt=0;
     RF.cb=function(f){if(!RF.on||tok!==RF.tok)return;if(!$('sheet').classList.contains('on')){rfStop();return;}
-      if(f&&f.voiced&&f.f0&&!f.weak){var m=hzToMidi(f.f0);if(m>30&&m<96){RF.vals.push(m);$('sheetBody').textContent='지금 '+ko(m);}}
-      if(RF.vals.length>=40)rfDone();};
-    BCMic.cbs.push(RF.cb);RF.to=setTimeout(function(){if(RF.on&&tok===RF.tok)rfDone();},9000);});}
+      if(f&&f.voiced&&f.f0&&!f.weak){var m=hzToMidi(f.f0);if(m>30&&m<96){if(RF.skip<8){RF.skip++;}else RF.vals.push(m);$('sheetBody').textContent='지금 '+ko(m);RF.lt=f.t;}}
+      else if(BCMic.level&&f&&f.t-RF.lt>1.5){var L=BCMic.level();if(L.state==='silent'||L.state==='noise'){var tx=L.text+' · '+(L.state==='silent'?'마이크 구멍을 막지 않았는지 봐 주세요':L.sub);if($('sheetBody').textContent!==tx)$('sheetBody').textContent=tx;}}
+      if(RF.vals.length>=60)rfDone();};
+    BCMic.cbs.push(RF.cb);RF.to=setTimeout(function(){if(RF.on&&tok===RF.tok)rfDone();},10000);});}
+/* 고침 12-11 마이크: 화면을 떠나거나(잠금·앱 전환) 마이크가 끊기면 파트 찾기를 멈추고 알려 줌 */
+if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(!RF.on||(e.type!=='hidden'&&e.type!=='dead'))return;var w=RF.which;rfStop();
+  openSheet(e.type==='dead'?'마이크가 끊겼어요':'잠깐 멈췄어요',e.type==='dead'?(BCMic.err||'다시 켜 주세요.'):'화면으로 돌아와 다시 재 주세요.','','다시 재기',function(){rfMeasure(w);});});
 function rfDone(){var v=RF.vals.slice(),which=RF.which;rfStop();
   if(v.length<12){openSheet('소리가 잘 안 들렸어요','휴대폰을 입 가까이 두고 다시 해요.','','다시 재기',function(){rfMeasure(which);});return;}
   v.sort(function(a,b){return a-b;});var m=Math.round(v[v.length>>1]);/* 가운데값: 시작·끝 흔들림은 빠짐 */

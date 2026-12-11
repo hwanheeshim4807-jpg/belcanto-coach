@@ -28,7 +28,19 @@ window.BCDrillTH = {
     engKeep: 1.6,     /* 묶음 판정 결과를 1.6초 동안만 씀(그 뒤엔 새 판정을 기다림) */
     engMinWin: 1.0,   /* 묶음 판정에 넣을 소리가 1.0초보다 짧으면 판정하지 않음(엔진은 0.3초 넘게 필요, 여유를 둠) */
     engLoad: 3,       /* 느린 기기: 묶음 판정이 걸린 시간의 3배는 쉬었다가 다음 판정(그동안 마이크 프레임이 끊기지 않게) */
-    gap: 0.35         /* 소리가 0.35초 넘게 끊겨야 '소리 이어짐'을 새로 셈(무거운 판정 중 프레임이 몇 개 빠져도 판정이 멈추지 않게) */
+    gap: 0.35,        /* 소리가 0.35초 넘게 끊겨야 '소리 이어짐'을 새로 셈(무거운 판정 중 프레임이 몇 개 빠져도 판정이 멈추지 않게) */
+    /* 더함(마이크 점검 12-11): 이어폰 없이 스피커로 들을 때 피아노 소리를 목소리로 세지 않게 */
+    f0Min: 70,        /* f0 70 Hz 밑(전기 웅웅 60 Hz 등)은 목소리로 세지 않음 */
+    pianoVel: 0.2,    /* 부르는 동안 피아노 세기(원래 0.34~0.38) — 메아리를 줄임 */
+    echoUp: 6,        /* 메아리 크기보다 6 dB 넘게 클 때만 목소리로 셈 */
+    echoVelDb: 6,     /* 메아리는 화음(세기 0.4) 동안 잼 → 부르는 동안 음(세기 0.2)은 6 dB 작다고 봄 */
+    echoSeen: 10,     /* 화음 메아리가 바닥 잡음보다 10 dB 넘게 크면 '스피커 소리가 들려요'로 봄 */
+    baseF1: [0.5, 1.5], /* 기준 F1이 모음 기준값의 0.5~1.5배 밖이면 다시 잡음(잡음 속 잘못 읽음) */
+    baseF2: [0.6, 1.6], /* 기준 F2가 모음 기준값의 0.6~1.6배 밖이면 다시 잡음(F3을 잡은 것) */
+    silentDb: -65,    /* 이보다 작으면 '소리가 안 들어와요' */
+    soundDb: -55,     /* 이보다 크면 '소리는 들려요'(목소리로 안 읽힐 때) */
+    maleF0: 165,      /* 파트를 안 골랐으면 처음 1초 f0 가운데값이 이보다 낮을 때 남성 기준 */
+    guessSec: 1.0
   },
   lar: {
     r1Red: 1.20, r2Red: 1.08,   /* 뮤즈 5차 실측(쌍 27/164): 후두 올림을 잘 가르는 문턱이 없어 빨강은 드물게(원래 설계 1.20/1.12에서 F2만 1.08로) — 검증/v3훈련설계/뮤즈5차_분석.md */
@@ -40,7 +52,8 @@ window.BCDrillTH = {
     darkAlpha: 99,  /* 뮤즈 5차: 누른 소리에서 alpha 차이 없음(0 dB) → 밝기 조건은 끔(99). 원래 −6 */
                  /* 설계 1(d): 그리고 alpha가 기준선보다 6 dB 넘게 어두움(노랑까지만, 참고) */
     hiF0: 0.8,                  /* 설계 1(d): f0 > 0.8×F1₀이면 포먼트가 음을 따라 올라갈 수밖에 없는 높이 → 모름 */
-    dotK: 13                    /* 설계 1(d) 후두 점: cy = 57 − (ln r1 + ln r2)/2 ÷ ln1.12 × 13 */
+    dotK: 13,                   /* 설계 1(d) 후두 점: cy = 57 − (ln r1 + ln r2)/2 ÷ ln1.12 × 13 */
+    warnNotes: 3                /* 더함(마이크 점검 12-11): '조금 올라가요'(노랑)는 두 음 넘게(세 음째까지) 이어질 때만 결과에 셈 — 화면 색은 그대로 */
   },
   res: {
     f2Red: 9,      /* 뮤즈 5차: 찢은/세로 소리의 F2 차이를 실측에서 못 찾음(×0.99~1.02) → 빨강은 끄고(9) 노랑(참고)만. 원래 1.25 */
@@ -77,7 +90,12 @@ function med(a){if(!a||!a.length)return null;var b=a.slice().sort(function(x,y){
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function voiceId(){try{var v=window.BCPrefs&&BCPrefs.voice?BCPrefs.voice():'tenor';return (typeof VOICES!=='undefined'&&VOICES[v])?v:'tenor';}catch(e){return 'tenor';}}
 function VV(){return (typeof VOICES!=='undefined'&&VOICES[voiceId()])||{def:57,female:false};}
-function fem(){return !!VV().female;}
+/* 더함(마이크 점검 12-11): 파트를 안 골랐으면 처음 1초 목소리 높이로 남·여 기준을 고름(GUESS 'm'|'f'|null) */
+var GUESS=null;
+function partUnknown(){try{var p=window.BCPrefs&&BCPrefs.get?BCPrefs.get():null,s=p&&p.part;if(!s){var raw=localStorage.getItem('bc3_part');s=raw?JSON.parse(raw):null;}
+  return !s||s==='모르겠어요'||(typeof PART_V!=='undefined'&&!PART_V[s]);}catch(e){return true;}}
+function voiceJ(){if(GUESS&&partUnknown())return GUESS==='m'?'baritone':(typeof VOICES!=='undefined'&&VOICES[voiceId()]&&VOICES[voiceId()].female?voiceId():'alto');return voiceId();}
+function fem(){if(GUESS&&partUnknown())return GUESS==='f';return !!VV().female;}
 var NK=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'],NE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 function ko(m){m=Math.round(m);return NK[((m%12)+12)%12]+(Math.floor(m/12)-1);}
 function en(m){m=Math.round(m);return NE[((m%12)+12)%12]+(Math.floor(m/12)-1);}
@@ -186,7 +204,8 @@ if(!UI.larynx||!UI.resonance||!UI.vowel)return;
    상태
    =================================================================================== */
 function newD(key){return{key:key,run:false,tok:0,timers:[],iv:0,segs:[],round:0,base:null,baseF:[],baseTry:0,win:[],runStart:null,lastV:-9,lastFT:-1,
-  shown:null,cand:null,eng:null,engBusy:false,engT:-9,engNext:0,rr:{},events:[],syl:[],root0:0,top:0,tEnd:0,mode:'',micOk:false,done:false,msg:''};}
+  shown:null,cand:null,eng:null,engBusy:false,engT:-9,engNext:0,rr:{},events:[],syl:[],root0:0,top:0,tEnd:0,mode:'',micOk:false,done:false,msg:'',
+  /* 더함(마이크 점검 12-11) */lvs:{},eb:null,fb:null,chordDb:null,floorDb:null,echoDb:null,echoOn:false,guessOn:false,guessF:[],baseBad:0,baseBadSeg:-1,larRun:null,quietDone:false,rl:[]};}
 var DS={larynx:newD('larynx'),resonance:newD('resonance'),vowel:newD('vowel')};
 function mine(key){return key==='larynx'||key==='resonance'||key==='vowel';}
 function rootOf(key){var d=VV().def||57;return key==='vowel'?d-3:d-5;} /* 설계 0절 표: 세로 소리·후두 시작음 def−5, 모음 시작음 def−3 */
@@ -207,7 +226,7 @@ function plan(key){var V=VV(),d=V.def||57,day=window.BCDay;
 function rootOf(key){return plan(key).root;}
 function modeOf(key){return drillState[key].mode;}
 function vowelOf(key,seg){if(key==='larynx')return 'a';if(key==='resonance')return modeOf('resonance')||'a';return (seg&&seg.vowel)||'a';}
-function vref(v){var g=fem()?TH.vow.f:TH.vow.m,sc=TH.vow.scale[voiceId()]||1,r=g[v]||g.a;return [r[0]*sc,r[1]*sc];}
+function vref(v){var g=fem()?TH.vow.f:TH.vow.m,sc=(GUESS&&partUnknown())?1:(TH.vow.scale[voiceId()]||1),r=g[v]||g.a;return [r[0]*sc,r[1]*sc];}
 
 /* ===================================================================================
    판정(순수 함수 — 시험에서 바로 부름). 반환 {k,q,conf,t,s,tw,sw,read}
@@ -218,10 +237,13 @@ var TXT={
   throatV:{k:'throat',q:'bad',conf:'mid',t:'목을 조였어요',s:'소리 반으로, ‘하’ 하듯 가볍게',read:'조임'}
 };
 function cp(o){var r={};for(var k in o)r[k]=o[k];return r;}
+var UNK_NOISY={k:'unk',q:'none',t:'소리가 작거나 시끄러워 못 재요',s:'폰을 입에서 한 뼘, 조용한 곳에서',read:'못 재요'};/* 더함(마이크 점검 12-11) */
 function judgeLar(m,base,eng){var L=TH.lar;
   if(eng&&eng.throat)return cp(TXT.throat);
   if(!base)return{k:'unk',q:'none',t:'기준을 못 잡았어요',s:'편한 음에서 “마—” 크게',read:'못 재요'};
-  if(!m||m.F1==null||m.F2==null||!(m.f0>0)||m.f0>=380||m.f0>L.hiF0*base.F1)return{k:'unk',q:'none',t:'이 높이에서는 못 재요',s:'음이 내려오면 다시 봐요',read:'못 재요'};
+  /* 더함(마이크 점검 12-11): '못 재요'를 원인별로 — 높이 탓 / 소리가 작거나 시끄러움 */
+  if(m&&m.f0>0&&(m.f0>=380||m.f0>L.hiF0*base.F1))return{k:'unk',q:'none',t:'이 높이에서는 못 재요',s:'음이 내려오면 다시 봐요',read:'못 재요'};
+  if(!m||m.F1==null||m.F2==null||!(m.f0>0))return cp(UNK_NOISY);
   var r1=m.F1/base.F1,r2=m.F2/base.F2;
   if(r1>L.r1Red&&r2>L.r2Red)return{k:'lar',q:'bad',conf:'mid',t:'후두가 올라갔어요',s:'턱·혀 힘 빼고 하품하듯',tw:'조금 올라가요',sw:'턱·혀 힘 빼고 하품하듯',read:'올라감',r1:r1,r2:r2};
   if(r1>L.r1Warn&&r2>L.r2Warn)return{k:'lar',q:'warn',conf:'mid',t:'조금 올라가요',s:'턱·혀 힘 빼고 하품하듯',read:'조금 올라감',r1:r1,r2:r2};
@@ -242,7 +264,9 @@ function judgeRes(m,base,eng,ci){var R=TH.res,v=ci.vowel||'a';
   if(eng&&eng.ring==='warn'&&(v!=='u'||R.ringWarnU))return{k:'ring',q:'warn',conf:'mid',t:'울림이 약해요',s:'하품하듯, 소리는 앞으로',read:'울림 약함'};
   if(!fUnk&&v==='a'&&ci.midi!=null&&ci.root!=null&&ci.midi>ci.root+R.jawUp&&m.F1<base.F1&&m.F1<Math.max(R.jawF1*vrefRaw('a')[0],R.jawF0*m.f0))
     return{k:'jaw',q:'warn',conf:'ref',t:'턱이 덜 열렸어요',s:'음 오를수록 턱을 세로로',read:'턱 열림 조금'};
-  if(fUnk)return{k:'unk',q:'none',t:base?'이 높이에서는 못 재요':'기준을 못 잡았어요',s:eng&&eng.ring==='good'?'울림은 살아 있어요':'울림·조임은 계속 봐요',read:'못 재요'};
+  if(fUnk){/* 더함(마이크 점검 12-11): 원인별 — 기준 없음 / 높이 탓 / 소리가 작거나 시끄러움 */
+    var hiU=m&&m.f0>=380,u0=!base?{t:'기준을 못 잡았어요'}:(hiU?{t:'이 높이에서는 못 재요'}:UNK_NOISY);
+    return{k:'unk',q:'none',t:u0.t,s:eng&&eng.ring==='good'?'울림은 살아 있어요':(base&&!hiU?UNK_NOISY.s:'울림·조임은 계속 봐요'),read:'못 재요'};}
   return{k:'good',q:'good',t:'세로로 열렸어요',s:eng&&eng.ring==='good'?'울림도 살아 있어요':'이대로 이어가요',read:null};}
 function vrefRaw(v){var g=fem()?TH.vow.f:TH.vow.m;return g[v]||g.a;}
 
@@ -251,7 +275,8 @@ var VDEF={a:'턱을 세로로 내려요',e:'혀 앞, 입은 조금만',i:'혀를
 function nearestVowel(F1,F2){var best=null,bd=1e9;for(var i=0;i<VORDER.length;i++){var v=VORDER[i],r=vref(v),d=Math.pow(Math.log(F1/r[0]),2)+Math.pow(Math.log(F2/r[1]),2);if(d<bd){bd=d;best=v;}}return best;}
 function judgeVow(m,eng,ci){var V=TH.vow,tg=ci.target||'a',ref=vref(tg),male=!ci.female,refV=male&&V.refMale.indexOf(tg)>=0;
   if(eng&&eng.throat){var o=cp(TXT.throatV);if(male&&tg==='i')o.conf='ref';return o;}
-  if(!m||m.F1==null||m.F2==null||!(m.f0>0)||m.f0>=380||m.f0>ref[0]*V.hiF1)return{k:'hi',q:'none',t:'높은 음은 열려도 돼요',s:'편하게 열어요',read:'—'};
+  if(m&&m.f0>0&&(m.f0>=380||m.f0>ref[0]*V.hiF1))return{k:'hi',q:'none',t:'높은 음은 열려도 돼요',s:'편하게 열어요',read:'—'};
+  if(!m||m.F1==null||m.F2==null||!(m.f0>0))return cp(UNK_NOISY);/* 더함(마이크 점검 12-11): 잡음·작은 소리로 못 잰 것은 '높은 음' 탓으로 말하지 않음 */
   if(tg==='a'&&m.F2>ref[1]*V.spreadF2&&m.F1>=ref[0]*V.spreadF1)return{k:'spread',q:'bad',conf:'mid',t:'찢어진 ‘아’예요',s:'입꼬리 놓고 턱은 세로로',tw:'‘아’가 조금 퍼져요',sw:'입꼬리 놓고 턱은 세로로',read:'찢어짐'};
   var nv=nearestVowel(m.F1,m.F2);
   if(nv&&nv!==tg){var t='‘'+VKO[nv]+'’처럼 들려요',fx=VFIX[tg+nv]||VDEF[tg];
@@ -296,6 +321,7 @@ function stab(D,c,now,seg){c=capRef(c);var sh=D.shown;
   if(c.q==='bad'&&sh.q!=='warn'&&sh.q!=='bad'){nx=warnize(c);D.cand={k:c.k,q:c.q,t0:now};}else D.cand=null;
   noteEvent(D,sh,nx,seg);D.shown=nx;return nx;}
 function noteEvent(D,prev,nx,seg){if(nx.q!=='warn'&&nx.q!=='bad')return;
+  if(D.key==='larynx'&&nx.k==='lar'&&nx.q==='warn')return;/* 더함(마이크 점검 12-11): 후두 노랑은 evaluate에서 두 음 넘게 이어질 때만 셈 */
   var last=D.events.length?D.events[D.events.length-1]:null;
   if(prev&&prev.k===nx.k&&last&&last.k===nx.k&&last.r===(seg?seg.r:0)){if(nx.q==='bad')last.q='bad';return;}
   D.events.push({k:nx.k,q:nx.q,midi:seg?seg.midi:null,r:seg?seg.r:0,vowel:seg?seg.vowel:null,heard:nx.heard||null,si:seg?seg.si:null});}
@@ -381,20 +407,22 @@ function pNote(m,t,d,vel){var p=P();if(p)try{p.note(m,{at:t,dur:d,vel:vel||0.38}
 function pChord(r,t){var p=P();if(p)try{p.chord([r-12,r,r+4,r+7],{at:t,dur:1.0,vel:0.4});}catch(e){}}
 function addSeg(D,s){s.id=D.segs.length;D.segs.push(s);if(D.segs.length>200)D.segs.shift();return s;}
 function buildRound(D,r,T){var key=D.key,t=T;
+  if(!D.quietDone){D.quietDone=true;/* 더함(마이크 점검 12-11): 맨 처음 0.7초 조용히 — 바닥 잡음을 재서 스피커 메아리를 가려냄 */
+    addSeg(D,{r:r,kind:'quiet',t0:t,t1:t+0.7,midi:null});t+=0.7;}
   if(key==='larynx'&&r===0){/* 0판(기준 잡기, 6초): 화음 → 허밍 2초 → '마—' 3초. 피아노: 화음 한 번 + 시작음 길게 */
-    var R0=D.root0;pChord(R0,t);addSeg(D,{r:0,kind:'chord',t0:t,t1:t+1.0,midi:R0});t+=1.0;pNote(R0,t,5.0,0.36);
+    var R0=D.root0;pChord(R0,t);addSeg(D,{r:0,kind:'chord',t0:t,t1:t+1.0,midi:R0});t+=1.0;pNote(R0,t,1.0,0.36);/* 더함(마이크 점검 12-11): 시작음은 1초만(원래 5초 내내 → 스피커 소리가 기준으로 잡힘) */
     addSeg(D,{r:0,kind:'hum',t0:t,t1:t+2.0,midi:R0,i:0});t+=2.0;addSeg(D,{r:0,kind:'base',t0:t,t1:t+3.0,midi:R0,i:0});t+=3.0;
     addSeg(D,{r:0,kind:'rest',t0:t,t1:t+1.2,midi:null});return t+1.2;}
   if(key==='larynx'||key==='resonance'){var root=D.root0+(r-1);
     pChord(root,t);addSeg(D,{r:r,kind:'chord',t0:t,t1:t+1.2,midi:root});t+=1.2;
-    if(key==='larynx'&&modeOf('larynx')!=='scale'){pNote(root,t,1.1);addSeg(D,{r:r,kind:'hum',t0:t,t1:t+1.2,midi:root,i:0});t+=1.2;}
+    if(key==='larynx'&&modeOf('larynx')!=='scale'){pNote(root,t,1.1,C.pianoVel);addSeg(D,{r:r,kind:'hum',t0:t,t1:t+1.2,midi:root,i:0});t+=1.2;}
     var firstLong=key==='resonance'&&!D.base;/* 설계 2(b): 첫 음 1.5초로 길게(기준 잡기). 기준을 못 잡았으면 다음 판 첫 음도 길게 */
     for(var i=0;i<STEPS.length;i++){var d=(i===0&&firstLong)?1.5:(i===STEPS.length-1?1.6:0.8),mm=root+STEPS[i];
-      pNote(mm,t,d*0.92);addSeg(D,{r:r,kind:'open',t0:t,t1:t+d,midi:mm,i:i,base:i===0&&firstLong});t+=d;}
+      pNote(mm,t,d*0.92,C.pianoVel);addSeg(D,{r:r,kind:'open',t0:t,t1:t+d,midi:mm,i:i,base:i===0&&firstLong});t+=d;}
     addSeg(D,{r:r,kind:'rest',t0:t,t1:t+2.0,midi:null});return t+2.0;}
   /* 모음: 화음 → 모음마다 피아노가 같은 음을 다시 짚음, 한 모음 2.5초, 사이 숨 1초. 2판째는 온음 위 */
   var rt=D.root0+(r-1)*2,seq=vowSeq(key);pChord(rt,t);addSeg(D,{r:r,kind:'chord',t0:t,t1:t+1.2,midi:rt});t+=1.2;
-  for(var k=0;k<seq.length;k++){pNote(rt,t,2.3,0.34);var sg=addSeg(D,{r:r,kind:'open',t0:t,t1:t+2.5,midi:rt,i:k,vowel:seq[k],next:seq[k+1]||null,si:D.syl.length});
+  for(var k=0;k<seq.length;k++){pNote(rt,t,2.3,C.pianoVel);var sg=addSeg(D,{r:r,kind:'open',t0:t,t1:t+2.5,midi:rt,i:k,vowel:seq[k],next:seq[k+1]||null,si:D.syl.length});
     D.syl.push({r:r,vowel:seq[k],q:null,seg:sg.id});t+=2.5;if(k<seq.length-1){addSeg(D,{r:r,kind:'rest',t0:t,t1:t+1.0,midi:null,short:true});t+=1.0;}}
   addSeg(D,{r:r,kind:'rest',t0:t,t1:t+1.5,midi:null});return t+1.5;}
 function segAt(D,t){for(var i=D.segs.length-1;i>=0;i--){var s=D.segs[i];if(t>=s.t0&&t<s.t1)return s;if(s.t1<=t)break;}return null;}
@@ -413,7 +441,55 @@ function endRound(D,r){var key=D.key,N=ROUNDS[key];
 /* ===================================================================================
    실시간: 프레임 받기 → 가운데값 → 판정 → 유지 → 그리기
    =================================================================================== */
-function ingest(D,f,ft){var seg=segAt(D,ft),v=!!(f.voiced&&f.f0&&!f.weak);
+/* 더함(마이크 점검 12-11): 메아리(스피커 피아노)·바닥 잡음 재기.
+   바닥 = 시작 전 조용한 0.7초('quiet')와 판 끝 쉼의 뒤쪽(피아노 꼬리가 사라진 뒤) 가운데값.
+   메아리 = 화음 동안(사용자는 듣는 중) 가운데값. 화음이 바닥보다 10 dB 넘게 크면 스피커 소리가 들어오는 것 →
+   그때부터 '부르는 음(세기 0.2) 메아리' = 화음 − 6 dB, 그보다 6 dB 넘게 커야 목소리로 셈. */
+function pctl(a,p){var b=a.slice().sort(function(x,y){return x-y;});return b[Math.min(b.length-1,Math.max(0,Math.floor(p*(b.length-1)+0.5)))];}
+function echoUpd(D){if(D.chordDb==null||D.floorDb==null)return;var on=D.chordDb-D.floorDb>=C.echoSeen;
+  D.echoDb=on?D.chordDb-C.echoVelDb:null;if(on&&!D.echoOn){D.echoOn=true;var u=UI[D.key];if(u)setT(u.note,'스피커 소리가 들려요 · 이어폰을 끼면 더 정확해요');}}
+/* 화음 동안 사용자가 앞 음을 계속 부르면 그건 메아리가 아님 → 화음 음(근음·3도·5도)과 다른 높이의 목소리 프레임이 절반 넘으면 그 화음은 메아리로 안 씀 */
+function chordTone(f0,root){var m=midiOf(f0);if(m==null||root==null)return true;var d=(((m-root)%12)+12)%12,best=99;[0,4,7].forEach(function(c){var x=Math.abs(d-c);x=Math.min(x,12-x);if(x<best)best=x;});return best<=0.6;}
+function echoTrack(D,seg,ft,db,f,raw){var e=seg?ft-seg.t0:0;
+  if(seg&&seg.kind==='chord'&&e>=0.15&&e<=0.95){if(!D.eb||D.eb.sid!==seg.id)D.eb={sid:seg.id,a:[],own:0};
+    if(raw&&!chordTone(f.f0,seg.midi))D.eb.own++;else D.eb.a.push(db);}
+  else if(D.eb&&(!seg||seg.id!==D.eb.sid)){if(D.eb.a.length>=6&&D.eb.own<=D.eb.a.length){D.chordDb=pctl(D.eb.a,0.5);echoUpd(D);}D.eb=null;}
+  var fl=seg&&((seg.kind==='quiet'&&e>=0.2)||(seg.kind==='rest'&&!seg.short&&e>=0.9));
+  if(fl){if(!D.fb||D.fb.sid!==seg.id)D.fb={sid:seg.id,a:[]};D.fb.a.push(db);}
+  else if(D.fb&&(!seg||seg.id!==D.fb.sid)){if(D.fb.a.length>=4){D.floorDb=med(D.fb.a);echoUpd(D);}D.fb=null;}}
+/* 판(구간)마다 소리 크기·목소리 프레임 수 — 기준 잡기·'소리를 기다려요' 안내를 원인별로 나눔 */
+function lvAdd(L,db,raw,v){L.n++;if(db>L.max)L.max=db;if(raw)L.nRaw++;if(v)L.nV++;if(db>C.soundDb)L.nLoud++;}
+function lvNew(){return{max:-200,n:0,nRaw:0,nV:0,nLoud:0};}
+function lvTrack(D,seg,ft,db,raw,v){if(!seg)return;lvAdd(D.lvs[seg.id]||(D.lvs[seg.id]=lvNew()),db,raw,v);
+  if(seg.kind!=='chord'&&seg.kind!=='quiet'){D.rl.push({t:ft,db:db,raw:raw,v:v});while(D.rl.length&&ft-D.rl[0].t>3)D.rl.shift();}}
+function lvRecent(D,sec){var L=lvNew(),t=D.rl.length?D.rl[D.rl.length-1].t:0;for(var i=0;i<D.rl.length;i++){var x=D.rl[i];if(t-x.t<=sec)lvAdd(L,x.db,x.raw,x.v);}return L;}
+/* 공용 BCMic.level()이 있으면 씀(모양을 몰라 숫자·{max|maxDb|peak|db, dead} 모두 받음), 없으면 내 프레임 기록으로 */
+function sharedLevel(sec){try{if(window.BCMic&&typeof BCMic.level==='function'){var r=BCMic.level(sec);
+  if(typeof r==='number'&&isFinite(r))return{db:r,dead:false};
+  if(r&&typeof r==='object'){var d=r.max!=null?r.max:(r.maxDb!=null?r.maxDb:(r.peak!=null?r.peak:r.db));return{db:typeof d==='number'&&isFinite(d)?d:null,dead:!!(r.dead||r.state==='dead'||r.state==='none'||r.kind==='none')};}}}catch(e){}
+  if(window.BCMic&&BCMic.recent){var F=BCMic.recent(sec)||[],mx=null;for(var i=0;i<F.length;i++){var x=F[i].db;if(x!=null&&isFinite(x)&&(mx==null||x>mx))mx=x;}return{db:mx,dead:!!BCMic.dead};}
+  return null;}
+/* 왜 목소리로 못 읽었나: 'silent'(소리가 안 들어옴) · 'echo'(피아노 메아리만) · 'novoice'(소리는 들리는데 목소리로 안 읽힘) · 'quiet'(작음) · 'uneven'(기준 고르지 않음) */
+function whyNot(D,seg,sec){var L=seg?D.lvs[seg.id]:lvRecent(D,sec||2),sl=sharedLevel(sec||2),mx=L&&L.n?L.max:(sl?sl.db:null);
+  if(seg&&D.baseBadSeg===seg.id&&L&&L.nV>=8)return 'uneven';
+  if((sl&&sl.dead)||mx==null||mx<C.silentDb)return D.echoOn&&!(sl&&sl.dead)?'nosing':'silent';/* 피아노는 마이크로 들렸으니 마이크는 살아 있음 */
+  if(L&&D.echoOn&&L.nRaw>=6&&L.nV<4)return 'echo';
+  if(L&&L.nV<6&&(mx>C.soundDb||L.nLoud>=4))return 'novoice';
+  return 'quiet';}
+var WHY={silent:{t:'마이크에 소리가 안 들어와요',s:'마이크 구멍을 막지 않았는지 봐요'},
+  echo:{t:'피아노 소리만 들려요',s:'조금 더 크게 · 이어폰을 끼면 더 정확해요'},
+  novoice:{t:'소리는 들려요',s:'한 음을 길게 내 주세요'},
+  nosing:{t:'목소리가 안 들려요',s:'피아노 다음에 소리 내어 불러요'},
+  uneven:{t:'소리가 고르지 않아요',s:'폰을 입에서 한 뼘'}};
+function ingest(D,f,ft){var seg=segAt(D,ft),db=(f.db!=null&&isFinite(f.db))?f.db:-200;
+  var raw=!!(f.voiced&&f.f0&&!f.weak&&f.f0>=C.f0Min);/* 더함(마이크 점검 12-11): 70 Hz 밑은 목소리 아님 */
+  echoTrack(D,seg,ft,db,f,raw);
+  var v=raw&&(D.echoDb==null||db>D.echoDb+C.echoUp)&&!(seg&&(seg.kind==='chord'||seg.kind==='quiet'));/* 메아리보다 6 dB 넘게 클 때만 · 화음 동안은 듣는 때 */
+  lvTrack(D,seg,ft,db,raw,v);
+  /* 파트를 안 골랐으면 처음 1초 목소리 높이로 남·여 기준 */
+  if(v&&D.guessOn&&!GUESS&&seg&&(seg.kind==='hum'||seg.kind==='base'||seg.kind==='open')){D.guessF.push(f.f0);
+    if(D.guessF.length>=Math.round(C.guessSec/0.05)){GUESS=med(D.guessF)<C.maleF0?'m':'f';
+      if(GUESS==='m'){var u=UI[D.key];if(u&&!D.echoOn)setT(u.note,'목소리가 낮아 남성 기준으로 봐요');}}}
   if(v){if(D.runStart==null||ft-D.lastV>C.gap)D.runStart=ft;D.lastV=ft;}
   D.win.push({t:ft,v:v,f0:v?f.f0:null,F1:v&&f.F1!=null?f.F1:null,F2:v&&f.F2!=null?f.F2:null,al:v&&f.alpha!=null?f.alpha:null,seg:seg?seg.id:-1});
   while(D.win.length&&ft-D.win[0].t>Math.max(C.median,0.8)+0.05)D.win.shift();
@@ -424,7 +500,12 @@ function ingest(D,f,ft){var seg=segAt(D,ft),v=!!(f.voiced&&f.f0&&!f.weak);
       if(D.baseF.length>=Math.round(C.baseMin/0.05)){var b={F1:med(D.baseF.map(function(x){return x.F1;})),F2:med(D.baseF.map(function(x){return x.F2;})),alpha:med(D.baseF.map(function(x){return x.al;}))};
         /* 기준 F2에서 크게 벗어난 프레임(F3을 잡은 것)을 빼고 다시 */
         var keep=D.baseF.filter(function(x){return x.F2<b.F2*C.f2Hi&&x.F2>b.F2*C.f2Lo;});
-        if(keep.length>=Math.round(C.baseMin/0.05)*0.8){b.F1=med(keep.map(function(x){return x.F1;}));b.F2=med(keep.map(function(x){return x.F2;}));D.base=b;D.baseAt=ft;}}}}}
+        if(keep.length>=Math.round(C.baseMin/0.05)*0.8){b.F1=med(keep.map(function(x){return x.F1;}));b.F2=med(keep.map(function(x){return x.F2;}));
+          /* 더함(마이크 점검 12-11): 기준이 모음 기준값(vref)에서 크게 벗어나면(잡음 속 F2를 F3로 읽음 등) 버리고 다시 모음 */
+          var rf=vref(vowelOf(D.key,seg)),q1=b.F1/rf[0],q2=b.F2/rf[1];
+          if(q1<C.baseF1[0]||q1>C.baseF1[1]||q2<C.baseF2[0]||q2>C.baseF2[1]){D.baseF=[];D.baseBad=(D.baseBad||0)+1;D.baseBadSeg=seg.id;
+            if(window.__DXDBG)(D.dbg||(D.dbg=[])).push('baseBad F1 '+Math.round(b.F1)+' F2 '+Math.round(b.F2)+' ref '+Math.round(rf[0])+'/'+Math.round(rf[1]));}
+          else{D.base=b;D.baseAt=ft;}}}}}}
 function measure(D,seg){var W=D.win,F1=[],F2=[],al=[],f0=[],b=D.base,ref=null;
   if(D.key==='vowel'&&seg&&'ou'.indexOf(seg.vowel)>=0)ref=vref(seg.vowel)[1];/* 모음: '오'·'우'에서 F2를 2.5 kHz로 잘못 잡는 일(설계 3(d)) → 기준값으로 버림 */
   for(var i=0;i<W.length;i++){var w=W[i];if(!w.v)continue;if(D.key==='vowel'&&seg&&w.seg!==seg.id)continue;
@@ -437,11 +518,17 @@ function tick(key){var D=DS[key];if(!D.run)return;
   var c=actx();if(!c)return;var now=c.currentTime,pn=performance.now()/1000,fr=BCMic.frames||[],any=false;
   for(var i=0;i<fr.length;i++){var f=fr[i];if(!(f.t>D.lastFT))continue;D.lastFT=f.t;any=true;ingest(D,f,now-(pn-BCMic.t0-f.t));}
   evaluate(D,now);maybeEngine(D,now);}
+function baseSegOf(D,seg){for(var i=D.segs.length-1;i>=0;i--){var s=D.segs[i];if(s.id<seg.id&&s.r===seg.r&&s.kind==='base')return s;}return null;}
 function phaseMsg(D,seg){var key=D.key,r=seg.r,N=ROUNDS[key];
+  if(seg.kind==='quiet')return{q:'wait',t:'잠깐 조용히',s:'주변 소리를 들어요'};/* 더함(마이크 점검 12-11) */
   if(seg.kind==='chord'){if(key==='larynx'&&r===0)return{q:'wait',t:'기준을 잡아요',s:'피아노 듣고 “음—”'};
     return{q:'wait',t:r+'번 · 피아노 음을 들어요',s:key==='vowel'?'다음은 “'+VSYL[vowSeq(key)[0]]+'—”':'다음 음부터 따라 불러요'};}
   if(seg.kind==='rest'){if(seg.short)return{q:'wait',t:'짧게 숨 쉬어요',s:seg&&D.segs[seg.id+1]&&D.segs[seg.id+1].vowel?'다음은 “'+VSYL[D.segs[seg.id+1].vowel]+'—”':''};
-    if(key==='larynx'&&r===0){if(D.base)return{q:'base',t:'기준을 잡았어요 ✓',s:'이제 스케일이에요'};return{q:'wait',t:'“마—”를 조금 더 크게',s:'기준을 다시 잡아요'};}
+    if(key==='larynx'&&r===0){if(D.base)return{q:'base',t:'기준을 잡았어요 ✓',s:'이제 스케일이에요'};
+      /* 더함(마이크 점검 12-11): 늘 같던 '“마—”를 조금 더 크게'를 원인별로 */
+      var bs=baseSegOf(D,seg),why=bs?whyNot(D,bs,3):'quiet';
+      if(WHY[why])return{q:'wait',t:WHY[why].t,s:why==='novoice'?'“마—”를 한 음으로 길게':WHY[why].s};
+      return{q:'wait',t:'“마—”를 조금 더 크게',s:'기준을 다시 잡아요'};}
     return r<N?{q:'wait',t:'숨 쉬어요',s:(r+1)+'번째는 '+(key==='vowel'?'온음':'반음')+' 위에서'}:{q:'wait',t:'숨 쉬어요',s:'곧 결과가 나와요'};}
   if(seg.kind==='hum')return{q:'wait',t:'“음—” 다음 “마—”로',s:'허밍 동안은 판정 안 해요'};
   return null;}
@@ -459,12 +546,21 @@ function evaluate(D,now){var key=D.key,seg=segAt(D,now),u=UI[key];if(!seg)return
     if(key==='larynx'){drawLar(D,m,null);setT(u.read,seg.kind==='hum'?'허밍':(D.base&&seg.r===0&&seg.kind==='rest'?'기준 ✓':'—'));}
     else if(key==='resonance')drawRes(D,m,null,vowelOf(key));else drawMe(null,null);return;}
   if(key==='larynx'&&seg.kind==='base'){/* 0판 '마—': 기준선 잡는 중 */
-    render(key,D.base?{q:'base',t:'기준을 잡았어요 ✓',s:'여기가 편안한 자리예요'}:{q:'wait',t:'“마—”를 고르게 이어요',s:'1초쯤 고르게 내요'});
+    var bm={q:'wait',t:'“마—”를 고르게 이어요',s:'1초쯤 고르게 내요'};
+    if(!D.base&&now-seg.t0>1.2&&now-D.lastV>0.4){var wy=whyNot(D,seg,Math.min(3,now-seg.t0));if(WHY[wy])bm={q:'wait',t:WHY[wy].t,s:wy==='novoice'?'“마—”를 한 음으로 길게':WHY[wy].s};}
+    else if(!D.base&&D.baseBadSeg===seg.id)bm={q:'wait',t:WHY.uneven.t,s:WHY.uneven.s};/* 더함(마이크 점검 12-11) */
+    render(key,D.base?{q:'base',t:'기준을 잡았어요 ✓',s:'여기가 편안한 자리예요'}:bm);
     drawLar(D,m,D.base?{q:'good',r1:1,r2:1}:null);setT(u.read,D.base?'기준 ✓':'기준 잡는 중');return;}
-  if(key==='resonance'&&seg.base&&!D.base){render(key,{q:'wait',t:'첫 음은 길게',s:'편하게 “'+VKO[vowelOf(key)]+'—”'});drawRes(D,m,null,vowelOf(key));return;}
+  if(key==='resonance'&&seg.base&&!D.base){var rb=D.baseBadSeg===seg.id?{q:'wait',t:WHY.uneven.t,s:WHY.uneven.s}:{q:'wait',t:'첫 음은 길게',s:'편하게 “'+VKO[vowelOf(key)]+'—”'};/* 더함(마이크 점검 12-11) */
+    render(key,rb);drawRes(D,m,null,vowelOf(key));return;}
   /* 소리 없음·짧음 */
   var voiced=now-D.lastV<C.gap+0.05,run=voiced&&D.runStart!=null?D.lastV-D.runStart:0;
-  if(!voiced){render(key,{q:'wait',t:'소리를 기다려요',s:key==='vowel'?'“'+VSYL[seg.vowel]+'—” 길게':'피아노 음을 따라 불러요'});D.cand=null;
+  if(!voiced){var wm={q:'wait',t:'소리를 기다려요',s:key==='vowel'?'“'+VSYL[seg.vowel]+'—” 길게':'피아노 음을 따라 불러요'};
+    /* 더함(마이크 점검 12-11): 1.2초 넘게 목소리가 없으면 원인별 안내(소리가 안 들어옴 · 피아노만 · 소리는 들림) */
+    var o0=seg.t0;if(key!=='vowel')for(var q0=0;q0<D.segs.length;q0++){if(D.segs[q0].r===seg.r&&D.segs[q0].kind==='open'){o0=D.segs[q0].t0;break;}}
+    var since=Math.min(now-D.lastV,now-o0);
+    if(since>1.2){var wn=whyNot(D,null,Math.min(3,since));if(WHY[wn]&&wn!=='uneven')wm={q:'wait',t:WHY[wn].t,s:WHY[wn].s};}
+    render(key,wm);D.cand=null;
     if(key==='larynx'){drawLar(D,null,null);setT(u.read,'—');}else if(key==='resonance')drawRes(D,null,null,vowelOf(key));else drawMe(null,null);return;}
   if(run<C.startAfter){render(key,{q:'wait',t:'조금 더 길게',s:'1초 넘게 내면 판정해요'});
     if(key==='larynx')drawLar(D,m,null);else if(key==='resonance')drawRes(D,m,null,vowelOf(key));else drawMe(null,null);return;}
@@ -477,8 +573,17 @@ function evaluate(D,now){var key=D.key,seg=segAt(D,now),u=UI[key];if(!seg)return
   sh=stab(D,c,now,seg);
   if(window.__DXDBG){var dl=D.dbg||(D.dbg=[]);dl.push([now.toFixed(2),seg.r,seg.midi,m?Math.round(m.f0):0,m&&m.F1?Math.round(m.F1):0,m&&m.F2?Math.round(m.F2):0,m&&m.alpha!=null?m.alpha.toFixed(1):'',c.k+':'+c.q,sh.k+':'+sh.q,eng?(eng.throat?'T':'')+(eng.ring||'-'):''].join(' '));if(dl.length>600)dl.shift();}
   render(key,{q:sh.q,t:sh.t,s:sh.s,tag:sh.tag});
+  /* 더함(마이크 점검 12-11): 후두 노랑('조금 올라가요')은 두 음 넘게(TH.lar.warnNotes 음) 이어질 때만 결과에 셈. 화면 색은 그대로 */
+  var cq=sh.q;
+  if(key==='larynx'){if(sh.k==='lar'){var LR=D.larRun;if(!LR||LR.r!==seg.r)LR=D.larRun={r:seg.r,ids:[],midi:seg.midi,done:false};
+      if(LR.ids.indexOf(seg.id)<0)LR.ids.push(seg.id);
+      if(sh.q==='warn'&&!LR.done){if(LR.ids.length>=TH.lar.warnNotes){LR.done=true;
+          var lastE=D.events.length?D.events[D.events.length-1]:null;if(!(lastE&&lastE.k==='lar'&&lastE.r===seg.r))D.events.push({k:'lar',q:'warn',midi:LR.midi,r:seg.r,vowel:null,heard:null,si:null});}
+        else cq=null;}
+      if(sh.q==='bad')LR.done=true;}
+    else D.larRun=null;}
   /* 결과 모으기 */
-  if(sh.q==='good'||sh.q==='warn'||sh.q==='bad'){var R=D.rr[seg.r]||(D.rr[seg.r]={});R.worst=worse(R.worst,sh.q);
+  if(cq==='good'||cq==='warn'||cq==='bad'){var R=D.rr[seg.r]||(D.rr[seg.r]={});R.worst=worse(R.worst,cq);
     if(key==='vowel'&&seg.si!=null&&D.syl[seg.si])D.syl[seg.si].q=worse(D.syl[seg.si].q,sh.q);}
   else if(sh.q==='none'){var R2=D.rr[seg.r]||(D.rr[seg.r]={});R2.unk=(R2.unk||0)+1;}
   if(eng&&eng.ring){var R3=D.rr[seg.r]||(D.rr[seg.r]={});R3.ring=worse(R3.ring,eng.ring==='good'?'good':eng.ring);}
@@ -493,7 +598,7 @@ function maybeEngine(D,now){if(D.engBusy||now-D.engT<C.engEvery||!window.BCSound
   var o0=seg.t0;if(D.key!=='vowel')for(var i=0;i<D.segs.length;i++){if(D.segs[i].r===seg.r&&D.segs[i].kind==='open'){o0=D.segs[i].t0;break;}}
   var from=D.key==='vowel'?seg.t0+0.3:Math.max(D.runStart,o0),win=Math.min(C.engWin,now-from,run);if(win<C.engMinWin)return;
   var data=BCMic.raw(win);if(!data||!BCMic.sr)return;
-  D.engBusy=true;D.engT=now;var tok=D.tok,voice=voiceId(),vw=vowelOf(D.key,seg),sid=seg.id,p0=performance.now();
+  D.engBusy=true;D.engT=now;var tok=D.tok,voice=voiceJ(),vw=vowelOf(D.key,seg),sid=seg.id,p0=performance.now();
   var pr;try{pr=BCSound.analyze(data,BCMic.sr,{voice:voice,vowel:vw,mode:'take',free:true});}catch(e){D.engBusy=false;return;}
   Promise.resolve(pr).then(function(a){if(tok!==D.tok||!D.run)return;D.engBusy=false;var c=actx(),r=engRead(a,voice,vw),cost=(performance.now()-p0)/1000;D.engNext=(c?c.currentTime:now)+cost*C.engLoad;if(r){r.t=c?c.currentTime:now;r.seg=sid;D.eng=r;}},
     function(){if(tok===D.tok)D.engBusy=false;});}
@@ -503,33 +608,39 @@ function maybeEngine(D,now){if(D.engBusy||now-D.engT<C.engEvery||!window.BCSound
    =================================================================================== */
 function showResult(key){var D=DS[key],u=UI[key],res=u.res,N=ROUNDS[key],i,dots='',r1='',r2='',nx='';
   var played=[];for(i=1;i<=N;i++)if(D.rr[i]&&(D.rr[i].worst||D.rr[i].unk))played.push(i);
-  if(!played.length&&!(key==='vowel'&&D.syl.some(function(s){return s.q;}))){res.style.display='none';return false;}
+  var anyQ=played.length||(key==='vowel'&&D.syl.some(function(s){return s.q;}));
+  if(!anyQ&&!(D.done||D.round>=2)){res.style.display='none';return false;}
   res.querySelector('h3').textContent=CFG[key].title+' 결과'+(D.done?'':' (중간에 멈춤)');
   function cls(q){return q?'dx-c-'+q:'';}
-  if(key==='vowel'){var md=modeOf('vowel'),all=!md||md==='all';
+  /* 더함(마이크 점검 12-11): 판정된 것이 충분할 때만 칭찬 */
+  var nJ0=key==='vowel'?D.syl.filter(function(s){return s.q;}).length:0,enough;
+  if(key==='vowel'){var md=modeOf('vowel'),all=!md||md==='all';enough=nJ0>=2;
     if(all){VORDER.forEach(function(v){var q=null;D.syl.forEach(function(s){if(s.vowel===v)q=worse(q,s.q);});dots+='<span class="dx-rd '+cls(q)+'">'+VKO[v]+(q?'':' · 모름')+'</span>';});}
     else{for(i=1;i<=N;i++){var q2=null;D.syl.forEach(function(s){if(s.r===i)q2=worse(q2,s.q);});dots+='<span class="dx-rd '+cls(q2)+'">'+i+'번'+(q2?'':' · 모름')+'</span>';}}
     var conf={},top=null;D.events.forEach(function(e){if(e.k.indexOf('v_')===0&&e.vowel){var kk=e.vowel+e.heard;conf[kk]=(conf[kk]||0)+1;if(!top||conf[kk]>conf[top])top=kk;}});
-    r1=top?'‘'+VKO[top[0]]+'’가 '+conf[top]+'번 ‘'+VKO[top[1]]+'’처럼 들렸어요.':'모음이 서로 또렷하게 갈렸어요.';
+    r1=top?'‘'+VKO[top[0]]+'’가 '+conf[top]+'번 ‘'+VKO[top[1]]+'’처럼 들렸어요.':(enough?'모음이 서로 또렷하게 갈렸어요.':'잰 모음이 적어 모음 구분은 모름이에요.');
     var nS=D.events.filter(function(e){return e.k==='spread';}).length,nT=D.events.filter(function(e){return e.k==='throat';}).length,nR=D.events.filter(function(e){return e.k==='ring';}).length;
-    r2=nT?'목을 조인 곳이 '+nT+'번 있었어요.':(nS?'옆으로 찢어진 ‘아’가 '+nS+'번 있었어요.':(nR?'울림이 약한 곳이 '+nR+'번 있었어요.':'목 조임·찢어짐은 없었어요.'));
-    nx=top?'다음엔 ‘'+VKO[top[0]]+'’ 단추로 그 모음만 연습해요. '+(VFIX[top]||VDEF[top[0]]):(nT?'다음엔 소리를 반으로 줄여 가볍게 시작해요.':(all?'좋아요. 다음엔 한 모음씩 골라 더 높은 음에서도 해 봐요.':'좋아요. 다음엔 다른 모음도 해 봐요.'));}
+    r2=nT?'목을 조인 곳이 '+nT+'번 있었어요.':(nS?'옆으로 찢어진 ‘아’가 '+nS+'번 있었어요.':(nR?'울림이 약한 곳이 '+nR+'번 있었어요.':(enough?'목 조임·찢어짐은 없었어요.':'')));
+    nx=top?'다음엔 ‘'+VKO[top[0]]+'’ 단추로 그 모음만 연습해요. '+(VFIX[top]||VDEF[top[0]]):(nT?'다음엔 소리를 반으로 줄여 가볍게 시작해요.':(!enough?'다음엔 폰을 입에서 한 뼘 두고 모음마다 길게 불러요.':(all?'좋아요. 다음엔 한 모음씩 골라 더 높은 음에서도 해 봐요.':'좋아요. 다음엔 다른 모음도 해 봐요.')));}
   else{for(i=1;i<=N;i++){var w=D.rr[i]&&D.rr[i].worst;dots+='<span class="dx-rd '+cls(w)+'">'+i+'번'+(w?'':(D.rr[i]?' · 모름':''))+'</span>';}
     var good=0,judged=0;for(i=1;i<=N;i++)if(D.rr[i]&&D.rr[i].worst){judged++;if(D.rr[i].worst==='good')good++;}
+    enough=judged>=Math.max(2,Math.ceil(N/2));
     if(key==='larynx'){r1=judged?judged+'번 중 '+good+'번 편안했어요.':'이번엔 후두 자리를 거의 못 쟀어요(모름).';
       var lm=null;D.events.forEach(function(e){if(e.k==='lar'&&e.midi!=null&&(lm==null||e.midi<lm))lm=e.midi;});
       var nT2=D.events.filter(function(e){return e.k==='throat';}).length,nD=D.events.filter(function(e){return e.k==='dark';}).length;
-      r2=lm!=null?ko(lm)+'('+en(lm)+')부터 후두가 올라갔어요.':(nT2?'목을 조인 곳이 '+nT2+'번 있었어요.':(nD?'소리가 무거워진 곳이 '+nD+'번 있었어요(참고).':(judged?'끝까지 후두가 편안했어요.':'')));
+      r2=lm!=null?ko(lm)+'('+en(lm)+')부터 후두가 올라갔어요.':(nT2?'목을 조인 곳이 '+nT2+'번 있었어요.':(nD?'소리가 무거워진 곳이 '+nD+'번 있었어요(참고).':(enough?'끝까지 후두가 편안했어요.':'')));
       if(D.msg==='nobase')r2='기준을 못 잡아 후두 자리는 못 쟀어요(모름). 조임만 봤어요.';
-      nx=lm!=null?(lm-1>=D.root0?'다음엔 '+ko(lm-1)+'까지만 올려 편안함을 먼저 익혀요.':'다음엔 소리를 작게, 허밍으로 천천히 시작해요.'):(nT2?'다음엔 소리를 반으로 줄이고 가볍게 해요.':(good===judged&&judged?'좋아요. 다음엔 “스케일로”도 해 봐요.':'다음에도 같은 순서로 해요.'));}
+      nx=lm!=null?(lm-1>=D.root0?'다음엔 '+ko(lm-1)+'까지만 올려 편안함을 먼저 익혀요.':'다음엔 소리를 작게, 허밍으로 천천히 시작해요.'):(nT2?'다음엔 소리를 반으로 줄이고 가볍게 해요.':(good===judged&&enough?'좋아요. 다음엔 “스케일로”도 해 봐요.':'다음에도 같은 순서로 해요.'));}
     else{var sp=D.events.filter(function(e){return e.k==='spread';}),ns=[];sp.forEach(function(e){var n=ko(e.midi);if(e.midi!=null&&ns.indexOf(n)<0)ns.push(n);});
-      r1=sp.length?'찢어진 소리 '+sp.length+'번'+(ns.length?'('+ns.slice(0,4).join('·')+')':''):'찢어진 소리는 없었어요.';
+      r1=sp.length?'찢어진 소리 '+sp.length+'번'+(ns.length?'('+ns.slice(0,4).join('·')+')':''):(enough?'찢어진 소리는 없었어요.':judged+'번만 쟀어요. 나머지는 모름이에요.');
       var rk=0,rg=0;for(i=1;i<=N;i++)if(D.rr[i]&&D.rr[i].ring){rk++;if(D.rr[i].ring==='good')rg++;}
       r2=rk?'울림 좋음 '+rg+'/'+rk+(rk<played.length?' (나머지는 못 잼)':''):'울림은 이 높이에서 못 쟀어요(모름).';
       var nJ=D.events.filter(function(e){return e.k==='jaw';}).length,nT3=D.events.filter(function(e){return e.k==='throat';}).length;
-      nx=sp.length?'다음엔 입꼬리를 놓고 턱만 세로로 내려 봐요.':(nT3?'다음엔 소리를 반으로 줄이고 가볍게 해요.':(rk&&rg<rk?'다음엔 하품하듯 목 안을 넓혀 울림을 먼저 살려요.':(nJ?'음이 오를수록 턱을 조금 더 세로로 열어요.':'좋아요. 다음엔 “이”·“우”로도 해 봐요.')));}}
+      nx=sp.length?'다음엔 입꼬리를 놓고 턱만 세로로 내려 봐요.':(nT3?'다음엔 소리를 반으로 줄이고 가볍게 해요.':(rk&&rg<rk?'다음엔 하품하듯 목 안을 넓혀 울림을 먼저 살려요.':(nJ?'음이 오를수록 턱을 조금 더 세로로 열어요.':(enough?'좋아요. 다음엔 “이”·“우”로도 해 봐요.':'다음엔 폰을 입에서 한 뼘 두고 해요.'))));}}
+  /* 판정된 판·음절이 하나도 없으면 이 한 줄만 */
+  if(!anyQ||(key!=='vowel'&&!judged&&!(D.events.length))||(key==='vowel'&&!nJ0)){r1='이번엔 소리를 거의 못 쟀어요(모름).';r2='';nx='';}
   res.querySelector('.dx-rdots').innerHTML=dots;res.querySelector('.dx-r1').textContent=r1;res.querySelector('.dx-r2').textContent=r2;res.querySelector('.dx-r2').style.display=r2?'':'none';
-  res.querySelector('.dx-next').textContent=nx;res.style.display='';if(u.panel)u.panel.style.display='none';
+  res.querySelector('.dx-next').textContent=nx;res.querySelector('.dx-next').style.display=nx?'':'none';res.style.display='';if(u.panel)u.panel.style.display='none';
   if(typeof current!=='undefined'&&current===key&&res.scrollIntoView){try{res.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
   render(key,{q:'',t:D.done?'다 했어요':'멈췄어요',s:'결과를 보고 다음에 이어가요.'});
   if(key==='vowel'){var seq=vowSeq(key),per=[];D.syl.forEach(function(s){var ix=D.syl.filter(function(x){return x.r===s.r;}).indexOf(s);per[ix]=worse(per[ix]||null,s.q);});
@@ -549,6 +660,7 @@ function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
   st.running=true;st.start=performance.now();ctaBtn.textContent='그만하기';ctaBtn.classList.add('weak');
   u.res.style.display='none';if(u.panel)u.panel.style.display='';guideShow(key,false);/* 부르는 동안은 '이렇게 해요'를 접어 판정·그림이 한 화면에 보이게 */exButtons();
   render(key,{q:'wait',t:'마이크 켜는 중',s:'잠시만요.'});setT(u.read,'—');
+  GUESS=null;D.guessOn=partUnknown();setT(u.note,'이어폰을 끼면 더 정확해요');/* 더함(마이크 점검 12-11) */
   /* 더함(디자인 11차 D28): 낮은 화면(아이폰 SE 등)에서는 판정 글(아래 설명 줄)이 아래 단추 줄 위로 보이게 살짝 내림 */
   setTimeout(function(){var n=document.getElementById({larynx:'larNote',resonance:'resNote',vowel:'vowNote'}[key]);if(!n||!D.run||window.innerHeight>700)return;try{n.scrollIntoView({block:'end',behavior:'smooth'});}catch(e){n.scrollIntoView(false);}},120);
   if(!window.BCMic){D.run=false;st.running=false;guideShow(key,true);render(key,{q:'bad',t:'마이크를 쓸 수 없어요',s:'이 화면을 다시 열어 주세요.'});ctaReset(key);return;}
@@ -657,5 +769,5 @@ function exPlay(key,wrong){if(DS[key].run||!window.BCSound||!BCSound.voice)retur
 /* 처음 그림 */
 ['larynx','resonance','vowel'].forEach(function(k){idle(k);});
 if(window.BCPrefs&&BCPrefs.on)BCPrefs.on(function(){['larynx','resonance','vowel'].forEach(function(k){if(!DS[k].run&&UI[k].res.style.display==='none')idle(k);});});
-window.BCDrills={DS:DS,TH:TH,judgeLar:judgeLar,judgeRes:judgeRes,judgeVow:judgeVow,engRead:engRead,nearestVowel:nearestVowel,vref:vref,stab:stab,rootOf:rootOf,plan:plan,start:start,stopMine:stopMine,exStop:exStop};
+window.BCDrills={DS:DS,TH:TH,judgeLar:judgeLar,judgeRes:judgeRes,judgeVow:judgeVow,engRead:engRead,nearestVowel:nearestVowel,vref:vref,stab:stab,rootOf:rootOf,plan:plan,start:start,stopMine:stopMine,exStop:exStop,guess:function(){return GUESS;},partUnknown:partUnknown,whyNot:whyNot};
 })();

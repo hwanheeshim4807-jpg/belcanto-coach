@@ -69,7 +69,7 @@ function drawIdle(c){if(!path)return;var m=drillState.vibrato.mode,d='',i,x,t;
    마이크 프레임(50 ms, engine Analyzer)이 정한 중심 음 근처(±350¢)에서만 NSDF 봉우리를 찾음 → 옥타브 튐 없이 가볍게 */
 var S={on:false,want:false,pts:[],raf:0,ref:null,shown:null,cand:null,candT:0,last:null,lastD:'',lastTxt:null,numT:0,ex:null};
 function refF0(){var fr=BCMic.frames,n=fr.length;if(!n)return 0;var tl=fr[n-1].t,a=[],lastV=-9;
-  for(var i=n-1;i>=0&&tl-fr[i].t<=0.5;i--){if(fr[i].voiced&&fr[i].f0){a.push(fr[i].f0);if(lastV<0)lastV=fr[i].t;}}
+  for(var i=n-1;i>=0&&tl-fr[i].t<=0.5;i--){if(fr[i].voiced&&fr[i].f0&&fr[i].f0>=70){/* 고침 12-11 마이크: 70 Hz 아래 웅웅 잡음은 뺌 */a.push(fr[i].f0);if(lastV<0)lastV=fr[i].t;}}
   if(!a.length||tl-lastV>0.2)return 0;a.sort(function(p,q){return p-q;});return a[a.length>>1];}
 function pitchAt(b,end,lo,hi,W){var s=end-W-hi;if(s<0)return 0;
   function ns(t){var r=0,m=0,i,x,y;for(i=0;i<W;i++){x=b[s+i];y=b[s+i+t];r+=x*y;m+=x*x+y*y;}return m>1e-9*W?2*r/m:0;}
@@ -163,9 +163,14 @@ function updRef(tn){var a=[];for(var i=S.pts.length-1;i>=0&&tn-S.pts[i].t<=1.5;i
 function render(o){setCard(o.q);setT(E('vibStatus'),o.t);setT(E('vibSub'),o.s);if(o.n!=null){setT(E('vibRead'),o.n);if(o.n&&o.n!=='—'&&o.n!=='— Hz')S.lastRead=o.n;}S.lastTxt=o;}
 function frame(){if(!S.on)return;
   if(!BCMic.on){window.stopDrill('vibrato');return;}
+  /* 고침 12-11 마이크: 오디오가 멈췄으면(전화·알림·잠금) 옛 버퍼를 재지 않고 깨움. 1초 넘으면 '화면을 한 번 눌러 주세요' */
+  if(S.ctx&&S.ctx.state!=='running'){if(window.ensureCtx)ensureCtx();var now0=performance.now();if(!S.stall0)S.stall0=now0;
+    if(now0-S.stall0>1000)render({q:'wait',t:'소리가 멈췄어요',s:'화면을 한 번 눌러 주세요',n:'멈춤'});S.raf=requestAnimationFrame(frame);return;}
+  if(S.stall0){S.stall0=0;S.last0=0;}
   var tn=track(),mode=drillState.vibrato.mode,M=measure(tn),now=performance.now();updRef(tn);
-  if(M.silent){draw(tn,COL.wait);
-    render({q:'wait',t:mode==='vib'?'비브라토를 얹어 길게 내 봐요':'곧은 소리로 길게 내 봐요',
+  if(M.silent){draw(tn,COL.wait);var L=BCMic.level?BCMic.level():null;
+    if(L&&(L.state==='silent'||L.state==='noise'))render({q:'wait',t:L.text,s:L.state==='silent'?'아래 다시 켜기를 누르거나, 휴대폰 마이크를 막지 않았는지 봐 주세요':'한 음을 1.5초 넘게 길게 내 주세요',n:'듣는 중'});/* 고침 12-11 마이크: 공용 점검 */
+    else render({q:'wait',t:mode==='vib'?'비브라토를 얹어 길게 내 봐요':'곧은 소리로 길게 내 봐요',
       s:S.shown?'방금: '+S.shown.t.replace('좋아요 · ','좋아요 — ')+'\n1.5초 넘게 이어지면 다시 판정해요':'1.5초 넘게 이어지면 판정해요',n:S.shown?null:'듣는 중'});}
   else if(M.collect){draw(tn,COL.live);render({q:'wait',t:'조금만 더 길게 내 주세요',s:'1.5초 넘게 이어지면 판정해요',n:'듣는 중'});}
   else{var J=judge(mode,M);
@@ -189,9 +194,15 @@ function micStart(){var st=drillState.vibrato;stopExample();if(window.BCSound)BC
     S.want=false;
     if(!ok||!BCMic.src){window.stopDrill('vibrato');setT(E('vibRead'),'마이크를 쓸 수 없어요');setT(E('vibStatus'),'마이크를 쓸 수 없어요');setT(E('vibSub'),BCMic.err||'마이크를 확인해 주세요');setCard('bad');return;}
     var c=ensureCtx();S.ctx=c;S.sr=c.sampleRate;S.an=c.createAnalyser();S.an.fftSize=S.sr>60000?8192:4096;S.an.smoothingTimeConstant=0;
-    BCMic.src.connect(S.an);S.buf=new Float32Array(S.an.fftSize);S.hop=Math.round(S.sr*0.01);S.last0=0;S.on=true;S.raf=requestAnimationFrame(frame);});}
-function micStop(){var was=S.on||S.want;S.on=false;S.want=false;cancelAnimationFrame(S.raf);
-  if(S.an){try{BCMic.src&&BCMic.src.disconnect(S.an);}catch(e){}try{S.an.disconnect();}catch(e){}S.an=null;}
+    BCMic.src.connect(S.an);S.src=BCMic.src;S.buf=new Float32Array(S.an.fftSize);S.hop=Math.round(S.sr*0.01);S.last0=0;S.stall0=0;S.on=true;S.raf=requestAnimationFrame(frame);
+    vibWatch(true);});}
+/* 고침 12-11 마이크: 공용 회색 안내 줄(다시 켜기) · 다시 켜면 새 마이크에 분석기를 다시 이음 · 트랙이 끊기면 멈추고 이유를 씀 */
+function vibWatch(on){if(S.watch){S.watch.stop();S.watch=null;}if(!on||!BCMic.watch)return;S.watch=BCMic.watch({after:E('vibSub')});}
+if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(!S.on)return;
+  if(e.type==='restarted'&&S.an&&BCMic.src&&S.src!==BCMic.src){try{BCMic.src.connect(S.an);S.src=BCMic.src;S.last0=0;}catch(x){console.warn(x);}}
+  else if(e.type==='dead'){window.stopDrill('vibrato');setCard('bad');setT(E('vibStatus'),'마이크가 끊겼어요');setT(E('vibSub'),BCMic.err||'다시 켜 주세요');setT(E('vibRead'),'—');}});
+function micStop(){var was=S.on||S.want;S.on=false;S.want=false;cancelAnimationFrame(S.raf);vibWatch(false);
+  if(S.an){try{S.src&&S.src.disconnect(S.an);}catch(e){}try{BCMic.src&&BCMic.src!==S.src&&BCMic.src.disconnect(S.an);}catch(e){}try{S.an.disconnect();}catch(e){}S.an=null;}
   if(was&&(BCMic.on||BCMic.pending))BCMic.stop();return was;}
 /* 멈춘 뒤: 마지막 파형·판정을 그대로 남겨 둠(없으면 대기 그림) */
 function afterStop(){if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});}

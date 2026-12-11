@@ -73,6 +73,7 @@ var FB={good:['목에 힘 없이 소리가 열렸어요. 이 느낌을 기억해
 var WHY={good:'바른 소리',breath:'숨 섞임',pitch:'음 흔들림',throat:'목 조임'};
 var Q={good:'good',breath:'warn',pitch:'warn',throat:'bad'};
 var REC={on:false};
+var VOICED_MIN=0.45;/* 고침 12-11 마이크: 구간 판정 유성 비율 문턱(예전 0.8) */
 function sumFrames(fr,voice,mid){var opt={mode:'take',targetMidi:mid,voice:voice,vowel:'a',hold:fr.length*0.02,hop:0.02,frames:fr,free:mid==null};var s=summarize(fr,opt);if(!s||!s.ok)return null;
   var d=diagnose(s,opt),V=VOICES[voice],bad=d.F.filter(function(f){return f.level!=='good'&&!f.hold;}).map(function(f){return f.key;}),hard=d.F.filter(function(f){return f.level==='bad'&&!f.hold;}).map(function(f){return f.key;}),has=function(K){return bad.some(function(k){return K.indexOf(k)>=0;});};
   var pj=typeof phonJudge==='function'?phonJudge(s,V.female):null,vj=typeof vibJudge==='function'?vibJudge(s.vibRate,s.vibExt,s.vibCV,V.female,'take'):null;
@@ -96,7 +97,11 @@ var BCTake={
   analyze:async function(take,o){o=o||{};var voice=o.voice||BCPrefs.voice(),W=o.win||2,H=o.hop||1;
     var pk=0,dd=take.data;for(var i=0;i<dd.length;i+=8)pk=Math.max(pk,Math.abs(dd[i]));var y=new Float32Array(dd.length);if(pk>0)for(i=0;i<dd.length;i++)y[i]=dd[i]*0.5/pk;
     var fr=await analyzeBuffer(y,take.sr),win=[];
-    for(var a=0;a+W<=take.dur+0.01;a+=H){var sl=fr.filter(function(f){return f.t>a&&f.t<=a+W;});var vf=sl.length?sl.filter(function(f){return f.voiced;}).length/sl.length:0;/* 소리 시작·끝(무음 걸침) 창은 판정 흔들림이 커서 뺌 */var r=vf>=0.8?sumFrames(sl,voice,o.midi):null;win.push({a:a,b:Math.min(take.dur,a+W),kind:r?r.kind:null,s:r&&r.s});
+    /* 고침 12-11 마이크: 예전엔 2초 창의 유성 비율 0.8 이상만 판정해 가사·자음·숨이 섞인 실제 노래(Ave Maria 0/19창)는 구간이 0개였음.
+       이제 70 Hz 아래(웅웅 잡음)는 무성으로 치고, 유성 비율 0.45 이상 + 유성 시간 0.8초 이상이면 유성 프레임만 모아 판정 */
+    var VF=VOICED_MIN;
+    for(var a=0;a+W<=take.dur+0.01;a+=H){var sl=fr.filter(function(f){return f.t>a&&f.t<=a+W;}),sv=sl.filter(function(f){return f.voiced&&f.f0&&f.f0>=70;});var vf=sl.length?sv.length/sl.length:0;
+      var r=(vf>=VF&&sv.length*0.02>=0.8)?sumFrames(sv,voice,o.midi):null;win.push({a:a,b:Math.min(take.dur,a+W),kind:r?r.kind:null,s:r&&r.s,vf:vf});
       if(win.length%20===0)await new Promise(function(z){setTimeout(z,0);});}
     var seg=[];win.forEach(function(w){if(!w.kind)return;var L=seg[seg.length-1];
       if(L&&L.kind===w.kind&&w.a<=L.b+0.01){L.b=w.b;L.n++;}else seg.push({a:w.a,b:w.b,kind:w.kind,n:1,f0:w.s&&w.s.f0});});
@@ -106,7 +111,7 @@ var BCTake={
     for(i=1;i<seg.length;i++)if(seg[i].a<seg[i-1].b){var m=(seg[i].a+seg[i-1].b)/2;seg[i-1].b=m;seg[i].a=m;}
     seg.forEach(function(g,j){g.i=j+1;g.q=Q[g.kind];g.why=WHY[g.kind];g.fb=FB[g.kind][j%2];g.a=Math.round(g.a*10)/10;g.b=Math.round(g.b*10)/10;g.label=g.a.toFixed(1)+'–'+g.b.toFixed(1)+'초';});
     take.segs=seg;return seg;},
-  groups:function(seg){var G={good:[],warn:[],bad:[]};(seg||[]).forEach(function(g){G[g.q].push(g);});return{good:G.good,warn:G.warn,bad:G.bad,count:{good:G.good.length,warn:G.warn.length,bad:G.bad.length}};},
+  groups:function(seg){var G={good:[],warn:[],bad:[]};(seg||[]).forEach(function(g){if(G[g.q])G[g.q].push(g);});return{good:G.good,warn:G.warn,bad:G.bad,count:{good:G.good.length,warn:G.warn.length,bad:G.bad.length}};},
   /* 저장(휴대폰 안 IndexedDB, 24 kHz 16비트로 줄여 1분에 약 2.9 MB) — 최근 20개만 */
   db:function(){return new Promise(function(ok,no){var r=indexedDB.open('bc3',1);r.onupgradeneeded=function(){r.result.createObjectStore('takes',{keyPath:'id'});};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};});},
   save:async function(take){var sr=24000,k=take.sr/sr,n=Math.floor(take.data.length/k),pcm=new Int16Array(n);for(var i=0;i<n;i++){var v=take.data[Math.floor(i*k)];pcm[i]=Math.max(-32767,Math.min(32767,v*32767));}
@@ -177,5 +182,8 @@ var BCDrill={
   hz:hz,name:nname
 };
 
+/* 고침 12-11 마이크: '다시 켜기'로 마이크가 새로 열리면 녹음도 새 마이크에 다시 이음 */
+if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(e.type!=='restarted'||!REC.on||REC.own||!BCMic.src||REC.src===BCMic.src)return;
+  try{REC.src.disconnect(REC.sp);}catch(x){}try{BCMic.src.connect(REC.sp);REC.src=BCMic.src;}catch(x){console.warn(x);}});
 window.BCPrefs=BCPrefs;window.BCMicGate=BCMicGate;window.BCTake=BCTake;window.BCDrill=BCDrill;
 })();
