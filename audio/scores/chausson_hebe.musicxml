@@ -1,0 +1,9810 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+<work>
+<work-number>Op.2</work-number>
+<work-title>7 Mélodies, Op.2</work-title>
+</work>
+<movement-number>6</movement-number>
+<movement-title>Hebe</movement-title>
+<identification>
+<creator type="arranger">Transcribed by Arthur Stammet from IMSLP #16897.  Source: https://imslp.org/wiki/Special:ReverseLookup/16897</creator>
+<creator type="composer">Ernest Chausson</creator>
+<creator type="lyricist">Louise-Victorine Ackermann</creator>
+<rights>OpenScore (CC0)</rights>
+<!-- 벨칸토 코치: OpenScore Lieder (CC0 1.0) 전사본 lc5161599 를 MusicXML로 풀고 배치 정보만 지움. 원본 https://github.com/OpenScore/Lieder/blob/main/scores/Chausson,_Ernest/7_Mélodies,_Op.2/6_Hébé/lc5161599.mxl -->
+<encoding>
+<software>MuseScore 4.5.2</software>
+<encoding-date>2025-07-09</encoding-date>
+</encoding>
+<source>http://musescore.com/user/27638568/scores/5161599</source>
+</identification>
+<part-list>
+<score-part id="P1">
+<part-name>Chant
+Voice</part-name>
+<score-instrument id="P1-I1">
+<instrument-name>Voix</instrument-name>
+<instrument-sound>voice.vocals</instrument-sound>
+</score-instrument>
+<midi-instrument id="P1-I1">
+<midi-channel>1</midi-channel>
+<midi-program>69</midi-program>
+<volume>78.7402</volume>
+<pan>-27</pan>
+</midi-instrument>
+</score-part>
+<score-part id="P2">
+<part-name>Piano</part-name>
+<score-instrument id="P2-I1">
+<instrument-name>Grand Piano</instrument-name>
+<instrument-sound>keyboard.piano.grand</instrument-sound>
+</score-instrument>
+<midi-instrument id="P2-I1">
+<midi-channel>2</midi-channel>
+<midi-program>1</midi-program>
+<volume>78.7402</volume>
+<pan>33</pan>
+</midi-instrument>
+</score-part>
+</part-list>
+<part id="P1">
+<measure number="1">
+<attributes>
+<divisions>2</divisions>
+<key>
+<fifths>0</fifths>
+</key>
+<time>
+<beats>6</beats>
+<beat-type>4</beat-type>
+</time>
+<clef>
+<sign>G</sign>
+<line>2</line>
+</clef>
+</attributes>
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">Pas vite</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<note>
+<rest/>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+</note>
+<note>
+<rest/>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<notations>
+<fermata type="upright"/>
+</notations>
+</note>
+</measure>
+<measure number="2">
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Les</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">yeux</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">bais</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">sés,</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">rou</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">gis</text>
+</lyric>
+</note>
+</measure>
+<measure number="3">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">sante</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">et</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">can</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">di</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">de</text>
+</lyric>
+</note>
+</measure>
+<measure number="4">
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Vers</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">leurs</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">ban</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">quet</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">quand</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">Hé</text>
+</lyric>
+</note>
+</measure>
+<measure number="5">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">bé</text>
+</lyric>
+</note>
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">poco rit.</words>
+</direction-type>
+<sound tempo="104"/>
+</direction>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">s’a</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">van</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">çait,</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="6">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">a tempo</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<note>
+<rest/>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Les</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Dieux</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>eighth</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">char</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">més</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">ten</text>
+</lyric>
+</note>
+</measure>
+<measure number="7">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>quarter</type>
+<dot/>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">- daient</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">leur</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">cou</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">pe</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">vi</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">de,</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="8">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Et</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">de</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">nec</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">tar</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">l'en</text>
+</lyric>
+</note>
+</measure>
+<measure number="9">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">poco rit.</words>
+</direction-type>
+<sound tempo="104"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">fant</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">la</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">rem</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">plis</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">sait.</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="10">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">a tempo</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<note>
+<rest/>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+</note>
+<note>
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+</note>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<mf/>
+</dynamics>
+</direction-type>
+<sound dynamics="83.33"/>
+</direction>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Nous</text>
+</lyric>
+</note>
+</measure>
+<measure number="11">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">un peu plus vite</words>
+</direction-type>
+<sound tempo="134"/>
+</direction>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">tous</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">aus</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">si,</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">quand</text>
+</lyric>
+</note>
+</measure>
+<measure number="12">
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">pas</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">se</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">la</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">jeu</text>
+</lyric>
+</note>
+</measure>
+<measure number="13">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">- nes</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">se,</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="14">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Nous</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">lui</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">ten</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">dons</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">no</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">tre</text>
+</lyric>
+</note>
+</measure>
+<measure number="15">
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">cou</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">pe</text>
+<text font-family="Leland Text"></text>
+<text font-family="Edwin">à</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">l’en</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">vi.</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>eighth</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<rest/>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+</note>
+</measure>
+<measure number="16">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="17">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="18">
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Quel</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">est</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">le</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">vin</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">qu’y</text>
+</lyric>
+</note>
+</measure>
+<measure number="19">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">poco rit.</words>
+</direction-type>
+<sound tempo="130"/>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>quarter</type>
+<dot/>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">ver</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">se</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">la</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">Dé</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">es</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">se?</text>
+</lyric>
+</note>
+</measure>
+<measure number="20">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">a tempo</words>
+</direction-type>
+<sound tempo="134"/>
+</direction>
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="21">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Nous</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">l’ig</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">no</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">rons;</text>
+</lyric>
+</note>
+</measure>
+<measure number="22">
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">il</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">en</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">ivre</text>
+<extend/>
+</lyric>
+</note>
+</measure>
+<measure number="23">
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">et</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">ra</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">vit.</text>
+</lyric>
+</note>
+</measure>
+<measure number="24">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="25">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="26">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">Tempo I</words>
+<words>o</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">A</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">yant</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">sou</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">ri</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">dans</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">sa</text>
+</lyric>
+</note>
+</measure>
+<measure number="27">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">grâce</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">im</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">mor</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">tel</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">le,</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+</note>
+</measure>
+<measure number="28">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">Hé</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">bé</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">s’é</text>
+</lyric>
+</note>
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">riten.</words>
+</direction-type>
+<sound tempo="100"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">loi</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">gne;</text>
+</lyric>
+</note>
+</measure>
+<measure number="29">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">a tempo</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">on</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">la</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">rap</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">pel</text>
+</lyric>
+</note>
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">poco rit.</words>
+</direction-type>
+<sound tempo="100"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">le</text>
+<text font-family="Leland Text"></text>
+<text font-family="Edwin">en</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">vain.</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="30">
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">a tempo</words>
+</direction-type>
+<sound tempo="110"/>
+</direction>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">Long</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>quarter</type>
+<dot/>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">temps</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">en</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">cor</text>
+</lyric>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">sur</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">la</text>
+</lyric>
+</note>
+</measure>
+<measure number="31">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">route</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">é</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">ter</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">nel</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">le,</text>
+</lyric>
+</note>
+</measure>
+<measure number="32">
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">Notre</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">œil</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">en</text>
+</lyric>
+</note>
+</measure>
+<measure number="33">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">pleurs</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="34">
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<lyric number="1">
+<syllabic>single</syllabic>
+<text xml:lang="fr">suit</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">l’é</text>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>middle</syllabic>
+<text xml:lang="fr">chan</text>
+</lyric>
+</note>
+</measure>
+<measure number="35">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">son</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<lyric number="1">
+<syllabic>begin</syllabic>
+<text xml:lang="fr">di</text>
+</lyric>
+</note>
+</measure>
+<measure number="36">
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<notations>
+<tied type="start"/>
+</notations>
+<lyric number="1">
+<syllabic>end</syllabic>
+<text xml:lang="fr">- vin.</text>
+<extend/>
+</lyric>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+</note>
+</measure>
+<measure number="37">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+</measure>
+<measure number="38">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+</note>
+<direction placement="above" system="only-top">
+<direction-type>
+<words font-weight="bold" font-size="12">rit.</words>
+</direction-type>
+<offset>-6</offset>
+<sound tempo="100"/>
+</direction>
+</measure>
+<measure number="39">
+<note>
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+<notations>
+<fermata type="upright"/>
+</notations>
+</note>
+<barline location="right">
+<bar-style>light-heavy</bar-style>
+</barline>
+</measure>
+</part>
+<part id="P2">
+<measure number="1">
+<attributes>
+<divisions>2</divisions>
+<key>
+<fifths>0</fifths>
+</key>
+<time>
+<beats>6</beats>
+<beat-type>4</beat-type>
+</time>
+<staves>2</staves>
+<clef number="1">
+<sign>G</sign>
+<line>2</line>
+</clef>
+<clef number="2">
+<sign>F</sign>
+<line>4</line>
+</clef>
+</attributes>
+<direction placement="below">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+<fermata type="upright"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<rest/>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<rest/>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+<notations>
+<fermata type="upright"/>
+</notations>
+</note>
+</measure>
+<measure number="2">
+<attributes>
+<clef number="2">
+<sign>G</sign>
+<line>2</line>
+</clef>
+</attributes>
+<direction placement="below">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>half</type>
+<dot placement="below"/>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<dot placement="below"/>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+</measure>
+<measure number="3">
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>half</type>
+<dot placement="below"/>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<dot placement="below"/>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+</measure>
+<measure number="4">
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="5">
+<attributes>
+<clef number="2">
+<sign>F</sign>
+<line>4</line>
+</clef>
+</attributes>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="6">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="7">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" orientation="over" placement="above" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="8">
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="9">
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="10">
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>3</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="start" orientation="over" placement="above" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note print-object="no">
+<rest/>
+<duration>8</duration>
+<voice>1</voice>
+<type>whole</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>6</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>6</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="11">
+<note print-object="no">
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>1</voice>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>6</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note print-object="no">
+<rest/>
+<duration>6</duration>
+<voice>6</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="12">
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note print-object="no">
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>5</voice>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="13">
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note print-object="no">
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>5</voice>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="14">
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note print-object="no">
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>5</voice>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="15">
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note print-object="no">
+<rest measure="yes"/>
+<duration>12</duration>
+<voice>5</voice>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="16">
+<direction placement="below">
+<direction-type>
+<dynamics>
+<mf/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="88.89"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="17">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="start" orientation="over" placement="above"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+</measure>
+<measure number="18">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="19">
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>3</duration>
+<voice>1</voice>
+<type>quarter</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>1</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="over" placement="above" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="20">
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<mf/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="83.33"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="21">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="22">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="23">
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="crescendo" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="over" placement="above" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<notehead>none</notehead>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="24">
+<direction placement="below">
+<direction-type>
+<dynamics>
+<f/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="106.67"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="diminuendo" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+</measure>
+<measure number="25">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="below">
+<direction-type>
+<wedge type="diminuendo" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+</measure>
+<measure number="26">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>2</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<attributes>
+<clef number="2">
+<sign>G</sign>
+<line>2</line>
+</clef>
+</attributes>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+</measure>
+<measure number="27">
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>1</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<forward>
+<duration>4</duration>
+</forward>
+<backup>
+<duration>10</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="28">
+<direction placement="below">
+<direction-type>
+<wedge type="crescendo" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<direction placement="below">
+<direction-type>
+<wedge type="diminuendo" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<note print-object="no">
+<rest/>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>1</staff>
+</direction>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>10</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">end</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+</measure>
+<measure number="29">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="start" orientation="under" placement="below"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">begin</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+</note>
+<forward>
+<duration>4</duration>
+</forward>
+<backup>
+<duration>10</duration>
+</backup>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+</measure>
+<measure number="30">
+<attributes>
+<clef number="2">
+<sign>F</sign>
+<line>4</line>
+</clef>
+</attributes>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="31">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>2</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="32">
+<direction placement="below">
+<direction-type>
+<dynamics>
+<mf/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="88.89"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="below">
+<direction-type>
+<wedge type="diminuendo" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="33">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="start" orientation="over" placement="above"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<direction placement="below">
+<direction-type>
+<wedge type="stop" number="1"/>
+</direction-type>
+<staff>2</staff>
+</direction>
+</measure>
+<measure number="34">
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<direction placement="above">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>2</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="35">
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>12</duration>
+<voice>1</voice>
+<type>whole</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>12</duration>
+<voice>1</voice>
+<type>whole</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>12</duration>
+<voice>5</voice>
+<type>whole</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>12</duration>
+<voice>5</voice>
+<type>whole</type>
+<dot/>
+<staff>2</staff>
+</note>
+</measure>
+<measure number="36">
+<direction placement="below">
+<direction-type>
+<dynamics>
+<p/>
+</dynamics>
+</direction-type>
+<staff>1</staff>
+<sound dynamics="54.44"/>
+</direction>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>4</octave>
+</pitch>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="37">
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>4</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>G</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>B</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="38">
+<note>
+<pitch>
+<step>F</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" orientation="under" placement="below" number="2"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>E</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+</note>
+<note>
+<pitch>
+<step>C</step>
+<octave>5</octave>
+</pitch>
+<duration>1</duration>
+<voice>5</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<slur type="stop" number="2"/>
+</notations>
+</note>
+</measure>
+<measure number="39">
+<note>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>6</duration>
+<tie type="start"/>
+<voice>1</voice>
+<type>half</type>
+<dot/>
+<staff>1</staff>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+<slur type="stop" number="1"/>
+<fermata type="upright"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>5</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>1</voice>
+<type>half</type>
+<staff>1</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>1</voice>
+<type>quarter</type>
+<staff>1</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<note>
+<pitch>
+<step>D</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<voice>2</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">begin</beam>
+<notations>
+<slur type="start" number="1"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+<notations>
+<tied type="start" orientation="under" placement="below"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>2</staff>
+<beam number="1">continue</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>F</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">continue</beam>
+<notations>
+<tied type="start"/>
+</notations>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>4</octave>
+</pitch>
+<duration>1</duration>
+<tie type="start"/>
+<voice>2</voice>
+<type>eighth</type>
+<staff>1</staff>
+<beam number="1">end</beam>
+<notations>
+<tied type="start"/>
+<slur type="stop" number="1"/>
+</notations>
+</note>
+<forward>
+<duration>4</duration>
+</forward>
+<backup>
+<duration>10</duration>
+</backup>
+<note print-object="no">
+<rest/>
+<duration>6</duration>
+<voice>5</voice>
+<type>half</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>A</step>
+<octave>2</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+<fermata type="upright"/>
+</notations>
+</note>
+<note>
+<chord/>
+<pitch>
+<step>D</step>
+<octave>3</octave>
+</pitch>
+<duration>4</duration>
+<tie type="stop"/>
+<voice>5</voice>
+<type>half</type>
+<staff>2</staff>
+<notations>
+<tied type="stop"/>
+</notations>
+</note>
+<note>
+<rest/>
+<duration>2</duration>
+<voice>5</voice>
+<type>quarter</type>
+<staff>2</staff>
+</note>
+<backup>
+<duration>12</duration>
+</backup>
+<forward>
+<duration>2</duration>
+</forward>
+<forward>
+<duration>1</duration>
+</forward>
+<note print-object="no">
+<rest/>
+<duration>3</duration>
+<voice>6</voice>
+<type>quarter</type>
+<dot/>
+<staff>2</staff>
+</note>
+<note>
+<pitch>
+<step>D</step>
+<octave>2</octave>
+</pitch>
+<duration>4</duration>
+<voice>6</voice>
+<type>half</type>
+<staff>2</staff>
+</note>
+<forward>
+<duration>2</duration>
+</forward>
+<barline location="right">
+<bar-style>light-heavy</bar-style>
+</barline>
+</measure>
+</part>
+</score-partwise>

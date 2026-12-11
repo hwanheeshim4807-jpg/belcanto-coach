@@ -1674,7 +1674,8 @@
         .m-splash.m-out .m-splash-in{ transform:none !important; transition:none !important; }
       }
     </style>
-  </head>
+  <style>.sound-replay{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:8px 14px;border-radius:999px;border:1.5px solid #18A5A5;background:#fff;color:#18A5A5;font:600 14px Pretendard,sans-serif;cursor:pointer}.sound-replay:active{background:#E8F6F6}</style>
+</head>
   <body>
     <div class="phone" data-level="beginner" data-onboard="1">
 
@@ -2053,6 +2054,8 @@
               <div class="note-big" id="noteBig">도</div>
               <span class="sound-pos" id="soundPos">준비</span>
             </div>
+            <!-- 더함(총괄 12-11): 불러야 할 음 다시 듣기 -->
+            <button type="button" class="sound-replay press" id="soundReplay" aria-label="불러야 할 음 다시 듣기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>불러야 할 음 듣기</button>
             <div class="tone-status" id="toneStatus">시작하면 불러야 하는 음을 하나씩 들려줘요</div>
             <div class="tone-fix" id="toneFix"></div>
             <div class="scale-row" id="scaleRow"></div>
@@ -2496,7 +2499,11 @@
       <main class="view has-cta drill-view" id="view-resonance">
         <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
         <h1>세로로 내는 소리 연습</h1>
-        <p class="sub" style="margin-top:8px">음이 올라갈수록 턱을 세로로 열어, 울림이 부르는 음 높이에 맞게 해요.</p>
+        <!-- 더함(뮤즈6 12-11): 그림 자리 — 뮤즈 그림(img/v3/drill/*.webp)이 열리면 img를 보이고 SVG를 감춤, 없으면(onerror) 아래 SVG 그대로 -->
+        <div class="dx6-figs">
+          <figure class="dx6-fig"><svg class="dx6-svg" viewBox="0 0 300 200" role="img" aria-label="세로로 연 입과 옆으로 벌린 입 정면" font-family="Pretendard, sans-serif"><rect width="300" height="200" fill="#FFFFFF"/><line x1="150" y1="18" x2="150" y2="178" stroke="#E5E8EB" stroke-width="1.5"/><path d="M19 22 C19 118 45 168 75 168 C105 168 131 118 131 22" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2"/><path d="M68 42 q7 13 14 0" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><ellipse cx="72" cy="104" rx="19" ry="32" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="72" cy="104" rx="13" ry="25" fill="#4E5968"/><path d="M108 76 L108 132 M103 82 L108 75 L113 82 M103 126 L108 133 L113 126" fill="none" stroke="#18A5A5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M169 22 C169 118 195 168 225 168 C255 168 281 118 281 22" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2"/><path d="M218 42 q7 13 14 0" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><ellipse cx="225" cy="100" rx="36" ry="11" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="225" cy="100" rx="30" ry="5" fill="#4E5968"/><path d="M190 130 L260 130 M196 125 L189 130 L196 135 M254 125 L261 130 L254 135" fill="none" stroke="#8B95A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="75" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0E7C7C">세로</text><text x="225" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#191F28">옆으로</text></svg><img class="dx6-img" src="img/v3/drill/vertical_a.webp" alt="입 모양: 세로로 연 입과 옆으로 벌린 입" width="960" height="640" decoding="async" hidden onload="this.hidden=false;var s=this.parentNode.querySelector('.dx6-svg');if(s)s.style.display='none';" onerror="this.hidden=true;"></figure>
+        </div>
+        <p class="sub" style="margin-top:12px">음이 오를수록 턱을 세로로 열어요</p>
         <div class="drill-card" id="resCard">
           <p class="drill-status" id="resStatus">편한 음으로 “아—” 길게 내 봐요</p>
           <p class="drill-sub" id="resSub">턱을 세로로 열면 첫 울림(F1)이 올라가요.</p>
@@ -2506,7 +2513,7 @@
             <button type="button" class="drill-btn press press-dark" data-drill="resonance:u" aria-pressed="false">우</button>
           </div>
           <div class="drill-panel" aria-label="울림 맞추기">
-            <div class="drill-read"><span class="dr-label">첫 울림 F1 · 부르는 음 f0</span><span class="dr-val" id="resRead">턱 열림 조금</span></div>
+            <div class="drill-read"><span class="dr-label">첫 울림 · 부르는 음</span><span class="dr-val" id="resRead">턱 열림 조금</span></div>
             <svg class="drill-svg" viewBox="0 0 300 92" aria-hidden="true">
               <line x1="14" y1="78" x2="286" y2="78" stroke="#E5E8EB" stroke-width="1.5"/>
               <path id="resCurve" d="M14 78 L286 78" fill="none" stroke="#18A5A5" stroke-width="2.6" stroke-linecap="round"/>
@@ -2530,7 +2537,12 @@
       <main class="view has-cta drill-view" id="view-larynx">
         <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
         <h1>후두 안정 연습</h1>
-        <p class="sub" style="margin-top:8px">음이 올라가도 후두가 따라 올라가지 않게, 편안하게 유지해요. 억지로 누르지는 않아요.</p>
+        <!-- 더함(뮤즈6 12-11): 그림 자리 — 뮤즈 그림(img/v3/drill/*.webp)이 열리면 img를 보이고 SVG를 감춤, 없으면(onerror) 아래 SVG 그대로 -->
+        <div class="dx6-figs dx6-two">
+          <figure class="dx6-fig"><svg class="dx6-svg" viewBox="0 0 300 200" role="img" aria-label="편안한 후두 자리와 올라간 후두 자리 옆모습" font-family="Pretendard, sans-serif"><rect width="300" height="200" fill="#FFFFFF"/><line x1="150" y1="18" x2="150" y2="178" stroke="#E5E8EB" stroke-width="1.5"/><g transform="translate(6,2)"><path d="M38 168 L40 128 C22 118 16 92 20 70 C26 38 52 20 80 22 C100 24 112 38 112 54 C112 60 110 64 112 68 L120 82 C121 85 118 87 115 87 L113 87 C114 91 112 93 110 94 C112 96 112 99 110 101 C110 107 106 112 98 112 C92 112 88 114 86 120 L86 168" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2" stroke-linejoin="round"/><path d="M50 70 C43 71 42 85 49 90" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M96 52 L104 52" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M106 97 L111 97" stroke="#B0B8C1" stroke-width="1.6" stroke-linecap="round"/><line x1="40" y1="150" x2="96" y2="150" stroke="#B0B8C1" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="86" cy="150" r="7" fill="#18A5A5" stroke="#FFFFFF" stroke-width="2.4"/></g><g transform="translate(156,2)"><path d="M38 168 L40 128 C22 118 16 92 20 70 C26 38 52 20 80 22 C100 24 112 38 112 54 C112 60 110 64 112 68 L120 82 C121 85 118 87 115 87 L113 87 C114 91 112 93 110 94 C112 96 112 99 110 101 C110 107 106 112 98 112 C92 112 88 114 86 120 L86 168" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2" stroke-linejoin="round"/><path d="M50 70 C43 71 42 85 49 90" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M96 52 L104 52" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M106 97 L111 97" stroke="#B0B8C1" stroke-width="1.6" stroke-linecap="round"/><line x1="40" y1="150" x2="96" y2="150" stroke="#B0B8C1" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M104 148 L104 130 M99 135 L104 129 L109 135" fill="none" stroke="#F04452" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="128" r="7" fill="#F04452" stroke="#FFFFFF" stroke-width="2.4"/></g><text x="80" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0E7C7C">편안</text><text x="230" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#191F28">올라감</text></svg><img class="dx6-img" src="img/v3/drill/larynx_a.webp" alt="후두 자리: 편안한 자리와 올라간 자리" width="960" height="640" decoding="async" hidden onload="this.hidden=false;var s=this.parentNode.querySelector('.dx6-svg');if(s)s.style.display='none';" onerror="this.hidden=true;"></figure>
+          <figure class="dx6-fig"><svg class="dx6-svg" viewBox="0 0 300 200" role="img" aria-label="입 다물고 코로 울리는 음과 입 열고 내는 마 옆모습" font-family="Pretendard, sans-serif"><rect width="300" height="200" fill="#FFFFFF"/><line x1="150" y1="18" x2="150" y2="178" stroke="#E5E8EB" stroke-width="1.5"/><g transform="translate(4,2)"><path d="M38 168 L40 128 C22 118 16 92 20 70 C26 38 52 20 80 22 C100 24 112 38 112 54 C112 60 110 64 112 68 L120 82 C121 85 118 87 115 87 L113 87 C114 91 112 93 110 94 C112 96 112 99 110 101 C110 107 106 112 98 112 C92 112 88 114 86 120 L86 168" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2" stroke-linejoin="round"/><path d="M50 70 C43 71 42 85 49 90" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M96 52 L104 52" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M106 97 L111 97" stroke="#B0B8C1" stroke-width="1.6" stroke-linecap="round"/><path d="M127 76 q6 7 0 14 M134 71 q9 12 0 24" fill="none" stroke="#18A5A5" stroke-width="2.2" stroke-linecap="round"/></g><g transform="translate(154,2)"><path d="M38 168 L40 128 C22 118 16 92 20 70 C26 38 52 20 80 22 C100 24 112 38 112 54 C112 60 110 64 112 68 L120 82 C121 85 118 87 115 87 L113 87 C114 91 112 93 110 94 L103 97 L110 106 C111 113 106 120 98 120 C92 120 88 122 86 128 L86 168" fill="#F2F4F6" stroke="#B0B8C1" stroke-width="2" stroke-linejoin="round"/><path d="M50 70 C43 71 42 85 49 90" fill="none" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M96 52 L104 52" stroke="#B0B8C1" stroke-width="2" stroke-linecap="round"/><path d="M110 94 L103 97 L110 106 Z" fill="#4E5968"/><path d="M118 94 q6 7 0 14 M125 89 q9 12 0 24" fill="none" stroke="#18A5A5" stroke-width="2.2" stroke-linecap="round"/></g><text x="80" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0E7C7C">음—</text><text x="230" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0E7C7C">마—</text></svg><img class="dx6-img" src="img/v3/drill/larynx_b.webp" alt="허밍: 입 다문 음—과 입 연 마—" width="960" height="640" decoding="async" hidden onload="this.hidden=false;var s=this.parentNode.querySelector('.dx6-svg');if(s)s.style.display='none';" onerror="this.hidden=true;"></figure>
+        </div>
+        <p class="sub" style="margin-top:12px">음이 올라도 후두는 편하게</p>
         <div class="drill-card" id="larCard">
           <p class="drill-status" id="larStatus">편한 음으로 허밍해 봐요</p>
           <p class="drill-sub" id="larSub">후두를 낮게 누르는 게 아니라, 따라 올라가지 않게 두는 거예요.</p>
@@ -2563,7 +2575,11 @@
       <main class="view has-cta drill-view" id="view-vowel">
         <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
         <h1>모음 연습과 딕션</h1>
-        <p class="sub" style="margin-top:8px">낮은 음에서는 모음을 순수하게, 고음에서는 모음을 열어 수정해요. 자음은 짧고 또렷하게 해요.</p>
+        <!-- 더함(뮤즈6 12-11): 그림 자리 — 뮤즈 그림(img/v3/drill/*.webp)이 열리면 img를 보이고 SVG를 감춤, 없으면(onerror) 아래 SVG 그대로 -->
+        <div class="dx6-figs">
+          <figure class="dx6-fig"><svg class="dx6-svg" viewBox="0 0 300 200" role="img" aria-label="모음 다섯 개 입 모양 아 에 이 오 우" font-family="Pretendard, sans-serif"><rect width="300" height="200" fill="#FFFFFF"/><ellipse cx="30" cy="92" rx="18" ry="28" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="30" cy="92" rx="13" ry="23" fill="#4E5968"/><text x="30" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C7C">아</text><ellipse cx="90" cy="92" rx="20" ry="18" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="90" cy="92" rx="15" ry="12" fill="#4E5968"/><text x="90" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C7C">에</text><ellipse cx="150" cy="92" rx="25" ry="10" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="150" cy="92" rx="21" ry="4" fill="#4E5968"/><text x="150" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C7C">이</text><ellipse cx="210" cy="92" rx="14" ry="15" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="1.8"/><ellipse cx="210" cy="92" rx="9" ry="10" fill="#4E5968"/><text x="210" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C7C">오</text><ellipse cx="270" cy="92" rx="11" ry="12" fill="#E5E8EB" stroke="#B0B8C1" stroke-width="2.6"/><ellipse cx="270" cy="92" rx="5" ry="6" fill="#4E5968"/><text x="270" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#0E7C7C">우</text><line x1="12" y1="132" x2="288" y2="132" stroke="#E5E8EB" stroke-width="1.5"/></svg><img class="dx6-img" src="img/v3/drill/vowels_a.webp" alt="모음 입 모양: 아 에 이 오 우" width="960" height="640" decoding="async" hidden onload="this.hidden=false;var s=this.parentNode.querySelector('.dx6-svg');if(s)s.style.display='none';" onerror="this.hidden=true;"></figure>
+        </div>
+        <p class="sub" style="margin-top:12px">모음을 또렷하게, 길게 내요</p>
         <div class="drill-card" id="vowCard">
           <p class="drill-status" id="vowStatus">“마—”로 길게 내 봐요</p>
           <p class="drill-sub" id="vowSub">고음에서 모음이 열리고 비슷해지는 것은 결함이 아니에요.</p>
@@ -2575,7 +2591,7 @@
             <button type="button" class="drill-btn press press-dark" data-drill="vowel:u" aria-pressed="false">우</button>
           </div>
           <div class="drill-panel" aria-label="모음 자리">
-            <div class="drill-read"><span class="dr-label">모음 자리 F1 · F2</span><span class="dr-val" id="vowRead">마—</span></div>
+            <div class="drill-read"><span class="dr-label">모음 자리 지도</span><span class="dr-val" id="vowRead">마—</span></div>
             <svg class="drill-svg" viewBox="0 0 300 104" aria-hidden="true">
               <circle class="vow-dot" data-v="a" cx="150" cy="82" r="13" fill="#EDF8F8" stroke="#18A5A5" stroke-width="2.2"/>
               <circle class="vow-dot" data-v="e" cx="86" cy="48" r="13" fill="#F2F4F6" stroke="#B9C2CC" stroke-width="2"/>
@@ -5812,17 +5828,22 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=78"></script>
-    <script src="js/parts.js?v=78"></script>
-    <script src="js/voice.js?v=78"></script>
-    <script src="js/choir-sound.js?v=78"></script>
-    <script src="js/soundkit.js?v=78"></script>
-    <script src="js/ear.js?v=78"></script>
-    <script src="js/xrayfig.js?v=78"></script>
-    <script src="js/v3wire.js?v=78"></script>
-    <script src="js/v3more.js?v=78"></script>
-    <script src="js/v3prep.js?v=78"></script>
-    <script src="js/v3final.js?v=78"></script>
+      <script src="js/engine.js?v=79"></script>
+    <script src="js/parts.js?v=79"></script>
+    <script src="js/voice.js?v=79"></script>
+    <script src="js/choir-sound.js?v=79"></script>
+    <script src="js/soundkit.js?v=79"></script>
+    <script src="js/ear.js?v=79"></script>
+    <script src="js/xrayfig.js?v=79"></script>
+    <script src="js/v3wire.js?v=79"></script>
+    <script src="js/v3more.js?v=79"></script>
+    <script src="js/v3prep.js?v=79"></script>
+    <script src="js/v3final.js?v=79"></script>
+    <script src="js/v3vib.js?v=79"></script>
+    <script src="js/v3drills.js?v=79"></script>
+    <script src="js/v3breath.js?v=79"></script>
+    <script src="js/v3score.js?v=79"></script>
+    <script src="js/v3install.js?v=79"></script>
     <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
 </html>
