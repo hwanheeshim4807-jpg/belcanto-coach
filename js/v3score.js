@@ -49,8 +49,28 @@ window.BCScoreX=X;
 '.bsx-mchip{border:1px solid var(--line);background:#fff;border-radius:9999px;min-width:32px;height:28px;margin:2px 2px 0 0;font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer;padding:0 8px}.bsx-mchip.on{background:#18A5A5;border-color:#18A5A5;color:#fff}',
 '.bsx-mnum{width:64px;height:28px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;padding:0 6px}',
 '.bsx-staff{border-radius:10px;background:#F7F9FA;padding:4px}',
+'.bsx-prow{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-top:-12px;-webkit-overflow-scrolling:touch}',
+'.bsx-pchip{flex:none;height:28px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer}',
+'.bsx-pchip.on{background:#18A5A5;border-color:#18A5A5;color:#fff}',
+'.bsx-pchip:focus-visible,.bsx-card:focus-visible,.bsx-add:focus-visible{outline:2px solid #18A5A5;outline-offset:2px}',
+'.bsx .bsx-search{height:40px;border:0;border-radius:14px;background:#F2F4F6;font-size:15px;padding:0 14px}',
+'.bsx .bsx-list{border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;gap:8px;max-height:min(56vh,calc(100dvh - 330px));min-height:160px;padding:0 2px 2px}',
+'.bsx-sec{display:flex;align-items:baseline;gap:8px;padding:8px 2px 0}.bsx-sec:first-child{padding-top:0}',
+'.bsx-sh{font-size:16px;font-weight:700;line-height:22px;color:var(--ink,#191F28)}',
+'.bsx-ss{font-size:13px;line-height:18px;color:var(--sub)}',
+'.bsx-card{display:flex;align-items:center;gap:8px;width:100%;flex:none;min-height:69px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:#fff;padding:9px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}',
+'.bsx-card:hover,.bsx-card:active{background:#EDF8F8}',
+'.bsx-cbody{flex:1;min-width:0;display:flex;flex-direction:column}',
+'.bsx-ct{display:flex;align-items:center;gap:6px;min-width:0}',
+'.bsx-ctn{font-size:16px;font-weight:700;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}',
+'.bsx-cc,.bsx-cm{font-size:13px;line-height:18px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+'.bsx-chev{flex:none;font-size:22px;line-height:1;color:#B0B8C1}',
+'.bsx-rtag{flex:none;display:inline-block;padding:0 7px;border-radius:9999px;background:#18A5A5;color:#fff;font-size:11px;font-weight:700;line-height:18px}',
+'.bsx-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;border-radius:9999px;border:1.5px solid #18A5A5;background:#fff;color:#18A5A5;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}',
+'#sheet .bsx-addsub,#sheet .bsx-stat,#sheet .bsx-note,#sheet .bsx-info{margin:0}',
+'.bsx-addsub{font-size:13px;line-height:18px;color:var(--sub)}',
 '.bsx-ed{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;min-width:0}.bsx-ed input{width:100%;box-sizing:border-box;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-family:inherit;font-size:15px;font-weight:500}',
-'@media (max-height:520px){#sheet:has(#bsxList) #sheetBody{display:none}#sheet:has(#bsxList) h2{margin-bottom:10px}.bsx-list{max-height:150px;min-height:120px}}'
+'@media (max-height:520px){#sheet:has(#bsxList) #sheetBody{display:none}#sheet:has(#bsxList) h2{margin-bottom:16px}.bsx .bsx-list{max-height:170px;min-height:140px}.bsx-prow{margin-top:0}}'
 ].join('\n');document.head.appendChild(st);})();
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -78,27 +98,118 @@ var _stopAll=window.stopAll;window.stopAll=function(){stopPreview();if(X.abort){
 var EXTRA=[['arietta1_F.musicxml','아리에타 1 · Dolce sera','연습곡'],['arietta2_G.musicxml','아리에타 2 · Bella luna','연습곡'],['scala_C.musicxml','연습곡 · 음계 노래','연습곡']];
 var KO={beethoven_ehre_gottes:'베토벤 · 자연에서 기리는 하느님의 영광',arne_blow_blow:'안 · Blow, blow, thou winter wind'};
 function loadList(){if(X.list)return Promise.resolve(X.list);
-  var base=EXTRA.map(function(e){return{file:e[0],t:e[1],d:e[2]};});
+  var base=EXTRA.map(function(e){return{file:e[0],t:e[1],d:e[2],ti:e[1],c:'',ex:true};});
   return fetch('audio/scores/index.json').then(function(r){if(!r.ok)throw new Error('목록 없음');return r.json();}).then(function(a){
     var L=base.slice();a.forEach(function(o){var f=String(o.file||'').replace(/^scores\//,'');if(!f)return;var id=f.replace(/\.[^.]+$/,'');
-      L.push({file:f,t:KO[id]||((o.composer?o.composer.split(' ').pop()+' · ':'')+(o.title||id)),d:[o.composer,o.time,o.measures?o.measures+'마디':''].filter(Boolean).join(' · ')});});
-    X.list=L;return L;},function(){return base.concat([{file:'beethoven_ehre_gottes.musicxml',t:KO.beethoven_ehre_gottes,d:'들어 있는 곡'},{file:'arne_blow_blow.musicxml',t:KO.arne_blow_blow,d:'들어 있는 곡'}]);});}
+      L.push({file:f,t:KO[id]||((o.composer?o.composer.split(' ').pop()+' · ':'')+(o.title||id)),d:[o.composer,o.time,o.measures?o.measures+'마디':''].filter(Boolean).join(' · '),raw:o,ti:o.title||id,c:o.composer||''});});
+    X.list=L;return L;},function(){return base.concat([{file:'beethoven_ehre_gottes.musicxml',t:KO.beethoven_ehre_gottes,d:'들어 있는 곡',ti:'Die Ehre Gottes aus der Natur',c:'Ludwig van Beethoven'},{file:'arne_blow_blow.musicxml',t:KO.arne_blow_blow,d:'들어 있는 곡',ti:'Blow, blow, thou winter wind',c:'Thomas Arne'}]);});}
+
+/* ---------- 파트 맞춤 추천 (12-11) ----------
+   index.json의 voice(맞는 성부)·range(원래 조 MIDI, 적힌 높이)·measures·tempo로 고름. 앱은 원래 조로 연주하므로(옮김 shift는 적용 안 됨) 원래 조 기준.
+   남자 파트는 높은음자리표 곡(range 아래 끝 ≥ 55)을 한 옥타브 아래로 부르고, 여자 파트는 낮은음자리표 곡을 한 옥타브 위로 부른다고 봄.
+   편한 높이 = v3.html PART_RANGES(파트별 연습 음역), 부를 수 있는 끝 = engine.js VOICES lo·hi(±1반음 여유). */
+var PK={'소프라노':'soprano','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};
+var COMF0={soprano:[60,79],alto:[55,74],tenor:[48,67],baritone:[45,64],bass:[41,60]};
+var FULL0={soprano:[60,84],alto:[53,77],tenor:[48,72],baritone:[43,67],bass:[40,64]};
+var NEAR={soprano:['mezzo'],alto:['mezzo'],tenor:[],baritone:[],bass:['baritone']};
+var MALE={tenor:1,baritone:1,bass:1};
+var NKO=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
+function koN(m){m=Math.round(m);return NKO[((m%12)+12)%12]+(Math.floor(m/12)-1);}/* v3drills.js ko()와 같은 표기(레3) */
+function comfOf(k){var ko2={soprano:'소프라노',alto:'알토',tenor:'테너',baritone:'바리톤',bass:'베이스'}[k];
+  try{if(typeof PART_RANGES!=='undefined'&&PART_RANGES[ko2])return[PART_RANGES[ko2].lo,PART_RANGES[ko2].hi];}catch(e){}return COMF0[k];}
+function fullOf(k){try{if(typeof VOICES!=='undefined'&&VOICES[k])return[VOICES[k].lo,VOICES[k].hi];}catch(e){}return FULL0[k];}
+function curPart(){var b=document.querySelector('.part-row .part-btn.sel'),p=b&&b.getAttribute('data-part');
+  if(!PK[p]){try{var pr=JSON.parse(localStorage.getItem('bc3_profile')||'null');p=pr&&pr.part;}catch(e){p=null;}}
+  if(!PK[p]&&typeof partVal!=='undefined')p=partVal;
+  return PK[p]?p:'';}
+function singRange(o,k){var l=o.range[0],h=o.range[1];if(MALE[k]&&l>=55){l-=12;h-=12;}else if(!MALE[k]&&l<55){l+=12;h+=12;}return[l,h];}
+function diffOf(o,span){var meas=+o.measures||60,tp=+o.tempo||80;return Math.max(0,meas-30)/25+Math.max(0,span-14)/3+(tp>=130?1:0)+(tp<40?0.5:0);}
+function hardOf(o,span){return (+o.measures||0)>80||(+o.tempo||0)>=130||span>=19;}
+/* 성별이 맞는 곡: voice에 이 파트가 있고 다른 성별 성부가 하나도 없음(예: 테너 → ['tenor','baritone']) */
+function specOf(o,k){var other=MALE[k]?['soprano','mezzo','alto']:['tenor','baritone','bass'];return o.voice.indexOf(k)>=0&&!o.voice.some(function(v){return other.indexOf(v)>=0;});}
+function tail(o,l,h){var span=h-l;return((+o.measures||99)<=30?' · 짧은 곡':'')+(hardOf(o,span)?' · 어려움':'');}
+function rateSong(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
+  var listed=o.voice.indexOf(k)>=0,near=!listed&&NEAR[k].some(function(v){return o.voice.indexOf(v)>=0;});if(!listed&&!near)return null;
+  var r=singRange(o,k),l=r[0],h=r[1],C=comfOf(k),F=fullOf(k);
+  if(h>F[1]+1||l<F[0]-1)return null;/* 원래 조로는 이 파트가 부르기 힘듦 */
+  var up=Math.max(0,h-C[1]),dn=Math.max(0,C[0]-l),over=up+dn,span=h-l,spec=specOf(o,k);
+  var score=(over?4:0)+over*1.2+diffOf(o,span)-(spec?9:0)+(listed?0:1);
+  var why='음역 '+koN(l)+'~'+koN(h)+' · '+(!over?'편한 높이':(up>=dn?'맨 위 '+koN(h)+' 조금 높음':'맨 아래 '+koN(l)+' 조금 낮음'))+tail(o,l,h);
+  return{score:score,over:over,spec:spec,shift:0,why:why,l:l,h:h};}
+/* 옮겨서 편해지는 곡: 반음 -6~+6. index.json의 shift[파트]가 맞으면 그 값, 아니면 0에 가까운 값 */
+function rateShift(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
+  var r=singRange(o,k),C=comfOf(k),fit=function(s){return r[0]+s>=C[0]&&r[1]+s<=C[1];},s=null,pref=o.shift&&o.shift[k];
+  if(typeof pref==='number'&&pref!==0&&Math.abs(pref)<=6&&fit(pref))s=pref;
+  else for(var d=1;d<=6&&s==null;d++){if(fit(-d))s=-d;else if(fit(d))s=d;}
+  if(s==null)return null;var l=r[0]+s,h=r[1]+s,spec=specOf(o,k),listed=o.voice.indexOf(k)>=0;
+  var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5);
+  return{score:score,over:0,spec:spec,shift:s,why:'반음 '+Math.abs(s)+(s<0?' 내려 ':' 올려 ')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
+/* L: loadList 결과, part: '테너' 등 → [{i,why,shift,...}] 3~6곡
+   ① 원래 조로 편한 곡(성별이 맞는 곡은 1반음 넘침까지 허용, 가점 큼) ② 3곡이 안 되면 옮겨서 편해지는 곡으로 6곡까지 ③ 그래도 모자라면 원래 조 '조금 높음' */
+function recommend(L,part){var k=PK[part];if(!k)return[];var a=[],b=[];
+  L.forEach(function(o,i){if(!o.raw)return;var r=rateSong(o.raw,k);if(r){r.i=i;a.push(r);}});
+  a.sort(function(x,y){return x.score-y.score;});
+  var good=a.filter(function(x){return!x.over||(x.spec&&x.over<=1);}).slice(0,6);
+  if(good.length<3){var used={};good.forEach(function(x){used[x.i]=1;});
+    L.forEach(function(o,i){if(!o.raw||used[i])return;var r=rateShift(o.raw,k);if(r){r.i=i;b.push(r);}});
+    b.sort(function(x,y){return x.score-y.score;});good=good.concat(b.slice(0,6-good.length));}
+  if(good.length<3)good=good.concat(a.filter(function(x){return good.indexOf(x)<0;}).slice(0,3-good.length));
+  return good;}
+X.recommend=recommend;X.rateSong=rateSong;X.curPart=curPart;
+
+/* ---------- 곡 고르기 시트 (뮤즈 7차 '1) 곡 고르기 시트') ----------
+   제목 '곡 고르기' · 부제 '내 파트: ○ · n곡' · (작은 파트 칩) · 찾기 · 추천 묶음 · 나머지 곡(이름 순) · 연습곡 묶음 · '＋ 내 악보 넣기' */
+var CKO={'Ange Flégier':'플레지에','Arthur Sullivan':'설리번','Charles Gounod':'구노','Clara Schumann':'클라라 슈만','Claude Debussy':'드뷔시','Ernest Chausson':'쇼송','Fanny Hensel':'파니 헨젤','Felix Mendelssohn':'멘델스존','Francesco Paolo Tosti':'토스티','Franz Liszt':'리스트','Franz Schubert':'슈베르트','Gabriel Fauré':'포레','George Butterworth':'버터워스','Georges Bizet':'비제','Gioachino Rossini':'로시니','Giuseppe Verdi':'베르디','Gustav Mahler':'말러','Hector Berlioz':'베를리오즈','Henry Bishop':'비숍','Hugo Wolf':'볼프','Johannes Brahms':'브람스','Joseph Haydn':'하이든','Jules Massenet':'마스네','Ludwig van Beethoven':'베토벤','Pauline Viardot':'비아르도','Reynaldo Hahn':'안','Richard Strauss':'R. 슈트라우스','Robert Schumann':'슈만','Roger Quilter':'퀼터','Ruggero Leoncavallo':'레온카발로','Stefano Donaudy':'도나우디','Thomas Arne':'안'};
+var LKO={de:'독일어',fr:'프랑스어',it:'이탈리아어',en:'영어',la:'라틴어',ko:'한국어'};
+function levelKo(o,span){if(hardOf(o,span))return'어려움';return diffOf(o,span)<0.8?'쉬움':'보통';}
+/* 3줄째: 음역 · 난이도 · 언어. 음역은 지금 파트가 부르는 높이(남자 파트는 높은음자리표 곡을 한 옥타브 아래로) */
+function metaOf(o,k,rec){var R=o.raw;if(!R||!R.range)return o.ex?'연습곡 · 쉬움':'음역 모름';
+  var l,h,head;
+  if(rec){l=rec.l;h=rec.h;head=(rec.shift?'반음 '+Math.abs(rec.shift)+(rec.shift<0?' 내려 ':' 올려 '):'')+koN(l)+'~'+koN(h)+(rec.over?(rec.h>comfOf(k)[1]?'(맨 위 조금 높음)':'(맨 아래 조금 낮음)'):'');}
+  else{var r=k?singRange(R,k):R.range;l=r[0];h=r[1];head=koN(l)+'~'+koN(h);}
+  return[head,levelKo(R,h-l),LKO[R.lang]||'모름'].join(' · ');}
+function rowHTML(o,i,rec,k){var c=o.ex?'연습곡':(CKO[o.c]||o.c||'');
+  return '<button type="button" class="bsx-card'+(rec?' rec':'')+'" role="listitem" data-i="'+i+'"'+(rec?' data-rec="1" data-sh="'+(rec.shift||0)+'"':'')+'>'+
+    '<span class="bsx-cbody"><span class="bsx-ct">'+(rec?'<span class="bsx-rtag">추천</span>':'')+'<span class="bsx-ctn">'+esc(o.ti||o.t)+'</span></span>'+
+    '<span class="bsx-cc">'+esc(c)+'</span><span class="bsx-cm">'+esc(metaOf(o,k,rec))+'</span></span><span class="bsx-chev" aria-hidden="true">›</span></button>';}
+function sortName(L,ids){return ids.sort(function(a,b){return String(L[a].ti||L[a].t).localeCompare(String(L[b].ti||L[b].t));});}
+function renderList(L){var box=$('bsxList');if(!box)return;var part=curPart(),k=PK[part],R=recommend(L,part),used={},h='';
+  R.forEach(function(r){used[r.i]=1;});
+  var sb=$('sheetBody');if(sb&&$('bsxList'))sb.textContent='내 파트: '+(part||'모름')+' · '+L.length+'곡';
+  h+='<div class="bsx-sec" data-g="rec"><span class="bsx-sh">추천</span><span class="bsx-ss">'+(R.length?'내 파트에 맞는 곡이에요':(part?'맞는 곡: 모름':'파트를 고르면 보여요'))+'</span></div>';
+  h+=R.map(function(r){return rowHTML(L[r.i],r.i,r,k);}).join('');
+  var rest=[],ex=[];L.forEach(function(o,i){if(used[i])return;(o.ex?ex:rest).push(i);});
+  h+='<div class="bsx-sec" data-g="all"><span class="bsx-sh">모든 곡</span><span class="bsx-ss">이름 순</span></div>'+sortName(L,rest).map(function(i){return rowHTML(L[i],i,null,k);}).join('');
+  if(ex.length)h+='<div class="bsx-sec" data-g="ex"><span class="bsx-sh">연습곡</span></div>'+ex.map(function(i){return rowHTML(L[i],i,null,k);}).join('');
+  box.innerHTML=h;
+  box.querySelectorAll('.bsx-card').forEach(function(b){b.onclick=function(){var o=L[+b.getAttribute('data-i')];unlock();pickBuiltin(o,+(b.getAttribute('data-sh')||0));};});
+  document.querySelectorAll('.bsx-pchip').forEach(function(c){var on=c.getAttribute('data-p')===part;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');});
+  filterList(L);}
+function filterList(L){var box=$('bsxList'),q=$('bsxQ');if(!box||!q)return;var v=q.value.trim().toLowerCase(),n=0;
+  box.querySelectorAll('.bsx-card').forEach(function(b){var o=L[+b.getAttribute('data-i')];
+    var show=!v||(o.t+' '+o.d+' '+o.file+' '+(CKO[o.c]||'')).toLowerCase().indexOf(v)>=0;b.style.display=show?'':'none';if(show)n++;});
+  box.querySelectorAll('.bsx-sec').forEach(function(g){g.style.display=v?'none':'';});
+  var e=$('bsxNone');if(e)e.style.display=v&&!n?'':'none';}
+/* 시트가 열린 채 파트를 바꾸면(시트 안 칩 또는 화면의 파트 단추) 추천 다시 */
+document.addEventListener('click',function(e){var c=e.target&&e.target.closest&&e.target.closest('.bsx-pchip');
+  if(c){var p=c.getAttribute('data-p');if(typeof window.setPart==='function')window.setPart(p);if(typeof buzz==='function')buzz();if(X.list&&$('bsxList'))renderList(X.list);return;}
+  var pb=e.target&&e.target.closest&&e.target.closest('.part-btn');if(pb&&X.list&&$('bsxList'))setTimeout(function(){if($('bsxList'))renderList(X.list);},0);});
 
 function openPicker(){stopPreview();if(typeof window.stopSong==='function')window.stopSong();
-  var key=!!getKey();
+  var key=!!getKey(),part=curPart();
   var html='<div class="bsx">'+
-    '<input class="bsx-search" id="bsxQ" type="search" placeholder="곡 이름·작곡가 찾기" aria-label="곡 찾기" autocomplete="off">'+
+    '<div class="bsx-prow" role="group" aria-label="내 파트 바꾸기">'+['소프라노','알토','테너','바리톤','베이스'].map(function(p){return '<button type="button" class="bsx-pchip'+(p===part?' on':'')+'" data-p="'+p+'" aria-pressed="'+(p===part?'true':'false')+'">'+p+'</button>';}).join('')+'</div>'+
+    '<input class="bsx-search" id="bsxQ" type="search" placeholder="곡 이름·작곡가로 찾기" aria-label="곡 이름·작곡가로 찾기" autocomplete="off">'+
     '<div class="bsx-list" id="bsxList" role="list"><p class="bsx-stat" style="padding:12px">목록을 불러오는 중…</p></div>'+
-    '<button type="button" class="bsx-btn" id="bsxFile">내 악보 파일 넣기</button>'+
-    '<p class="bsx-note"><b>가장 정확: MusicXML</b>(.musicxml · .xml · .mxl) · PDF·사진(JPG·PNG)은 읽어서 바꿔요(확인 필요)</p>'+
+    '<p class="bsx-stat" id="bsxNone" style="display:none">찾는 곡이 없어요. 내 악보를 넣어 보세요.</p>'+
+    '<button type="button" class="bsx-add" id="bsxFile"><span aria-hidden="true">＋</span> 내 악보 넣기</button>'+
+    '<p class="bsx-addsub">파일 · PDF · 사진으로 넣어요</p>'+
     keyBox(key)+'</div>';
-  openSheet('악보 넣기','들어 있는 곡을 고르거나 내 악보를 넣어요.',html,'닫기',function(){});
+  openSheet('곡 고르기','내 파트: '+(part||'모름'),html,'닫기',function(){});
   wireKeyBox();
   $('bsxFile').onclick=pickFile;
-  loadList().then(function(L){var box=$('bsxList');if(!box)return;
-    box.innerHTML=L.map(function(o,i){return '<button type="button" class="bsx-row" role="listitem" data-i="'+i+'"><span class="t">'+esc(o.t)+'</span><span class="d">'+esc(o.d)+'</span></button>';}).join('');
-    box.querySelectorAll('.bsx-row').forEach(function(b){b.onclick=function(){var o=L[+b.getAttribute('data-i')];unlock();pickBuiltin(o);};});
-    var q=$('bsxQ');q.oninput=function(){var v=q.value.trim().toLowerCase();box.querySelectorAll('.bsx-row').forEach(function(b){var o=L[+b.getAttribute('data-i')];b.style.display=!v||(o.t+' '+o.d+' '+o.file).toLowerCase().indexOf(v)>=0?'':'none';});};});}
+  loadList().then(function(L){if(!$('bsxList'))return;renderList(L);
+    var q=$('bsxQ');q.oninput=function(){filterList(L);};});}
 
 function keyBox(has,open){return '<details class="bsx-keybox" id="bsxKeyBox"'+(open?' open':'')+'><summary class="bsx-sum">PDF·사진 읽기 설정 <span>'+(has?'키 저장됨':'키 없음 · MusicXML만')+'</span></summary>'+
   '<p class="bsx-stat" id="bsxKeyStat">'+(has?'Claude API 키가 이 기기에 저장돼 있어요. PDF·사진도 읽을 수 있어요.':'PDF·사진을 읽으려면 Claude API 키가 필요해요. 키가 없으면 MusicXML만 돼요.')+'</p>'+
@@ -112,9 +223,9 @@ function wireKeyBox(){var pc=$('bsxPrecise');if(pc)pc.onchange=function(){try{lo
     setKey(v);var box=$('bsxKeyBox');box.outerHTML=keyBox(true,true);wireKeyBox();$('bsxKeyStat').className='bsx-stat ok';$('bsxKeyStat').textContent='저장했어요. 이제 PDF·사진도 읽을 수 있어요.';};
   var d=$('bsxKeyDel');if(d)d.onclick=function(){setKey('');try{localStorage.removeItem('bc_key');}catch(e){}var box=$('bsxKeyBox');box.outerHTML=keyBox(false,true);wireKeyBox();$('bsxKeyStat').textContent='키를 지웠어요. MusicXML만 넣을 수 있어요.';};}
 
-function pickBuiltin(o){closeSheet();say('악보를 읽는 중…');
+function pickBuiltin(o,sh){sh=sh||0;closeSheet();say('악보를 읽는 중…');
   fetch('audio/scores/'+o.file).then(function(r){if(!r.ok)throw new Error('곡 파일을 찾지 못했어요('+r.status+'). 사이트에 악보 파일이 아직 없을 수 있어요.');return r.arrayBuffer();})
-    .then(function(b){var txt=decodeText(new Uint8Array(b));confirmScore({xml:txt,name:o.file,label:o.t,src:'builtin'});})
+    .then(function(b){var txt=decodeText(new Uint8Array(b));confirmScore({xml:txt,name:o.file,label:o.t,src:'builtin',shift:sh});})
     .catch(function(e){say(e.message);openSheet('악보를 못 불러왔어요',e.message,'','다시 고르기',openPicker);});}
 
 /* ---------- 파일 넣기 ---------- */
@@ -193,7 +304,7 @@ function scan(txt){var x=new DOMParser().parseFromString(txt,'application/xml');
 function confirmScore(o){var sc;try{sc=scan(o.xml);}catch(e){say(e.message);openSheet('악보를 못 읽었어요',e.message,'','다시 고르기',openPicker);return;}
   o.scan=sc;X.cur=o;say('악보를 확인해 주세요');
   var vp=sc.parts.filter(function(p){return!p.piano;}).map(function(p){return p.name;}),pp=sc.parts.filter(function(p){return p.piano;}).length;
-  var info=[sc.meas+'마디','빠르기 '+Math.round(sc.bpm),sc.beats+'/'+sc.bt+'박자'].join(' · ')+'<br>'+(vp.length?'노래 파트: '+esc(vp.slice(0,5).join(', '))+(vp.length>5?' 외':''):'노래 파트 없음')+' · '+(pp?'피아노 반주 있음':'반주는 다른 파트 음으로');
+  var info=(o.shift?'반음 '+Math.abs(o.shift)+(o.shift<0?' 내려':' 올려')+' 불러요 · ':'')+[sc.meas+'마디','빠르기 '+Math.round(sc.bpm),sc.beats+'/'+sc.bt+'박자'].join(' · ')+'<br>'+(vp.length?'노래 파트: '+esc(vp.slice(0,5).join(', '))+(vp.length>5?' 외':''):'노래 파트 없음')+' · '+(pp?'피아노 반주 있음':'반주는 다른 파트 음으로');
   var warn='',tools='';
   if(o.src==='ai'){var ck=o.check,bad=ck.bad,unc=ck.unc;
     warn+='<div class="bsx-warn">사진·PDF를 읽어 바꾼 악보예요. 음이 틀린 곳이 있을 수 있어요. 미리 듣고, 원본과 견줘 고쳐요.</div>';
@@ -271,10 +382,10 @@ function dia(q){return q.oct*7+'CDEFGAB'.indexOf(q.step);}
 function midiOf(q){return(q.oct+1)*12+STEP[q.step]+q.alter;}
 
 function preview(sc){var c=ctx();if(!c||!window.BCSound)return;if(typeof window.stopSong==='function')window.stopSong();var btn=$('bsxPrev');X.prev.on=true;if(btn)btn.textContent='불러오는 중…';
-  var go=function(){if(!X.prev.on)return;var spb=60/sc.bpm,first=Math.min.apply(null,sc.notes.map(function(n){return n.meas;})),lim=first+3;
+  var sh=(X.cur&&X.cur.scan===sc&&+X.cur.shift)||0;var go=function(){if(!X.prev.on)return;var spb=60/sc.bpm,first=Math.min.apply(null,sc.notes.map(function(n){return n.meas;})),lim=first+3;
     var ns=sc.notes.filter(function(n){return n.meas<=lim;});if(!ns.length)return stopPreview();
     var b0=Math.min.apply(null,ns.map(function(n){return n.b;})),t0=c.currentTime+0.25,end=0;
-    ns.forEach(function(n){var at=t0+(n.b-b0)*spb,d=Math.max(0.15,n.d*spb*0.95);end=Math.max(end,at+d);BCSound.piano.note(n.m,{at:at,dur:d,vel:n.piano?0.42:0.6});});
+    ns.forEach(function(n){var at=t0+(n.b-b0)*spb,d=Math.max(0.15,n.d*spb*0.95);end=Math.max(end,at+d);BCSound.piano.note(n.m+sh,{at:at,dur:d,vel:n.piano?0.42:0.6});});
     X.prev.n=ns.length;if(btn)btn.textContent='멈추기';clearTimeout(X.prev.tm);X.prev.tm=setTimeout(function(){X.prev.on=false;var b=$('bsxPrev');if(b)b.textContent='처음 4마디 듣기';},(end-c.currentTime+0.6)*1000);};
   BCSound.piano.ready().then(go,go);}
 function stopPreview(){if(!X.prev.on)return;X.prev.on=false;clearTimeout(X.prev.tm);if(window.BCSound)BCSound.stop();var b=$('bsxPrev');if(b)b.textContent='처음 4마디 듣기';}
@@ -283,8 +394,11 @@ function stopPreview(){if(!X.prev.on)return;X.prev.on=false;clearTimeout(X.prev.
 function useScore(o){stopPreview();unlock();say('악보를 읽는 중…');
   wireLoad(o.xml,o.name).then(function(ok){if(!ok)return;X.loaded=true;
     if(o.label&&$('scoreTitle'))$('scoreTitle').textContent=String(o.label).slice(0,40);
+    X.shift=+o.shift||0;applyShift(X.shift);
     window.startSong();
     if(o.src==='ai'){var s=$('songSay');if(s)s.textContent='읽어서 바꾼 악보예요. 틀린 음이 들리면 멈추고 다시 확인해요.';}});}
+/* 옮김: 노래방 재생(BCKaraoke, 다른 도우미 파일)이 있으면 넘기고, 없으면 아무 일도 안 함. 추천이 아닌 곡은 0 */
+function applyShift(n){try{if(window.BCKaraoke&&typeof window.BCKaraoke.setShift==='function')window.BCKaraoke.setShift(n||0);}catch(e){}}
 function wireLoad(txt,name){
   if(typeof window.BCSongLoad==='function'){try{window.BCSongLoad(txt,name);return Promise.resolve(true);}catch(e){say(e.message);return Promise.resolve(false);}}
   /* v3wire의 악보 고르기 창을 열자마자(같은 순간) 그 칩 하나를 이 악보로 바꿔 눌러, 원래 경로(fetch → loadScoreText)로 읽게 함 */

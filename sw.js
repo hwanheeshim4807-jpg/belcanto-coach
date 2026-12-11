@@ -2,7 +2,7 @@
    - 화면(index.html): 인터넷 먼저(휴대폰 저장본도 건너뜀: no-store), 안 되면 저장해 둔 것(정상 응답만 저장 — 오류 화면은 저장 안 함)
    - css/js/아이콘(주소에 ?v=번호가 붙어 있음): 저장해 둔 것 먼저
    - 다른 사이트(글꼴, Claude, 카메라 인식)는 건드리지 않음 */
-var CACHE='bc-52';
+var CACHE='bc-53';
 var CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 function okRes(res){return res&&res.ok&&res.type==='basic';}
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE);}).then(function(){return self.skipWaiting();}));});

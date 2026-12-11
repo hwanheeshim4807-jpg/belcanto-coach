@@ -1,5 +1,56 @@
 [
  {
+  "id": "choir_messiah_comes",
+  "title": "메시아 오셨네",
+  "composer": "",
+  "work": "4부 합창 (소프라노·알토·테너·베이스) + 피아노",
+  "lang": "ko",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "alto",
+   "tenor",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/choir_messiah_comes.musicxml",
+  "key": "다장조 → 내림나장조 → 내림마장조",
+  "keyFifths": 0,
+  "mode": "major",
+  "keyGuess": false,
+  "license": "사용자가 쓸 권리를 받은 악보 · 오선보와 가사만 옮겨 적음",
+  "source": "",
+  "choir": true,
+  "partRange": {
+   "soprano": [
+    60,
+    79
+   ],
+   "alto": [
+    60,
+    72
+   ],
+   "tenor": [
+    48,
+    64
+   ],
+   "bass": [
+    44,
+    60
+   ]
+  },
+  "range": [
+   60,
+   79
+  ],
+  "measures": 79,
+  "time": "4/4",
+  "tempo": 90,
+  "tempoAdded": false,
+  "repeat": false,
+  "verses": 1
+ },
+ {
   "id": "schubert_an_die_musik",
   "title": "An die Musik",
   "composer": "Franz Schubert",
