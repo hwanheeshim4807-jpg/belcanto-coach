@@ -47,7 +47,7 @@ var X0=36,X1=298,YC=48,KY=0.4;/* 그림을 300×96으로 키움: ±100¢ = ±40 
 function Y(c){c=Math.max(-112,Math.min(112,c));return YC-c*KY;}
 function X(dt){return X1-dt/CR.view*(X1-X0);}
 (function grid(){if(!svg)return;svg.setAttribute('viewBox','0 0 300 96');var g=document.createElementNS(NS,'g');g.setAttribute('class','vb-grid');
-  [[100,'+100¢',''],[50,'+50','3 3'],[0,'평균',''],[-50,'−50','3 3'],[-100,'−100¢','']].forEach(function(r){
+  [[100,'반음 위',''],[50,'','3 3'],[0,'평균',''],[-50,'','3 3'],[-100,'반음 밑','']]/* 더함(디자인 11차 D2): ¢ 눈금 대신 쉬운 말 */.forEach(function(r){
     var l=document.createElementNS(NS,'line');l.setAttribute('x1',X0);l.setAttribute('x2',X1);l.setAttribute('y1',Y(r[0]));l.setAttribute('y2',Y(r[0]));
     l.setAttribute('stroke',r[0]===0?'#B0B8C1':(r[2]?'#E5E8EB':'#D1D6DB'));l.setAttribute('stroke-width',r[0]===0?'1.2':'1');if(r[2])l.setAttribute('stroke-dasharray',r[2]);g.appendChild(l);
     var t=document.createElementNS(NS,'text');t.setAttribute('x','2');t.setAttribute('y',(Y(r[0])+3).toFixed(1));t.textContent=r[1];g.appendChild(t);});
@@ -55,7 +55,7 @@ function X(dt){return X1-dt/CR.view*(X1-X0);}
   /* 디자인의 가운데 줄(0~300)은 눈금의 '평균' 줄과 겹치므로 숨김 */
   for(var i=0;i<svg.children.length;i++){if(svg.children[i].tagName.toLowerCase()==='line'){svg.children[i].setAttribute('stroke','transparent');break;}}})();
 var lab=card.querySelector('.drill-read .dr-label');if(lab)lab.textContent='측정값';
-var note=E('vibNote');if(note)note.textContent='가운데 줄이 평균 음, 점선은 ±50¢, 바깥 줄은 ±100¢예요. 초록이면 좋아요.';
+var note=E('vibNote');if(note)note.textContent='가운데 줄이 평균 음, 바깥 줄은 반음 위·아래예요. 점선 근처까지 고르게 흔들리면 좋아요.';
 var COL={good:'var(--good)',warn:'var(--warn)',bad:'var(--bad)',wait:'#8B95A1',live:'#18A5A5',idle:'#B0B8C1'};
 function setCard(q){['vb-wait','vb-good','vb-warn','vb-bad'].forEach(function(c){card.classList.toggle(c,c==='vb-'+q);});}
 function stroke(c){if(path){path.style.stroke=c;path.style.strokeWidth='2.2';}}
@@ -119,33 +119,35 @@ function measure(tn){var P=S.pts,n=P.length,li=-1,i,k;
 
 /* ---------- 판정 ---------- */
 function f1(v){return v.toFixed(1);}
+/* 더함(디자인 11차 D2): 폭(¢)을 그림의 줄로 말함 — 점선 = 반음의 절반, 바깥 줄 = 반음 */
+function wd(x){return x<CR.ext[0]?'좁아요':x>CR.ext[1]?'넓어요':'알맞아요';}
 function judge(mode,M){var r=M.rate,x=Math.round(M.ext),xr=Math.round(M.xr),cv=M.cv,g=cv==null?null:Math.max(0,Math.min(100,Math.round(100*(1-cv))));
-  var good=CR.rate[0]+'~'+CR.rate[1]+'번',gx='±'+CR.ext[0]+'~'+CR.ext[1]+'¢';
+  var good='1초에 '+CR.rate[0]+'~'+CR.rate[1]+'번',gx='점선 근처';
   /* 폭은 ±20¢ 아래여도 주기가 뚜렷하면(고르기 65% 넘게) '흔들림'으로 봄: 초당 8번 ±15¢ 같은 잘고 빠른 떨림을 곧은 소리로 잘못 보지 않게 */
   var reg=r!=null&&cv!=null&&cv<CR.cvBad&&M.xr>=8;
   if(mode!=='vib'){
-    if(M.xr<CR.straight&&reg&&M.xr>=12)return{q:'warn',k:'s-tremble',t:'조금 떨려요',w:'초당 '+f1(r)+'번, ±'+xr+'¢로 잘게 흔들려요',f:'목·턱 힘을 빼고 숨을 고르게 내요'};
-    if(M.xr<CR.straight){if(Math.abs(M.slope)>CR.slopeWarn)return{q:'warn',k:'s-drift',t:M.slope<0?'음이 조금씩 처져요':'음이 조금씩 올라가요',w:'1초에 '+Math.round(Math.abs(M.slope))+'¢씩 움직여요',f:'숨을 끝까지 고르게 받쳐요'};
-      return{q:'good',k:'s-good',t:'좋아요 · 곧은 소리',w:'흔들림 ±'+xr+'¢로 곧게 유지돼요',f:'이제 비브라토와 번갈아 내 봐요'};}
-    if(M.xr<35)return{q:'warn',k:'s-shake',t:'조금 흔들려요',w:'흔들림 ±'+xr+'¢ (곧은 소리는 ±'+CR.straight+'¢ 아래)',f:'숨을 고르게, 소리를 조금 작게 해 봐요'};
-    if(r!=null&&r>=4&&r<=8)return{q:'bad',k:'s-vib',t:'비브라토가 섞였어요',w:'초당 '+f1(r)+'번, ±'+x+'¢로 흔들려요',f:'숨은 일정하게, 흔들림을 멈추고 곧게 내요'};
-    return{q:'bad',k:'s-wave',t:'음이 흔들려요',w:'흔들림 ±'+xr+'¢',f:'한 음에 머물며 숨을 고르게 받쳐요'};}
-  if(M.xr<CR.straight&&reg&&r>CR.bleat)return{q:'bad',k:'bleat',t:'떨림이 너무 빨라요',w:'잘고 빠르게 떨려요 (염소 떨림 · 초당 '+f1(r)+'번 · ±'+x+'¢)',f:'목·턱 힘을 빼고 숨을 편하게 흘려요'};
-  if(M.xr<CR.straight&&reg&&r>=3)return{q:'warn',k:'narrow',t:'폭이 좁아요',w:'±'+x+'¢로 아주 작게 흔들려요 (좋은 폭 '+gx+')',f:'소리를 풀고 숨을 조금 더 흘려요'};
-  if(M.xr<CR.straight)return{q:'bad',k:'straight',t:'흔들림이 거의 없어요',w:'지금은 곧은 소리예요 (±'+xr+'¢)',f:'숨을 편하게 흘리며 목 힘을 빼면 저절로 흔들려요'};
+    if(M.xr<CR.straight&&reg&&M.xr>=12)return{q:'warn',k:'s-tremble',t:'조금 떨려요',w:'1초에 '+f1(r)+'번, 잘게 흔들려요',f:'목·턱 힘을 빼고 숨을 고르게 내요'};
+    if(M.xr<CR.straight){if(Math.abs(M.slope)>CR.slopeWarn)return{q:'warn',k:'s-drift',t:M.slope<0?'음이 조금씩 처져요':'음이 조금씩 올라가요',w:'한 음에서 조금씩 '+(M.slope<0?'내려가요':'올라가요'),f:'숨을 끝까지 고르게 받쳐요'};
+      return{q:'good',k:'s-good',t:'좋아요 · 곧은 소리',w:'흔들림 없이 곧게 유지돼요',f:'이제 비브라토와 번갈아 내 봐요'};}
+    if(M.xr<35)return{q:'warn',k:'s-shake',t:'조금 흔들려요',w:'조금 흔들려요 (곧은 소리는 가운데 줄에 붙어 있어요)',f:'숨을 고르게, 소리를 조금 작게 해 봐요'};
+    if(r!=null&&r>=4&&r<=8)return{q:'bad',k:'s-vib',t:'비브라토가 섞였어요',w:'1초에 '+f1(r)+'번 흔들려요',f:'숨은 일정하게, 흔들림을 멈추고 곧게 내요'};
+    return{q:'bad',k:'s-wave',t:'음이 흔들려요',w:'음이 위아래로 흔들려요',f:'한 음에 머물며 숨을 고르게 받쳐요'};}
+  if(M.xr<CR.straight&&reg&&r>CR.bleat)return{q:'bad',k:'bleat',t:'떨림이 너무 빨라요',w:'잘고 빠르게 떨려요 (염소 떨림 · 1초에 '+f1(r)+'번)',f:'목·턱 힘을 빼고 숨을 편하게 흘려요'};
+  if(M.xr<CR.straight&&reg&&r>=3)return{q:'warn',k:'narrow',t:'폭이 좁아요',w:'아주 작게 흔들려요 (좋은 폭은 '+gx+')',f:'소리를 풀고 숨을 조금 더 흘려요'};
+  if(M.xr<CR.straight)return{q:'wait',k:'straight',t:'아직이에요',w:'지금은 곧은 소리예요. 억지로 만들지 않아요',f:'숨을 편하게 흘리며 목 힘을 빼면 저절로 흔들려요'};
   if(r==null||r<3)return{q:'bad',k:'drift',t:'음이 출렁여요',w:'떨림이 아니라 음 자체가 천천히 오르내려요',f:'한 음에 머물며 숨을 고르게 받쳐요'};
   if(cv!=null&&cv>CR.cvBad)return{q:'bad',k:'uneven',t:'흔들림이 불규칙해요',w:'빠르기가 들쭉날쭉해요 (고르기 '+g+'%)',f:'소리를 조금 작게, 숨을 일정하게 내보내요'};
-  if(r>CR.bleat)return{q:'bad',k:'bleat',t:'떨림이 너무 빨라요',w:'잘고 빠르게 떨려요 (염소 떨림 · 초당 '+f1(r)+'번)',f:'목·턱 힘을 빼고 숨을 편하게 흘려요'};
-  if((r<CR.wobRate&&M.ext>CR.wobExt)||M.ext>CR.wide)return{q:'bad',k:'wobble',t:'워블이에요',w:'너무 느리고 넓게 흔들려요 (초당 '+f1(r)+'번 · ±'+x+'¢)',f:'숨을 더 받쳐 주고 소리를 조금 작게 내 봐요'};
-  if(r<CR.rate[0])return{q:'warn',k:'slow',t:'조금 느려요',w:'초당 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'숨 받침을 조금 더 단단히 해 봐요'};
-  if(r>CR.rate[1])return{q:'warn',k:'fast',t:'조금 빨라요',w:'초당 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'목·턱 힘을 살짝 빼 봐요'};
-  if(M.ext<CR.ext[0])return{q:'warn',k:'narrow',t:'폭이 좁아요',w:'±'+x+'¢로 작게 흔들려요 (좋은 폭 '+gx+')',f:'소리를 풀고 숨을 조금 더 흘려요'};
-  if(M.ext>CR.ext[1])return{q:'warn',k:'wide',t:'폭이 조금 넓어요',w:'±'+x+'¢로 넓게 흔들려요 (좋은 폭 '+gx+')',f:'소리를 조금 작게 내 봐요'};
+  if(r>CR.bleat)return{q:'bad',k:'bleat',t:'떨림이 너무 빨라요',w:'잘고 빠르게 떨려요 (염소 떨림 · 1초에 '+f1(r)+'번)',f:'목·턱 힘을 빼고 숨을 편하게 흘려요'};
+  if((r<CR.wobRate&&M.ext>CR.wobExt)||M.ext>CR.wide)return{q:'bad',k:'wobble',t:'워블이에요',w:'너무 느리고 넓게 흔들려요 (1초에 '+f1(r)+'번)',f:'숨을 더 받쳐 주고 소리를 조금 작게 내 봐요'};
+  if(r<CR.rate[0])return{q:'warn',k:'slow',t:'조금 느려요',w:'1초에 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'숨 받침을 조금 더 단단히 해 봐요'};
+  if(r>CR.rate[1])return{q:'warn',k:'fast',t:'조금 빨라요',w:'1초에 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'목·턱 힘을 살짝 빼 봐요'};
+  if(M.ext<CR.ext[0])return{q:'warn',k:'narrow',t:'폭이 좁아요',w:'작게 흔들려요 (좋은 폭은 '+gx+')',f:'소리를 풀고 숨을 조금 더 흘려요'};
+  if(M.ext>CR.ext[1])return{q:'warn',k:'wide',t:'폭이 조금 넓어요',w:'넓게 흔들려요 (좋은 폭은 '+gx+')',f:'소리를 조금 작게 내 봐요'};
   if(cv!=null&&cv>CR.cvWarn)return{q:'warn',k:'uneven2',t:'조금 고르지 않아요',w:'빠르기가 조금 들쭉날쭉해요 (고르기 '+g+'%)',f:'숨을 일정하게 내보내요'};
-  return{q:'good',k:'good',t:'좋아요 · 고른 비브라토',w:'초당 '+f1(r)+'번, 폭 ±'+x+'¢로 고르게 흔들려요',f:'이 느낌 그대로 유지해요'};}
-function nums(mode,M){if(mode!=='vib')return '흔들림 ±'+Math.round(M.xr)+'¢';
-  if(M.rate==null||M.rate<3)return (M.xr<CR.straight?'곧은 소리 · ':'— Hz · ')+'±'+Math.round(M.xr)+'¢';
-  var g=M.cv==null?'—':Math.max(0,Math.min(100,Math.round(100*(1-M.cv))))+'%';return f1(M.rate)+' Hz · ±'+Math.round(M.ext)+'¢ · 고르기 '+g;}
+  return{q:'good',k:'good',t:'좋아요 · 고른 비브라토',w:'1초에 '+f1(r)+'번, 알맞은 폭으로 고르게 흔들려요',f:'이 느낌 그대로 유지해요'};}
+function nums(mode,M){if(mode!=='vib')return '흔들림 '+(M.xr<CR.straight?'거의 없음':M.xr<35?'조금':'큼');/* 더함(디자인 11차 D2): Hz·¢ 대신 쉬운 말 */
+  if(M.rate==null||M.rate<3)return M.xr<CR.straight?'곧은 소리':'천천히 출렁임';
+  var g=M.cv==null?'—':Math.max(0,Math.min(100,Math.round(100*(1-M.cv))))+'%';return '1초에 '+f1(M.rate)+'번 · 폭 '+wd(M.ext)+' · 고르기 '+g;}
 
 /* ---------- 그리기 ---------- */
 function draw(tn,col){var P=S.pts,i,d='',pen=false,ref=S.ref;if(ref==null){return;}
@@ -158,7 +160,7 @@ function updRef(tn){var a=[];for(var i=S.pts.length-1;i>=0&&tn-S.pts[i].t<=1.5;i
   if(a.length<8)return;var md=median(a),s=0,n=0;a.forEach(function(v){if(Math.abs(v-md)<400){s+=v;n++;}});var m=s/n;
   if(S.ref==null||Math.abs(m-S.ref)>150)S.ref=m;else S.ref+=(m-S.ref)*0.12;}
 
-function render(o){setCard(o.q);setT(E('vibStatus'),o.t);setT(E('vibSub'),o.s);if(o.n!=null){setT(E('vibRead'),o.n);if(/Hz|¢/.test(o.n)&&o.n!=='— Hz')S.lastRead=o.n;}S.lastTxt=o;}
+function render(o){setCard(o.q);setT(E('vibStatus'),o.t);setT(E('vibSub'),o.s);if(o.n!=null){setT(E('vibRead'),o.n);if(o.n&&o.n!=='—'&&o.n!=='— Hz')S.lastRead=o.n;}S.lastTxt=o;}
 function frame(){if(!S.on)return;
   if(!BCMic.on){window.stopDrill('vibrato');return;}
   var tn=track(),mode=drillState.vibrato.mode,M=measure(tn),now=performance.now();updRef(tn);
@@ -192,8 +194,8 @@ function micStop(){var was=S.on||S.want;S.on=false;S.want=false;cancelAnimationF
   if(S.an){try{BCMic.src&&BCMic.src.disconnect(S.an);}catch(e){}try{S.an.disconnect();}catch(e){}S.an=null;}
   if(was&&(BCMic.on||BCMic.pending))BCMic.stop();return was;}
 /* 멈춘 뒤: 마지막 파형·판정을 그대로 남겨 둠(없으면 대기 그림) */
-function afterStop(){if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'— Hz'});}
-  else{setCard('');drawIdle();setT(E('vibRead'),'— Hz');}}
+function afterStop(){if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});}
+  else{setCard('');drawIdle();setT(E('vibRead'),'—');}}
 
 var _dc=window.drillCta;
 window.drillCta=function(key){if(key!=='vibrato'||!window.BCMic)return _dc.apply(this,arguments);
@@ -216,14 +218,14 @@ function playExample(midi){if(!window.BCSound||!BCSound.voice)return function(){
   if(mode==='vib'){o.kind='good';o.pmod={vibR:5.5,vibE:50};}else o.kind='straight';
   var end=BCSound.voice.example(v,o),c=ensureCtx(),ms=Math.max(800,((end||c.currentTime+2.9)-c.currentTime)*1000);
   setCard('');drawIdle(COL.live);setT(E('vibStatus'),'예시 듣는 중');
-  setT(E('vibSub'),mode==='vib'?'좋은 비브라토: 초당 5.5번, 폭 ±50¢\n위 그림처럼 고르게 흔들려요':'곧은 소리: 흔들림 없이 평평하게\n위 그림처럼 가운데 줄에 머물러요');
+  setT(E('vibSub'),mode==='vib'?'좋은 비브라토: 1초에 5.5번, 점선 근처까지\n위 그림처럼 고르게 흔들려요':'곧은 소리: 흔들림 없이 평평하게\n위 그림처럼 가운데 줄에 머물러요');
   S.ex=setTimeout(function(){S.ex=null;if(!drillState.vibrato.running){drawIdle();drillSetStatus('vibrato');}},ms);
   return function(){stopExample();};}
 if(window.BCVib){BCVib.compare=playExample;BCVib.example=playExample;}
 
 /* 모드 바꿈: 연습 중이면 판정을 새로, 아니면 대기 그림(디자인의 가짜 물결 대신) */
 document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function(b){b.addEventListener('click',function(){
-  if(S.on){S.shown=null;S.cand=null;}else if(!S.ex){setCard('');drawIdle();setT(E('vibRead'),'— Hz');}});});
+  if(S.on){S.shown=null;S.cand=null;}else if(!S.ex){setCard('');drawIdle();setT(E('vibRead'),'—');}});});
 drawIdle();
 window.BCVib3={state:S,measure:measure,judge:judge,CR:CR};
 })();

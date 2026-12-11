@@ -136,6 +136,9 @@ css.textContent=
 '#view-larynx .drill-steps,#view-resonance .drill-steps,#view-vowel .drill-steps{display:none}'+
 '.drill-card[data-dx] .drill-status:empty,.drill-card[data-dx] .drill-sub:empty{display:none}'+
 '.dx6-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px;justify-items:center}'+
+/* 더함(디자인 11차 D28): 아이폰 SE(높이 667)처럼 낮은 화면에서 후두 그림·연습 그림을 줄여 판정 글이 아래 단추 줄에 가리지 않게 */
+'#larNote,#resNote,#vowNote{scroll-margin-bottom:calc(var(--tab-h,64px) + var(--cta-h,76px) + 16px)}'+
+'@media (max-height:700px) and (orientation:portrait){#view-larynx .dx6-fig{max-width:240px;margin:0 auto}#view-larynx .drill-svg{height:72px;width:auto;max-width:100%;margin-left:auto;margin-right:auto}}'+
 '.dx6-fig{margin:0;width:100%;max-width:320px;background:#fff;border:1px solid rgba(25,31,40,.07);border-radius:16px;overflow:hidden}'+
 '.dx6-fig .dx6-svg,.dx6-fig .dx6-img{display:block;width:100%;height:auto;aspect-ratio:3/2}.dx6-fig .dx6-img[hidden]{display:none}'+
 '@media (min-width:600px){.dx6-figs.dx6-two{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
@@ -148,7 +151,7 @@ var CFG={
   larynx:{card:'larCard',st:'larStatus',sub:'larSub',read:'larRead',note:'larNote',title:'후두 안정',
     guide:['음이 올라가도 목울대(후두)가 따라 올라가지 않게 연습해요.','<b>허밍</b>은 입을 다물고 “음—” 하고 코로 울리는 소리예요. 피아노를 따라 “음—마아아” 하고 입을 열어요.','점이 초록 띠 안에 있으면 좋아요. 띠 위로 나가면 후두가 올라간 거예요.']},
   resonance:{card:'resCard',st:'resStatus',sub:'resSub',read:'resRead',note:'resNote',title:'세로로 내는 소리',
-    guide:['음이 오를수록 턱을 세로로 열어, 울림이 막히지 않게 연습해요.','피아노를 따라 “아—”로 도레미파솔파미레도. 손가락 두 개가 세로로 들어갈 만큼 턱을 내려요.','봉우리(첫 울림)가 점선(부르는 음)보다 오른쪽에 있고, 막대(턱 열림)가 음과 함께 늘면 좋아요.']},
+    guide:['음이 오를수록 턱을 세로로 열어, 울림이 막히지 않게 연습해요.','피아노를 따라 “아—”로 도레미파솔파미레도. 처음엔 손가락 하나, 음이 오를수록 둘까지 턱을 내려요.','봉우리(첫 울림)가 점선(부르는 음)보다 오른쪽에 있고, 막대(턱 열림)가 음과 함께 늘면 좋아요.']},
   vowel:{card:'vowCard',st:'vowStatus',sub:'vowSub',read:'vowRead',note:'vowNote',title:'모음과 딕션',
     guide:['모음 다섯 개를 또렷하고 순수하게 내는 연습이에요.','피아노 음에 맞춰 “미—메—마—모—무”를 하나씩 길게 불러요. ‘ㅁ’은 짧게, 모음은 길게.','검은 점(내 소리)이 지금 모음 동그라미 안에 들어가면 좋아요.']}
 };
@@ -187,6 +190,21 @@ function newD(key){return{key:key,run:false,tok:0,timers:[],iv:0,segs:[],round:0
 var DS={larynx:newD('larynx'),resonance:newD('resonance'),vowel:newD('vowel')};
 function mine(key){return key==='larynx'||key==='resonance'||key==='vowel';}
 function rootOf(key){var d=VV().def||57;return key==='vowel'?d-3:d-5;} /* 설계 0절 표: 세로 소리·후두 시작음 def−5, 모음 시작음 def−3 */
+/* F13·F8·F9(리뷰 12-11): 후두 안정·세로 소리의 시작음과 판 수 — 맨 위 음(시작음+판−1+5도)이 파사지오를 조금 넘게.
+   남성 = parts.js 첫 전환 아래 끝~둘째 위 끝(테너 레4~솔4), 여성 = 첫 전환(미4~솔4 근처) 위. 기본: 띠 위 1반음, 전문가 +1(한 판 더),
+   '고음이 어려워요' +2(두 판 더). 그 파트 음역 맨 위(VOICES.hi)−1을 넘지 않음. 원래 값(def−5 · 5판)보다 낮아지지는 않음.
+   목이 뻐근한 날(BCDay.light) = def−6에서 3판(위가 def+3). 파트 모름(음역 재기 전) = 솔3에서 3판(솔3~미4, 남녀 함께 낼 수 있는 쪽). 모음은 그대로 */
+var ROUNDS0={larynx:5,resonance:5,vowel:2};
+function plan(key){var V=VV(),d=V.def||57,day=window.BCDay;
+  if(key==='vowel'){var vr=d-3;if(day&&day.light())vr=d-5;if(day&&day.unknown()){var M0=day.range();vr=M0?Math.max(M0.lo+2,Math.min(M0.hi-4,Math.round((M0.lo+M0.hi)/2)-2)):57;}return{root:vr,N:ROUNDS0.vowel};}
+  if(day&&day.unknown()){var M=day.range();if(!M)return{root:55,N:3};var n=(M.hi-M.lo)>=14?5:3;return{root:Math.max(M.lo+1,M.hi-1-7-(n-1)),N:n};}
+  if(day&&day.light())return{root:d-6,N:3};
+  var N=ROUNDS0[key],root=d-5,hiC=typeof profileConcerns!=='undefined'&&profileConcerns.indexOf('고음이 어려워요')>=0,ex=typeof level!=='undefined'&&level==='expert';
+  var zone=null;try{var vb=window.BCPass&&BCPass.band(voiceId());zone=vb?vb.hi:null;}catch(e){}
+  if(zone==null)return{root:root,N:N};
+  var target=zone+1+(ex?1:0)+(hiC?2:0);N+=(ex?1:0)+(hiC?2:0);target=Math.min(target,(V.hi||d+15)-1);
+  root=Math.max(root,target-7-(N-1));return{root:root,N:N};}
+function rootOf(key){return plan(key).root;}
 function modeOf(key){return drillState[key].mode;}
 function vowelOf(key,seg){if(key==='larynx')return 'a';if(key==='resonance')return modeOf('resonance')||'a';return (seg&&seg.vowel)||'a';}
 function vref(v){var g=fem()?TH.vow.f:TH.vow.m,sc=TH.vow.scale[voiceId()]||1,r=g[v]||g.a;return [r[0]*sc,r[1]*sc];}
@@ -217,7 +235,7 @@ function judgeRes(m,base,eng,ci){var R=TH.res,v=ci.vowel||'a';
   if(!fUnk){r1=m.F1/base.F1;r2=m.F2/base.F2;
     if(v!=='u'){/* '우'는 F2를 자주 잘못 잡아 찢어짐 판정을 쉼(설계 2(d)) */
       var aUp=m.alpha!=null&&base.alpha!=null&&m.alpha>=base.alpha+R.alphaUp,cf=v==='a'?'mid':'ref';
-      if(r2>R.f2Red&&r1>=R.f1Max)return{k:'larsp',q:'warn',conf:'ref',t:'옆으로 퍼져요',s:'입꼬리 놓고 하품하듯',read:'포먼트 상승'};
+      if(r2>R.f2Red&&r1>=R.f1Max)return{k:'larsp',q:'warn',conf:'ref',t:'옆으로 퍼져요',s:'입꼬리 놓고 하품하듯',read:'울림이 올라가요'};
       if(r2>R.f2Red&&r1<R.f1Max&&aUp)return{k:'spread',q:'bad',conf:cf,t:'옆으로 찢어졌어요',s:'입꼬리 놓고 턱은 세로로',tw:'옆으로 퍼져요',sw:'입꼬리 놓고 턱은 세로로',read:'옆으로 퍼짐'};
       if(r2>R.f2Warn&&r1<R.f1Max&&aUp)return{k:'spread',q:'warn',conf:cf,t:'옆으로 퍼져요',s:'입꼬리 놓고 턱은 세로로',read:'조금 퍼짐'};}}
   if(eng&&eng.ring==='bad')return{k:'ring',q:'bad',conf:'mid',t:'울림이 없어요',s:'하품하듯, 소리는 앞으로',tw:'울림이 약해요',sw:'하품하듯, 소리는 앞으로',read:'울림 없음'};
@@ -338,18 +356,18 @@ function drawMe(m,sh){var u=UI.vowel;if(!u.me)return;
   u.meTxt.setAttribute('x',(x>270?x-16:x+10).toFixed(1));u.meTxt.setAttribute('y',(y<16?y+14:y-8).toFixed(1));u.me.style.display='';u.meTxt.style.display='';}
 
 /* ---------- 시작 전(대기) 화면 ---------- */
-function idle(key){var D=DS[key],u=UI[key],r=rootOf(key);if(D.run)return;
+function idle(key){var D=DS[key],u=UI[key],pl=plan(key),r=pl.root;if(D.run)return;ROUNDS[key]=pl.N;
   u.card.classList.remove('dx-good','dx-warn','dx-bad','dx-wait','dx-base');
   if(key==='larynx'){render(key,{q:'',t:'',s:''});/* 뮤즈6 12-11: 대기 글은 빼고 그림·한 줄 안내로 */
-    bandSet(key,scaleCells(r,null),'오늘 연습 음 · '+ko(r)+' · 5판');setT(u.read,'시작 전');setT(u.note,'소리를 1초 넘게 내면 판정해요');idleLar();
+    bandSet(key,scaleCells(r,null),'오늘 연습 음 · '+ko(r)+'~'+ko(r+pl.N-1+7)+' · '+pl.N+'번');setT(u.read,'시작 전');setT(u.note,'소리를 1초 넘게 내면 판정해요');idleLar();
     setT(u.exNote,'예시는 합성 목소리예요');}
   else if(key==='resonance'){var v=modeOf(key)||'a';
     render(key,{q:'',t:'',s:''});/* 뮤즈6 12-11 */
-    bandSet(key,scaleCells(r,null),'오늘 연습 음 · “'+VKO[v]+'” · '+ko(r)+' · 5판');setT(u.read,'시작 전');setT(u.note,'첫 음은 1.5초 길게 내요');idleRes();
+    bandSet(key,scaleCells(r,null),'오늘 연습 음 · “'+VKO[v]+'” · '+ko(r)+'~'+ko(r+pl.N-1+7)+' · '+pl.N+'번');setT(u.read,'시작 전');setT(u.note,'첫 음은 1.5초 길게 내요');idleRes();
     setT(u.exNote,'예시는 합성 목소리예요');}
   else{var md=modeOf(key),all=!md||md==='all',seq=vowSeq(key);
     render(key,{q:'',t:'',s:''});/* 뮤즈6 12-11 */
-    bandSet(key,seq.map(function(v){return{t:VSYL[v],c:''};}),(all?'오늘 순서':'오늘 “'+VSYL[md]+'” 네 번')+' · '+ko(r)+' · 2판');
+    bandSet(key,seq.map(function(v){return{t:VSYL[v],c:''};}),(all?'오늘 순서':'오늘 “'+VSYL[md]+'” 네 번')+' · '+ko(r)+' · 2번');
     setT(u.read,'시작 전');setT(u.note,'‘ㅁ’은 짧게, 모음은 길게');vowDots(all?'i':md);drawMe(null,null);
     setT(u.exNote,'예시는 합성 목소리예요');}
   exButtons();}
@@ -421,10 +439,10 @@ function tick(key){var D=DS[key];if(!D.run)return;
   evaluate(D,now);maybeEngine(D,now);}
 function phaseMsg(D,seg){var key=D.key,r=seg.r,N=ROUNDS[key];
   if(seg.kind==='chord'){if(key==='larynx'&&r===0)return{q:'wait',t:'기준을 잡아요',s:'피아노 듣고 “음—”'};
-    return{q:'wait',t:r+'판 · 피아노 음을 들어요',s:key==='vowel'?'다음은 “'+VSYL[vowSeq(key)[0]]+'—”':'다음 음부터 따라 불러요'};}
+    return{q:'wait',t:r+'번 · 피아노 음을 들어요',s:key==='vowel'?'다음은 “'+VSYL[vowSeq(key)[0]]+'—”':'다음 음부터 따라 불러요'};}
   if(seg.kind==='rest'){if(seg.short)return{q:'wait',t:'짧게 숨 쉬어요',s:seg&&D.segs[seg.id+1]&&D.segs[seg.id+1].vowel?'다음은 “'+VSYL[D.segs[seg.id+1].vowel]+'—”':''};
     if(key==='larynx'&&r===0){if(D.base)return{q:'base',t:'기준을 잡았어요 ✓',s:'이제 스케일이에요'};return{q:'wait',t:'“마—”를 조금 더 크게',s:'기준을 다시 잡아요'};}
-    return r<N?{q:'wait',t:'숨 쉬어요',s:(r+1)+'판은 '+(key==='vowel'?'온음':'반음')+' 위에서'}:{q:'wait',t:'숨 쉬어요',s:'곧 결과가 나와요'};}
+    return r<N?{q:'wait',t:'숨 쉬어요',s:(r+1)+'번째는 '+(key==='vowel'?'온음':'반음')+' 위에서'}:{q:'wait',t:'숨 쉬어요',s:'곧 결과가 나와요'};}
   if(seg.kind==='hum')return{q:'wait',t:'“음—” 다음 “마—”로',s:'허밍 동안은 판정 안 해요'};
   return null;}
 function evaluate(D,now){var key=D.key,seg=segAt(D,now),u=UI[key];if(!seg)return;
@@ -433,9 +451,9 @@ function evaluate(D,now){var key=D.key,seg=segAt(D,now),u=UI[key];if(!seg)return
   if(key==='vowel'){var seq=vowSeq(key),rs=D.syl.filter(function(x){return x.r===seg.r;}),cells=[];
     for(var i=0;i<seq.length;i++){var sy=rs[i]||null,cc=sy&&sy.q?'dx-c-'+sy.q:'';
       if(seg.kind==='open'&&seg.i===i)cc='now';else if(!cc&&sy&&sy.seg<seg.id)cc='done';cells.push({t:VSYL[seq[i]],c:cc});}
-    bandSet(key,cells,seg.r+' / '+N+'판 · '+ko(seg.midi||D.root0+(seg.r-1)*2));}
+    bandSet(key,cells,seg.r+' / '+N+'번 · '+ko(seg.midi||D.root0+(seg.r-1)*2));}
   else{var rr=seg.r===0?1:seg.r,root=D.root0+(rr-1),nowI=seg.r===0?null:(seg.kind==='open'?seg.i:(seg.kind==='rest'?STEPS.length:null));
-    bandSet(key,scaleCells(root,nowI,seg.kind==='rest'&&seg.r>0),seg.r===0?'기준 잡기 · 시작음 '+ko(D.root0):seg.r+' / '+N+'판 · '+(key==='larynx'?'“음—마아아…”':'“'+VKO[vowelOf(key)]+'—”'));}
+    bandSet(key,scaleCells(root,nowI,seg.kind==='rest'&&seg.r>0),seg.r===0?'기준 잡기 · 시작음 '+ko(D.root0):seg.r+' / '+N+'번 · '+(key==='larynx'?'“음—마아아…”':'“'+VKO[vowelOf(key)]+'—”'));}
   var pm=phaseMsg(D,seg);
   if(pm){render(key,pm);D.shown=null;D.cand=null;
     if(key==='larynx'){drawLar(D,m,null);setT(u.read,seg.kind==='hum'?'허밍':(D.base&&seg.r===0&&seg.kind==='rest'?'기준 ✓':'—'));}
@@ -490,13 +508,13 @@ function showResult(key){var D=DS[key],u=UI[key],res=u.res,N=ROUNDS[key],i,dots=
   function cls(q){return q?'dx-c-'+q:'';}
   if(key==='vowel'){var md=modeOf('vowel'),all=!md||md==='all';
     if(all){VORDER.forEach(function(v){var q=null;D.syl.forEach(function(s){if(s.vowel===v)q=worse(q,s.q);});dots+='<span class="dx-rd '+cls(q)+'">'+VKO[v]+(q?'':' · 모름')+'</span>';});}
-    else{for(i=1;i<=N;i++){var q2=null;D.syl.forEach(function(s){if(s.r===i)q2=worse(q2,s.q);});dots+='<span class="dx-rd '+cls(q2)+'">'+i+'판'+(q2?'':' · 모름')+'</span>';}}
+    else{for(i=1;i<=N;i++){var q2=null;D.syl.forEach(function(s){if(s.r===i)q2=worse(q2,s.q);});dots+='<span class="dx-rd '+cls(q2)+'">'+i+'번'+(q2?'':' · 모름')+'</span>';}}
     var conf={},top=null;D.events.forEach(function(e){if(e.k.indexOf('v_')===0&&e.vowel){var kk=e.vowel+e.heard;conf[kk]=(conf[kk]||0)+1;if(!top||conf[kk]>conf[top])top=kk;}});
     r1=top?'‘'+VKO[top[0]]+'’가 '+conf[top]+'번 ‘'+VKO[top[1]]+'’처럼 들렸어요.':'모음이 서로 또렷하게 갈렸어요.';
     var nS=D.events.filter(function(e){return e.k==='spread';}).length,nT=D.events.filter(function(e){return e.k==='throat';}).length,nR=D.events.filter(function(e){return e.k==='ring';}).length;
     r2=nT?'목을 조인 곳이 '+nT+'번 있었어요.':(nS?'옆으로 찢어진 ‘아’가 '+nS+'번 있었어요.':(nR?'울림이 약한 곳이 '+nR+'번 있었어요.':'목 조임·찢어짐은 없었어요.'));
     nx=top?'다음엔 ‘'+VKO[top[0]]+'’ 단추로 그 모음만 연습해요. '+(VFIX[top]||VDEF[top[0]]):(nT?'다음엔 소리를 반으로 줄여 가볍게 시작해요.':(all?'좋아요. 다음엔 한 모음씩 골라 더 높은 음에서도 해 봐요.':'좋아요. 다음엔 다른 모음도 해 봐요.'));}
-  else{for(i=1;i<=N;i++){var w=D.rr[i]&&D.rr[i].worst;dots+='<span class="dx-rd '+cls(w)+'">'+i+'판'+(w?'':(D.rr[i]?' · 모름':''))+'</span>';}
+  else{for(i=1;i<=N;i++){var w=D.rr[i]&&D.rr[i].worst;dots+='<span class="dx-rd '+cls(w)+'">'+i+'번'+(w?'':(D.rr[i]?' · 모름':''))+'</span>';}
     var good=0,judged=0;for(i=1;i<=N;i++)if(D.rr[i]&&D.rr[i].worst){judged++;if(D.rr[i].worst==='good')good++;}
     if(key==='larynx'){r1=judged?judged+'번 중 '+good+'번 편안했어요.':'이번엔 후두 자리를 거의 못 쟀어요(모름).';
       var lm=null;D.events.forEach(function(e){if(e.k==='lar'&&e.midi!=null&&(lm==null||e.midi<lm))lm=e.midi;});
@@ -507,7 +525,7 @@ function showResult(key){var D=DS[key],u=UI[key],res=u.res,N=ROUNDS[key],i,dots=
     else{var sp=D.events.filter(function(e){return e.k==='spread';}),ns=[];sp.forEach(function(e){var n=ko(e.midi);if(e.midi!=null&&ns.indexOf(n)<0)ns.push(n);});
       r1=sp.length?'찢어진 소리 '+sp.length+'번'+(ns.length?'('+ns.slice(0,4).join('·')+')':''):'찢어진 소리는 없었어요.';
       var rk=0,rg=0;for(i=1;i<=N;i++)if(D.rr[i]&&D.rr[i].ring){rk++;if(D.rr[i].ring==='good')rg++;}
-      r2=rk?'공명 좋음 '+rg+'/'+rk+(rk<played.length?' (나머지 판은 못 잼)':''):'공명은 이 높이에서 못 쟀어요(모름).';
+      r2=rk?'울림 좋음 '+rg+'/'+rk+(rk<played.length?' (나머지는 못 잼)':''):'울림은 이 높이에서 못 쟀어요(모름).';
       var nJ=D.events.filter(function(e){return e.k==='jaw';}).length,nT3=D.events.filter(function(e){return e.k==='throat';}).length;
       nx=sp.length?'다음엔 입꼬리를 놓고 턱만 세로로 내려 봐요.':(nT3?'다음엔 소리를 반으로 줄이고 가볍게 해요.':(rk&&rg<rk?'다음엔 하품하듯 목 안을 넓혀 울림을 먼저 살려요.':(nJ?'음이 오를수록 턱을 조금 더 세로로 열어요.':'좋아요. 다음엔 “이”·“우”로도 해 봐요.')));}}
   res.querySelector('.dx-rdots').innerHTML=dots;res.querySelector('.dx-r1').textContent=r1;res.querySelector('.dx-r2').textContent=r2;res.querySelector('.dx-r2').style.display=r2?'':'none';
@@ -516,7 +534,7 @@ function showResult(key){var D=DS[key],u=UI[key],res=u.res,N=ROUNDS[key],i,dots=
   render(key,{q:'',t:D.done?'다 했어요':'멈췄어요',s:'결과를 보고 다음에 이어가요.'});
   if(key==='vowel'){var seq=vowSeq(key),per=[];D.syl.forEach(function(s){var ix=D.syl.filter(function(x){return x.r===s.r;}).indexOf(s);per[ix]=worse(per[ix]||null,s.q);});
     bandSet(key,seq.map(function(v,ix){return{t:VSYL[v],c:per[ix]?'dx-c-'+per[ix]:'done'};}),'오늘 순서 · 끝');}
-  else{var rr=Math.max(1,D.round),root=D.root0+(rr-1);bandSet(key,scaleCells(root,null,true),'오늘 연습 음 · 끝 · '+(D.done?N:Math.max(0,D.round))+'판');}
+  else{var rr=Math.max(1,D.round),root=D.root0+(rr-1);bandSet(key,scaleCells(root,null,true),'오늘 연습 음 · 끝 · '+(D.done?N:Math.max(0,D.round))+'번');}
   return true;}
 
 /* ===================================================================================
@@ -527,10 +545,12 @@ function guideShow(key,on){var u=UI[key],vw=E('view-'+key);if(u&&u.guide)u.guide
 function anyRun(){return DS.larynx.run||DS.resonance.run||DS.vowel.run;}
 function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
   if(window.BCSound)BCSound.stop();
-  var tok=D.tok+1,nd=newD(key);for(var k in nd)D[k]=nd[k];D.tok=tok;D.run=true;D.root0=rootOf(key);D.top=key==='vowel'?D.root0+2:D.root0+4+7;D.mode=modeOf(key);
+  var tok=D.tok+1,nd=newD(key);for(var k in nd)D[k]=nd[k];D.tok=tok;D.run=true;var pl=plan(key);ROUNDS[key]=pl.N;D.root0=pl.root;D.top=key==='vowel'?D.root0+2:D.root0+(pl.N-1)+7;/* F13: 판 수·맨 위 음은 plan */D.mode=modeOf(key);
   st.running=true;st.start=performance.now();ctaBtn.textContent='그만하기';ctaBtn.classList.add('weak');
   u.res.style.display='none';if(u.panel)u.panel.style.display='';guideShow(key,false);/* 부르는 동안은 '이렇게 해요'를 접어 판정·그림이 한 화면에 보이게 */exButtons();
   render(key,{q:'wait',t:'마이크 켜는 중',s:'잠시만요.'});setT(u.read,'—');
+  /* 더함(디자인 11차 D28): 낮은 화면(아이폰 SE 등)에서는 판정 글(아래 설명 줄)이 아래 단추 줄 위로 보이게 살짝 내림 */
+  setTimeout(function(){var n=document.getElementById({larynx:'larNote',resonance:'resNote',vowel:'vowNote'}[key]);if(!n||!D.run||window.innerHeight>700)return;try{n.scrollIntoView({block:'end',behavior:'smooth'});}catch(e){n.scrollIntoView(false);}},120);
   if(!window.BCMic){D.run=false;st.running=false;guideShow(key,true);render(key,{q:'bad',t:'마이크를 쓸 수 없어요',s:'이 화면을 다시 열어 주세요.'});ctaReset(key);return;}
   BCMic.start().then(function(ok){
     if(tok!==D.tok)return;/* 빠르게 멈춤·다시 시작: 앞 요청 결과는 버림 */
@@ -637,5 +657,5 @@ function exPlay(key,wrong){if(DS[key].run||!window.BCSound||!BCSound.voice)retur
 /* 처음 그림 */
 ['larynx','resonance','vowel'].forEach(function(k){idle(k);});
 if(window.BCPrefs&&BCPrefs.on)BCPrefs.on(function(){['larynx','resonance','vowel'].forEach(function(k){if(!DS[k].run&&UI[k].res.style.display==='none')idle(k);});});
-window.BCDrills={DS:DS,TH:TH,judgeLar:judgeLar,judgeRes:judgeRes,judgeVow:judgeVow,engRead:engRead,nearestVowel:nearestVowel,vref:vref,stab:stab,rootOf:rootOf,start:start,stopMine:stopMine,exStop:exStop};
+window.BCDrills={DS:DS,TH:TH,judgeLar:judgeLar,judgeRes:judgeRes,judgeVow:judgeVow,engRead:engRead,nearestVowel:nearestVowel,vref:vref,stab:stab,rootOf:rootOf,plan:plan,start:start,stopMine:stopMine,exStop:exStop};
 })();

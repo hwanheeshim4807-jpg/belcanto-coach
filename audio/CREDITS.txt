@@ -10,3 +10,23 @@ piano/  Salamander Grand Piano V3 (Yamaha C5) — Alexander Holm — CC-BY 3.0
 - wandrers_nachtlied_garcia.mp3: "Wandrers Nachtlied" (Schubert D 768) — Belén García, Esther Vilar. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Schubert-Wandrers_Nachtlied_II-D_768-Belen_Garcia-Esther_Vilar-2023.ogg
 - ave_maria_fayne.mp3: "Ellens dritter Gesang" (Schubert) — Dorothea Fayne, Uwe Streibel. CC BY 3.0. https://commons.wikimedia.org/wiki/File:Franz_Schubert_-_Ellens_dritter_Gesang.oga
 (Commons의 MP3 변환본을 그대로 씀, 편집 없음)
+
+[성악가 예시 녹음 — 옛 78회전 녹음, 퍼블릭 도메인 — audio/singers/] (12-11 추가, 각 원본 페이지의 라이선스 칸 확인. mp3 128kbps 모노로 바꾸고 잡음·음량만 손봄)
+- ehre_gottes_schorr.mp3: "Die Ehre Gottes aus der Natur" (Beethoven) — Friedrich Schorr, 오케스트라. 1924-04-17, Brunswick 10160. Public Domain Mark 1.0. https://archive.org/details/schorr-die-ehre-gottes-aus-der-natur
+- heure_exquise_teyte.mp3: "L'heure exquise" (Hahn) — Maggie Teyte, Reynaldo Hahn(피아노). 1913-11-26, Columbia. Public domain (Library of Congress National Jukebox, 17 U.S.C. 1401). https://archive.org/details/loc-jukebox-649450-l-heure-exquise
+- serenade_farrar.mp3: "Sérénade" (Gounod, 영어 가사) — Geraldine Farrar, 오케스트라(플루트 Clement Barone, 하프 Francis J. Lapitino). 1916-05-25, Victor. Public domain (Library of Congress National Jukebox). https://archive.org/details/loc-jukebox-17896-s-r-nade
+- wiegenlied_schumannheink.mp3: "Wiegenlied" Op. 49/4 (Brahms) — Ernestine Schumann-Heink. 1915. PD-old. https://commons.wikimedia.org/wiki/File:Brahms_-_Schumann-Heink_-_Wiegenlied_(Berceuse)_(1915).ogg
+
+[성악가 예시 녹음 — 파트별 추가, 1926년 전 미국 녹음, 퍼블릭 도메인 — audio/singers/] (12-11 추가. 모두 미 의회도서관 National Jukebox 사본(Internet Archive loc-jukebox-*), 각 페이지 라이선스 칸 Public Domain Mark 1.0, 'Public domain … Music Modernization Act, 17 U.S.C. sec. 1401'. mp3 128kbps 모노로 바꾸고 잡음·음량만 손봄)
+- ideale_caruso.mp3 (테너): "Ideale" (Tosti) — Enrico Caruso. 1906-12-30, Victor C-4162/1. https://archive.org/details/loc-jukebox-124296-ideale-ideale-l
+- staendchen_reimers.mp3 (테너): "Ständchen" (Schubert) — Paul Reimers. 1914-03-26, Victor C-14617/3. https://archive.org/details/loc-jukebox-134798-st-ndchen
+- das_wandern_joern.mp3 (테너): "Das Wandern" (Schubert) — Karl Jörn. 1915-05-06, Columbia 45608/1. https://archive.org/details/loc-jukebox-651304-das-wandern
+- forelle_schumannheink.mp3 (알토): "Die Forelle" (Schubert) — Ernestine Schumann-Heink, Katharina Hoffmann(피아노). 1911-12-08, Victor B-11343/1. https://archive.org/details/loc-jukebox-131220-die-forelle-op-32
+- ich_grolle_nicht_gervillereache.mp3 (알토): "Ich grolle nicht" (Schumann) — Jeanne Gerville-Réache, Victor Orchestra. 1911-05-05, Victor B-10278/1. https://archive.org/details/loc-jukebox-130274-ich-grolle-nicht
+- home_sweet_home_ebaker.mp3 (알토): "Home, Sweet Home" (Bishop) — Elsie Baker. 1914-01-15, Victor B-12933/4. https://archive.org/details/loc-jukebox-132864-home-sweet-home
+- lindenbaum_vanrooy.mp3 (베이스): "Der Lindenbaum" (Schubert) — Anton van Rooy, 피아노. 1909, Columbia 30131/1. https://archive.org/details/loc-jukebox-761282-der-lindenbaum
+- widmung_fanning.mp3 (베이스): "Widmung" (Schumann) — Cecil Fanning, 오케스트라. 1911-05-01, Columbia 19324/1. https://archive.org/details/loc-jukebox-645754-widmung
+- staendchen_heinemann.mp3 (베이스): "Ständchen" D 957/4 (Schubert) — Alexander Heinemann, 오케스트라. 1911, Columbia 30632/1. https://archive.org/details/loc-jukebox-762562-st-ndchen-sernade
+
+[호흡 안내 목소리 — audio/guide/br_*.mp3]
+- Qwen3-TTS(Sohee 목소리)로 합성한 안내 음성. 사람 녹음 아님.

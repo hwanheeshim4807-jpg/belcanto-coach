@@ -1,0 +1,14 @@
+벨칸토 코치 (Belcanto Coach)
+Copyright (c) 2026 벨칸토 코치. All rights reserved.
+
+이 앱의 화면, 그림, 글, 프로그램 코드는 저작권자의 것입니다.
+저작권자의 글로 된 허락 없이 복제, 수정, 다시 배포, 다른 사이트에 올리기, 판매를 할 수 없습니다.
+개인이 공식 주소(https://hwanheeshim4807-jpg.github.io/belcanto-coach/)에서 앱을 쓰는 것은 자유입니다.
+
+아래 자료는 각자의 이용 조건을 따릅니다(위 조건이 적용되지 않습니다).
+- audio/piano: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0
+- audio/scores: OpenScore Lieder, CC0 1.0
+- audio/singers: 퍼블릭 도메인 또는 CC BY / CC BY-SA 녹음. 파일별 출처와 조건은 audio/CREDITS.txt
+- 글꼴 Pretendard: SIL Open Font License 1.1
+
+문의: 공식 주소의 앱 안 '의견 보내기'

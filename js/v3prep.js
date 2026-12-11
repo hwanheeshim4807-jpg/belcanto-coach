@@ -17,12 +17,12 @@ function voice(){return window.BCPrefs?BCPrefs.voice():'tenor';}
 /* ---------------- 이론 6칸 ---------------- */
 var TH6=[
  {t:'숨과 지지',go:'breath',goLabel:'숨쉬기 · 갈비뼈 "스—"',steps:[
-  ['핵심','노래의 숨은 많이 들이쉬는 것보다, 내쉬는 동안 숨의 압력을 고르게 다루는 일이 핵심이에요. 아포지오는 들숨 때 넓힌 갈비뼈를 지키며 천천히 내쉬는 방법이에요.','Watson & Hixon(1985) · Miller, The Structure of Singing(1986)'],
+  ['핵심','노래의 숨은 많이 들이쉬는 것보다, 내쉬는 동안 숨의 압력을 고르게 다루는 일이 핵심이에요. 아포지오는 들숨 때 갈비뼈 옆과 배를 함께 넓히고, 그 넓이를 지키며 천천히 내쉬는 방법이에요.','Watson & Hixon(1985) · Miller, The Structure of Singing(1986)'],
   ['몸에서','오페라 가수를 재 보면 노래하는 동안 갈비뼈는 넓게 유지되고, 배 쪽 근육이 받침을 맡아요. 횡격막은 들숨 근육이라 "횡격막으로 민다"는 말은 맞지 않아요. 다만 전문 가수도 같은 구절을 되풀이할 때 배 움직임이 일정한 사람은 5명 중 2명뿐이었어요. 정답 호흡법이 하나는 아니에요.','Thorpe 외(2001) J Voice 15:86 · Thomasson & Sundberg(1999) J Voice 13:529'],
   ['연습에서','숨쉬기 레슨과 준비 카드 "갈비뼈 넓히고 스—"에서 날숨 동안 갈비뼈가 열린 채로 있는지 손으로 느껴 보세요. 지지한 소리와 안 한 소리를 귀로 구별하기 어렵다는 연구도 있어서, 소리보다 몸의 느낌을 먼저 봐요.','Sonninen 외(2005) J Voice 19:223']]},
  {t:'성구와 파사지오',go:'siren',goLabel:'빨대 사이렌 · 파사지오 띠',steps:[
-  ['핵심','성구는 무엇보다 성대가 떨리는 방식의 차이예요. M1(가슴 소리 쪽)은 성대가 두껍게 길게 닿고, M2(머리 소리 쪽)는 얇게 가장자리만 닿아요. 음을 올리다 M1에서 M2로 바뀌는 근처가 파사지오예요.','Roubeau, Henrich & Castellengo(2009) J Voice 23:425'],
-  ['몸에서','훈련은 이 경계에서 소리가 뚝 뒤집히지 않고 고르게 이어지게 하는 거예요. 전환 위치는 성부마다 달라요. "성구"의 이름과 수는 교수법마다 달라서, 이 앱은 떨림 방식(M1·M2)으로 설명해요.','Henrich(2006) Logoped Phoniatr Vocol 31:3 · Miller, Training Tenor/Soprano Voices(1993·2000)'],
+  ['핵심','성구는 무엇보다 성대가 떨리는 방식의 차이예요. 가슴 소리 쪽은 성대가 두껍게 길게 닿고, 머리 소리 쪽은 얇게 가장자리만 닿아요. 음을 올리다 가슴 소리에서 머리 소리로 바뀌는 근처가 파사지오예요.','Roubeau, Henrich & Castellengo(2009) J Voice 23:425'],
+  ['몸에서','훈련은 이 경계에서 소리가 뚝 뒤집히지 않고 고르게 이어지게 하는 거예요. 전환 위치는 성부마다 달라요. "성구"의 이름과 수는 교수법마다 달라서, 이 앱은 떨림 방식(가슴 소리·머리 소리)으로 설명해요.','Henrich(2006) Logoped Phoniatr Vocol 31:3 · Miller, Training Tenor/Soprano Voices(1993·2000)'],
   ['연습에서','빨대 사이렌으로 내 파트의 파사지오 띠를 천천히 지나가 보세요. 띠 안에서 소리가 끊기거나 갑자기 커지지 않는지만 들어요. 띠 위치는 교수법 일반값이라 사람마다 조금 달라요.','앱 파사지오 표(교수법 일반값)']]},
  {t:'올바른 발성',go:'voice',goLabel:'부르면서 확인하기',steps:[
   ['핵심','좋은 발성은 성대가 한 번 떨릴 때마다 부드럽게 끝까지 닫히고, 숨이 고르게 흐르는 소리예요(흐르는 발성). 눌린 소리와 숨 섞인 소리의 가운데예요.','Gauffin & Sundberg(1989) J Speech Hear Res 32:556 · Sundberg(1987)'],
@@ -30,16 +30,16 @@ var TH6=[
   ['연습에서','"부르면서 확인하기"에서 초록이 오래 이어지면 흐르는 발성이에요. 빨강이 뜨면 소리를 반으로 줄이고 "하" 하듯 가볍게 시작해 보세요. 앱 판정은 코치 영상으로 맞춘 참고값이라 틀릴 수 있어요.','앱 판정 기준: 코치 영상 117개·474구간']]},
  {t:'공명과 포먼트',go:'vertical',goLabel:'세로로 내는 소리',steps:[
   ['핵심','목 안과 입 안은 울림통이에요. 울림이 큰 자리를 포먼트라고 해요. 남성과 낮은 성부의 훈련된 가수는 3 kHz 근처에 소리를 크게 모아(싱어즈 포먼트) 오케스트라를 뚫고 나가요.','Sundberg(1974) JASA 55:838 · Sundberg(1995) 다시 짚음'],
-  ['몸에서','소프라노는 고음에서 첫 울림(F1)을 부르는 음 높이에 맞추려고 입과 턱을 더 열어요. 소프라노·알토는 F1을 음 높이에, 테너·바리톤은 2배·3배 배음에 맞추는 경우가 많아요. 턱을 세로로 열면 F1이 올라가요. "아"는 낮은 음부터, 다른 모음은 더 높은 음부터 턱을 열어요.','Joliveau, Smith & Wolfe(2004) JASA 116:2434 · Henrich, Smith & Wolfe(2011) JASA 129:1024 · Sundberg & Skoog(1997) J Voice 11:301'],
-  ['연습에서','"세로로 내는 소리"에서 "아"를 부를 때 손가락 두 개가 세로로 들어갈 만큼 턱을 내려 보세요. 싱어즈 포먼트는 "3 kHz 근처 봉우리"가 아니라 "크게 모인 봉우리"예요. 그 봉우리는 거의 모든 모음에 조금씩 있어서, 앱은 크기로 봐요.','Sundberg(1995) STL-QPSR 36']]},
+  ['몸에서','소프라노는 고음에서 첫 울림을 부르는 음 높이에 맞추려고 입과 턱을 더 열어요. 소프라노·알토는 첫 울림을 음 높이에, 테너·바리톤은 2배·3배 배음에 맞추는 경우가 많아요. 턱을 세로로 열면 첫 울림이 올라가요. "아"는 낮은 음부터, 다른 모음은 더 높은 음부터 턱을 열어요.','Joliveau, Smith & Wolfe(2004) JASA 116:2434 · Henrich, Smith & Wolfe(2011) JASA 129:1024 · Sundberg & Skoog(1997) J Voice 11:301'],
+  ['연습에서','"세로로 내는 소리"에서 "아"를 부를 때 처음엔 손가락 하나, 음이 오를수록 둘까지 턱을 내려 보세요. 싱어즈 포먼트는 "3 kHz 근처 봉우리"가 아니라 "크게 모인 봉우리"예요. 그 봉우리는 거의 모든 모음에 조금씩 있어서, 앱은 크기로 봐요.','Sundberg(1995) STL-QPSR 36']]},
  {t:'후두 위치',go:'larynx',goLabel:'후두 안정 연습',steps:[
   ['핵심','후두(목울대)를 낮추면 성도가 길어져 포먼트가 모두 내려가고, 소리가 어둡고 깊어져요. 훈련된 가수는 음이 올라가도 후두가 덜 따라 올라가고, 비교적 낮고 안정된 자리를 지켜요.','Sundberg & Nordström(1976) STL-QPSR 17 · Shipp & Izdebski(1975) JASA 58:1104'],
   ['몸에서','후두를 억지로 누르면 혀뿌리에 힘이 들어가 소리가 무겁고 먹혀요. 그래서 안내는 "낮게 누르기"가 아니라 "따라 올라가지 않게, 편안하게"예요. 후두가 낮은 정도는 가수마다 크게 달라요.','Sundberg & Askenfelt(1983) · Lasarcyk(2007) 다시 확인'],
   ['연습에서','손가락을 목울대에 가볍게 대고 "도–솔–도"를 불러 보세요. 올라갈 때 목울대가 크게 따라 오르지 않으면 좋아요. 앱은 소리(포먼트)로만 짐작해서 후두 높이를 직접 재지는 못해요.','앱의 후두 판정: 참고(직접 측정 아님)']]},
  {t:'모음과 딕션',go:'vowel',goLabel:'모음 연습 · 딕션',steps:[
-  ['핵심','모음은 첫째·둘째 포먼트(F1·F2) 자리로 정해져요. 고음에서는 F1이 음 높이를 따라 올라가야 소리가 커져서, 모음이 말할 때와 같을 수 없어요. 고음일수록 모음이 열리고 서로 비슷해지는 것, 이것이 모음 수정이에요.','Joliveau 외(2004) · Henrich 외(2011)'],
+  ['핵심','모음은 첫째·둘째 울림 자리로 정해져요. 고음에서는 첫 울림이 음 높이를 따라 올라가야 소리가 커져서, 모음이 말할 때와 같을 수 없어요. 고음일수록 모음이 열리고 서로 비슷해지는 것, 이것이 모음 수정이에요.','Joliveau 외(2004) · Henrich 외(2011)'],
   ['몸에서','소프라노 고음에서 모음끼리 구별이 잘 안 되는 건 이 때문이고, 결함이 아니에요. 성악 딕션은 이 범위 안에서 모음을 최대한 순수하게 지키고, 자음은 짧고 또렷하게 하는 거예요.','Coffin, Overtones of Bel Canto(1980) · Miller(1986) aggiustamento'],
-  ['연습에서','모음 연습에서 같은 음으로 "이–에–아–오–우"를 이어 불러 보세요. 높은 음으로 갈수록 입을 조금씩 더 열어도 괜찮아요. 가사를 부를 땐 자음은 짧게, 모음은 길게요.','—']]}
+  ['연습에서','모음 연습에서 같은 음으로 "이–에–아–오–우"를 이어 불러 보세요. 높은 음으로 갈수록 여성 파트는 입을 조금씩 더 열고, 남성 파트는 모음을 조금 덮어(둥글게) 이어요. 가사를 부를 땐 자음은 짧게, 모음은 길게요.','—']]}
 ];
 /* 연습으로 가기: 화면 이름(go) → 실제 연습. 새 디자인의 화면 id가 오면 OPEN 표만 맞춘다 */
 var OPEN={breath:function(){if(window.startLesson)startLesson();},voice:function(){stopAll();show('voice');},siren:function(){stopAll();show('neck');},vertical:function(){stopAll();show('sound');},larynx:function(){stopAll();show('sound');},vowel:function(){stopAll();show('sound');},vib:function(){stopAll();show('sound');}};
@@ -60,7 +60,7 @@ var BCVib={
     if(x==null||x<20)return{rate:null,ext:x,level:'straight',text:'곧은 소리예요(비브라토 거의 없음)',f0:s.f0};
     var lv=r<4.8?'slow':r>6.8?'fast':x>110?'wide':(cv!=null&&cv>0.35)?'uneven':'good';
     var T={good:'고른 비브라토예요',slow:'조금 느리고 출렁여요. 숨을 고르게',fast:'너무 빠르게 떨려요. 목·턱 힘을 빼요',wide:'폭이 너무 넓어요. 소리를 조금 줄여요',uneven:'빠르기가 고르지 않아요'};
-    return{rate:Math.round(r*10)/10,ext:Math.round(x),cv:cv,level:lv,inTarget:r>=5&&r<=6,text:T[lv]+' · '+r.toFixed(1)+' Hz · ±'+Math.round(x)+'¢',f0:s.f0};},
+    return{rate:Math.round(r*10)/10,ext:Math.round(x),cv:cv,level:lv,inTarget:r>=5&&r<=6,text:T[lv]+' · 1초에 '+r.toFixed(1)+'번',f0:s.f0};/* 더함(디자인 11차 D2): Hz·¢ 대신 쉬운 말 */},
   /* 파장 그림: 최근 음높이 변화를 0~300 × 0~34 경로로(가운데 = 평균 음, 위아래 ±100¢) */
   path:function(fr){var v=fr.filter(function(f){return f.voiced&&f.f0;});if(v.length<4)return 'M0 17 L300 17';var m=v.reduce(function(a,f){return a+Math.log2(f.f0);},0)/v.length;
     return v.map(function(f,i){var c=1200*(Math.log2(f.f0)-m),y=17-Math.max(-16,Math.min(16,c/100*16));return (i?'L':'M')+(i/(v.length-1)*300).toFixed(1)+' '+y.toFixed(1);}).join(' ');},
@@ -70,17 +70,40 @@ var BCVib={
 };
 
 /* ---------------- 파사지오 띠 ---------------- */
-var PASS={tenor:[62,67],baritone:[59,64],bass:[57,62],mezzo:[72,76],alto:[69,73],soprano:[74,78]};/* 앱 lessons.js LV_PASS와 같음 */
-var BCPass={band:function(v){v=v||voice();var b=PASS[v]||PASS.tenor;return{lo:b[0],hi:b[1],name:BCDrill.name(b[0])+'–'+BCDrill.name(b[1])};},
-  /* 사이렌 범위: 띠 아래 5도에서 띠 위 2도까지 — 띠를 한가운데로 지나가게 */
-  siren:function(v){var b=this.band(v);return{lo:b.lo-7,hi:b.hi+2};}};
+var PASS={tenor:[62,67],baritone:[59,64],bass:[57,62],mezzo:[72,76],alto:[69,73],soprano:[74,78]};/* 옛 표(여성 값은 둘째 전환) — parts.js가 없을 때만 씀 */
+/* F18(리뷰 12-11): 이론 글은 '가슴 소리→머리 소리 전환 = 파사지오'. 여성의 첫 전환은 미4~솔4 근처, 레5~파#5는 머리 소리 안의 둘째 전환. (고침 재리뷰 D2: 쉬운 말)
+   그래서 띠는 parts.js PASSAGGIO(표 하나)에서 읽는다: 남성 = 첫 전환 아래 끝~둘째 위 끝, 여성 = 첫 전환(band), 둘째 전환은 band2 */
+function passOf(v){try{if(window.PartCfg&&PartCfg.pass){var P=PartCfg.pass(v);if(P&&P.length)return P;}}catch(e){}var b=PASS[v]||PASS.tenor;return[{lo:b[0],hi:b[1],n:1}];}
+function isFem(v){return !!(typeof VOICES!=='undefined'&&VOICES[v]&&VOICES[v].female);}
+var BCPass={band:function(v){v=v||voice();var P=passOf(v),a=P[0],z=P[P.length-1],lo=a.lo,hi=isFem(v)?a.hi:z.hi;return{lo:lo,hi:hi,name:BCDrill.name(lo)+'–'+BCDrill.name(hi)};},
+  band2:function(v){v=v||voice();var P=passOf(v);if(!isFem(v)||P.length<2)return null;var b=P[1];return{lo:b.lo,hi:b.hi,name:BCDrill.name(b.lo)+'–'+BCDrill.name(b.hi)};},
+  /* 사이렌 범위: 띠 아래 5도에서 띠 위 2도까지 — 띠를 한가운데로 지나가게. 여성은 첫 전환을 지나 둘째 전환 아래까지.
+     파트 모름(음역 재기 전) = 남녀 함께 낼 수 있는 파3~솔4, 목이 뻐근한 날 = 위를 4반음 낮춤 */
+  siren:function(v){var r;if(BCDay.unknown()){var M=BCDay.range();r=M?{lo:M.lo,hi:M.hi}:{lo:53,hi:67};}
+    else{var b=this.band(v),b2=this.band2(v);r={lo:b.lo-7,hi:b2?b2.lo:b.hi+2};}
+    if(BCDay.light())r.hi=Math.max(r.lo+7,r.hi-4);return r;}};
+
+/* ---------------- 오늘 상태(F8 목 상태 · F9 파트 모름) ---------------- */
+var BCDay={
+  /* F8: '뻐근해요'(이 앱에서 가장 나쁜 상태)면 오늘은 가볍게 */
+  light:function(){return typeof neckVal!=='undefined'&&neckVal==='뻐근해요';},
+  /* F9: 첫 설정에서 파트를 '모르겠어요'로 고른 상태 */
+  unknown:function(){return typeof profilePart!=='undefined'&&(profilePart==='모르겠어요'||profilePart==='');},
+  /* 음역 재기 결과 {lo,hi,t}(MIDI) */
+  range:function(){var r=LS.get('bc3_range',null);return r&&r.lo!=null&&r.hi!=null&&r.hi>r.lo?r:null;},
+  setRange:function(lo,hi){LS.set('bc3_range',{lo:lo,hi:hi,t:Date.now()});},
+  /* 편한 낮은 음·높은 음 → 파트 제안. 낮은 음이 남녀를 가장 잘 가름(남성 편한 낮은 음 ≤ 레3, 여성 ≥ 파3 근처) */
+  suggest:function(lo,hi){var fem=lo>=55?true:lo<=50?false:hi>=69;
+    if(fem)return (hi>=76||lo>=58)?'소프라노':'알토';
+    if(lo<=43)return '베이스';if(lo<=47&&hi<66)return '바리톤';return '테너';}
+};
 
 /* ---------------- 준비 카드 가이드 소리 ---------------- */
 function noise(c,dur){var b=c.createBuffer(1,Math.ceil(c.sampleRate*dur),c.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 var CD={tm:[],nodes:[]};
 function later(f,ms){CD.tm.push(setTimeout(f,ms));}
 var CARDS={
-  rib:{name:'갈비뼈 넓히고 "스—"',sec:30,reps:3,phases:[['in','숨을 들이쉬어 아랫갈비뼈 옆을 넓혀요',3],['s','넓이를 지키며 "스—" 고르게',6],['rest','쉬어요',1]]},
+  rib:{name:'갈비뼈 넓히고 "스—"',sec:30,reps:3,phases:[['in','숨을 들이쉬어 갈비뼈 옆과 배를 함께 넓혀요',3],['s','넓이를 지키며 "스—" 고르게',6],['rest','쉬어요',1]]},
   siren:{name:'빨대 사이렌',sec:30,reps:4,phases:[['up','빨대로 "우—" 낮은 음에서 위로',2.5],['down','다시 아래로',2.5],['rest','쉬어요',2]]},
   hum:{name:'허밍 "음—"',sec:30,reps:4,phases:[['in','코로 편히 들이쉬어요',2],['hum','입 다물고 작게 "음—"',4.5],['rest','쉬어요',1]]}
 };
@@ -139,5 +162,5 @@ var BCOnboard={
 /* 움직임 줄이기: 켜져 있으면 body에 표시 — 새 디자인 CSS에서 [data-reduced] 일 때 200ms 페이드로 */
 if(BCOnboard.reduced())document.documentElement.setAttribute('data-reduced','1');
 
-window.BCTheory6=BCTheory6;window.BCVib=BCVib;window.BCPass=BCPass;window.BCCards=BCCards;window.BCChecks=BCChecks;window.BCOnboard=BCOnboard;
+window.BCTheory6=BCTheory6;window.BCVib=BCVib;window.BCPass=BCPass;window.BCDay=BCDay;window.BCCards=BCCards;window.BCChecks=BCChecks;window.BCOnboard=BCOnboard;
 })();

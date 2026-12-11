@@ -51,6 +51,178 @@
   "verses": 1
  },
  {
+  "id": "choir_old_hundredth",
+  "title": "All People That on Earth Do Dwell",
+  "ko": "땅에 사는 모든 사람 (만복의 근원 곡조)",
+  "composer": "Louis Bourgeois",
+  "work": "4부 찬송가 (소프라노·알토·테너·베이스) + 피아노 · 곡조 OLD HUNDREDTH",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "alto",
+   "tenor",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/choir_old_hundredth.musicxml",
+  "key": "사장조",
+  "keyFifths": 1,
+  "mode": "major",
+  "keyGuess": false,
+  "license": "퍼블릭 도메인 · 곡조: Louis Bourgeois, 제네바 시편가(Genevan Psalter) 1551, 곡조 이름 OLD HUNDREDTH · 가사: William Kethe 1561(Anglo-Genevan Psalter) 1절 원문 · 4부 화성: 벨칸토 코치 제작진이 새로 붙임(옛 찬송가집 화성을 옮긴 것이 아님)",
+  "source": "",
+  "choir": true,
+  "level": "쉬움",
+  "lyricist": "William Kethe",
+  "composerDied": 1560,
+  "partRange": {
+   "soprano": [
+    62,
+    74
+   ],
+   "alto": [
+    59,
+    67
+   ],
+   "tenor": [
+    54,
+    62
+   ],
+   "bass": [
+    43,
+    55
+   ]
+  },
+  "range": [
+   62,
+   74
+  ],
+  "measures": 12,
+  "time": "4/4",
+  "tempo": 80,
+  "tempoAdded": false,
+  "repeat": false,
+  "verses": 1,
+  "pron": {
+   "all": "올",
+   "peo-": "피",
+   "-ple": "플",
+   "that": "댓",
+   "on": "온",
+   "earth": "어스",
+   "do": "두",
+   "dwell": "드웰",
+   "sing": "싱",
+   "to": "투",
+   "the": "더",
+   "lord": "로드",
+   "with": "위드",
+   "cheer-": "치어",
+   "-ful": "풀",
+   "voice": "보이스",
+   "him": "힘",
+   "serve": "서브",
+   "mirth": "머스",
+   "his": "히즈",
+   "praise": "프레이즈",
+   "forth": "포스",
+   "tell": "텔",
+   "come": "컴",
+   "ye": "이",
+   "be-": "비",
+   "-fore": "포어",
+   "re-": "리",
+   "-joice": "조이스",
+   "and": "앤드"
+  }
+ },
+ {
+  "id": "choir_silent_night",
+  "title": "Silent Night",
+  "composer": "Franz Xaver Gruber",
+  "work": "4부 찬송가 (소프라노·알토·테너·베이스) + 피아노 · 곡조 STILLE NACHT",
+  "lang": "en",
+  "voice": [
+   "soprano",
+   "mezzo",
+   "alto",
+   "tenor",
+   "baritone",
+   "bass"
+  ],
+  "file": "scores/choir_silent_night.musicxml",
+  "key": "내림나장조",
+  "keyFifths": -2,
+  "mode": "major",
+  "keyGuess": false,
+  "license": "퍼블릭 도메인 · 곡조: Franz Xaver Gruber 1818, 곡조 이름 STILLE NACHT(독일어 원시 Joseph Mohr 1816) · 영어 가사: John Freeman Young 1859 1절 원문 · 4부 화성: 벨칸토 코치 제작진이 새로 붙임(옛 찬송가집 화성을 옮긴 것이 아님) · 다장조로 쓰고 내림나장조로 옮김",
+  "source": "",
+  "choir": true,
+  "level": "쉬움",
+  "lyricist": "John Freeman Young",
+  "composerDied": 1863,
+  "partRange": {
+   "soprano": [
+    58,
+    75
+   ],
+   "alto": [
+    57,
+    65
+   ],
+   "tenor": [
+    53,
+    60
+   ],
+   "bass": [
+    41,
+    51
+   ]
+  },
+  "range": [
+   58,
+   75
+  ],
+  "measures": 24,
+  "time": "6/8",
+  "tempo": 72,
+  "tempoAdded": false,
+  "repeat": false,
+  "verses": 1,
+  "ko": "고요한 밤 거룩한 밤",
+  "pron": {
+   "si-": "사이",
+   "-lent": "런트",
+   "night": "나잇",
+   "ho-": "호",
+   "-ly": "리",
+   "all": "올",
+   "is": "이즈",
+   "calm": "캄",
+   "bright": "브라잇",
+   "round": "라운드",
+   "yon": "욘",
+   "vir-": "버",
+   "-gin": "진",
+   "mo-": "마",
+   "-ther": "더",
+   "and": "앤드",
+   "child": "차일드",
+   "in-": "인",
+   "-fant": "펀트",
+   "so": "소",
+   "ten-": "텐",
+   "-der": "더",
+   "mild": "마일드",
+   "sleep": "슬리프",
+   "in": "인",
+   "heav-": "헤",
+   "-en": "븐",
+   "peace": "피스"
+  }
+ },
+ {
   "id": "schubert_an_die_musik",
   "title": "An die Musik",
   "composer": "Franz Schubert",
@@ -88,7 +260,90 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/6180725",
-  "imslp": "#364857"
+  "imslp": "#364857",
+  "ko": "음악에게",
+  "pron": {
+   "du": "두",
+   "hol-": "홀",
+   "-de": "더",
+   "kunst": "쿤스트",
+   "in": "인",
+   "wie": "비",
+   "viel": "필",
+   "grau-": "그라우",
+   "-en": "언",
+   "stun-": "슈툰",
+   "-den": "던",
+   "wo": "보",
+   "mich": "미히",
+   "des": "데스",
+   "le-": "레",
+   "-bens": "번스",
+   "wil-": "빌",
+   "-der": "더",
+   "kreis": "크라이스",
+   "um-": "움",
+   "-strickt": "슈트릭트",
+   "hast": "하스트",
+   "mein": "마인",
+   "herz": "헤르츠",
+   "zu": "추",
+   "war-": "바르",
+   "-mer": "머",
+   "lieb": "리프",
+   "ent-": "엔트",
+   "-zun": "춘",
+   "ei-": "아이",
+   "-ne": "너",
+   "bess-": "베스",
+   "-re": "러",
+   "welt": "벨트",
+   "-rückt": "뤽트",
+   "oft": "오프트",
+   "hat": "하트",
+   "ein": "아인",
+   "seuf-": "조이프",
+   "-zer": "처",
+   "dei-": "다이",
+   "-ner": "너",
+   "harf": "하르프",
+   "-flos": "플로",
+   "-sen": "선",
+   "sü-": "쥐",
+   "-sser": "서",
+   "hei-": "하이",
+   "-li": "리",
+   "-ger": "거",
+   "ak-": "아",
+   "-kord": "코르트",
+   "von": "폰",
+   "dir": "디어",
+   "den": "덴",
+   "him-": "힘",
+   "-mel": "멀",
+   "-rer": "러",
+   "zei-": "차이",
+   "-ten": "턴",
+   "mir": "미어",
+   "er-": "에어",
+   "-schlos": "슐로",
+   "ich": "이히",
+   "dan-": "단",
+   "-ke": "커",
+   "da-": "다",
+   "-für": "퓌어",
+   "de": "더",
+   "ne": "너",
+   "re": "러",
+   "mer": "머",
+   "rückt": "뤽트",
+   "strickt": "슈트릭트",
+   "bess": "베스",
+   "ei": "아이",
+   "ent": "엔트",
+   "le": "레",
+   "stun": "슈툰"
+  }
  },
  {
   "id": "schubert_staendchen",
@@ -128,7 +383,108 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/5004835",
-  "imslp": "#60828"
+  "imslp": "#60828",
+  "ko": "세레나데",
+  "pron": {
+   "lei-": "라이",
+   "-se": "저",
+   "fle-": "플레",
+   "-hen": "언",
+   "mei-": "마이",
+   "-ne": "너",
+   "lie-": "리",
+   "-der": "더",
+   "durch": "두르히",
+   "die": "디",
+   "nacht": "나흐트",
+   "zu": "추",
+   "dir": "디어",
+   "in": "인",
+   "den": "덴",
+   "stil-": "슈틸",
+   "-len": "런",
+   "hain": "하인",
+   "her-": "헤어",
+   "-nie": "니",
+   "lieb-": "리프",
+   "-chen": "현",
+   "komm": "콤",
+   "mir": "미어",
+   "flüs-": "플뤼스",
+   "-ternd": "턴트",
+   "schlan-": "슐랑",
+   "-ke": "커",
+   "wip-": "비프",
+   "-fel": "펄",
+   "rau-": "라우",
+   "-schen": "션",
+   "des": "데스",
+   "mon-": "몬",
+   "-des": "더스",
+   "licht": "리히트",
+   "ver-": "페어",
+   "-rä": "레",
+   "-ters": "터스",
+   "feind-": "파인트",
+   "-lich": "리히",
+   "lau-": "라우",
+   "für-": "퓌르",
+   "-chte": "히터",
+   "hol-": "홀",
+   "-de": "더",
+   "nicht": "니히트",
+   "herz": "헤르츠",
+   "lass": "라스",
+   "auch": "아우흐",
+   "brust": "브루스트",
+   "be-": "버",
+   "-we": "베",
+   "-gen": "건",
+   "hö-": "회",
+   "-re": "러",
+   "mich": "미히",
+   "bebend#0": "베",
+   "-bend": "번트",
+   "harr": "하르",
+   "ich": "이히",
+   "ent-": "엔트",
+   "entgegen#1": "게",
+   "-glü": "글뤼",
+   "-cke": "커",
+   "hörst": "회르스트",
+   "nach-": "나흐",
+   "-ti": "티",
+   "-gal": "갈",
+   "schla-": "슐라",
+   "ach": "아흐",
+   "sie": "지",
+   "dich": "디히",
+   "mit": "미트",
+   "der": "데어",
+   "tö-": "퇴",
+   "sü-": "쥐",
+   "-ssen": "선",
+   "kla-": "클라",
+   "für": "퓌어",
+   "-stehn": "슈텐",
+   "bu-": "부",
+   "-sens": "전스",
+   "seh-": "제",
+   "-nen": "넌",
+   "ken-": "켄",
+   "-bes": "버스",
+   "-schmerz": "슈메르츠",
+   "schmerz": "슈메르츠",
+   "rüh-": "뤼",
+   "-ren": "런",
+   "sil-": "질",
+   "-ber": "버",
+   "-tö": "퇴",
+   "je-": "예",
+   "wei-": "바이",
+   "-che": "혀",
+   "ssen": "선"
+  }
  },
  {
   "id": "schubert_forelle",
@@ -168,7 +524,8 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/6900961",
-  "imslp": "#10602"
+  "imslp": "#10602",
+  "ko": "송어"
  },
  {
   "id": "schubert_du_bist_die_ruh",
@@ -208,7 +565,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4919879",
-  "imslp": "#61112"
+  "imslp": "#61112",
+  "ko": "그대는 나의 안식"
  },
  {
   "id": "schubert_das_wandern",
@@ -248,7 +606,8 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/5004731",
-  "imslp": "#03233"
+  "imslp": "#03233",
+  "ko": "방랑"
  },
  {
   "id": "schubert_ave_maria",
@@ -288,7 +647,145 @@
   "repeat": true,
   "verses": 3,
   "musescore": "https://musescore.com/score/6389103",
-  "imslp": "#16400"
+  "imslp": "#16400",
+  "ko": "아베 마리아",
+  "pron": {
+   "a": "아",
+   "-ve": "베",
+   "ma-": "마",
+   "-ri": "리",
+   "jung-": "융",
+   "-frau": "프라우",
+   "mild": "밀트",
+   "er-": "에어",
+   "-hö": "회",
+   "-re": "러",
+   "ei-": "아이",
+   "-ner": "너",
+   "fle-": "플레",
+   "-hen": "언",
+   "aus": "아우스",
+   "die-": "디",
+   "-sem": "점",
+   "fel-": "펠",
+   "-sen": "전",
+   "starr": "슈타르",
+   "und": "운트",
+   "wild": "빌트",
+   "soll": "졸",
+   "mein": "마인",
+   "ge-": "거",
+   "-bet": "베트",
+   "zu": "추",
+   "dir": "디어",
+   "hin-": "힌",
+   "-we": "베",
+   "wir": "비어",
+   "schla-": "슐라",
+   "-fen": "펀",
+   "si-": "지",
+   "-cher": "혀",
+   "bis": "비스",
+   "zum": "춤",
+   "mor-": "모르",
+   "-gen": "건",
+   "ob": "옵",
+   "men-": "멘",
+   "-schen": "션",
+   "noch": "노흐",
+   "so": "조",
+   "grau-": "그라우",
+   "-sam": "잠",
+   "sind": "진트",
+   "o": "오",
+   "sieh": "지",
+   "der": "데어",
+   "sor-": "조르",
+   "mut-": "무",
+   "-ter": "터",
+   "hör": "회어",
+   "ein": "아인",
+   "bit-": "비",
+   "-tend": "텐트",
+   "kind": "킨트",
+   "un-": "운",
+   "-be": "버",
+   "-fleckt": "플렉트",
+   "wenn": "벤",
+   "auf": "아우프",
+   "fels": "펠스",
+   "-sin": "진",
+   "-ken": "컨",
+   "schlaf": "슐라프",
+   "uns": "운스",
+   "dein": "다인",
+   "schutz": "슈츠",
+   "be-": "버",
+   "-deckt": "데크트",
+   "wird": "비르트",
+   "weich": "바이히",
+   "har-": "하르",
+   "-te": "터",
+   "dün-": "뒨",
+   "du": "두",
+   "lä-": "레",
+   "-chelst": "혤스트",
+   "ro-": "로",
+   "-düf": "뒤프",
+   "we-": "베",
+   "in": "인",
+   "-ser": "저",
+   "dump-": "둠",
+   "-gruft": "그루프트",
+   "kin-": "킨",
+   "-des": "더스",
+   "ruft": "루프트",
+   "rei-": "라이",
+   "-ne": "너",
+   "magd": "막트",
+   "-de": "더",
+   "luft": "루프트",
+   "dä-": "대",
+   "-mo": "모",
+   "-nen": "넌",
+   "von": "폰",
+   "-nes": "너스",
+   "au-": "아우",
+   "-ges": "거스",
+   "huld": "훌트",
+   "ver-": "페어",
+   "-jagt": "약트",
+   "sie": "지",
+   "kön-": "쾬",
+   "hier": "히어",
+   "nicht": "니히트",
+   "bei": "바이",
+   "woh-": "보",
+   "wolln": "볼른",
+   "still": "슈틸",
+   "dem": "뎀",
+   "schick-": "쉭",
+   "-sal": "잘",
+   "beu-": "보이",
+   "da": "다",
+   "heil": "하일",
+   "-ger": "거",
+   "trost": "트로스트",
+   "an-": "안",
+   "-weht": "베트",
+   "wol-": "볼",
+   "-le": "러",
+   "hold": "홀트",
+   "dich": "디히",
+   "nei-": "나이",
+   "das": "다스",
+   "für": "퓌어",
+   "den": "덴",
+   "va-": "파",
+   "fleht": "플레트",
+   "dei-": "다이",
+   "hö-": "회"
+  }
  },
  {
   "id": "schubert_gretchen",
@@ -328,7 +825,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/7111114",
-  "imslp": "#13971"
+  "imslp": "#13971",
+  "ko": "물레 잣는 그레트헨"
  },
  {
   "id": "schubert_lindenbaum",
@@ -368,7 +866,128 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5016466",
-  "imslp": "#60822"
+  "imslp": "#60822",
+  "ko": "보리수",
+  "pron": {
+   "am": "암",
+   "brun-": "브루",
+   "-nen": "넌",
+   "vor": "포어",
+   "dem": "뎀",
+   "tho-": "토",
+   "-re": "러",
+   "da": "다",
+   "steht": "슈테트",
+   "ein": "아인",
+   "lin-": "린",
+   "-den": "던",
+   "-baum": "바움",
+   "ich": "이히",
+   "träumt": "트로임트",
+   "in": "인",
+   "sei-": "자이",
+   "-nem": "넘",
+   "schat-": "샤",
+   "-ten": "턴",
+   "so": "조",
+   "man-": "만",
+   "-chen": "현",
+   "süs-": "쥐",
+   "-sen": "선",
+   "traum": "트라움",
+   "schnitt": "슈니트",
+   "-ne": "너",
+   "rin-": "린",
+   "-de": "더",
+   "-ches": "혀스",
+   "lie-": "리",
+   "-be": "버",
+   "wort": "보르트",
+   "es": "에스",
+   "zog": "초크",
+   "freud": "프로이트",
+   "und": "운트",
+   "lei-": "라이",
+   "zu": "추",
+   "ihm": "임",
+   "mich": "미히",
+   "im-": "임",
+   "-mer": "머",
+   "fort": "포르트",
+   "musst": "무스트",
+   "auch": "아우흐",
+   "heu-": "호이",
+   "-te": "터",
+   "wan-": "반",
+   "-dern": "던",
+   "vor-": "포어",
+   "-bei": "바이",
+   "tie-": "티",
+   "-fer": "퍼",
+   "nacht": "나흐트",
+   "hab": "하프",
+   "noch": "노흐",
+   "im": "임",
+   "dun-": "둥",
+   "-kel": "컬",
+   "die": "디",
+   "au-": "아우",
+   "-gen": "건",
+   "zu-": "추",
+   "-ge": "거",
+   "-macht": "마흐트",
+   "zwei-": "츠바이",
+   "rausch-": "라우시",
+   "als": "알스",
+   "rie-": "리",
+   "-fen": "펀",
+   "sie": "지",
+   "mir": "미어",
+   "komm": "콤",
+   "her": "헤어",
+   "ge-": "거",
+   "-sel": "젤",
+   "-le": "러",
+   "hier": "히어",
+   "findst": "핀스트",
+   "du": "두",
+   "dei-": "다이",
+   "ruh": "루",
+   "kal-": "칼",
+   "win-": "빈",
+   "blie-": "블리",
+   "bliesen#1": "전",
+   "grad": "그라트",
+   "ins": "인스",
+   "an-": "안",
+   "-sicht": "지히트",
+   "der": "데어",
+   "hut": "후트",
+   "flog": "플로크",
+   "vom": "폼",
+   "kop-": "코프",
+   "-fe": "퍼",
+   "wen-": "벤",
+   "nicht": "니히트",
+   "nun": "눈",
+   "bin": "빈",
+   "stun-": "슈툰",
+   "ent-": "엔트",
+   "-fernt": "페른트",
+   "von": "폰",
+   "je-": "예",
+   "ort": "오르트",
+   "hör": "회어",
+   "ichs": "이히스",
+   "rau-": "라우",
+   "-schen": "션",
+   "fän-": "펜",
+   "-dest": "더스트",
+   "ru-": "루",
+   "-he": "어",
+   "dort": "도르트",
+   "-che": "혀"
+  }
  },
  {
   "id": "schubert_leiermann",
@@ -408,7 +1027,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5014023",
-  "imslp": "#60822"
+  "imslp": "#60822",
+  "ko": "거리의 악사"
  },
  {
   "id": "schubert_doppelgaenger",
@@ -448,7 +1068,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4985964",
-  "imslp": "#60828"
+  "imslp": "#60828",
+  "ko": "도플갱어"
  },
  {
   "id": "schubert_atlas",
@@ -488,7 +1109,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4985985",
-  "imslp": "#60828"
+  "imslp": "#60828",
+  "ko": "아틀라스"
  },
  {
   "id": "schubert_wandrers_nachtlied",
@@ -528,7 +1150,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6486443",
-  "imslp": "#16364"
+  "imslp": "#16364",
+  "ko": "방랑자의 밤 노래"
  },
  {
   "id": "schubert_auf_dem_wasser",
@@ -568,7 +1191,8 @@
   "repeat": true,
   "verses": 3,
   "musescore": "https://musescore.com/score/29589203",
-  "imslp": "#16372"
+  "imslp": "#16372",
+  "ko": "물 위에서 노래함"
  },
  {
   "id": "schubert_greisengesang",
@@ -577,7 +1201,6 @@
   "work": "Op.60",
   "lang": "de",
   "voice": [
-   "tenor",
    "baritone"
   ],
   "file": "scores/schubert_greisengesang.musicxml",
@@ -682,7 +1305,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6885211",
-  "imslp": "#270905"
+  "imslp": "#270905",
+  "ko": "헌정"
  },
  {
   "id": "schumann_im_wunderschoenen",
@@ -722,7 +1346,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4976777",
-  "imslp": "#51736"
+  "imslp": "#51736",
+  "ko": "아름다운 5월에"
  },
  {
   "id": "schumann_ich_grolle_nicht",
@@ -762,7 +1387,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4978382",
-  "imslp": "#51736"
+  "imslp": "#51736",
+  "ko": "나는 원망하지 않으리"
  },
  {
   "id": "schumann_mondnacht",
@@ -802,7 +1428,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4987640",
-  "imslp": "#270920"
+  "imslp": "#270920",
+  "ko": "달밤"
  },
  {
   "id": "schumann_lotosblume",
@@ -842,7 +1469,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6909797",
-  "imslp": "#270905"
+  "imslp": "#270905",
+  "ko": "연꽃"
  },
  {
   "id": "schumann_du_bist_wie_eine_blume",
@@ -882,7 +1510,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6982729",
-  "imslp": "#270905"
+  "imslp": "#270905",
+  "ko": "그대는 꽃과 같이"
  },
  {
   "id": "schumann_nussbaum",
@@ -922,7 +1551,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6891758",
-  "imslp": "#270905"
+  "imslp": "#270905",
+  "ko": "호두나무"
  },
  {
   "id": "schumann_seit_ich_ihn",
@@ -1002,7 +1632,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/4978488",
-  "imslp": "#51733"
+  "imslp": "#51733",
+  "ko": "내 손가락의 반지"
  },
  {
   "id": "brahms_wiegenlied",
@@ -1042,7 +1673,8 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/5701612",
-  "imslp": "#81909"
+  "imslp": "#81909",
+  "ko": "자장가"
  },
  {
   "id": "brahms_mainacht",
@@ -1082,7 +1714,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5153947",
-  "imslp": "#79666"
+  "imslp": "#79666",
+  "ko": "5월의 밤"
  },
  {
   "id": "brahms_von_ewiger_liebe",
@@ -1122,7 +1755,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5153813",
-  "imslp": "#79666"
+  "imslp": "#79666",
+  "ko": "영원한 사랑"
  },
  {
   "id": "brahms_sonntag",
@@ -1162,7 +1796,8 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/5654342",
-  "imslp": "#81904"
+  "imslp": "#81904",
+  "ko": "일요일"
  },
  {
   "id": "brahms_ernste2",
@@ -1208,7 +1843,6 @@
   "work": "4 Serious Songs, Op.121",
   "lang": "de",
   "voice": [
-   "tenor",
    "baritone"
   ],
   "file": "scores/brahms_ernste3.musicxml",
@@ -1276,7 +1910,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5121134",
-  "imslp": "#26415"
+  "imslp": "#26415",
+  "ko": "자연에서 기리는 하느님의 영광"
  },
  {
   "id": "mendelssohn_der_mond",
@@ -1316,7 +1951,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6995255",
-  "imslp": "#09356"
+  "imslp": "#09356",
+  "ko": "달"
  },
  {
   "id": "hensel_du_bist_die_ruh",
@@ -1356,7 +1992,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5987937",
-  "imslp": "#558449"
+  "imslp": "#558449",
+  "ko": "그대는 나의 안식"
  },
  {
   "id": "cschumann_liebst_du",
@@ -1396,7 +2033,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5000397",
-  "imslp": "#454110"
+  "imslp": "#454110",
+  "ko": "아름다움 때문에 사랑한다면"
  },
  {
   "id": "wolf_verschwiegene_liebe",
@@ -1476,7 +2114,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6199578",
-  "imslp": "#135548"
+  "imslp": "#135548",
+  "ko": "내일!"
  },
  {
   "id": "rstrauss_ruhe_meine_seele",
@@ -1516,7 +2155,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6183554",
-  "imslp": "#135548"
+  "imslp": "#135548",
+  "ko": "쉬어라, 내 영혼아"
  },
  {
   "id": "mahler_gieng_heut",
@@ -1673,7 +2313,8 @@
   "repeat": false,
   "verses": 2,
   "musescore": "https://musescore.com/score/6810863",
-  "imslp": "#24047"
+  "imslp": "#24047",
+  "ko": "꿈을 꾼 뒤에"
  },
  {
   "id": "faure_roses_ispahan",
@@ -1713,7 +2354,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29989154",
-  "imslp": "#24117"
+  "imslp": "#24117",
+  "ko": "이스파한의 장미"
  },
  {
   "id": "faure_lydia",
@@ -1753,7 +2395,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/30299786",
-  "imslp": "#24045"
+  "imslp": "#24045",
+  "ko": "리디아"
  },
  {
   "id": "faure_mandoline",
@@ -1793,7 +2436,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5598547",
-  "imslp": "#24127"
+  "imslp": "#24127",
+  "ko": "만돌린"
  },
  {
   "id": "faure_adieu",
@@ -1913,7 +2557,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/7086632",
-  "imslp": "#14816"
+  "imslp": "#14816",
+  "ko": "종"
  },
  {
   "id": "hahn_heure_exquise",
@@ -1953,7 +2598,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/32165894",
-  "imslp": "#91215"
+  "imslp": "#91215",
+  "ko": "아름다운 시간"
  },
  {
   "id": "hahn_a_chloris",
@@ -1993,7 +2639,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/32165951",
-  "imslp": "#92334"
+  "imslp": "#92334",
+  "ko": "클로리스에게"
  },
  {
   "id": "gounod_serenade",
@@ -2033,7 +2680,103 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/29588081",
-  "imslp": "#258732"
+  "imslp": "#258732",
+  "ko": "세레나데",
+  "pron": {
+   "quand": "캉",
+   "tu": "튀",
+   "chan": "샹",
+   "ris": "리",
+   "te": "트",
+   "sur": "쉬르",
+   "ber": "베르",
+   "ta": "타",
+   "cé": "세",
+   "bou": "부",
+   "e": "",
+   "che": "슈",
+   "le": "르",
+   "la": "라",
+   "soir": "수아르",
+   "mour": "무르",
+   "en": "앙",
+   "sé": "세",
+   "tre": "트르",
+   "pa": "파",
+   "mes": "메",
+   "nou": "누",
+   "bras": "브라",
+   "it": "이",
+   "et": "에",
+   "tends": "탕",
+   "sou": "수",
+   "dain": "댕",
+   "ma": "마",
+   "pen": "팡",
+   "fa": "파",
+   "rou": "루",
+   "qui": "키",
+   "soup": "숩",
+   "çon": "송",
+   "ré": "레",
+   "pond": "퐁",
+   "va": "바",
+   "tout": "투",
+   "bas": "바",
+   "ton": "통",
+   "ah": "아",
+   "doux": "두",
+   "chant": "샹",
+   "ri": "리",
+   "me": "므",
+   "re": "르",
+   "rap": "라",
+   "fi": "피",
+   "pel": "펠",
+   "dè": "대",
+   "les": "레",
+   "prouve": "프루브",
+   "plus": "플뤼",
+   "un": "엉",
+   "beaux": "보",
+   "cœur": "쾨르",
+   "de": "드",
+   "sans": "상",
+   "dé": "데",
+   "jours": "주르",
+   "tours": "투르",
+   "tez": "테",
+   "ez": "에",
+   "bel": "벨",
+   "tou": "투",
+   "dors": "도르",
+   "calme": "칼므",
+   "pu": "퓌",
+   "dans": "당",
+   "lom": "롱",
+   "bre": "브르",
+   "sous": "수",
+   "yeux": "이외",
+   "ha": "아",
+   "lei": "레",
+   "ne": "느",
+   "mur": "뮈르",
+   "mu": "뮈",
+   "des": "데",
+   "mots": "모",
+   "har": "아르",
+   "mo": "모",
+   "ni": "니",
+   "eux": "외",
+   "beau": "보",
+   "corps": "코르",
+   "se": "스",
+   "vè": "베",
+   "voile": "부알",
+   "a": "아",
+   "dor": "도르",
+   "mez": "메"
+  }
  },
  {
   "id": "massenet_elegie",
@@ -2073,7 +2816,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29026391",
-  "imslp": "#19184"
+  "imslp": "#19184",
+  "ko": "엘레지"
  },
  {
   "id": "chausson_colibri",
@@ -2113,7 +2857,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/5077780",
-  "imslp": "#16897"
+  "imslp": "#16897",
+  "ko": "벌새"
  },
  {
   "id": "chausson_hebe",
@@ -2233,7 +2978,8 @@
   "repeat": true,
   "verses": 2,
   "musescore": "https://musescore.com/score/5975897",
-  "imslp": "#580411"
+  "imslp": "#580411",
+  "ko": "카디스의 아가씨들"
  },
  {
   "id": "berlioz_absence",
@@ -2309,7 +3055,8 @@
   "repeat": false,
   "verses": 2,
   "musescore": "https://musescore.com/score/30346709",
-  "imslp": "#756787"
+  "imslp": "#756787",
+  "ko": "뿔피리"
  },
  {
   "id": "donaudy_spirate_pur",
@@ -2429,7 +3176,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29748842",
-  "imslp": "#130362"
+  "imslp": "#130362",
+  "ko": "꿈"
  },
  {
   "id": "leoncavallo_mattinata",
@@ -2469,7 +3217,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29421746",
-  "imslp": "#482691"
+  "imslp": "#482691",
+  "ko": "아침의 노래"
  },
  {
   "id": "rossini_invito",
@@ -2509,7 +3258,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/30064748",
-  "imslp": "#655830"
+  "imslp": "#655830",
+  "ko": "초대"
  },
  {
   "id": "verdi_solitaria_stanza",
@@ -2549,7 +3299,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29477486",
-  "imslp": "#04701"
+  "imslp": "#04701",
+  "ko": "쓸쓸한 방에서"
  },
  {
   "id": "liszt_pace_non_trovo",
@@ -2626,7 +3377,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/29199584",
-  "imslp": "#444590"
+  "imslp": "#444590",
+  "ko": "오라, 죽음이여"
  },
  {
   "id": "arne_blow_blow",
@@ -2666,7 +3418,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/8835588",
-  "imslp": "#184189"
+  "imslp": "#184189",
+  "ko": "불어라, 겨울바람아"
  },
  {
   "id": "butterworth_loveliest_of_trees",
@@ -2826,7 +3579,8 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6474469",
-  "imslp": "#292750"
+  "imslp": "#292750",
+  "ko": "그녀는 사랑을 말하지 않았네"
  },
  {
   "id": "bishop_home_sweet_home",
@@ -2866,7 +3620,8 @@
   "repeat": true,
   "verses": 1,
   "musescore": "https://musescore.com/score/6486038",
-  "imslp": "#119287"
+  "imslp": "#119287",
+  "ko": "즐거운 나의 집"
  },
  {
   "id": "sullivan_lost_chord",
@@ -2906,6 +3661,7 @@
   "repeat": false,
   "verses": 1,
   "musescore": "https://musescore.com/score/6205441",
-  "imslp": "#75214"
+  "imslp": "#75214",
+  "ko": "잃어버린 화음"
  }
 ]

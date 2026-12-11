@@ -55,6 +55,21 @@
     for(const k of NUM){const a=G[k]||0,b=K[k]||0;if(a!==b)o[k]=a+(b-a)*Math.max(0,sev);}return o;}
   const RANGE_KO={soprano:'가장 높은 여성 성부',mezzo:'소프라노와 알토 사이 여성 성부',alto:'가장 낮은 여성 성부',tenor:'가장 높은 남성 성부',baritone:'테너와 베이스 사이 남성 성부',bass:'가장 낮은 남성 성부'};
   const TIMBRE={soprano:'밝고 가볍게 위로 뻗는 소리',mezzo:'소프라노보다 둥글고 중음이 따뜻한 소리',alto:'어둡고 깊은 여성 소리, 낮은 음이 꽉 참',tenor:'밝고 힘 있는 남성 소리, 높은 음에서 빛남',baritone:'따뜻하고 둥근 중간 남성 소리',bass:'깊고 어두운 남성 소리, 낮은 음이 울림'};
+  /* 파트 음색(합창 안내 목소리): 소프라노는 성대가 더 오래 열린 가볍고 밝은 소리·숨 조금, 베이스는 더 닫힌 굵은 소리.
+     비브라토 5.4~5.7회/초, 폭 ±36~42 cent(독창보다 조금 좁게 — 여럿이 함께 부르니까). 울림 모임(cluster)은 남자 파트에서 싱어즈 포먼트(2.75~3.1 kHz)를 또렷이. */
+  var SING={
+    soprano:{oq:0.68,cq:0.34,asp:0.03,vibR:5.6,vibE:42,jit:0.0035,shim:0.02,cluster:1.5,lar:1,vibD:0.2},
+    mezzo:{oq:0.68,cq:0.34,asp:0.03,vibR:5.5,vibE:38,jit:0.004,shim:0.022,cluster:1.35,lar:1,vibD:0.21},
+    alto:{oq:0.68,cq:0.34,asp:0.03,vibR:5.4,vibE:36,jit:0.004,shim:0.022,cluster:1.15,lar:0.99,vibD:0.22},
+    tenor:{oq:0.6,cq:0.3,asp:0.02,vibR:5.7,vibE:38,jit:0.004,shim:0.025,cluster:0.95,lar:1,vibD:0.2},
+    baritone:{oq:0.57,cq:0.29,asp:0.018,vibR:5.5,vibE:38,jit:0.0045,shim:0.026,cluster:0.92,lar:0.99,vibD:0.22},
+    bass:{oq:0.55,cq:0.28,asp:0.016,vibR:5.4,vibE:40,jit:0.005,shim:0.028,cluster:0.9,lar:0.98,vibD:0.24}};
+  var ART={
+    b:{att:0.09,breath:0.14,bAmp:0.09,attN:0.03,vibG:0.45,swell:0.12},
+    a:{att:0.06,attN:0.035,vibG:0.45,swell:0.12},
+    u:{att:0.035,glide:-70,vibG:0.4,swell:0.1},
+    d:{att:0.035,glide:70,vibG:0.4,swell:0.1},
+    r:{att:0.05,attN:0.015,vibG:0.4,swell:0.1}};
   const voice={
     order:ORDER,
     types:()=>ORDER.map(id=>{const V=VOICES[id];return{id,name:V.name,female:V.female,lo:V.lo,hi:V.hi,def:V.def,range:`${noteName(V.lo)}–${noteName(V.hi)}`,rangeKo:`${noteKo(V.lo)}–${noteKo(V.hi)}`,desc:RANGE_KO[id],timbre:TIMBRE[id]};}),
@@ -62,7 +77,12 @@
     satb:()=>voice.types().filter(t=>['soprano','alto','tenor','bass'].includes(t.id)),
     kinds:()=>Object.keys(KINDS).map(id=>({id,name:KINDS[id].name,desc:KINDS[id].desc})),
     /* 예시 소리 만들기(재생 없이) → {data:Float32Array, sr} */
-    render(id,o={}){const V=VOICES[id];const sr=o.sr||ctx().sampleRate;const r=renderVoice({kind:o.kind||'good',midi:o.midi!=null?o.midi:V.def,vowel:o.vowel||'a',voice:id,dur:o.dur||2.4,pmod:o.pmod||morph(o.kind||'good',o.sev)||undefined},sr);return{data:r.data,sr,pre:r.pre};},
+    render(id,o={}){const V=VOICES[id];const sr=o.sr||ctx().sampleRate;const r=renderVoice({kind:o.kind||'good',midi:o.midi!=null?o.midi:V.def,vowel:o.vowel||'a',voice:id,dur:o.dur||2.4,pmod:o.pmod||morph(o.kind||'good',o.sev)||undefined,sing:o.sing||undefined},sr);return{data:r.data,sr,pre:r.pre};},
+    /* 합창 파트 목소리(노래방 12-11): 파트마다 조금 다른 음색(SING) + 음 잇기(art). 반환 {data, sr, pre(소리 앞 숨 길이 — 이만큼 먼저 틀기)}
+       art: 'b' 숨 쉬고 시작(악구 첫 음) · 'a' 짧게 끊고 다시 · 'u' 아래 음에서 이어 올라옴 · 'd' 위 음에서 이어 내려옴 · 'r' 같은 음 다시(부드럽게) */
+    sing(id,o){o=o||{};var V=VOICES[id],k=SING[id]?id:'tenor',pm={},q;for(q in SING[k])pm[q]=SING[k][q];
+      var A=ART[o.art]||ART.a,sg={};for(q in A)sg[q]=A[q];sg.vibD=pm.vibD;delete pm.vibD;
+      return voice.render(id,{midi:o.midi!=null?o.midi:V.def,dur:o.dur||1,vowel:o.vowel||'a',sr:o.sr,pmod:pm,sing:sg});},
     /* 예시 소리 듣기. o: {kind='good', midi=성부 기본음, vowel='a', dur=2.4, sev(0~1, 문제 정도), when, at}. 반환: 끝나는 시각 */
     example(id,o={}){const V=VOICES[id],c=ctx(),kind=o.kind||'good',pm=o.pmod||morph(kind,o.sev);
       const b=voiceBuffer(c,{kind,midi:o.midi!=null?o.midi:V.def,vowel:o.vowel||'a',voice:id,dur:o.dur||2.4,pmod:pm||undefined,pk:pm?JSON.stringify(pm):''});

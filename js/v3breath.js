@@ -172,7 +172,7 @@ function drawOverlay(x,O,mode,p,P,t){var on=!!mode;O.g.setAttribute('opacity',on
   var T=O.tags,dy=Math.min(470,dmid+30);
   tag(T.sh,'어깨 그대로',96,216,'middle',1);
   if(mode==='in'){tag(T.nose,'코로 들이쉬기',336,72,'end',1);tag(T.rib,'갈비뼈 넓게',336,262,'end',1);tag(T.dia,'횡격막 ↓',138,dy,'start',1);tag(T.belly,'배가 앞으로',336,452,'end',1);tag(T.mouth,'',0,0);}
-  else if(mode==='hold'){tag(T.nose,'',0,0);tag(T.rib,'갈비뼈 넓게',336,262,'end',1);tag(T.dia,'그대로 멈춤',138,dy,'start',1);tag(T.belly,'',0,0);tag(T.mouth,'목은 편하게',336,176,'end',1);}
+  else if(mode==='hold'){/* 더함(디자인 11차 D5): 참기 → 머물기(목은 열린 채) */tag(T.nose,'',0,0);tag(T.rib,'갈비뼈 넓게',336,262,'end',1);tag(T.dia,'잠깐 머물기',138,dy,'start',1);tag(T.belly,'',0,0);tag(T.mouth,'목은 열린 채',336,176,'end',1);}
   else{tag(T.nose,'',0,0);tag(T.mouth,'입으로 "스—"',336,150,'end',1);tag(T.rib,'갈비뼈 넓게 그대로',336,262,'end',1);tag(T.dia,'횡격막 천천히 ↑',138,dy,'start',1);tag(T.belly,'배가 천천히 쏙',336,452,'end',1);}}
 if(window.BCFig&&BCFig.XRay){var XP=BCFig.XRay.prototype,_upd=XP.update;
   XP.update=function(P,t){if(this._brL==null)this._brL=(this.host&&this.host.closest&&this.host.closest('#view-lesson'))?1:-1;

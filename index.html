@@ -2,6 +2,9 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <!-- 보안 12-11: 불러올 수 있는 곳·보낼 수 있는 곳을 묶음(이 사이트, 글꼴 CDN, 악보 읽기용 api.anthropic.com) -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="icons/favicon-32.png" />
@@ -12,14 +15,14 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="벨칸토 코치" />
     <title>벨칸토 코치</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous" />
     <style>
       :root{
         --bg:#FFFFFF;
         --quiet:#F2F4F6;
         --ink:#191F28;
         --ink-2:#4E5968;
-        --sub:#8B95A1;
+        --sub:#6B7280;
         --line:#E5E8EB;
         --teal:#18A5A5;
         --teal-dark:#0E7C7C;
@@ -46,7 +49,6 @@
         line-height:1.5;
         letter-spacing:-0.02em;
       }
-      body.large-text{ font-size:19px; }
       button{ font-family:inherit; letter-spacing:-0.02em; cursor:pointer; border:0; background:none; color:inherit; }
       button, [role="button"]{ min-height:44px; }
 
@@ -64,7 +66,7 @@
         .phone{ border-left:1px solid var(--line); border-right:1px solid var(--line); }
       }
 
-      main{ flex:1; padding:28px 20px 24px; }
+      main{ flex:1; padding:calc(28px + env(safe-area-inset-top,0px)) 20px 24px; }
       .view{ display:none; }
       .view.on{ display:block; animation:viewIn .25s ease; }
       @keyframes viewIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
@@ -103,14 +105,14 @@
       .cta-bar.on{ display:block; }
       .btn-main{
         width:100%; height:56px; border-radius:16px;
-        background:var(--teal); color:#fff;
+        background:var(--teal-dark); color:#fff;
         font-size:17px; font-weight:600;
         display:flex; align-items:center; justify-content:center;
       }
       .btn-main.weak{ background:var(--quiet); color:var(--ink-2); }
       .btn-pill{
         height:48px; border-radius:9999px; padding:0 22px;
-        background:var(--teal); color:#fff; font-size:16px; font-weight:600;
+        background:var(--teal-dark); color:#fff; font-size:16px; font-weight:600;
         display:inline-flex; align-items:center; justify-content:center;
       }
 
@@ -169,7 +171,7 @@
         display:flex; align-items:center; justify-content:center;
         padding:0 6px 1px;
       }
-      .neck-btn.sel{ background:var(--teal); color:#fff; }
+      .neck-btn.sel{ background:var(--teal-dark); color:#fff; }
       .neck-help{ margin-top:12px; min-height:22px; }
 
       /* ---------- lesson ---------- */
@@ -214,6 +216,9 @@
         min-width:52px; text-align:center;
       }
       .phase-sec:empty{ display:none; }
+      /* 고침 12차 #9: 들이쉬는 단계 글 아래 손 얹기 안내 14px */
+      .phase-hint{ margin:0; text-align:center; font-size:14px; line-height:18px; font-weight:500; color:#4E5968; visibility:hidden; }
+      .phase-hint.on{ visibility:visible; }
       .count-num{
         position:absolute; inset:0; display:none; align-items:center; justify-content:center;
         font-size:96px; font-weight:700; color:var(--ink);
@@ -246,6 +251,7 @@
       .sheet-dim.on{ opacity:1; pointer-events:auto; }
       .sheet{
         position:fixed; left:50%; bottom:0; width:100%; max-width:430px;
+        max-height:calc(100dvh - 24px); overflow-y:auto; -webkit-overflow-scrolling:touch;
         transform:translate(-50%, 105%);
         transition:transform .25s ease;
         background:var(--bg); border-radius:24px 24px 0 0;
@@ -255,7 +261,10 @@
       .sheet.on{ transform:translate(-50%, 0); }
       .sheet h2{ font-size:22px; margin-bottom:6px; }
       .sheet p{ margin:0 0 20px; }
-      .sheet .btn-pill{ width:100%; height:56px; border-radius:16px; font-size:17px; }
+      .sheet .btn-pill{ width:100%; height:56px; border-radius:16px; font-size:17px; position:sticky; bottom:0; z-index:1; }
+      /* 더함(디자인 11차 D30): 시트 둘째 단추 */
+      .sheet .sheet-btn2{ display:block; width:100%; height:48px; margin-top:8px; border-radius:16px; background:#F5F7F7; color:#4E5968; font-size:16px; font-weight:700; }
+      .sheet .sheet-btn2[hidden]{ display:none; }
 
       /* ---------- done ---------- */
       .done-big{ margin-top:8px; }
@@ -296,7 +305,7 @@
       }
       .set-row .st{ font-size:17px; font-weight:600; }
       .set-row .sd{ font-size:14px; color:var(--sub); margin-top:2px; }
-      .switch{ position:relative; display:inline-block; flex:none; }
+      .switch{ position:relative; display:flex; align-items:center; flex:none; min-height:44px; }
       .switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
       .switch .track{
         display:block; width:52px; height:32px; border-radius:9999px; background:var(--line);
@@ -306,7 +315,7 @@
         content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%;
         background:#fff; transition:left .15s ease;
       }
-      .switch input:checked + .track{ background:var(--teal); }
+      .switch input:checked + .track{ background:var(--teal-dark); }
       .switch input:checked + .track::after{ left:23px; }
       .switch input:focus-visible + .track{ outline:2px solid var(--teal-dark); outline-offset:2px; }
 
@@ -445,11 +454,14 @@
       .score-btn .sc-d{ font-size:14px; color:var(--sub); }
       .score-btn.loaded{ border-style:solid; border-color:var(--teal); background:var(--teal-soft); }
       .part-row{ display:flex; gap:8px; }
+      /* 더함(디자인 11차 D8): 메조소프라노가 더해져 6개 → 3칸 두 줄 */
+      .part-row{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); }
+      .part-row .part-btn{ font-size:15px; letter-spacing:-.02em; }
       .part-btn{
         flex:1; height:52px; border-radius:16px; background:var(--quiet); color:var(--ink-2);
         font-size:16px; font-weight:600; padding:0 4px;
       }
-      .part-btn.sel{ background:var(--teal); color:#fff; }
+      .part-btn.sel{ background:var(--teal-dark); color:#fff; }
       .acc-card{ background:var(--quiet); border-radius:24px; padding:20px; margin-top:4px; }
       .acc-top{ display:flex; justify-content:space-between; align-items:baseline; }
       .acc-sec{ font-size:20px; font-weight:700; }
@@ -506,7 +518,7 @@
       .tone-card .hz-panel{ margin-top:16px; text-align:left; }
       .hz-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
       .hz-label{ font-size:12px; font-weight:700; color:var(--sub); line-height:1; }
-      .hz-live{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--sub); line-height:1; }
+      .hz-live{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--sub); line-height:1; }
       .hz-live i{ width:6px; height:6px; border-radius:50%; background:var(--line); display:block; flex:none; }
       .hz-live.on{ color:var(--teal-dark); }
       .hz-live.on i{ background:var(--teal); }
@@ -527,7 +539,7 @@
       .meter-card.q-bad .hz-svg path{ stroke:var(--bad); }
       .meter-card.q-none .hz-svg path.on, .tone-card.q-none .hz-svg path.on{ stroke:var(--teal); }
       .hz-foot{ display:flex; justify-content:space-between; gap:10px; margin-top:7px; }
-      .hz-foot span{ font-size:11px; line-height:15px; font-weight:600; color:var(--sub); }
+      .hz-foot span{ font-size:12px; line-height:16px; font-weight:600; color:var(--sub); }
       .hz-foot span:last-child{ text-align:right; font-variant-numeric:tabular-nums; }
 
 
@@ -538,7 +550,8 @@
       @media (prefers-reduced-motion: reduce){ .vib{ animation:none !important; } }
 
       .plist{ display:flex; flex-direction:column; }
-      .phone[data-level="beginner"] .prow[data-go="song"]{ display:none; }
+      /* 더함(뮤즈 8차 12-11): 초보자에게도 '노래 연습' 줄을 맨 위에 보임 — 전에는 display:none 이라 연습 탭에서 노래 연습을 못 찾았음 */
+      .phone[data-level="beginner"] .prow[data-go="song"]{ order:-1; }
       .phone[data-level="expert"] .prow[data-go="song"]{ order:-1; }
 
       /* ---------- level chips: beginner warm teal & round, expert burgundy & gold ---------- */
@@ -553,7 +566,7 @@
       .lv-chip .lv-t{ font-size:17px; font-weight:700; line-height:24px; }
       .lv-chip .lv-d{ font-size:13px; font-weight:600; line-height:18px; opacity:.75; }
       .lv-chip.beginner{ border:2px solid var(--teal); border-radius:24px; color:var(--teal-dark); }
-      .lv-chip.beginner.sel{ background:var(--teal); color:#fff; }
+      .lv-chip.beginner.sel{ background:var(--teal-dark); color:#fff; }
       .lv-chip.expert{ border:2px solid #5E1F27; border-radius:12px; color:#5E1F27; }
       .lv-chip.expert.sel{ background:#5E1F27; color:#F0D9A0; }
       .me-block .lv-row{ margin-top:0; }
@@ -682,7 +695,7 @@
       }
       .phone[data-level="expert"] .pm-play{ background:#5E1F27; }
       .pm-speed{ display:flex; background:#fff; border-radius:9999px; padding:3px; }
-      .pm-speed button{ height:38px; min-height:38px; padding:0 13px; border-radius:9999px; font-size:14px; font-weight:600; color:var(--sub); }
+      .pm-speed button{ height:44px; min-height:44px; padding:0 13px; border-radius:9999px; font-size:14px; font-weight:600; color:var(--sub); }
       .pm-speed button.sel{ background:var(--teal-soft); color:var(--teal-dark); }
       .pm-rep{
         margin-left:auto; font-size:13.5px; font-weight:700; color:var(--teal-dark);
@@ -712,6 +725,7 @@
       .stepper-val{ font-size:15.5px; font-weight:700; min-width:64px; text-align:center; font-variant-numeric:tabular-nums; }
       .set-row.off{ opacity:.42; }
       .set-row.off .stepper-btn{ pointer-events:none; }
+      .stepper-btn:disabled{ opacity:.35; }
       .set-btn{
         height:44px; padding:0 16px; border-radius:12px; background:var(--quiet);
         color:var(--ink-2); font-size:15px; font-weight:600; flex:none;
@@ -719,7 +733,7 @@
       }
       .set-btn.danger{ background:var(--bad-soft); color:var(--bad-dark); }
       .vol-seg{ display:flex; background:var(--quiet); border-radius:9999px; padding:3px; flex:none; }
-      .vol-seg button{ height:38px; min-height:38px; padding:0 13px; border-radius:9999px; font-size:14px; font-weight:600; color:var(--sub); }
+      .vol-seg button{ height:44px; min-height:44px; padding:0 13px; border-radius:9999px; font-size:14px; font-weight:600; color:var(--sub); }
       .vol-seg button.sel{ background:#fff; color:var(--ink); }
       .set-val{ font-size:16px; font-weight:600; color:var(--ink-2); flex:none; font-variant-numeric:tabular-nums; }
 
@@ -1001,7 +1015,7 @@
       .focus-row .txt{ flex:1; min-width:0; }
       .focus-row .t{ display:block; font-size:18px; font-weight:700; line-height:25px; }
       .focus-row .d{ display:block; margin-top:2px; color:var(--ink-2); font-size:14px; line-height:20px; }
-      .focus-badge{ flex:none; background:var(--teal); color:#fff; border-radius:9999px; font-size:12px; font-weight:700; line-height:1; padding:7px 10px; }
+      .focus-badge{ flex:none; background:var(--teal-dark); color:#fff; border-radius:9999px; font-size:12px; font-weight:700; line-height:1; padding:7px 10px; }
       /* pose: bigger figure, clearer motion, effect + habit reasons */
       .pose-fig{ width:min(270px,82vw); height:auto; margin:0 auto; }
       .pose-fig .b-arrow{ stroke-width:3.4; }
@@ -1019,7 +1033,7 @@
       .pose-fig text{ font-family:inherit; }
       .fig-label{ font-size:8.5px; font-weight:700; fill:#4E5968; }
       .fig-label-sm{ font-size:7.8px; font-weight:700; fill:#8B95A1; }
-      .fig-label-teal{ font-size:9px; font-weight:800; fill:#0E7C7C; }
+      .fig-label-teal{ font-size:11px; font-weight:800; fill:#0E7C7C; }
       .pose-fig .pm-ribs,.pose-fig .pm-belly,.pose-fig .pm-vib,.pose-fig .pm-waves{ transform-box:fill-box; transform-origin:50% 50%; will-change:transform,opacity; }
       .pose-fig .pm-hand-l,.pose-fig .pm-hand-r,.pose-fig .pm-diaph,.pose-fig .pm-air,.pose-fig .pm-dot,.pose-fig .pm-mouth,.pose-fig .pm-lips,.pose-fig .pm-ma,.pose-fig .pm-hum{ will-change:transform,opacity; }
       /* detailed figure parts: blink, torso swell, head tilt, staggered waves */
@@ -1034,6 +1048,7 @@
       .step-row.done .step-check .habit-ic{ display:none; }
       .step-row.done .step-check .habit-mark{ display:block; opacity:1; }
       button:focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+      a:focus-visible, summary:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; border-radius:8px; }
 
       /* ---------- tablet / iPad & wide screens: centered, two columns, nothing stretched ---------- */
       @media (min-width:700px){
@@ -1072,7 +1087,7 @@
         .cta-bar{ left:calc(78px + (100vw - 78px) / 2); width:min(620px,calc(100vw - 118px)); max-width:min(620px,calc(100vw - 118px)); bottom:0; padding:8px 20px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         .btn-main{ height:50px; }
         .sheet{ left:calc(78px + (100vw - 78px) / 2); width:min(620px,calc(100vw - 118px)); max-width:min(620px,calc(100vw - 118px)); }
-        main{ padding:14px 22px 18px; }
+        main{ padding:calc(14px + env(safe-area-inset-top,0px)) 22px 18px; }
         .view.has-cta{ padding-bottom:calc(74px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         .view.no-cta{ padding-bottom:22px; }
         #view-onboard{ padding-bottom:calc(82px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
@@ -1419,7 +1434,7 @@
       .pattern-row{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
       .pattern-btn{ min-height:66px; padding:7px 6px; }
       .pattern-btn .pt{ font-size:14px; line-height:19px; letter-spacing:-0.04em; white-space:nowrap; }
-      .pattern-btn .pd{ font-size:11px; line-height:14px; }
+      .pattern-btn .pd{ font-size:12px; line-height:15px; }
       .piano-wrap{ padding:12px; border-radius:20px; }
       .piano-keys{ width:100%; height:clamp(118px,16.5dvh,144px); }
       .pkey{
@@ -1674,7 +1689,7 @@
         .m-splash.m-out .m-splash-in{ transform:none !important; transition:none !important; }
       }
     </style>
-  <style>.sound-replay{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:8px 14px;border-radius:999px;border:1.5px solid #18A5A5;background:#fff;color:#18A5A5;font:600 14px Pretendard,sans-serif;cursor:pointer}.sound-replay:active{background:#E8F6F6}</style>
+  <style>.sound-replay{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:8px 14px;border-radius:999px;border:1.5px solid #18A5A5;background:#fff;color:#0E7C7C;font:600 14px Pretendard,sans-serif;cursor:pointer}/* 더함(디자인 11차 D23): 청록 글자 #0E7C7C, 테두리는 그대로 */.sound-replay:active{background:#E8F6F6}</style>
 </head>
   <body>
     <div class="phone" data-level="beginner" data-onboard="1">
@@ -1693,6 +1708,8 @@
           <p class="sub ob-sub">파트에 맞는 음역과 선생님으로 연습을 맞춰요. 나중에 ‘나’에서 바꿀 수 있어요.</p>
           <div class="ob-parts" role="group" aria-label="내 파트 고르기">
             <button type="button" class="part-btn press press-dark" data-part="소프라노"><span class="ob-pn">소프라노</span><span class="ob-pd">높은 여자 목소리</span></button>
+            <!-- 더함(디자인 11차 D8): 메조소프라노 칩 -->
+            <button type="button" class="part-btn press press-dark" data-part="메조소프라노"><span class="ob-pn">메조소프라노</span><span class="ob-pd">중간 여자 목소리</span></button>
             <button type="button" class="part-btn press press-dark" data-part="알토"><span class="ob-pn">알토</span><span class="ob-pd">낮은 여자 목소리</span></button>
             <button type="button" class="part-btn press press-dark" data-part="테너"><span class="ob-pn">테너</span><span class="ob-pd">높은 남자 목소리</span></button>
             <button type="button" class="part-btn press press-dark" data-part="바리톤"><span class="ob-pn">바리톤</span><span class="ob-pd">중간 남자 목소리</span></button>
@@ -1709,8 +1726,8 @@
             <div class="bubble" id="obSay">파트를 고르면 그 파트 선생님이 함께해요.</div>
           </div>
           <div class="ob-levels" role="group" aria-label="수준 고르기">
-            <button type="button" id="lvB3" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음 시작해요. 기초 호흡과 한 음부터 천천히 가요.</span></button>
-            <button type="button" id="lvE3" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">무대처럼 연습해요. 파트·악보·마스터 팁으로 한 곡을 다뤄요.</span></button>
+            <button type="button" id="lvB3" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음이에요. 기초부터 천천히 가요.</span></button><!-- 더함(디자인 11차 D19): 설명 글 -->
+            <button type="button" id="lvE3" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">꽤 불러 봤어요. 무대처럼 연습해요.</span></button>
           </div>
         </section>
 
@@ -1747,9 +1764,9 @@
             <span class="txt"><span class="t">숨과 지지</span><span class="d">내쉬는 동안 숨 압력을 고르게 다루는 법</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button type="button" class="th-card press press-dark" data-th="1" data-sum="M1에서 M2로 바뀌는 구간을 고르게 잇기">
+          <button type="button" class="th-card press press-dark" data-th="1" data-sum="가슴 소리에서 머리 소리로 바뀌는 구간을 고르게 잇기">
             <img class="th-img" src="img/v3/a781e90f66.webp" alt="전문가 알토 선생님" />
-            <span class="txt"><span class="t">성구와 파사지오</span><span class="d">M1에서 M2로 바뀌는 구간을 고르게 잇기</span></span>
+            <span class="txt"><span class="t">성구와 파사지오</span><span class="d">가슴 소리에서 머리 소리로 바뀌는 구간을 고르게 잇기</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="th-card press press-dark" data-th="2" data-sum="바른 소리와 목 조인 소리는 어떻게 다를까요">
@@ -1759,7 +1776,7 @@
           </button>
           <button type="button" class="th-card press press-dark" data-th="3" data-sum="울림통을 부르는 음 높이에 맞추는 법">
             <img class="th-img" src="img/v3/1a998ac1ca.webp" alt="전문가 바리톤 선생님" />
-            <span class="txt"><span class="t">공명과 포먼트</span><span class="d">울림통을 부르는 음 높이에 맞추는 법</span></span>
+            <span class="txt"><span class="t">울림 맞추기</span><span class="d">울림통을 부르는 음 높이에 맞추는 법</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="th-card press press-dark" data-th="4" data-sum="높은 후두와 낮은 후두의 차이">
@@ -1818,17 +1835,17 @@
         <h1>오늘의 연습</h1>
         <p class="sub" id="todayProfile" style="margin-top:8px">파트를 고르면 여기에 표시돼요</p>
         <div class="lv-row" role="group" aria-label="수준 고르기">
-          <button type="button" id="lvB" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음 시작해요</span></button>
-          <button type="button" id="lvE" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">무대처럼 연습해요</span></button>
+          <button type="button" id="lvB" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음이에요. 기초부터 천천히 가요.</span></button><!-- 더함(디자인 11차 D19): 설명 글 -->
+          <button type="button" id="lvE" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">꽤 불러 봤어요. 무대처럼 연습해요.</span></button>
         </div>
-        <p class="sub" id="lvHelp" style="margin-top:10px">처음 시작해요. 기초 호흡과 한 음부터 천천히 가요.</p>
+        <p class="sub" id="lvHelp" style="margin-top:10px">기초 호흡과 한 음부터 천천히 가요.</p>
 
         <section class="lesson-card" id="todayCardBeginner" aria-label="오늘 레슨">
           <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C12.8 8 16 11.2 22 12 C16 12.8 12.8 16 12 22 C11.2 16 8 12.8 2 12 C8 11.2 11.2 8 12 2 Z" fill="currentColor"/></svg>
           <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C12.8 8 16 11.2 22 12 C16 12.8 12.8 16 12 22 C11.2 16 8 12.8 2 12 C8 11.2 11.2 8 12 2 Z" fill="currentColor"/></svg>
           <div class="lc-top"><span class="lc-kicker"><span class="dot-live"></span>오늘 1번째 레슨</span></div>
           <h2>숨 쉬기</h2>
-          <p class="body-txt" style="margin:0">4초 들이쉬고, 7초 참고, 8초 내쉬어요. 3번 반복해요.</p>
+          <p class="body-txt" style="margin:0">4초 들이쉬고, 3초 머물고, 8초 내쉬어요. 3번 반복해요.</p><!-- 더함(디자인 11차 D5) -->
         </section>
 
         <section class="lesson-card" id="todayCardExpert" aria-label="오늘 레슨" style="display:none">
@@ -1853,7 +1870,7 @@
           <div class="sess-list">
           <button type="button" class="prow sess-row press press-dark" data-go="lesson">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg></span>
-            <span class="txt"><span class="sess-type">1 · 연습</span><span class="t">숨 쉬기</span><span class="d" style="display:block">배로 들이쉬고 천천히 내쉬어요.</span></span>
+            <span class="txt"><span class="sess-type">1 · 연습</span><span class="t">숨 쉬기</span><span class="d" style="display:block">갈비뼈 옆과 배가 함께 넓어져요.</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="th-card sess-row press press-dark" data-th="0" data-sum="내쉬는 동안 숨 압력을 고르게 다루는 법">
@@ -1873,7 +1890,7 @@
           </button>
           <button type="button" class="prow sess-row press press-dark" data-go="sound">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4"/><path d="M8.5 7v10"/><path d="M13 4.5v15"/><path d="M17.5 8v8"/><path d="M21 10.5v3"/></svg></span>
-            <span class="txt"><span class="sess-type">5 · 연습</span><span class="t">소리 내기</span><span class="d" style="display:block">롱톤·스케일·음역대 이어 부르기까지 건반으로 연습해요.</span></span>
+            <span class="txt"><span class="sess-type">5 · 연습</span><span class="t">소리 내기</span><span class="d" style="display:block">한 음 길게(롱톤)·음계(스케일)를 건반 소리 따라 불러요.</span><!-- 고침 재리뷰 D2 --></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow sess-row press press-dark" data-go="song" id="sessSongRow" style="display:none">
@@ -1894,14 +1911,14 @@
           <p class="label" style="margin:0">이론 더 보기</p>
           <p class="sub" style="margin-top:6px">오늘 세션에 안 들어간 이론도 여기서 바로 읽을 수 있어요.</p>
           <div class="sess-list">
-          <button type="button" class="th-card press press-dark" data-th="1" data-sum="M1에서 M2로 바뀌는 구간을 고르게 잇기">
+          <button type="button" class="th-card press press-dark" data-th="1" data-sum="가슴 소리에서 머리 소리로 바뀌는 구간을 고르게 잇기">
             <img class="th-img" src="img/v3/a781e90f66.webp" alt="전문가 알토 선생님" />
-            <span class="txt"><span class="t">성구와 파사지오</span><span class="d">M1에서 M2로 바뀌는 구간을 고르게 잇기</span></span>
+            <span class="txt"><span class="t">성구와 파사지오</span><span class="d">가슴 소리에서 머리 소리로 바뀌는 구간을 고르게 잇기</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="th-card press press-dark" data-th="3" data-sum="울림통을 부르는 음 높이에 맞추는 법">
             <img class="th-img" src="img/v3/1a998ac1ca.webp" alt="전문가 바리톤 선생님" />
-            <span class="txt"><span class="t">공명과 포먼트</span><span class="d">울림통을 부르는 음 높이에 맞추는 법</span></span>
+            <span class="txt"><span class="t">울림 맞추기</span><span class="d">울림통을 부르는 음 높이에 맞추는 법</span></span>
             <span class="rec-badge">오늘의 포인트</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="th-card press press-dark" data-th="4" data-sum="높은 후두와 낮은 후두의 차이">
@@ -1928,11 +1945,12 @@
 
         <div class="bella-row">
           <img class="bella-photo" id="lessonTeacher" src="img/v3/9329512eb9.webp" alt="숨쉬기 선생님" />
-          <div class="bubble" id="bellaSay">배로 숨 쉬는 거예요. 목은 가만히 두세요.</div>
+          <div class="bubble" id="bellaSay">갈비뼈 옆과 배가 함께 넓어져요.</div><!-- 더함(디자인 11차 D5) -->
         </div>
 
         <div class="body-card" id="card">
           <div class="phase"><span class="phase-word" id="phaseWord">준비됐어요</span><span class="phase-sec" id="phaseSec"></span></div>
+          <p class="phase-hint" id="phaseHint" aria-live="off">손을 얹어 확인해요</p><!-- 고침 12차 #9: 들이쉬는 단계에서만 보임(자리는 늘 잡아 둠) -->
           <div class="count-num" id="countNum">3</div>
         </div>
 
@@ -1961,7 +1979,7 @@
           <p class="body-txt" style="margin:0">마지막 숨이 제일 길었어요.</p>
         </div>
         <div class="done-lines">
-          <div class="row"><span class="k">걸린 시간</span><span class="v" id="doneTime">57초</span></div>
+          <div class="row"><span class="k">걸린 시간</span><span class="v" id="doneTime">45초</span></div>
           <div class="row"><span class="k">오늘 목 상태</span><span class="v" id="doneNeck">고르지 않았어요</span></div>
           <div class="row"><span class="k">다음 레슨</span><span class="v">부르면서 확인하기</span></div>
         </div>
@@ -1992,9 +2010,9 @@
                 <div class="pp-note" id="voiceNoteName">목표 —</div>
                 <span class="pp-cents" id="voiceCents">—</span>
               </div>
-            <div class="pp-zones"><span>플랫 · 낮아요</span><span class="mid">정확</span><span>샤프 · 높아요</span></div>
+            <div class="pp-zones"><span>조금 낮아요</span><span class="mid">딱 맞아요</span><span>조금 높아요</span></div><!-- 더함(디자인 11차 D2): 쉬운 말 -->
             <div class="hzbar" id="voiceHzBar"><div class="hzbar-dot" id="voiceBarDot"></div></div>
-            <div class="pp-ticks" aria-hidden="true"><span style="left:25%">-50¢</span><span style="left:37.5%">-25¢</span><span style="left:50%">0</span><span style="left:62.5%">+25¢</span><span style="left:75%">+50¢</span></div>
+            <div class="pp-ticks" aria-hidden="true"><span style="left:25%">많이 낮아요</span><span style="left:50%">딱 맞아요</span><span style="left:75%">많이 높아요</span></div>
             <div class="hzbar-labels"><span id="voiceBarMin">—</span><span class="mid" id="voiceBarMid">목표 —</span><span id="voiceBarMax">—</span></div>
             <div class="pp-vib"><button type="button" class="vib-row" data-go="vibrato" aria-label="비브라토 연습으로 가기"><span id="voiceVib1">비브라토 —</span><span id="voiceVib2">파형 —</span><span class="vib-go">연습하기 ›</span></button></div>
             <svg class="hz-svg" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path id="voiceHzPath" d="M0 17 L300 17"/></svg>
@@ -2030,7 +2048,7 @@
         <div class="pattern-row" role="group" aria-label="연습 고르기">
           <button type="button" class="pattern-btn press press-dark" data-pattern="long" aria-pressed="false" aria-label="롱톤, 건반을 꾹 누르고 있으면 소리가 쭉 이어져요"><span class="pt">롱톤</span><span class="pd">건반 꾹 누르고<br>길게 유지하기</span></button>
           <button type="button" class="pattern-btn press press-dark sel" data-pattern="scale" aria-pressed="true" aria-label="5도 스케일, 누르면 도레미파솔파미레도 불러야 하는 음을 들려줘요"><span class="pt">5도 스케일</span><span class="pd">도레미파솔<br>파미레도</span></button>
-          <button type="button" class="pattern-btn press press-dark" data-pattern="arp" aria-pressed="false" aria-label="아르페지오, 도미솔미도"><span class="pt">아르페지오</span><span class="pd">도미솔미도<br>으뜸화음</span></button>
+          <button type="button" class="pattern-btn press press-dark" data-pattern="arp" aria-pressed="false" aria-label="아르페지오, 도미솔미도"><span class="pt">아르페지오</span><span class="pd">도미솔미도<br>건너뛰며 부르기</span><!-- 고침 재리뷰 D2 --></button>
           <button type="button" class="pattern-btn press press-dark" data-pattern="range" aria-pressed="false" aria-label="음역대 이어 부르기, 내 파트 음역대 안에서 스케일을 부르고 2초 쉰 뒤 반음 올려서 음역대 끝까지 반복해요"><span class="pt">음역대</span><span class="pd">반음씩 올려<br>이어 부르기</span></button>
         </div>
 
@@ -2066,9 +2084,9 @@
                 <div class="pp-note" id="soundNoteName">목표 도 C4 · 261.6 Hz</div>
                 <span class="pp-cents" id="soundCents">—</span>
               </div>
-              <div class="pp-zones"><span>플랫 · 낮아요</span><span class="mid">정확</span><span>샤프 · 높아요</span></div>
+              <div class="pp-zones"><span>조금 낮아요</span><span class="mid">딱 맞아요</span><span>조금 높아요</span></div><!-- 더함(디자인 11차 D2): 쉬운 말 -->
               <div class="hzbar" id="soundHzBar"><div class="hzbar-dot" id="soundBarDot"></div></div>
-              <div class="pp-ticks" aria-hidden="true"><span style="left:25%">-50¢</span><span style="left:37.5%">-25¢</span><span style="left:50%">0</span><span style="left:62.5%">+25¢</span><span style="left:75%">+50¢</span></div>
+              <div class="pp-ticks" aria-hidden="true"><span style="left:25%">많이 낮아요</span><span style="left:50%">딱 맞아요</span><span style="left:75%">많이 높아요</span></div>
               <div class="hzbar-labels"><span id="soundBarMin">—</span><span class="mid" id="soundBarMid">목표 —</span><span id="soundBarMax">—</span></div>
               <div class="pp-vib"><button type="button" class="vib-row" data-go="vibrato" aria-label="비브라토 연습으로 가기"><span id="soundVib1">비브라토 —</span><span id="soundTarget">목표 도 261.6 Hz</span><span class="vib-go">연습하기 ›</span></button></div>
               <svg class="hz-svg" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path id="soundHzPath" d="M0 17 L300 17"/></svg>
@@ -2086,7 +2104,7 @@
 
         <div class="bella-row bella-row-photo" style="margin-top:20px">
           <img class="bella-photo" id="songTeacher" src="img/v3/9329512eb9.webp" alt="소프라노 파트 선생님" />
-          <div class="bubble" id="songSay">성가 연습이에요. 악보를 넣고 파트를 고르면 반주가 나와요.</div>
+          <div class="bubble" id="songSay">노래 연습이에요. 곡을 고르면 반주가 나와요.</div><!-- 더함(디자인 11차 D22) -->
         </div>
 
         <p class="label" style="margin-top:4px">악보</p>
@@ -2098,6 +2116,7 @@
         <p class="label" style="margin-top:24px">내 파트</p>
         <div class="part-row" role="group" aria-label="파트 고르기">
           <button type="button" class="part-btn press sel" data-part="소프라노">소프라노</button>
+          <button type="button" class="part-btn press" data-part="메조소프라노">메조소프라노</button><!-- 더함(디자인 11차 D8) -->
           <button type="button" class="part-btn press" data-part="알토">알토</button>
           <button type="button" class="part-btn press" data-part="테너">테너</button>
           <button type="button" class="part-btn press" data-part="바리톤">바리톤</button>
@@ -2106,7 +2125,7 @@
 
         <p class="label" style="margin-top:24px">반주</p>
         <div class="acc-card">
-          <div class="acc-top"><span class="acc-sec" id="songSection">도입</span><span class="acc-time" id="songTime">0초 / 24초</span></div>
+          <div class="acc-top"><span class="acc-sec" id="songSection">도입</span><span class="acc-time" id="songTime">아직 안 불렀어요</span></div>
           <div class="acc-track"><div class="acc-fill" id="songBar"></div></div>
         </div>
 
@@ -2259,7 +2278,7 @@
           </div>
           <div class="pose-t">갈비뼈 넓히고 “스—”</div>
           <p class="pose-d">숨을 들이쉬어 아랫갈비뼈 옆이 넓어지는 걸 손으로 느껴요. 그 넓이를 지키며 “스—”를 고르게 길게 내요. 어깨는 들지 않아요.</p>
-          <p class="pose-effect"><b>좋은 점</b> · 들숨에 넓힌 흉곽을 지키며 천천히 내쉬는 게 벨칸토의 아포지오예요. 배만 쓰는 숨이 아니라, 흉곽은 넓게 두고 배 근육이 받쳐요.</p>
+          <p class="pose-effect"><b>좋은 점</b> · 들숨에 넓힌 갈비뼈를 지키며 천천히 내쉬어요(벨칸토의 아포지오). 배만 쓰는 숨이 아니라, 갈비뼈는 넓게 두고 배 근육이 받쳐요.</p><!-- 고침 재리뷰 D2 -->
           <span class="pose-plan">30초 · 3번</span>
           <div class="pose-row"><span class="pose-sec">30초</span><button type="button" class="pose-btn press" data-pose="0">시작하기</button></div>
           <p class="pose-stop">목이 따끔하거나 힘들면 바로 멈춰요.</p>
@@ -2480,7 +2499,7 @@
             <button type="button" class="drill-btn press press-dark" data-drill="vibrato:vib" aria-pressed="false">비브라토</button>
           </div>
           <div class="drill-panel" aria-label="비브라토 파장">
-            <div class="drill-read"><span class="dr-label">비브라토 파장 · Hz</span><span class="dr-val" id="vibRead">— Hz</span></div>
+            <div class="drill-read"><span class="dr-label">측정값</span><span class="dr-val" id="vibRead">—</span><!-- 더함(디자인 11차 D2) --></div>
             <svg class="drill-svg" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
               <line x1="0" y1="36" x2="300" y2="36" stroke="#E5E8EB" stroke-width="1.5"/>
               <path id="vibPath" d="M0 36 L300 36" fill="none" stroke="#18A5A5" stroke-width="2.6" stroke-linecap="round"/>
@@ -2506,7 +2525,7 @@
         <p class="sub" style="margin-top:12px">음이 오를수록 턱을 세로로 열어요</p>
         <div class="drill-card" id="resCard">
           <p class="drill-status" id="resStatus">편한 음으로 “아—” 길게 내 봐요</p>
-          <p class="drill-sub" id="resSub">턱을 세로로 열면 첫 울림(F1)이 올라가요.</p>
+          <p class="drill-sub" id="resSub">턱을 세로로 열면 첫 울림이 올라가요.</p><!-- 더함(디자인 11차 D2) -->
           <div class="drill-row" role="group" aria-label="연습 방식 고르기">
             <button type="button" class="drill-btn press press-dark sel" data-drill="resonance:a" aria-pressed="true">아</button>
             <button type="button" class="drill-btn press press-dark" data-drill="resonance:i" aria-pressed="false">이</button>
@@ -2518,12 +2537,12 @@
               <line x1="14" y1="78" x2="286" y2="78" stroke="#E5E8EB" stroke-width="1.5"/>
               <path id="resCurve" d="M14 78 L286 78" fill="none" stroke="#18A5A5" stroke-width="2.6" stroke-linecap="round"/>
               <line id="resF0" x1="90" y1="14" x2="90" y2="78" stroke="#191F28" stroke-width="2" stroke-dasharray="4 4"/>
-              <text id="resF0Txt" x="90" y="11" text-anchor="middle">f0</text>
+              <text id="resF0Txt" x="90" y="11" text-anchor="middle">내 음</text>
               <text x="14" y="90">낮은 음</text>
               <text x="286" y="90" text-anchor="end">높은 음</text>
             </svg>
             <div class="drill-meter" aria-hidden="true"><i id="resMeter"></i></div>
-            <p class="sub" id="resNote" style="margin-top:8px">봉우리가 f0에 닿으면 울림이 음 높이에 맞은 거예요.</p>
+            <p class="sub" id="resNote" style="margin-top:8px">봉우리가 점선(내 음)에 닿으면 울림이 음 높이에 맞은 거예요.</p>
           </div>
           <ol class="drill-steps">
             <li>편한 음으로 길게 내요. 입·턱은 편하게 열어 둬요.</li>
@@ -2621,7 +2640,7 @@
         <div class="plist" style="margin-top:12px">
           <button type="button" class="prow press press-dark" data-go="lesson">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg></span>
-            <span class="txt"><span class="t">숨 쉬기</span><span class="d" style="display:block">배로 들이쉬고 천천히 내쉬어요.</span></span>
+            <span class="txt"><span class="t">숨 쉬기</span><span class="d" style="display:block">갈비뼈 옆과 배가 함께 넓어져요.</span></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="voice">
@@ -2631,12 +2650,12 @@
           </button>
           <button type="button" class="prow press press-dark" data-go="sound">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4"/><path d="M8.5 7v10"/><path d="M13 4.5v15"/><path d="M17.5 8v8"/><path d="M21 10.5v3"/></svg></span>
-            <span class="txt"><span class="t">소리 내기</span><span class="d" style="display:block">롱톤·스케일·음역대 이어 부르기까지 건반으로 연습해요.</span></span>
+            <span class="txt"><span class="t">소리 내기</span><span class="d" style="display:block">한 음 길게(롱톤)·음계(스케일)를 건반 소리 따라 불러요.</span><!-- 고침 재리뷰 D2 --></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="vibrato">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4.5 5-2"/></svg></span>
-            <span class="txt"><span class="t">비브라토 연습</span><span class="d" style="display:block">한 음을 길게 내며 5~6Hz로 고르게 유지해요.</span></span>
+            <span class="txt"><span class="t">비브라토 연습</span><span class="d" style="display:block">곧은 소리부터, 힘을 빼면 저절로 생기는 떨림을 봐요(1초에 5~6번).</span></span><!-- 고침 재리뷰 design3 -->
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="resonance">
@@ -2675,6 +2694,7 @@
           <p class="label">내 파트</p>
           <div class="me-parts" role="group" aria-label="내 파트 바꾸기">
             <button type="button" class="part-btn press press-dark" data-part="소프라노">소프라노</button>
+            <button type="button" class="part-btn press press-dark" data-part="메조소프라노">메조소프라노</button><!-- 더함(디자인 11차 D8) -->
             <button type="button" class="part-btn press press-dark" data-part="알토">알토</button>
             <button type="button" class="part-btn press press-dark" data-part="테너">테너</button>
             <button type="button" class="part-btn press press-dark" data-part="바리톤">바리톤</button>
@@ -2698,8 +2718,8 @@
         <section class="me-block">
           <p class="label">수준</p>
           <div class="lv-row" role="group" aria-label="수준 바꾸기">
-            <button type="button" id="lvB2" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음 시작해요</span></button>
-            <button type="button" id="lvE2" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">무대처럼 연습해요</span></button>
+            <button type="button" id="lvB2" class="lv-chip beginner sel"><span class="lv-t">초보자</span><span class="lv-d">처음이에요. 기초부터 천천히 가요.</span></button><!-- 더함(디자인 11차 D19): 설명 글 -->
+            <button type="button" id="lvE2" class="lv-chip expert"><span class="lv-t">전문가</span><span class="lv-d">꽤 불러 봤어요. 무대처럼 연습해요.</span></button>
           </div>
           <p class="sub" style="margin-top:10px">바꾸면 레슨 구성과 선생님이 함께 바뀌어요.</p>
         </section>
@@ -2730,7 +2750,7 @@
           <div class="set-row">
             <div>
               <div class="st">연습 알림</div>
-              <div class="sd">매일 같은 시간에 알려줘요.</div>
+              <div class="sd">앱이 열려 있을 때 알려 줘요.</div><!-- 더함(리뷰 F23 12-11): 알림은 앱이 열려 있을 때만 옴(v3wire 30초 확인) — 사실대로 -->
             </div>
             <label class="switch">
               <input type="checkbox" id="setRemind" />
@@ -2772,7 +2792,7 @@
           <div class="set-row">
             <div>
               <div class="st">연습 기록 초기화</div>
-              <div class="sd">목 상태와 습관 체크가 처음으로 돌아가요.</div>
+              <div class="sd">연습 기록과 목 상태, 습관 체크, 내 녹음이 모두 처음으로 돌아가요.</div>
             </div>
             <button type="button" class="set-btn danger press" id="resetBtn">지우기</button>
           </div>
@@ -2782,13 +2802,6 @@
               <div class="sd">벨칸토 코치</div>
             </div>
             <span class="set-val">버전 1.0.0</span>
-          </div>
-          <div class="set-row">
-            <div>
-              <div class="st">문의하기</div>
-              <div class="sd">앱에 대한 의견을 보내요.</div>
-            </div>
-            <button type="button" class="set-btn press" id="contactBtn">열기</button>
           </div>
           <div class="set-row">
             <div>
@@ -2812,6 +2825,8 @@
         <p class="body-txt" id="sheetBody">마지막 숨이 제일 길었어요.</p>
         <div class="fb-chips" id="sheetChips" style="display:none"></div>
         <button type="button" class="btn-pill press" id="sheetBtn">결과 보기</button>
+        <!-- 더함(디자인 11차 D30): 둘째 단추 — openSheet 여섯째 값이 있을 때만 보임 -->
+        <button type="button" class="sheet-btn2 press" id="sheetBtn2" hidden>닫기</button>
       </div>
 
 
@@ -2852,7 +2867,7 @@
         <div class="m-coach-card" id="mCoachCard">
           <div class="m-coach-top">
             <span class="m-coach-prog" id="mCoachProg">1/5</span>
-            <button type="button" class="m-coach-skip" id="mCoachSkip">건너뛰기</button>
+            <button type="button" class="m-coach-skip" id="mCoachSkip">안내 그만 보기</button><!-- 고침 재리뷰 design16 -->
           </div>
           <div class="m-coach-title" id="mCoachTitle"></div>
           <div class="m-coach-desc" id="mCoachDesc"></div>
@@ -3136,12 +3151,13 @@
       });
 
       /* ---------- lesson flow: 3·2·1 -> (4 들숨 · 7 멈춤 · 8 날숨) x3 -> sheet -> done ---------- */
+      /* 더함(디자인 11차 D5): 이론 글(갈비뼈·배 함께 넓게)과 같은 말, 참기 7초 → 머물기 3초 */
       var PHASES = [
-        { mode:'in',   sec:4, word:'들이쉬어요', say:'배가 부풀어요. 어깨는 그대로예요.' },
-        { mode:'hold', sec:7, word:'참고 있어요', say:'그대로 참아요. 목에 힘주지 마세요.' },
-        { mode:'out',  sec:8, word:'내쉬어요',   say:'천천히 내쉬어요. 끝까지 다 빼요.' }
+        { mode:'in',   sec:4, word:'들이쉬어요', say:'갈비뼈 옆과 배가 함께 넓어져요.' },
+        { mode:'hold', sec:3, word:'머물러요', say:'목은 열린 채로 잠깐 머물러요.' },
+        { mode:'out',  sec:8, word:'내쉬어요',   say:'넓이를 지키며 천천히 내쉬어요. 다 짜내지 않아요.' }
       ];
-      var TOTAL = 3 * (4 + 7 + 8);
+      var TOTAL = 3 * (4 + 3 + 8);
       var running = false, rafId = null, startTs = 0, lessonStart = 0;
 
       function setProgress(round, frac){
@@ -3172,7 +3188,7 @@
         countNum.classList.add('on');
         $('phaseWord').textContent = '곧 시작해요';
         $('phaseSec').textContent = '';
-        $('bellaSay').textContent = '자, 시작해요. 배에 손을 얹어 보세요.';
+        $('bellaSay').textContent = '갈비뼈 옆과 배가 함께 넓어져요.'; /* 고침 12차 #9: 말풍선은 명세 문구 그대로(손 얹기는 들이쉬는 단계 글로) */
         var c = 3;
         countNum.textContent = c;
         if (typeof mRetrigger === 'function') mRetrigger(countNum, 'm-count');
@@ -3196,7 +3212,7 @@
         if (!running) return;
         var el = (Date.now() - startTs) / 1000;
         if (el >= TOTAL){ finishRun(); return; }
-        var round = Math.floor(el / 19), inRound = el - round * 19, acc = 0, ph = null, phStart = 0;
+        var round = Math.floor(el / 15), inRound = el - round * 15, acc = 0, ph = null, phStart = 0; /* 더함(디자인 11차 D5): 한 번 15초 */
         for (var i = 0; i < PHASES.length; i++){
           if (inRound < acc + PHASES[i].sec){ ph = PHASES[i]; phStart = acc; break; }
           acc += PHASES[i].sec;
@@ -3206,8 +3222,9 @@
         draw(p, ph.mode);
         $('phaseWord').textContent = ph.word;
         $('phaseSec').textContent = Math.ceil(ph.sec - (inRound - phStart)) + '초';
+        var _ph = $('phaseHint'); if (_ph) _ph.classList.toggle('on', ph.mode === 'in'); /* 고침 12차 #9 */
         if ($('bellaSay').textContent !== ph.say) $('bellaSay').textContent = ph.say;
-        setProgress(round, inRound / 19);
+        setProgress(round, inRound / 15);
       }
       function stopLesson(){
         running = false;
@@ -3218,7 +3235,8 @@
         draw(0, '');
         $('phaseWord').textContent = '준비됐어요';
         $('phaseSec').textContent = '';
-        $('bellaSay').textContent = '배로 숨 쉬는 거예요. 목은 가만히 두세요.';
+        if ($('phaseHint')) $('phaseHint').classList.remove('on'); /* 고침 12차 #9 */
+        $('bellaSay').textContent = '갈비뼈 옆과 배가 함께 넓어져요.'; /* 더함(디자인 11차 D5) */
         setProgress(0, 0);
         if (current === 'lesson'){
           ctaBtn.textContent = '숨 쉬기 시작하기';
@@ -3234,6 +3252,7 @@
         $('progFill').style.transform = 'scaleX(1)';
         $('phaseWord').textContent = '다 했어요';
         $('phaseSec').textContent = '';
+        if ($('phaseHint')) $('phaseHint').classList.remove('on'); /* 고침 12차 #9 */
         $('bellaSay').textContent = '끝까지 했네요. 어깨를 한 번 내려 보세요.';
         ctaBtn.textContent = '숨 쉬기 시작하기';
         ctaBtn.classList.remove('weak');
@@ -3245,7 +3264,9 @@
 
       /* ---------- result sheet: one sheet, content swapped per flow ---------- */
       var sheetAction = function(){ show('done'); };
-      function openSheet(title, body, chips, btnLabel, action){
+      var sheetAction2 = null; /* 더함(디자인 11차 D30): 둘째 단추 {label, action} — 없으면 숨김 */
+      function openSheet(title, body, chips, btnLabel, action, btn2){
+        var b2 = $('sheetBtn2'); if (b2){ b2.hidden = !btn2; if (btn2) b2.textContent = btn2.label; } sheetAction2 = btn2 ? btn2.action : null;
         $('sheetTitle').textContent = title;
         $('sheetBody').textContent = body;
         var sc = $('sheetChips');
@@ -3266,6 +3287,7 @@
         closeSheet();
         sheetAction();
       });
+      $('sheetBtn2').addEventListener('click', function(){ buzz(); closeSheet(); if (sheetAction2) sheetAction2(); }); /* 더함(디자인 11차 D30) */
       $('sheetDim').addEventListener('click', function(){
         $('sheetDim').classList.remove('on');
         $('sheet').classList.remove('on');
@@ -3372,7 +3394,7 @@
           $(ids.note).textContent = '목표 ' + targetName + ' · ' + targetF.toFixed(1) + ' Hz';
           var rc = Math.round(cents);
           var ce = $(ids.cents);
-          ce.textContent = (rc > 0 ? '+' : '') + rc + '¢ · ' + (Math.abs(cents) <= 8 ? '정확해요' : (cents < 0 ? '낮아요 (플랫)' : '높아요 (샤프)'));
+          ce.textContent = Math.abs(cents) <= 8 ? '딱 맞아요' : ((Math.abs(cents) <= 25 ? '조금 ' : '많이 ') + (cents < 0 ? '낮아요' : '높아요')); /* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */
           ce.className = 'pp-cents ' + (Math.abs(cents) <= 8 ? 'ok' : (Math.abs(cents) <= 25 ? 'warn' : 'bad'));
           $(ids.min).textContent = (targetF * Math.pow(2, -100 / 1200)).toFixed(1) + ' Hz';
           $(ids.mid).textContent = '목표 ' + targetF.toFixed(1) + ' Hz';
@@ -3391,7 +3413,7 @@
       var soundGauge = makeGauge({ bar:'soundHzBar', dot:'soundBarDot', num:'soundHzNum', note:'soundNoteName', cents:'soundCents', min:'soundBarMin', mid:'soundBarMid', max:'soundBarMax' });
       var ISSUES = {
         throat: { q:'bad',  word:'목이 조여요',   chip:'목에 힘이 들어가요',   say:'목에 힘이 들어가요. 그림에서 목이 빨개졌어요.', fix:'어깨를 내리고 다시 해 봐요.', red:true },
-        breath: { q:'warn', word:'숨이 섞여요',   chip:'숨 소리가 많이 섞여요', say:'숨 소리가 많이 섞여요. 배로 숨을 더 채워 봐요.', fix:'배로 숨을 더 채우고 해 봐요.', red:false },
+        breath: { q:'warn', word:'숨이 섞여요',   chip:'숨 소리가 많이 섞여요', say:'숨 소리가 많이 섞여요. 소리 시작을 부드럽게 붙여요, 숨을 더 넣지 않아요.', fix:'소리 시작을 부드럽게 붙여요. 숨을 더 넣지 않아요.', red:false }, /* 고침 재리뷰 function6 */
         pitch:  { q:'warn', word:'음이 흔들려요', chip:'음이 위아래로 흔들려요', say:'음이 흔들려요. 한 음을 짧게 끊어 내 봐요.', fix:'한 음을 짧게 끊어 내 봐요.', red:false }
       };
       var voiceTimer = null, voicePlaying = false, voiceIssue = null, voiceStart = 0;
@@ -3464,10 +3486,10 @@
           return;
         }
         var vf, vAmp, vJit, vRate, vTxt, vStab;
-        if (hzMode === 'good'){ vf = 246.6 + Math.sin(el * Math.PI * 2 * 5.6) * 5.2 + Math.sin(el * 0.9) * 1.6; vAmp = 8.5; vJit = 0; vRate = 5.6; vTxt = '비브라토 5.6 Hz'; vStab = '파형 고르고 규칙적이에요'; }
+        if (hzMode === 'good'){ vf = 246.6 + Math.sin(el * Math.PI * 2 * 5.6) * 5.2 + Math.sin(el * 0.9) * 1.6; vAmp = 8.5; vJit = 0; vRate = 5.6; vTxt = '비브라토 1초에 5.6번'; vStab = '파형 고르고 규칙적이에요'; }
         else if (hzMode === 'throat'){ vf = 239.4 + Math.sin(el * Math.PI * 2 * 7.9) * 9.5 + Math.sin(el * 13.7) * 4.2; vAmp = 11.5; vJit = 1.9; vRate = 7.9; vTxt = '비브라토 불규칙'; vStab = '파형이 거칠게 떨려요'; }
-        else if (hzMode === 'breath'){ vf = 244.1 + Math.sin(el * Math.PI * 2 * 4.1) * 3.1 + Math.sin(el * 5.3) * 2.4; vAmp = 5.2; vJit = 1.1; vRate = 4.1; vTxt = '비브라토 4.1 Hz · 약해요'; vStab = '파형이 얇고 흐려요'; }
-        else { vf = 246.6 + Math.sin(el * 1.9) * 16 + Math.sin(el * Math.PI * 2 * 5.0) * 3.4; vAmp = 9.5; vJit = 0.7; vRate = 5.0; vTxt = '비브라토 5.0 Hz'; vStab = '중심음이 위아래로 흔들려요'; }
+        else if (hzMode === 'breath'){ vf = 244.1 + Math.sin(el * Math.PI * 2 * 4.1) * 3.1 + Math.sin(el * 5.3) * 2.4; vAmp = 5.2; vJit = 1.1; vRate = 4.1; vTxt = '비브라토 1초에 4.1번 · 약해요'; vStab = '파형이 얇고 흐려요'; }
+        else { vf = 246.6 + Math.sin(el * 1.9) * 16 + Math.sin(el * Math.PI * 2 * 5.0) * 3.4; vAmp = 9.5; vJit = 0.7; vRate = 5.0; vTxt = '비브라토 1초에 5.0번'; vStab = '중심음이 위아래로 흔들려요'; }
         var nn = nearestNote(vf);
         voiceGauge.set(vf, nn.f, nn.n);
         $('voiceVib1').textContent = vTxt;
@@ -4084,6 +4106,7 @@
       /* 파트별 연습 음역대 기본값 (MIDI, 소리 나는 높이 기준). 정확한 값은 클로드가 확인해요. */
       var PART_RANGES = {
         '소프라노': { lo:60, hi:79 },
+        '메조소프라노': { lo:57, hi:77 }, /* 더함(디자인 11차 D8): engine VOICES.mezzo(57~79) 안쪽 */
         '알토':     { lo:55, hi:74 },
         '테너':     { lo:48, hi:67 },
         '바리톤':   { lo:45, hi:64 },
@@ -4552,9 +4575,9 @@
         var sLive = $('soundHzLive'), sPath = $('soundHzPath');
         soundGauge.set(freq, targetF, absName(midi));
         $('soundTarget').textContent = '목표 ' + pat.sol[idx] + ' ' + targetF.toFixed(1) + ' Hz';
-        $('soundVib1').textContent = (off && t < offDur) ? '비브라토 흔들려요' : '비브라토 5.3 Hz';
+        $('soundVib1').textContent = (off && t < offDur) ? '비브라토 흔들려요' : '비브라토 1초에 5.3번'; /* 더함(디자인 11차 D2): Hz·¢ 대신 쉬운 말 */
         $('soundHzNote').textContent = (off && t < offDur)
-          ? '목표보다 ' + Math.abs(Math.round(devCents)) + '¢ ' + (devCents < 0 ? '낮아요' : '높아요')
+          ? '목표보다 ' + (Math.abs(devCents) <= 25 ? '조금 ' : '많이 ') + (devCents < 0 ? '낮아요' : '높아요')
           : '목표에 가깝게 유지 중이에요';
         if (sPath){ sPath.setAttribute('d', hzWavePath(el, sAmp, 5.3, sJit, 14)); sPath.classList.add('on'); }
         if (sLive){ sLive.classList.add('on'); sLive.innerHTML = '<i></i>듣는 중'; }
@@ -4601,7 +4624,7 @@
         $('toneStatus').textContent = pat.done;
         $('toneFix').textContent = '';
         $('soundPos').textContent = pat.notes.length + ' / ' + pat.notes.length;
-        $('soundVib1').textContent = '비브라토 5.3 Hz';
+        $('soundVib1').textContent = '비브라토 1초에 5.3번';
         $('soundTarget').textContent = '목표 ' + pat.sol[pat.sol.length - 1] + ' ' + lastF.toFixed(1) + ' Hz';
         $('soundHzNote').textContent = '마지막 음, 목표에 맞게 끝났어요';
         var fPath = $('soundHzPath');
@@ -4628,6 +4651,7 @@
       renderSoundSetup();
 
       /* ---------- 노래 연습: 악보 넣기 → 파트 선택 → 반주 + 마스터 팁 → 전체 피드백 ---------- */
+      var PART_DEFAULT = '알토'; /* 10차 A17: "모르겠어요"일 때 기본 파트 — 한 곳에서만 정함 */ /* 더함(리뷰 F9 12-11): 소프라노 → 가운데 음역 알토(남성은 한 옥타브 아래로). 음역 재기 전 훈련 음은 v3drills·v3final이 솔3~미4로 좁힘 */
       var SECTIONS = [
         { name:'도입', tip:'숨을 깊이 쉬고, 첫 음은 부드럽게 시작해요.' },
         { name:'1절', tip:'가사를 또박또박. 입을 충분히 벌려요.' },
@@ -4635,7 +4659,7 @@
         { name:'마무리', tip:'끝 음은 숨을 아끼며 길게, 피아니시모로 줄여요.' }
       ];
       var SEC_LEN = 6, SONG_TOTAL = 24;
-      var songTimer = null, songPlaying = false, songStart = 0, songSec = -1, partVal = '소프라노';
+      var songTimer = null, songPlaying = false, songStart = 0, songSec = -1, partVal = PART_DEFAULT;
 
       $('scoreBtn').addEventListener('click', function(){
         this.classList.add('loaded');
@@ -4666,8 +4690,9 @@
       /* ---------- level: beginner / expert (structure only; lesson content hooks in later) ---------- */
       var level = 'beginner';
       var TEACHER = {
-        beginner: { '소프라노':'img/v3/9329512eb9.webp', '알토':'img/v3/9329512eb9.webp', '테너':'img/v3/0042e45901.webp', '바리톤':'img/v3/d59b3ae4c7.webp', '베이스':'img/v3/d59b3ae4c7.webp' },
-        expert: { '소프라노':'img/v3/b92caac0b6.webp', '알토':'img/v3/a781e90f66.webp', '테너':'img/v3/7b97b7b5c6.webp', '바리톤':'img/v3/1a998ac1ca.webp', '베이스':'img/v3/1a998ac1ca.webp' }
+        /* 더함(디자인 11차 D8): 메조소프라노 사진이 없어 알토 사진을 씀 */
+        beginner: { '소프라노':'img/v3/9329512eb9.webp', '메조소프라노':'img/v3/9329512eb9.webp', '알토':'img/v3/9329512eb9.webp', '테너':'img/v3/0042e45901.webp', '바리톤':'img/v3/d59b3ae4c7.webp', '베이스':'img/v3/d59b3ae4c7.webp' },
+        expert: { '소프라노':'img/v3/b92caac0b6.webp', '메조소프라노':'img/v3/a781e90f66.webp', '알토':'img/v3/a781e90f66.webp', '테너':'img/v3/7b97b7b5c6.webp', '바리톤':'img/v3/1a998ac1ca.webp', '베이스':'img/v3/1a998ac1ca.webp' }
       };
       function updateSongTeacher(){
         var img = $('songTeacher');
@@ -4705,7 +4730,7 @@
           $('todayCardExpert').style.display = b ? 'none' : '';
           if (current === 'today' && typeof mRetrigger === 'function') mRetrigger(inCard, 'm-in-220');
         }
-        $('lvHelp').textContent = b ? '처음 시작해요. 기초 호흡과 한 음부터 천천히 가요.' : '무대처럼 연습해요. 파트·악보·마스터 팁으로 한 곡을 다뤄요.';
+        $('lvHelp').textContent = b ? '기초 호흡과 한 음부터 천천히 가요.' : '파트·악보·마스터 팁으로 한 곡을 다뤄요.'; /* 더함(디자인 11차 D19): 칩 설명과 겹치지 않게 */
         if (current === 'today') ctaBtn.textContent = b ? '숨 쉬기 시작하기' : '노래 연습 시작하기';
         updateSongTeacher();
         updateVoiceTeacher();
@@ -4747,6 +4772,8 @@
         if (typeof mStagger === 'function') mStagger(box.querySelectorAll('.sf-chip'), 60, 80);
       }
       function startSong(){
+        /* 10차 A04: 가짜 24초 연습으로 가지 않음 — 악보가 없으면 안내 시트(아래 줄들은 남겨 둠, 닿지 않음) */
+        if (!window.__bcDemoSong){ openSheet('악보를 먼저 골라 주세요', '노래 연습은 악보를 고른 뒤에 시작해요. 곡 고르기에서 곡을 골라요.', '', '곡 고르기', function(){ var b = $('scoreBtn'); if (b) b.click(); }); return; }
         stopSong();
         resetSongFeedback();
         songPlaying = true;
@@ -4783,9 +4810,9 @@
           songSec = -1;
           $('songSection').textContent = '도입';
           $('songBar').style.transform = 'scaleX(0)';
-          $('songTime').textContent = '0초 / 24초';
+          $('songTime').textContent = '아직 안 불렀어요';
           $('masterTip').textContent = '반주를 시작하면, 부분마다 부르는 법을 알려줘요.';
-          $('songSay').textContent = '성가 연습이에요. 악보를 넣고 파트를 고르면 반주가 나와요.';
+          $('songSay').textContent = '노래 연습이에요. 곡을 고르면 반주가 나와요.'; /* 더함(디자인 11차 D22) */
           resetSongFeedback();
         }
         if (current === 'song'){
@@ -4809,6 +4836,7 @@
           '연습으로 돌아가기', function(){ show('practice'); });
       }
       function songCta(){
+        if (window.BCKaraoke && BCKaraoke.state && (BCKaraoke.state.st === 'play' || BCKaraoke.state.st === 'load')){ window.stopSong(); return; }
         if (songPlaying) stopSong();
         else startSong();
       }
@@ -5015,8 +5043,8 @@
           $('vibPath').setAttribute('d', d);
           if (!st.lastRead || t - st.lastRead >= 200 || !st.running){
             st.lastRead = t;
-            $('vibRead').textContent = !st.running ? '— Hz'
-              : (st.mode === 'vib' ? (5.6 + Math.sin((t - st.start) / 700) * .2).toFixed(1) + ' Hz' : '흔들림 작아요');
+            $('vibRead').textContent = !st.running ? '—'
+              : (st.mode === 'vib' ? '1초에 ' + (5.6 + Math.sin((t - st.start) / 700) * .2).toFixed(1) + '번' : '흔들림 작아요');
           }
         }
         else if (key === 'resonance'){
@@ -5128,7 +5156,7 @@
       function theoryImgFor(i){
         if (profilePart === '테너' || profilePart === '바리톤' || profilePart === '베이스')
           return i % 2 ? 'img/v3/1a998ac1ca.webp' : 'img/v3/7b97b7b5c6.webp';
-        if (profilePart === '소프라노' || profilePart === '알토')
+        if (profilePart === '소프라노' || profilePart === '메조소프라노' || profilePart === '알토') /* 더함(디자인 11차 D8) */
           return i % 2 ? 'img/v3/a781e90f66.webp' : 'img/v3/b92caac0b6.webp';
         return THEORY[i].img;
       }
@@ -5150,6 +5178,7 @@
          v3 여섯 칸: 숨과 지지 → 성구와 파사지오 → 올바른 발성 → 공명과 포먼트 → 후두 위치 → 모음과 딕션.
          상세는 확실한 이론 / 정직하게 덧붙일 것(없으면 정리) / 연습 연결, 근거는 작은 글씨로 아래에.
          연습 연결은 그 이론을 실제로 연습하는 곳으로만 이어진다. */
+      /* 더함(디자인 11차 D2): 화면 글의 M1·M2·F1·R1·f0·H1−H2를 쉬운 말로, '공명과 포먼트' 제목을 '울림 맞추기'로 */
       var THEORY = [
         { t:'숨과 지지', img:'img/v3/7b97b7b5c6.webp', alt:'전문가 테너 선생님', go:'neck', card:0, goLabel:'갈비뼈 넓히고 “스—”',
           sure:[
@@ -5160,37 +5189,37 @@
           ],
           honest:'전문 가수도 같은 프레이즈를 되풀이할 때 배의 움직임이 일정한 사람은 5명 중 2명뿐이었어요. 호흡법이 하나의 정답으로 정해져 있지는 않아요. 지지를 한 소리와 안 한 소리를 듣는 사람이 귀로 구별하기 어려웠다는 결과도 있어요.',
           recap:'',
-          link:'숨 쉬기와 갈비뼈 “스—” 연습으로 이어져요. 들숨에 넓힌 흉곽을 지키며 천천히 내쉬어 봐요.',
+          link:'숨 쉬기와 갈비뼈 “스—” 연습으로 이어져요. 들숨에 갈비뼈 옆과 배를 함께 넓히고, 그 넓이를 지키며 천천히 내쉬어 봐요.',
           refs:'근거 · Watson & Hixon 1985; Thorpe 외 2001; Thomasson & Sundberg 1999; Sonninen 외 2005; Miller 1986' },
         { t:'성구와 파사지오', img:'img/v3/a781e90f66.webp', alt:'전문가 알토 선생님', go:'neck', card:1, goLabel:'빨대 사이렌 · 파사지오 띠 연습',
           sure:[
-            '성구는 무엇보다 성대가 떨리는 방식의 차이예요. M1(가슴 소리 쪽)은 성대가 두껍게 길게 닿고, M2(머리 소리·가성 쪽)는 성대가 얇게 가장자리만 닿아요.',
-            '음계를 올라가면 어느 높이에서 M1에서 M2로 바뀌어요. 그 근처가 전환 구간(파사지오)이에요.',
+            '성구는 무엇보다 성대가 떨리는 방식의 차이예요. 가슴 소리 쪽은 성대가 두껍게 길게 닿고, 머리 소리 쪽은 성대가 얇게 닿아요.', /* 고침 재리뷰 function6: 머리 소리 = 가성 아님 */
+            '음계를 올라가면 어느 높이에서 가슴 소리에서 머리 소리로 바뀌어요. 그 근처가 전환 구간(파사지오)이에요.',
             '훈련은 이 경계에서 소리가 뚝 뒤집히지 않고 고르게 이어지게 하는 거예요. 믹스 소리가 바로 이 일이에요.',
             '전환 위치는 성부마다 달라요. 소프라노 첫 전환은 E4–F#4, 둘째는 E5–F#5예요.'
           ],
-          honest:'“성구”라는 말은 교수법마다 이름과 수가 달라요. 그래서 앱에서는 M1·M2 같은 진동 방식으로 설명하는 것이 가장 확실해요.',
+          honest:'“성구”라는 말은 교수법마다 이름과 수가 달라요. 그래서 앱에서는 가슴 소리·머리 소리처럼 성대가 떨리는 방식으로 설명하는 것이 가장 확실해요.',
           recap:'',
           link:'빨대 사이렌으로 파사지오 띠를 지나가 봐요. 소리 바뀌는 곳에서 끊기지 않게 미끄러져요.',
           refs:'근거 · Roubeau 외 2009; Henrich 2006; Miller 1993·2000' },
         { t:'올바른 발성', img:'img/v3/b92caac0b6.webp', alt:'전문가 소프라노 선생님', go:'voice', goLabel:'부르면서 확인하기',
           sure:[
             '좋은 발성은 성대가 한 번 떨릴 때마다 부드럽게 끝까지 닫히고, 숨이 고르게 흐르는 소리예요(흐르는 발성).',
-            '너무 세게 누르면(눌린 소리) 닫혀 있는 시간이 길어지고, 기본음이 약해져요. 앱에서는 H1−H2가 낮아져요.',
+            '너무 세게 누르면(눌린 소리) 닫혀 있는 시간이 길어지고, 기본음이 약해져요. 앱은 이 변화를 소리로 재요.',
             '덜 닫히면(숨 섞인 소리) 기본음만 크고 숨소리가 섞여요.',
-            '성대를 지나는 공기 흐름의 진폭이 기본음의 세기와 함께 움직인다는 측정이 이 판정의 바탕이에요.'
+            '성대 사이로 지나는 숨의 흐름이 크게 오갈수록 바탕음(가장 낮게 울리는 음)도 세진다는 측정이 이 판정의 바탕이에요.' /* 고침 재리뷰 D2 */
           ],
           honest:'',
           recap:'눌린 소리와 숨 섞인 소리 사이, 성대가 부드럽게 끝까지 닫히고 숨이 고르게 흐르는 발성이 목표예요.',
           link:'부르면서 확인하기에서 바른 소리와 목 조인 소리를 화면 색으로 확인해요.',
           refs:'근거 · Gauffin & Sundberg 1989; Titze 1994; Sundberg 1987' },
-        { t:'공명과 포먼트', img:'img/v3/1a998ac1ca.webp', alt:'전문가 바리톤 선생님', go:'resonance', goLabel:'세로로 내는 소리 연습',
+        { t:'울림 맞추기', img:'img/v3/1a998ac1ca.webp', alt:'전문가 바리톤 선생님', go:'resonance', goLabel:'세로로 내는 소리 연습',
           sure:[
-            '성도(목 안과 입 안)는 울림통이에요. 울림이 큰 자리를 포먼트라고 해요.',
+            '목 안과 입 안은 울림통이에요. 그 안에서 울림이 큰 자리가 있어요(포먼트).', /* 고침 재리뷰 D2 */
             '남성과 낮은 성부에서는 훈련된 가수가 3 kHz 근처에 소리를 모아요(싱어즈 포먼트). 그래서 오케스트라를 뚫고 나가요.',
-            '소프라노 고음에서는 첫 울림(F1·R1)을 부르는 음 높이(f0)에 맞춰요. 그러려고 입·턱을 더 열어요.',
-            '성부마다 맞추는 방식이 달라요. 소프라노·알토는 R1을 f0에, 테너·바리톤은 2배·3배 배음에 맞추는 경우가 많아요.',
-            '턱을 세로로 열면 F1이 올라요. /a/는 낮은 음에서부터, 다른 모음은 더 높은 음부터 턱을 열어요.'
+            '소프라노 고음에서는 첫 울림을 부르는 음 높이에 맞춰요. 그러려고 입·턱을 더 열어요.',
+            '성부마다 맞추는 방식이 달라요. 소프라노·알토는 첫 울림을 부르는 음에, 테너·바리톤은 음 위에 겹쳐 울리는 2배·3배 소리(배음)에 맞추는 경우가 많아요.' /* 고침 재리뷰 D2 */,
+            '턱을 세로로 열면 첫 울림이 올라요. “아”는 낮은 음에서부터, 다른 모음은 더 높은 음부터 턱을 열어요.'
           ],
           honest:'싱어즈 포먼트를 “3 kHz 근처의 봉우리”로만 정의하면 거의 모든 모음에 있게 돼요. 그래서 “집중된 큰 봉우리”라고 설명해야 해요.',
           recap:'',
@@ -5198,7 +5227,7 @@
           refs:'근거 · Sundberg 1974; Joliveau 외 2004; Henrich 외 2011; Sundberg & Skoog 1997' },
         { t:'후두 위치', img:'img/v3/7b97b7b5c6.webp', alt:'전문가 테너 선생님', go:'larynx', goLabel:'후두 안정 연습',
           sure:[
-            '후두를 낮추면 성도가 길어져 포먼트가 모두 내려가요. 그래서 소리가 어둡고 깊어져요.',
+            '후두를 낮추면 성도가 길어져 울림 자리(포먼트)가 모두 내려가요. 그래서 소리가 어둡고 깊어져요.',
             '훈련된 가수는 음이 올라가도 후두가 덜 따라 올라가고, 비교적 낮고 안정된 자리를 지켜요.'
           ],
           honest:'후두를 억지로 누르면 혀뿌리에 힘이 들어가 소리가 무겁고 먹힌 소리가 돼요. 앱 안내는 “낮게 누르기”가 아니라 “따라 올라가지 않게, 편안하게”가 맞아요. 후두가 낮은 정도는 가수마다 크게 달라요.',
@@ -5207,8 +5236,8 @@
           refs:'근거 · Sundberg & Nordström 1976; Shipp & Izdebski 1975; Sundberg & Askenfelt 1983' },
         { t:'모음과 딕션', img:'img/v3/a781e90f66.webp', alt:'전문가 알토 선생님', go:'vowel', goLabel:'모음 연습과 딕션',
           sure:[
-            '모음은 첫째·둘째 포먼트(F1·F2) 자리로 정해져요.',
-            '고음에서는 F1이 음 높이를 따라 올라가야 소리가 커져요. 그래서 모음이 말할 때와 같을 수 없고, 고음일수록 모음이 열리고 비슷해져요. 이것이 모음 수정이에요.',
+            '모음은 첫째·둘째 울림 자리로 정해져요.',
+            '고음에서는 첫 울림이 음 높이를 따라 올라가야 소리가 커져요. 그래서 모음이 말할 때와 같을 수 없고, 고음일수록 모음이 열리고 비슷해져요. 이것이 모음 수정이에요.',
             '소프라노 고음에서 모음끼리 구별이 잘 안 되는 것은 이 때문이며, 결함이 아니에요.',
             '성악 딕션은 이 범위 안에서 모음을 최대한 순수하게 지키고, 자음은 짧고 또렷하게 하는 거예요.'
           ],
@@ -5309,6 +5338,7 @@
       function tsRender(){
         $('tsVal').textContent = TS_LABELS[tsVal + 2];
         document.body.setAttribute('data-ts', tsVal);
+        document.documentElement.style.setProperty('--ts-d', (tsVal * 2) + 'px'); /* 10차 A07: 노래방 지금 줄·다음 줄 */
         $('tsDown').disabled = tsVal <= -2;
         $('tsUp').disabled = tsVal >= 2;
         $('tsDown').style.opacity = tsVal <= -2 ? '.35' : '';
@@ -5320,8 +5350,11 @@
       /* practice reminder + time */
       var RT_TIMES = ['오전 7:00', '오전 9:00', '오후 12:30', '오후 6:00', '오후 9:00'];
       var rtIdx = 1;
+      function syncRemindStep(){ var on = $('setRemind').checked; $('rtPrev').disabled = $('rtNext').disabled = !on; } /* 10차 A20 */
+      document.addEventListener('DOMContentLoaded', syncRemindStep);
       $('setRemind').addEventListener('change', function(){
         $('remindTimeRow').classList.toggle('off', !this.checked);
+        syncRemindStep();
         buzz();
       });
       $('rtPrev').addEventListener('click', function(){ rtIdx = (rtIdx + RT_TIMES.length - 1) % RT_TIMES.length; $('rtVal').textContent = RT_TIMES[rtIdx]; buzz(); });
@@ -5340,7 +5373,8 @@
       /* reset practice records */
       $('resetBtn').addEventListener('click', function(){
         buzz();
-        openSheet('연습 기록을 지울까요?', '오늘 목 상태와 습관 체크, 자세 기록이 처음으로 돌아가요.', '', '지우기', function(){
+        openSheet('연습 기록을 지울까요?', '연습 기록과 목 상태, 습관 체크, 내 녹음이 모두 지워져요. 되돌릴 수 없어요.', '', '지우기', function(){
+          if (window.BCResetAll) window.BCResetAll();
           neckVal = '';
           for (var m = 0; m < neckBtns.length; m++) neckBtns[m].classList.remove('sel');
           $('neckHelp').textContent = '하나만 골라 주세요.';
@@ -5348,11 +5382,7 @@
           neckCount();
           for (var p = 0; p < poseState.length; p++){ poseState[p].left = POSE_SEC; poseState[p].running = false; poseRender(p); }
           show('me');
-        });
-      });
-      $('contactBtn').addEventListener('click', function(){
-        buzz();
-        openSheet('문의하기', '의견을 보낼 창구는 준비 중이에요. 곧 열릴게요.', '', '닫기', function(){ show('me'); });
+        }, {label:'취소',action:function(){}});
       });
 
       /* ---------- first setup: part -> level -> where / concern, then the tabs ---------- */
@@ -5366,7 +5396,7 @@
       }
       var CONCERN_FOCUS = {
         '목이 조여요': { th:2, go:'voice', txt:'목 조임이 신경 쓰인다고 했죠. 올바른 발성 이론과 부르면서 확인하기를 오늘의 포인트로 넣었어요.' },
-        '고음이 어려워요': { th:4, go:'larynx', txt:'고음이 신경 쓰인다고 했죠. 후두 위치 이론과 후두 안정 연습을 오늘의 포인트로 넣었어요.' },
+        '고음이 어려워요': { th:1, go:'neck', txt:'고음이 신경 쓰인다고 했죠. 성구와 파사지오 이론과 빨대 사이렌을 오늘의 포인트로 넣었어요.' }, /* 더함(디자인 11차 D2) */
         '음정이 흔들려요': { th:2, go:'vibrato', txt:'음정이 신경 쓰인다고 했죠. 올바른 발성 이론과 비브라토 연습을 오늘의 포인트로 넣었어요.' },
         '숨이 모자라요': { th:0, go:'lesson', txt:'숨이 모자란다고 했죠. 숨과 지지 이론과 숨 쉬기를 오늘의 포인트로 넣었어요.' }
       };
@@ -5377,9 +5407,10 @@
           { type:'연습', t:'호흡 자세와 습관', d:'빨대 사이렌으로 목 힘 빼고 소리 풀기', go:'neck' }
         ],
         '고음이 어려워요': [
-          { type:'이론', t:'후두 위치', d:'높은 후두와 낮은 후두의 차이', th:4, sum:'높은 후두와 낮은 후두의 차이' },
+          /* 더함(디자인 11차 D2): 고음에서 걸리는 곳은 파사지오 — 이론을 성구와 파사지오로, 셋째를 빨대 사이렌(호흡 자세 화면)으로 */
+          { type:'이론', t:'성구와 파사지오', d:'소리가 바뀌는 곳을 고르게 잇는 법', th:1, sum:'소리가 바뀌는 곳을 고르게 잇는 법' },
           { type:'연습', t:'후두 안정 연습', d:'음이 올라가도 후두가 따라 올라가지 않게 하기', go:'larynx' },
-          { type:'연습', t:'부르면서 확인하기', d:'고음 구간에서 목이 조이는지 색으로 보기', go:'voice' }
+          { type:'연습', t:'빨대 사이렌', d:'빨대로 소리를 풀며 소리 바뀌는 곳 지나가기', go:'neck' }
         ],
         '음정이 흔들려요': [
           { type:'이론', t:'올바른 발성', d:'흐르는 발성과 흔들리는 소리 구분하기', th:2, sum:'바른 소리와 목 조인 소리는 어떻게 다를까요' },
@@ -5388,7 +5419,7 @@
         ],
         '숨이 모자라요': [
           { type:'이론', t:'숨과 지지', d:'내쉬는 동안 숨 압력을 고르게 다루는 법', th:0, sum:'내쉬는 동안 숨 압력을 고르게 다루는 법' },
-          { type:'연습', t:'숨 쉬기', d:'4초 들이쉬고 7초 참고 8초 내쉬기', go:'lesson' },
+          { type:'연습', t:'숨 쉬기', d:'4초 들이쉬고 3초 머물고 8초 내쉬기', go:'lesson' }, /* 더함(디자인 11차 D5) */
           { type:'연습', t:'호흡 자세와 습관', d:'갈비뼈 넓히고 “스—”로 숨 준비하기', go:'neck' }
         ]
       };
@@ -5457,7 +5488,7 @@
         var line = profileLine();
         $('todayProfile').textContent = line;
         $('meProfileSummary').textContent = line;
-        var tp = (profilePart && profilePart !== '모르겠어요') ? profilePart : '소프라노';
+        var tp = (profilePart && profilePart !== '모르겠어요') ? profilePart : PART_DEFAULT;
         var img = $('obTeacher');
         if (typeof mSwapImg === 'function') mSwapImg(img, TEACHER[level][tp], tp + ' 파트 선생님');
         else { img.src = TEACHER[level][tp]; img.alt = tp + ' 파트 선생님'; }
@@ -5686,7 +5717,7 @@
         var part = profilePart && profilePart !== '모르겠어요' ? profilePart : '내 파트';
         var focusN = profileConcerns.length * 3;
         var steps = [
-          part + ' 파트를 반영하고 있어요',
+          (part === '내 파트' ? '파트를 반영하고 있어요' : part + ' 파트를 반영하고 있어요'), /* 고침 재리뷰 design14 */
           '오늘 세션을 고르고 있어요',
           focusN ? '맞춤 레슨 ' + focusN + '개를 준비하고 있어요' : '오늘 레슨을 준비하고 있어요'
         ];
@@ -5759,7 +5790,7 @@
         $('mCoachProg').textContent = done ? '완료' : (mCoachIdx + 1) + '/5';
         $('mCoachSkip').style.display = done ? 'none' : '';
         if (done){
-          $('mCoachTitle').textContent = '튜토리얼이 끝났어요. 이제 앱을 써봐요.';
+          $('mCoachTitle').textContent = '안내가 끝났어요. 이제 써 봐요.'; /* 고침 재리뷰 design16 */
           $('mCoachDesc').textContent = '오늘 연습부터 시작해 볼까요?';
           $('mCoachNext').textContent = '오늘 연습 시작하기';
         } else {
@@ -5803,7 +5834,7 @@
 
       /* ---------- context tips: one small bubble, first entry only ---------- */
       var M_TIPS = {
-        lesson: ['숨은 천천히, 배가 부풀게 쉬어요', '그림을 보면서 따라 하면 돼요.'],
+        lesson: ['숨은 천천히, 갈비뼈와 배가 함께 넓어지게', '그림을 보면서 따라 하면 돼요.'], /* 더함(디자인 11차 D5) */
         sound: ['한 음씩 눌러서 확인해요', '건반을 누르면 그 음을 들려줘요.'],
         song: ['악보를 넣으면 반주가 나와요', '파트별로 따로 들을 수 있어요.'],
         neck: ['자세를 따라 하면 돼요', '힘들면 바로 멈춰요.'],
@@ -5828,24 +5859,67 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=81"></script>
-    <script src="js/parts.js?v=81"></script>
-    <script src="js/voice.js?v=81"></script>
-    <script src="js/choir-sound.js?v=81"></script>
-    <script src="js/soundkit.js?v=81"></script>
-    <script src="js/ear.js?v=81"></script>
-    <script src="js/xrayfig.js?v=81"></script>
-    <script src="js/v3wire.js?v=81"></script>
-    <script src="js/v3more.js?v=81"></script>
-    <script src="js/v3prep.js?v=81"></script>
-    <script src="js/v3final.js?v=81"></script>
-    <script src="js/v3vib.js?v=81"></script>
-    <script src="js/v3drills.js?v=81"></script>
-    <script src="js/v3breath.js?v=81"></script>
-    <script src="js/v3score.js?v=81"></script>
-    <script src="js/v3karaoke.js?v=81"></script>
-    <script src="js/v3singers.js?v=81"></script>
-    <script src="js/v3install.js?v=81"></script>
+      <script src="js/engine.js?v=82"></script>
+    <script src="js/parts.js?v=82"></script>
+    <script src="js/voice.js?v=82"></script>
+    <script src="js/choir-sound.js?v=82"></script>
+    <script src="js/soundkit.js?v=82"></script>
+    <script src="js/ear.js?v=82"></script>
+    <script src="js/xrayfig.js?v=82"></script>
+    <script src="js/v3wire.js?v=82"></script>
+    <script src="js/v3more.js?v=82"></script>
+    <script src="js/v3prep.js?v=82"></script>
+    <script src="js/v3final.js?v=82"></script>
+    <script src="js/v3vib.js?v=82"></script>
+    <script src="js/v3drills.js?v=82"></script>
+    <script src="js/v3breath.js?v=82"></script>
+    <script src="js/v3score.js?v=82"></script>
+    <script src="js/v3karaoke.js?v=82"></script>
+    <script src="js/feature-keys.js?v=82"></script>
+    <script src="js/feature-streak.js?v=82"></script>
+    <script src="js/feature-share.js?v=82"></script>
+    <script src="js/v3singers.js?v=82"></script>
+    <script src="js/v3install.js?v=82"></script>
+    <script src="js/v3guard.js?v=82"></script>
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
+<style id="kr-motion">
+/* 뮤즈 10차 모션(kr-final-motion.css를 옮김, 순수 CSS). 실시간 음정 점·선·가사 차오름에는 모션을 주지 않음.
+   prefers-reduced-motion이면 아래 모션을 전부 끔(요소는 최종 상태로 바로 보임). */
+.kr-scr{--kr-ease-enter:cubic-bezier(0,0,0,1)}
+@keyframes kr-enter{0%{transform:translateY(10px);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes kr-breathe{0%{opacity:.45;transform:scale(1)}50%{opacity:.12;transform:scale(1.02)}100%{opacity:.45;transform:scale(1)}}
+@keyframes kr-badge-in{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+/* 1) 화면(악보 확인·노래방·결과)이 열릴 때 카드가 60ms씩 차례로 올라옴 */
+.kr-p > *{animation:kr-enter .3s var(--kr-ease-enter) both}
+.kr-p > *:nth-child(2){animation-delay:.06s}
+.kr-p > *:nth-child(3){animation-delay:.12s}
+.kr-p > *:nth-child(4){animation-delay:.18s}
+.kr-p > *:nth-child(5){animation-delay:.24s}
+.kr-sing > .kr-scard{animation-delay:0s}
+/* 2) 가사 다음 줄도 지금 줄처럼 페이드업(v3karaoke.js lyrLines가 #krL2에 kr-in2를 붙임) */
+.kr-l2.kr-in2{animation:kr-up .3s ease-out}
+/* 4) 큰 단추 눌림 0.97은 앱의 .press가 이미 함 — 다시 넣지 않음 */
+/* 5) 마이크가 켜진 동안만 악보 카드 둘레에 숨쉬는 청록 링(.kr-stage는 overflow:hidden이라 카드에 붙임) */
+.kr-sing.kr-mic .kr-scard{position:relative}
+.kr-sing.kr-mic .kr-scard::after{content:"";position:absolute;inset:-3px;border:2px solid #18A5A5;border-radius:16px;pointer-events:none;animation:kr-breathe 2.4s ease-in-out infinite}
+/* 예시 띠가 나타날 때 200ms */
+.kr-exbadge:not([hidden]){animation:kr-badge-in .2s var(--kr-ease-enter) both}
+/* 결과 화면 고칠 마디 단추 차례로(최대 4개) */
+.kr-res .kr-row{animation:kr-enter .3s var(--kr-ease-enter) both}
+.kr-res .kr-row:nth-child(2){animation-delay:.06s}
+.kr-res .kr-row:nth-child(3){animation-delay:.12s}
+.kr-res .kr-row:nth-child(4){animation-delay:.18s}
+/* 6) 실시간 표시에는 모션 금지 */
+.kr-row .kr-dot,.kr-pv,.kr-pv-note,.kr-sy{transition:none !important;animation:none !important}
+/* 7) 휴대폰 가로: 노래방 차례 등장은 끔 */
+@media (orientation:landscape) and (max-height:500px){.kr-sing > *{animation:none}}
+/* 8) 움직임 줄이기 설정: 전부 끔 */
+@media (prefers-reduced-motion:reduce){
+  .kr-p > *,.kr-l1.kr-in2,.kr-l2.kr-in2,.kr-count b.kr-pop,.kr-res .kr-row,.kr-exbadge:not([hidden]),.kr-sing.kr-mic .kr-scard::after{animation:none !important}
+  .kr-scroll,.kr-tip,.kr-bt,.kr-bw,.kr-chip,.kr-row,.kr-stage{transition:none !important}
+  .kr-bt:active,.kr-bw:active,.kr-chip:active,.kr-row:active{transform:none !important}
+  .kr-sing.kr-mic .kr-scard::after{display:none}
+}
+</style>
 </body>
 </html>

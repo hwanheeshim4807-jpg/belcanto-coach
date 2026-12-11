@@ -9,7 +9,7 @@
 'use strict';
 var LS={get:function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 function ctx(){return window.ensureCtx?ensureCtx():(S.ctx||(S.ctx=new AudioContext()));}
-var PART_V={'소프라노':'soprano','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};
+var PART_V={'소프라노':'soprano','메조소프라노':'mezzo','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};/* 더함(디자인 11차 D8) */
 var NK=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'],NE=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 function hz(m){return 440*Math.pow(2,(m-69)/12);}
 function nname(m){var k=((m%12)+12)%12;return NK[k]+' '+NE[k]+(Math.floor(m/12)-1);}
@@ -20,21 +20,50 @@ var BCPrefs={
   done:function(){var p=this.get();return !!(p&&p.part&&p.level);},
   set:function(o){var p=Object.assign({},this.get()||{},o,{t:Date.now()});LS.set('bc3_prefs',p);if(p.part)LS.set('bc3_part',p.part);if(p.level)LS.set('bc3_level',p.level);this.emit(p);return p;},
   reset:function(){localStorage.removeItem('bc3_prefs');this.emit(null);},
-  voice:function(){var p=this.get();return PART_V[(p&&p.part)||LS.get('bc3_part','테너')]||'tenor';},
+  voice:function(){var p=this.get();return PART_V[(p&&p.part)||LS.get('bc3_part',typeof PART_DEFAULT!=='undefined'?PART_DEFAULT:'소프라노')]||'tenor';},
   _l:[],on:function(f){this._l.push(f);},emit:function(p){this._l.forEach(function(f){try{f(p);}catch(e){}});}
 };
 
 /* ---------- 마이크 허락 ---------- */
+/* 더함(디자인 11차 D30): 기기 가리기 — 아이폰(iPhone·iPad·iPod)·안드로이드·그 밖(컴퓨터) */
+var MG_UA=navigator.userAgent||'',MG_DEV=/iPhone|iPad|iPod/i.test(MG_UA)?'ios':/Android/i.test(MG_UA)?'android':'other';
+/* 고침 재리뷰 D30: 맥 사파리(아이패드 데스크톱 모드는 터치로 가림) */var MG_MACSAF=MG_DEV==='other'&&/Macintosh/.test(MG_UA)&&/Safari/.test(MG_UA)&&!/Chrome|Chromium|Edg|Firefox/.test(MG_UA);if(MG_MACSAF&&navigator.maxTouchPoints>1){MG_DEV='ios';MG_MACSAF=false;}
 var BCMicGate={
   state:async function(){if(!window.isSecureContext)return 'insecure';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'nodevice';
     try{var q=await navigator.permissions.query({name:'microphone'});return q.state;}catch(e){return 'prompt';}},
   ask:async function(){try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});return{ok:true};}
     catch(e){return{ok:false,why:e&&e.name==='NotAllowedError'?'denied':e&&e.name==='NotFoundError'?'nodevice':'error'};}},
-  MSG:{denied:{t:'마이크가 꺼져 있어요',d:'주소창 옆 자물쇠(또는 설정 → 사이트 설정 → 마이크)에서 "허용"으로 바꾼 뒤 다시 열어 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.'},
+  MSG:{denied:{t:'마이크가 꺼져 있어요',d:MG_DEV==='ios'?'주소창 왼쪽 "ㅁ" 모양 → 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':MG_DEV==='android'?'주소창 옆 자물쇠 → 사이트 설정 → 마이크에서 "허용"을 눌러 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':(MG_MACSAF?'Safari 메뉴 → 이 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.':'주소창 왼쪽 자물쇠(조절) 모양 → 사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.')+' 소리는 이 기기 안에서만 분석하고 밖으로 보내지 않아요.'},/* 고침 재리뷰 D30: 컴퓨터는 컴퓨터 설명만 *//* 더함(디자인 11차 D30): 기기에 맞는 설명 하나만 */
     nodevice:{t:'마이크를 찾지 못했어요',d:'이어폰 마이크나 휴대폰 마이크가 연결돼 있는지 확인해 주세요.'},
     insecure:{t:'안전한 주소에서만 마이크를 쓸 수 있어요',d:'https:// 로 시작하는 주소로 열어 주세요.'},
-    error:{t:'마이크를 켜지 못했어요',d:'다른 앱이 마이크를 쓰고 있지 않은지 확인하고 다시 시도해 주세요.'}}
+    error:{t:'마이크를 켜지 못했어요',d:'다른 앱이 마이크를 쓰고 있지 않은지 확인하고 다시 시도해 주세요.'}},
+  /* 더함(디자인 11차 D30): 거부 안내 시트 — 기기에 맞는 숫자 순서 3줄 + '허락했어요, 다시 켜기'(큰 단추) + 둘째 단추(기본 '닫기')
+     onOk: 다시 켜기가 허락되면 부를 일. alt: {label, action} 둘째 단추를 바꿀 때(노래방 '마이크 없이 부르기' 등) */
+  STEPS:{ios:['주소창 왼쪽 ㅁ 모양을 눌러요.','‘웹사이트 설정’을 눌러요.','‘마이크’를 ‘허용’으로 바꿔요.'],
+    android:['주소창 옆 자물쇠를 눌러요.','‘사이트 설정’을 눌러요.','‘마이크’에서 ‘허용’을 눌러요.'],
+    pc:['주소창 왼쪽 자물쇠(조절) 모양을 눌러요.','‘사이트 설정’을 눌러요.','‘마이크’를 ‘허용’으로 바꿔요.'],
+    macsafari:['맨 위 ‘Safari’ 메뉴를 눌러요.','‘이 웹사이트 설정’을 눌러요.','‘마이크’를 ‘허용’으로 바꿔요.']},/* 고침 재리뷰 D30 */
+  dev:MG_DEV,
+  sheetHTML:function(){var L=this.STEPS[MG_DEV==='ios'?'ios':MG_DEV==='android'?'android':(MG_MACSAF?'macsafari':'pc')],h;/* 고침 재리뷰 D30: 기기에 맞는 것 하나만 */
+    h='<ol class="mg-steps">'+L.map(function(t,i){return '<li><span class="mg-n">'+(i+1)+'</span><span>'+t+'</span></li>';}).join('')+'</ol>';
+    return '<div class="mg-box">'+h+'<p class="mg-safe">소리는 '+(MG_DEV==='other'?'이 기기':'휴대폰')+' 안에서만 분석하고 밖으로 보내지 않아요.</p></div>';},
+  sheet:function(onOk,alt){var self=this;if(typeof openSheet!=='function')return false;mgCss();
+    openSheet('마이크가 꺼져 있어요','설정에서 마이크를 허락한 뒤 다시 켜요.',this.sheetHTML(),'허락했어요, 다시 켜기',function(){
+      self.ask().then(function(r){if(r&&r.ok){if(onOk)onOk();}else self.sheet(onOk,alt);});},alt||{label:'닫기',action:function(){}});
+    return true;}
 };
+function mgCss(){if(document.getElementById('mgCss'))return;var st=document.createElement('style');st.id='mgCss';
+  st.textContent='#sheetChips .mg-box{width:100%;display:block}.mg-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}'+
+  '.mg-steps li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:22px;color:#191F28;font-weight:500}'+
+  '.mg-n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#F5F7F7;color:#0E7C7C;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}'+
+  '.mg-one{margin:4px 0 0;font-size:15px;line-height:22px;color:#191F28}.mg-safe{margin:14px 0 0;font-size:14px;line-height:20px;color:#4E5968}';
+  document.head.appendChild(st);}
+/* 더함(디자인 11차 D30): 마이크를 켜려다 거부되면(v3wire MIC.denied) 안내 시트를 띄우고, 다시 켜기가 되면 방금 누른 시작 단추를 한 번 더 누름.
+   노래방(노래 연습 화면)은 노래방이 따로 안내하므로 띄우지 않음 */
+var MG_LAST={b:null,t:0};
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('button');if(!b||b.closest('#sheet'))return;MG_LAST={b:b,t:Date.now()};},true);
+BCMicGate.autoSheet=function(){if(typeof current!=='undefined'&&current==='song')return;var b=MG_LAST.b,fresh=b&&Date.now()-MG_LAST.t<30000;
+  BCMicGate.sheet(function(){if(fresh&&document.contains(b)&&b.offsetParent!==null)b.click();});};
 
 /* ---------- 녹음 → 구간 코드화 → 다시 듣기 ---------- */
 var FB={good:['목에 힘 없이 소리가 열렸어요. 이 느낌을 기억해요.','숨이 고르게 이어졌어요. 이대로 가요.'],
@@ -143,7 +172,7 @@ var BCDrill={
   /* 음 판정: 옥타브 차이는 같은 음으로 봄. ±15¢ 맞음, ±50¢까지 조금, 그 밖은 많이 */
   judge:function(f0,m){if(!f0)return null;var c=1200*Math.log2(f0/hz(m));c=((c+600)%1200+1200)%1200-600;c=Math.round(c);
     var a=Math.abs(c),lv=a<=15?'ok':a<=50?'near':'far';
-    return{cents:c,text:(c>0?'+':c<0?'−':'±')+a+'¢',level:lv,q:lv==='ok'?'good':'warn',
+    return{cents:c,text:lv==='ok'?'딱 맞아요':(lv==='near'?'조금 ':'많이 ')+(c<0?'낮아요':'높아요'),/* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */level:lv,q:lv==='ok'?'good':'warn',
       tip:lv==='ok'?'맞아요. 다음 음으로 가요.':c<0?'조금 낮아요. 숨을 채우고 소리를 위에서 내려 받듯 생각해요.':'조금 높아요. 힘을 빼고 숨을 천천히 내보내요.'};},
   hz:hz,name:nname
 };

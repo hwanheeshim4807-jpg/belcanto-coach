@@ -468,7 +468,7 @@
 <tuplet type="start" bracket="yes"/>
 </notations>
 <lyric number="1">
-<syllabic>begin</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">in</text>
 </lyric>
 <lyric number="2">
@@ -508,7 +508,7 @@
 <tuplet type="stop"/>
 </notations>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">den</text>
 </lyric>
 <lyric number="2">
@@ -1617,7 +1617,7 @@
 <text xml:lang="de">Hol</text>
 </lyric>
 <lyric number="2">
-<syllabic>single</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">wei</text>
 </lyric>
 </note>
@@ -1636,7 +1636,7 @@
 <text xml:lang="de">de,</text>
 </lyric>
 <lyric number="2">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">che</text>
 </lyric>
 </note>

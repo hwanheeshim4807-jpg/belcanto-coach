@@ -134,7 +134,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">de</text>
 </lyric>
 <lyric number="2">
@@ -155,7 +155,7 @@
 <type>half</type>
 <dot/>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">Kunst,</text>
 </lyric>
 <lyric number="2">
@@ -314,7 +314,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">Stun</text>
 </lyric>
 <lyric number="2">
@@ -331,7 +331,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">den,</text>
 </lyric>
 <lyric number="2">
@@ -379,7 +379,7 @@
 <voice>1</voice>
 <type>quarter</type>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">mich</text>
 </lyric>
 <lyric number="2">
@@ -417,7 +417,7 @@
 <type>quarter</type>
 <dot/>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">Le</text>
 </lyric>
 <lyric number="2">
@@ -560,7 +560,7 @@
 <voice>1</voice>
 <type>half</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">strickt,</text>
 </lyric>
 <lyric number="2">
@@ -611,7 +611,7 @@
 <type>quarter</type>
 <dot/>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">du</text>
 </lyric>
 <lyric number="2">
@@ -651,7 +651,7 @@
 <slur type="start" number="1"/>
 </notations>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">Herz</text>
 <extend/>
 </lyric>
@@ -720,7 +720,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">mer</text>
 </lyric>
 <lyric number="2">
@@ -777,7 +777,7 @@
 <slur type="start" number="1"/>
 </notations>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">ent</text>
 </lyric>
 <lyric number="2">
@@ -886,7 +886,7 @@
 <type>quarter</type>
 <dot/>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">mich</text>
 </lyric>
 <lyric number="2">
@@ -942,7 +942,7 @@
 <slur type="start" number="1"/>
 </notations>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">ne</text>
 <extend/>
 </lyric>
@@ -977,7 +977,7 @@
 <type>quarter</type>
 <dot/>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">bess</text>
 </lyric>
 <lyric number="2">
@@ -994,7 +994,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">re</text>
 </lyric>
 <lyric number="2">
@@ -1030,7 +1030,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">ent</text>
 </lyric>
 <lyric number="2">
@@ -1105,7 +1105,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>middle</syllabic>
+<syllabic>begin</syllabic>
 <text xml:lang="de">ei</text>
 </lyric>
 <lyric number="2">
@@ -1122,7 +1122,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">ne</text>
 </lyric>
 <lyric number="2">
@@ -1176,7 +1176,7 @@
 <voice>1</voice>
 <type>eighth</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">re</text>
 </lyric>
 <lyric number="2">
@@ -1196,7 +1196,7 @@
 <slur type="start" number="1"/>
 </notations>
 <lyric number="1">
-<syllabic>end</syllabic>
+<syllabic>single</syllabic>
 <text xml:lang="de">Welt</text>
 <extend/>
 </lyric>
@@ -1247,7 +1247,7 @@
 <voice>1</voice>
 <type>half</type>
 <lyric number="1">
-<syllabic>single</syllabic>
+<syllabic>end</syllabic>
 <text xml:lang="de">rückt.</text>
 </lyric>
 <lyric number="2">

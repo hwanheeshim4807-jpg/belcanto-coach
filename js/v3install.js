@@ -31,12 +31,12 @@ var css='.bci-dim{position:fixed;inset:0;background:rgba(25,31,40,.45);z-index:9
 '.bci-sheet p.bci-s{font-size:15px;color:#4E5968;margin:0 0 16px;line-height:1.5}'+
 '.bci-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}'+
 '.bci-steps li{display:flex;gap:12px;align-items:center;background:#F7F8FA;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45}'+
-'.bci-n{flex:0 0 26px;height:26px;border-radius:50%;background:#18A5A5;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}'+
+'.bci-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7C7C;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}'+
 '.bci-pic{flex:0 0 auto;margin-left:auto;width:64px;height:44px;border-radius:10px;background:#fff;border:1px solid #E5E8EB;display:flex;align-items:center;justify-content:center;color:#18A5A5}'+
 '.bci-btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 17px Pretendard,sans-serif;cursor:pointer;margin-top:8px}'+
-'.bci-main{background:#18A5A5;color:#fff}.bci-sub{background:#F2F4F6;color:#4E5968}'+
-'.bci-me{display:flex;align-items:center;gap:10px;width:100%;margin:16px 0 4px;padding:16px 18px;border:1.5px solid #18A5A5;border-radius:18px;background:#fff;color:#18A5A5;font:700 16px Pretendard,sans-serif;cursor:pointer;box-sizing:border-box;text-align:left}'+
-'.bci-me small{display:block;font-weight:500;font-size:13px;color:#4E5968;margin-top:2px}';
+'.bci-main{background:#0E7C7C;color:#fff}.bci-sub{background:#F2F4F6;color:#4E5968}'+
+'.bci-me{display:flex;align-items:center;gap:10px;width:100%;margin:16px 0 4px;padding:16px 18px;border:1.5px solid #18A5A5;border-radius:18px;background:#fff;color:#0E7C7C;/* 더함(디자인 11차 D23): 청록 글씨는 #0E7C7C */font:700 16px Pretendard,sans-serif;cursor:pointer;box-sizing:border-box;text-align:left}'+
+'.bci-me small{display:block;font-weight:500;font-size:13px;color:#0E7C7C;margin-top:2px}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 var ICON={
@@ -124,5 +124,18 @@ if(standalone()){LSset('bc3_installed','1');}
 else if(inApp){setTimeout(escapeInApp,400);}
 else if(/[?&]install=1/.test(location.search)){setTimeout(installGuide,900);}
 else if((isIOS||isAndroid)&&onboarded()&&laterOk()&&!LSget('bc3_installed')){
-  setTimeout(function(){if(!document.querySelector('.bci-dim')&&!document.querySelector('.sheet.on,.sheet.open')&&(typeof current==='undefined'||current!=='onboard'))installGuide();},6000);}
+  /* 더함(디자인 11차): 다른 시트(곡 확인 등)·노래방 화면·첫 설정·안내가 떠 있으면 덮지 않고 나중에(5초마다, 최대 2분) 띄움.
+     자동으로 띄운 설치 시트 위로 다른 시트가 열리면 설치 시트를 닫고 다시 기다림 */
+  var autoTry=0,autoEl=null;
+  function busy(){if(document.hidden||document.querySelector('.bci-dim'))return true;
+    if(document.querySelector('.sheet.on,.sheet.open,#mSetup.on,#mCoach.on'))return true;
+    var kr=document.querySelector('.kr-scr');if(kr&&!kr.hidden)return true;
+    var sp=document.querySelector('.m-splash');if(sp&&!sp.classList.contains('m-out')&&getComputedStyle(sp).display!=='none')return true;
+    var ph=document.querySelector('.phone');if(ph&&ph.getAttribute('data-onboard')==='1')return true;
+    return typeof current!=='undefined'&&current==='onboard';}
+  function autoOpen(){if(LSget('bc3_installed'))return;if(busy()){if(++autoTry<24)setTimeout(autoOpen,5000);return;}
+    installGuide();autoEl=document.querySelector('.bci-dim');}
+  var sh=document.getElementById('sheet');
+  if(sh&&window.MutationObserver)new MutationObserver(function(){if(sh.classList.contains('on')&&autoEl&&document.contains(autoEl)){close();autoEl=null;autoTry=0;setTimeout(autoOpen,5000);}}).observe(sh,{attributes:true,attributeFilter:['class']});
+  setTimeout(autoOpen,6000);}
 })();
