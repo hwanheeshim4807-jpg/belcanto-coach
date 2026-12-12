@@ -161,7 +161,7 @@ R.part = function(){
   for (var i = 0; i < L.length; i++) h += '<button type="button" class="v13ob-pc" data-act="part" data-v="' + L[i] + '"><b>' + short(L[i]) + '</b><span>' + PARTS[L[i]].d + '</span></button>';
   body.innerHTML =
     '<h1 class="v13ob-h">내 파트는 어디예요?</h1>' +
-    '<p class="v13ob-sub">나중에 ‘나’에서 바꿀 수 있어요</p>' +
+    '<p class="v13ob-sub">나중에 ‘설정’에서 바꿀 수 있어요</p>' +
     '<div class="v13ob-parts' + (L.length > 3 ? ' six' : '') + '">' + h + '</div>' +
     '<button type="button" class="v13ob-pc v13ob-unk" data-act="unknown"><b>모르겠어요</b><span>소리로 테스트해서 찾아 줘요</span></button>';
 };
@@ -277,10 +277,25 @@ function confetti(){
   return h;
 }
 /* 4. 소리 진단 체험 */
+/* bc-58(사용자): 소리 진단 그림도 코드로 그린 해부도(BCHeadFig) + 공용 성대(BCFolds) */
+function obFigCode(){
+  try {
+    var h = $('v13obSide'), fo = $('v13obFolds'), fig = $('v13obFig');
+    if (h && !h.firstChild && window.BCHeadFig){ var f = BCHeadFig.create(h, { crop:'head' }); try { f.set(BCHeadFig.vowel('a')); } catch(e1){} }
+    if (fo && !fo.firstChild && window.BCFolds){
+      var bf = BCFolds.create(fo, { w:20, amp:12, hz:1.6, mode:'good' });
+      var tick = function(){ if (!fo.isConnected) return; var on = !!(fig && (fig.classList.contains('sing') || fig.classList.contains('done')));
+        try { bf.set({ mode: fig && fig.classList.contains('q-bad') ? 'pressed' : (fig && fig.classList.contains('q-warn') ? 'leak' : 'good') }); bf.draw(performance.now() / 1000, on); } catch(e2){}
+        requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  } catch(e){}
+}
 function figHtml(){
-  return '<div class="v13ob-fig' + (S.sex === 'm' ? ' m' : '') + '" id="v13obFig"><img class="v13ob-side" src="img/anat/oral_side_basic.webp" alt="머리와 목 옆 단면" decoding="async">' +
+  setTimeout(obFigCode, 0);
+  return '<div class="v13ob-fig' + (S.sex === 'm' ? ' m' : '') + '" id="v13obFig">' + (window.BCHeadFig ? '<div class="v13ob-side v13ob-code" id="v13obSide" role="img" aria-label="머리와 목 옆 단면"></div>' : '<img class="v13ob-side" src="img/anat/oral_side_basic.webp" alt="머리와 목 옆 단면" decoding="async">') +
     '<i class="v13ob-glow" aria-hidden="true"></i>' +
-    '<div class="v13ob-folds" aria-hidden="true"><img class="f-open" src="img/anat/vocal_folds_open.webp" alt=""><img class="f-vib" src="img/anat/vocal_folds_vibrate.webp" alt=""></div>' +
+    (window.BCFolds ? '<div class="v13ob-folds v13ob-code" id="v13obFolds" aria-hidden="true"></div>' : '<div class="v13ob-folds" aria-hidden="true"><img class="f-open" src="img/anat/vocal_folds_open.webp" alt=""><img class="f-vib" src="img/anat/vocal_folds_vibrate.webp" alt=""></div>') +
     '<div class="v13ob-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
 }
 R.diagIntro = function(){
@@ -288,7 +303,7 @@ R.diagIntro = function(){
     '<div class="v13ob-diag">' + figHtml() +
     '<div class="v13ob-dtx"><h1 class="v13ob-h">부르면 몸속이 보여요</h1>' +
     '<p class="v13ob-sub">“아—”를 5초 부르면 성대와 목 상태를 바로 봐요</p>' +
-    '<div class="v13ob-acts"><button type="button" class="v13ob-main" data-act="diagGo">마이크 켜고 해 보기</button>' +
+    '<div class="v13ob-acts"><button type="button" class="v13ob-main" data-act="diagGo">해 보기</button>' +
     '<button type="button" class="v13ob-link" data-act="toPart">나중에 해도 돼요</button></div></div></div>';
 };
 var D = { voiced:0, last:0, start:0, busy:false, lastJ:0 };
@@ -444,7 +459,7 @@ function sumText(){ var p = arr('profilePlaces'), c = arr('profileConcerns'), a 
 var sec = document.createElement('section'); sec.className = 'me-block v13me-set'; sec.id = 'v13meSet';
 sec.innerHTML = '<p class="label">내 설정</p>' +
   '<button type="button" class="v13me-row press press-dark" id="v13meSetRow" aria-haspopup="dialog">' +
-  '<span class="v13me-tx"><b>부르는 곳 · 고민</b><span id="v13meSetSum"></span></span>' +
+  '<span class="v13me-tx"><b>내 연습 정보</b><span id="v13meSetSum"></span></span>' +
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 if (lvSec && lvSec.parentNode) lvSec.parentNode.insertBefore(sec, lvSec.nextSibling); else me.appendChild(sec);
 

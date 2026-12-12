@@ -32,7 +32,7 @@
   var wrap = document.createElement('section'); wrap.className = 'v13r'; wrap.setAttribute('aria-label','입 모양 그림');
   wrap.innerHTML =
     '<div class="v13r-fig" data-q="">' +
-      '<svg class="v13r-svg" viewBox="0 0 300 230" role="img" aria-label="입 모양">' +
+      '<svg class="v13r-svg" viewBox="25 14 250 192" role="img" aria-label="입 모양">' +
         '<path class="v13r-face" fill="#F2E3D5" stroke="#09131F" stroke-width="3" stroke-linejoin="round"/>' +
         '<path class="v13r-nose" d="M132 40 Q150 58 168 40" fill="none" stroke="#09131F" stroke-width="3" stroke-linecap="round"/>' +
         '<g class="v13r-mouth">' +
@@ -43,7 +43,7 @@
         '</g>' +
         '<g class="v13r-tense"><circle class="v13r-c1" r="10" fill="none" stroke="#E5484D" stroke-width="4"/><circle class="v13r-c2" r="10" fill="none" stroke="#E5484D" stroke-width="4"/>' +
           '<path class="v13r-neck" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/></g>' +
-        '<g class="v13r-arrow" stroke="#09131F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v13r-ar"/></g>' +
+        '<g class="v13r-arrow" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v13r-ar"/></g>' +
       '</svg>' +
       '<div class="v13r-note" aria-live="off"><b></b><span class="v13r-pbar"><i></i></span></div>' +
       '<div class="v13r-res" hidden><p></p></div>' +
@@ -64,7 +64,7 @@
     var cx = 150, cy = 112 + o*14;
     var rx = 34 + sp*30 - o*6, ry = 5 + o*34;
     var chin = 196 + o*22;
-    face.setAttribute('d', 'M48 -60 L48 110 C48 ' + (chin-30) + ' 98 ' + chin + ' 150 ' + chin + ' C202 ' + chin + ' 252 ' + (chin-30) + ' 252 110 L252 -60');
+    face.setAttribute('d', 'M40 0 L40 110 C40 ' + (chin-30) + ' 95 ' + chin + ' 150 ' + chin + ' C205 ' + chin + ' 260 ' + (chin-30) + ' 260 110 L260 0 Z');
     lip.setAttribute('cx', cx); lip.setAttribute('cy', cy); lip.setAttribute('rx', (rx+7).toFixed(1)); lip.setAttribute('ry', (ry+7).toFixed(1));
     var hr = Math.max(0.8, ry - 2), hx = Math.max(4, rx - 2);
     hole.setAttribute('cx', cx); hole.setAttribute('cy', cy); hole.setAttribute('rx', hx.toFixed(1)); hole.setAttribute('ry', hr.toFixed(1));
@@ -77,7 +77,7 @@
     lip.setAttribute('stroke', te > 0.5 ? '#E5484D' : '#09131F');
     /* 세로 화살표(턱 내림)는 예시에서만 */
     var ay0 = cy - ry - 14, ay1 = cy + ry + 14;
-    ar.setAttribute('d', 'M24 ' + (ay0).toFixed(1) + ' L24 ' + (ay1).toFixed(1) + ' M17 ' + (ay0+8).toFixed(1) + ' L24 ' + (ay0).toFixed(1) + ' L31 ' + (ay0+8).toFixed(1) + ' M17 ' + (ay1-8).toFixed(1) + ' L24 ' + (ay1).toFixed(1) + ' L31 ' + (ay1-8).toFixed(1));
+    ar.setAttribute('d', 'M272 ' + (ay0).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' M265 ' + (ay1-8).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' L279 ' + (ay1-8).toFixed(1));
     ar.parentNode.setAttribute('opacity', arw.toFixed(2));
     sidePaint(o, te, arw);
   }
@@ -87,15 +87,14 @@
   var NSs = 'http://www.w3.org/2000/svg', side = document.createElementNS(NSs, 'svg'), SK = { k:'', q:'-' };
   side.setAttribute('class', 'v13r-side'); side.setAttribute('viewBox', '390 250 400 470'); side.setAttribute('preserveAspectRatio', 'xMidYMid slice'); side.setAttribute('aria-hidden', 'true');
   side.innerHTML = '<defs><filter id="v13rBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter></defs>' +
-    '<rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="img/anat/oral_side_basic.webp" x="0" y="0" width="1440" height="960"/>' +
-    '<g class="v13r-sim" data-k="ma"><rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="img/anat/oral_side_ma.webp" x="0" y="0" width="1440" height="960"/></g>' +
+    '<rect x="0" y="0" width="1440" height="960" fill="#fff"/>' +
+    '<g class="v13r-sim" data-k="ma"><rect x="0" y="0" width="1440" height="960" fill="#fff"/></g>' +
     '<ellipse class="v13r-sglow" cx="712" cy="492" rx="30" ry="52" filter="url(#v13rBlur)"/>' +
     '<path class="v13r-sar" d="M752 430 L752 560 M738 546 L752 562 L766 546"/>';
   fig.insertBefore(side, svg);
   var sCss = document.createElement('style');
   sCss.textContent =
-    '.v13r-side{position:absolute;left:6px;top:6px;bottom:6px;width:calc(100% - 62px);height:calc(100% - 12px);background:#fff;border-radius:12px}' +
-    '.v13r-fig .v13r-svg{position:absolute;left:14px;top:14px;z-index:1;width:36%;height:auto;max-height:44%;background:#C3BDE9;border-radius:12px;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(9,19,31,.18)}' +
+    '.v13r-side,.v13r-chip,.v13r-lead{display:none !important}' +/* bc-58(사용자): 연습 화면은 코드로 그린 그림만 — 수채화 옆 단면 끔 */
     '.v13r-sim{opacity:0;transition:opacity .4s ease}.v13r-sim.on{opacity:1}' +
     '.v13r-sglow{opacity:0;transition:opacity .25s}.v13r-sglow.on{opacity:.5}' +
     '.v13r-sar{fill:none;stroke:#09131F;stroke-opacity:.7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}' +
@@ -227,7 +226,7 @@
       /* 결과용 기록(한 프레임 한 번) */
       if (f._v13r !== Dd.tok){ f._v13r = Dd.tok; var sg = segAt(Dd, ft);
         if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > Dd.root0 + 1, nd = needF1(v, f.f0, hi);
-          LIVE.hist.push({ hi:hi, ok:f.F1 >= nd*0.97, bad:nd > 0 && f.F1 < nd*0.88, midi:sg.midi }); } }
+          LIVE.hist.push({ hi:hi, ok:f.F1 >= nd*0.97, bad:nd > 0 && f.F1 < nd*0.88, midi:sg.midi, i:sg.i, f0:f.f0 }); } }
     }
     var o = { seg:seg, f0:med(f0), F1:F1.length >= 2 ? med(F1) : null, F2:F2.length >= 2 ? med(F2) : null };
     return o;
@@ -258,8 +257,29 @@
     else if (bad/n >= 0.2){ q = 'warn'; t = '높은 음에서 조금 덜 열렸어요'; }
     else { q = 'good'; t = '높은 음에서도 잘 열렸어요'; }
     resP.textContent = t; resBox.hidden = false; fig.setAttribute('data-res', q); setQ('');
+    try { noteRow(Dd); } catch(eN){}
     setCue(''); setNote(null);
     LIVE.result = { q:q, t:t, n:n, bad:bad, thr:thr };
+  }
+  /* bc-59(사용자): 끝난 뒤 한 번에 — 음마다 초록·노랑·빨강 한 줄 + 큰 문제 1~2개 + 다시 하기·다음(스스로 안 넘어감)
+     턱 열림은 기존 기록(bad·ok)을 그대로 모음. 음높이는 기록만 한 값(반음의 절반 넘게 어긋나면 빨강, 1/4 넘으면 노랑) */
+  var NSOL = ['도','도','레','레','미','파','파','솔','솔','라','라','시'], STEPS9 = [0,2,4,5,7,5,4,2,0];
+  function noteRow(Dd){
+    var box = resBox.querySelector('.v13r-nr'); if (!box){ box = document.createElement('div'); box.className = 'v13r-nr'; resBox.appendChild(box);
+      box.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-a]'); if (!b) return; var a = b.getAttribute('data-a');
+        if (a === 're'){ clearResult(); try { window.ctaBtn.click(); } catch(e1){} } else { clearResult(); try { stopAll(); } catch(e2){} try { show('practice'); } catch(e3){} } }); }
+    var root = (Dd && Dd.root0 != null) ? Dd.root0 : 57, S = [], i, k, h, html = '<div class="v13r-nrow">', prob = [];
+    for (i = 0; i < 9; i++) S.push({ n:0, bad:0, c:[] });
+    for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; S[h.i].n++; if (h.hi && h.bad) S[h.i].bad++;
+      if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
+    for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSOL[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.n ? s.bad / s.n : 0;
+      if (s.n >= 3){ q = 'good'; if (open >= 0.2 || (cm != null && Math.abs(cm) > 25)) q = 'warn'; if (open >= 0.4 || (cm != null && Math.abs(cm) > 50)) q = 'bad';
+        if (open >= 0.2) prob.push({ w:open + 1, t:nm + '에서 턱이 덜 열렸어요' }); else if (cm != null && Math.abs(cm) > 25) prob.push({ w:Math.abs(cm) / 100, t:nm + '에서 음이 ' + (cm < 0 ? '낮았어요' : '높았어요') }); }
+      html += '<i data-q="' + q + '">' + nm + '</i>'; }
+    prob.sort(function(a, b){ return b.w - a.w; });
+    html += '</div><div class="v13r-np">' + prob.slice(0, 2).map(function(p){ return '<span>' + p.t + '</span>'; }).join('') + '</div>' +
+      '<div class="v13r-nb"><button type="button" class="press" data-a="re">다시 하기</button><button type="button" class="press" data-a="next">다음</button></div>';
+    box.innerHTML = html;
   }
   function clearResult(){ resBox.hidden = true; fig.removeAttribute('data-res'); }
 
@@ -357,7 +377,7 @@
     '#resCard .dx-plan .scale-row span.dx-c-good{background:#16B364 !important}#resCard .dx-plan .scale-row span.dx-c-warn{background:#F5A400 !important}#resCard .dx-plan .scale-row span.dx-c-bad{background:#E5484D !important}' +
     /* 입 그림 */
     '.v13r{margin-top:12px;display:flex;flex-direction:column;gap:10px}' +
-    '.v13r-fig{position:relative;border-radius:16px;background:#C3BDE9;height:clamp(220px,calc(100dvh - 470px),400px);display:flex;align-items:center;justify-content:center;padding:0 56px 0 8px;box-sizing:border-box;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s ease,background-color .4s ease;overflow:hidden}' +
+    '.v13r-fig{position:relative;border-radius:16px;background:#C3BDE9;height:clamp(220px,calc(100dvh - 470px),400px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s ease,background-color .4s ease;overflow:hidden}' +
     '.v13r-fig[data-q="good"]{box-shadow:inset 0 0 0 6px #16B364}.v13r-fig[data-q="warn"]{box-shadow:inset 0 0 0 6px #F5A400}.v13r-fig[data-q="bad"]{box-shadow:inset 0 0 0 6px #E5484D}' +
     '.v13r-svg{height:100%;width:auto;max-width:100%;display:block}' +
     '.v13r-note{position:absolute;right:12px;top:12px;bottom:12px;width:44px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .2s}' +
@@ -367,6 +387,11 @@
     '.v13r-pbar i{position:absolute;left:0;right:0;bottom:0;height:10%;border-radius:9999px;background:#09131F;transition:height .15s linear}' +
     '.v13r-res{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}' +
     '.v13r-res[hidden]{display:none}' +
+    '.v13r-res{flex-direction:column;gap:12px;z-index:6}' +
+    '.v13r-nrow{display:flex;gap:4px;justify-content:center}.v13r-nrow i{font-style:normal;width:32px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;background:#8B95A1}' +
+    '.v13r-nrow i[data-q="good"]{background:#16B364}.v13r-nrow i[data-q="warn"]{background:#F5A400;color:#09131F}.v13r-nrow i[data-q="bad"]{background:#E5484D}' +
+    '.v13r-nrow i{box-shadow:0 0 0 2px #fff}.v13r-np{display:flex;flex-direction:column;gap:2px;min-height:22px}.v13r-np span{font-size:16px;line-height:22px;font-weight:700;color:#09131F}' +
+    '.v13r-nb{display:flex;gap:8px;justify-content:center}.v13r-nb button{height:48px;min-width:112px;padding:0 16px;border-radius:14px;border:2px solid #09131F;background:#fff;color:#09131F;font-size:16px;font-weight:800}.v13r-nb button[data-a="next"]{background:#09131F;color:#fff}' +
     '#view-resonance .v13r-res p{margin:0;font-size:26px;line-height:34px;font-weight:800;color:#09131F !important;opacity:1 !important;word-break:keep-all}' +
     '.v13r-fig[data-res="good"]{background:#16B364}.v13r-fig[data-res="warn"]{background:#F5A400}.v13r-fig[data-res="bad"]{background:#E5484D}.v13r-fig[data-res="none"]{background:#8B95A1}' +
     '.v13r-fig[data-res] .v13r-svg,.v13r-fig[data-res] .v13r-note{visibility:hidden}' +

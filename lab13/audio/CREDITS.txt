@@ -30,3 +30,8 @@ piano/  Salamander Grand Piano V3 (Yamaha C5) — Alexander Holm — CC-BY 3.0
 
 [호흡 안내 목소리 — audio/guide/br_*.mp3]
 - Qwen3-TTS(Sohee 목소리)로 합성한 안내 음성. 사람 녹음 아님.
+
+[안내 목소리 audio/tts/*] (12-13)
+- Supertonic 3 (Supertone Inc., https://github.com/supertone-inc/supertonic) 로 기계 합성한 안내 음성. 사람 녹음 아님.
+- 모델 라이선스: OpenRAIL-M. 생성 음성은 '기계 합성 음성'임을 밝히고 배포.
+- 목소리: 전문가 여 F1 · 전문가 남 M2 · 초보 여 F2 · 초보 남 M1.

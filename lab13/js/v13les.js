@@ -132,8 +132,10 @@
   box.className = 'v13-les'; box.id = 'v13Les'; box.setAttribute('aria-label','이론 레슨');
   box.innerHTML =
     '<div class="v13-les-top"><div class="v13-les-bar" role="group" aria-label="카드 바로 가기"><i></i></div><span class="v13-les-num"></span></div>' +
-    '<div class="v13-les-fig"><div class="v13-les-spread" aria-hidden="true"></div><div class="v13-les-art"></div></div>' +
-    '<div class="v13-les-say"><span class="v13-les-face" aria-hidden="true"></span><p class="v13-les-line" aria-live="polite"></p>' +
+    '<div class="v13-les-fig"><div class="v13-les-spread" aria-hidden="true"></div><div class="v13-les-art"></div>' +
+      '<svg class="v13-les-leader" aria-hidden="true"><line class="v13-les-leadline" x1="0" y1="0" x2="0" y2="0"></line><circle class="v13-les-leaddot" r="4" cx="0" cy="0"></circle></svg>' +
+      '<span class="v13-les-char" aria-hidden="true"></span></div>' +
+    '<div class="v13-les-say"><p class="v13-les-line" aria-live="polite"></p>' +
       '<button type="button" class="v13-les-snd press" aria-label="다시 듣기"><span aria-hidden="true">🔊</span></button></div>' +
     '<div class="v13-les-acts">' +
       '<button type="button" class="v13-les-go press">연습하러 가기</button>' +
@@ -145,7 +147,7 @@
   if (title && title.parentNode === view) view.insertBefore(box, title.nextSibling); else view.appendChild(box);
   var Q = function(s){ return box.querySelector(s); };
   var barI = Q('.v13-les-bar i'), bar = Q('.v13-les-bar'), num = Q('.v13-les-num'), fig = Q('.v13-les-fig'), spread = Q('.v13-les-spread'), art = Q('.v13-les-art');
-  var face = Q('.v13-les-face'), line = Q('.v13-les-line'), btnNext = Q('.v13-les-next'), btnGo = Q('.v13-les-go'), btnLater = Q('.v13-les-later'), btnSnd = Q('.v13-les-snd'), btnPrev = Q('.v13-les-prev');
+  var charHost = Q('.v13-les-char'), leader = Q('.v13-les-leader'), line = Q('.v13-les-line'), btnNext = Q('.v13-les-next'), btnGo = Q('.v13-les-go'), btnLater = Q('.v13-les-later'), btnSnd = Q('.v13-les-snd'), btnPrev = Q('.v13-les-prev');
 
   var topic = 0, idx = 0, raf = 0, t0 = 0, drawFn = null, curColor = '', spreadT = 0;
   var MOT = { go:false, fb:0 }, LBL = null, PEND = null; /* 그림은 예시 소리(움직임)가 시작될 때 움직이고 이름표도 그때 나타남 */
@@ -169,6 +171,87 @@
     try { if (typeof theoryImgFor === 'function') return theoryImgFor(topic); } catch(e){}
     try { return THEORY[topic].img; } catch(e2){}
     return 'img/v3/7b97b7b5c6.webp';
+  }
+  /* 카드 종류로 자세 고르기: 바른 것=칭찬/설명, 틀린 것=생각/격려, 노래=sing, 숨=breath */
+  function poseFor(card){
+    if (!card) return 'praise';
+    if (card.t === 'b') return idx % 2 ? 'cheer' : 'think';
+    if (topic === 0) return 'breath';
+    if (topic === 1 && card.t === 'g') return 'sing';
+    if (card.t === 'g') return idx % 2 ? 'explain' : 'praise';
+    return 'explain';
+  }
+  function setChar(pose){
+    if (!charHost) return;
+    if (window.BCChar){
+      if (!charHost.querySelector('.bc-char')) BCChar.mount(charHost, { pose:pose });
+      else BCChar.setPose(charHost, pose);
+    } else {
+      charHost.innerHTML = '<img class="v13-les-charimg" alt="" src="' + faceSrc() + '">';
+    }
+    requestAnimationFrame(charLeader);
+  }
+  /* bc-59(사용자): 지휘봉으로 가리키는 그림(img/char/{누구}_point_{ul,ur,dl,dr}.webp). 값 = 그림 안 지휘봉 끝 자리(가로·세로 비율) */
+  var PT_TIP = {"ef_ul": [0.008, 0.07], "ef_ur": [0.975, 0.06], "ef_dl": [0.008, 0.717], "ef_dr": [0.998, 0.658], "em_ul": [0.015, 0.028], "em_ur": [0.992, 0.04], "em_dl": [0.013, 0.717], "em_dr": [0.998, 0.835], "bf_ul": [0.003, 0.117], "bf_ur": [0.985, 0.112], "bf_dl": [0.013, 0.801], "bf_dr": [0.998, 0.812], "bm_ul": [0.003, 0.16], "bm_ur": [0.99, 0.095], "bm_dl": [0.0, 0.725], "bm_dr": [0.998, 0.697]};
+  var PT_BAD = false;
+  function pointPose(dir){
+    try {
+      if (PT_BAD) return null;
+      var im = charHost.querySelector('img.bc-char-img'); if (!im) return null;
+      var m = /img\/char\/(ef|em|bf|bm)_/.exec(im.getAttribute('src') || ''); if (!m) return null;
+      var key = m[1] + '_' + dir, tip = PT_TIP[key]; if (!tip) return null;
+      var want = 'img/char/' + m[1] + '_point_' + dir + '.webp';
+      if ((im.getAttribute('src') || '').indexOf(want) < 0){
+        var old = im.getAttribute('src');
+        im.onerror = function(){ PT_BAD = true; im.onerror = null; im.setAttribute('src', old); requestAnimationFrame(charLeader); };
+        im.onload = function(){ im.onload = null; requestAnimationFrame(charLeader); };
+        im.setAttribute('src', want);
+      }
+      return tip;
+    } catch(e){ return null; }
+  }
+  /* 지휘봉 끝(캐릭터 왼위) → 부위 이름표 점까지 점선 */
+  function charLeader(){
+    if (!leader || !fig || !charHost) return;
+    var dot = art.querySelector('circle.bcpl-lead');
+    var ln = leader.querySelector('.v13-les-leadline'), cd = leader.querySelector('.v13-les-leaddot');
+    if (!dot || !ln || !cd){ leader.style.opacity = '0'; charHost.style.left = ''; charHost.style.top = ''; charHost.style.right = ''; charHost.style.bottom = ''; charHost.style.transform = ''; charHost.removeAttribute('data-corner'); return; }
+    var F = fig.getBoundingClientRect(), C = charHost.getBoundingClientRect(), D = dot.getBoundingClientRect();
+    if (!F.width || !C.width || (!D.width && !D.height)){ leader.style.opacity = '0'; return; }
+    /* bc-58(사용자): 캐릭터는 작게, 가리키는 부위 반대쪽 빈 구석에(네 구석 중 이름표·부위와 덜 겹치는 곳). 왼쪽에 서면 좌우를 뒤집어 지휘봉이 안쪽을 향함 */
+    var flip = false;
+    try {
+      var cw = C.width, ch = C.height, dx = D.left - F.left + D.width / 2, dy = D.top - F.top + D.height / 2, pad = 6;
+      var obs = [[dx - 46, dy - 46, dx + 46, dy + 46]];
+      [].forEach.call(fig.querySelectorAll('.bcpl-chip,.v13-les-tag,.bc-folds'), function(e){ var r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - F.left - 4, r.top - F.top - 4, r.right - F.left + 4, r.bottom - F.top + 4]); });
+      var tn = fig.getAttribute('data-tone'); if (tn === 'g' || tn === 'b') obs.push([F.width - 112, 6, F.width - 6, 46, 6]);/* 오른쪽 위 '바른 것·틀린 것' 표 */
+      var A = art.getBoundingClientRect(), ax = A.left - F.left + A.width / 2, ay = A.top - F.top + A.height / 2;
+      obs.push([ax - A.width * 0.2, ay - A.height * 0.28, ax + A.width * 0.2, ay + A.height * 0.28]);
+      var cand = [[pad, pad], [F.width - cw - pad, pad], [pad, F.height - ch - pad], [F.width - cw - pad, F.height - ch - pad]], best = 3, bs = 1e12, i, j, o, x, y, ov, w, h, sc;
+      for (i = 0; i < 4; i++){ x = cand[i][0]; y = cand[i][1]; ov = 0;
+        for (j = 0; j < obs.length; j++){ o = obs[j]; w = Math.min(x + cw, o[2]) - Math.max(x, o[0]); h = Math.min(y + ch, o[3]) - Math.max(y, o[1]); if (w > 0 && h > 0) ov += w * h * (j === 0 ? 3 : (o[4] || 1)); }
+        sc = ov - 0.6 * Math.sqrt((x + cw / 2 - dx) * (x + cw / 2 - dx) + (y + ch / 2 - dy) * (y + ch / 2 - dy)) - (i === 3 ? 20 : 0);
+        if (sc < bs){ bs = sc; best = i; } }
+      flip = best === 0 || best === 2;
+      charHost.style.right = 'auto'; charHost.style.bottom = 'auto';
+      charHost.style.left = cand[best][0].toFixed(1) + 'px'; charHost.style.top = cand[best][1].toFixed(1) + 'px';
+      charHost.style.transform = flip ? 'scaleX(-1)' : '';
+      charHost.setAttribute('data-corner', ['ul','ur','dl','dr'][best]);
+      C = charHost.getBoundingClientRect();
+    } catch(e){}
+    var tipP = null;
+    try {
+      var ccx = C.left - F.left + C.width / 2, ccy = C.top - F.top + C.height / 2, ddx = D.left - F.left + D.width / 2, ddy = D.top - F.top + D.height / 2;
+      tipP = pointPose((ddy < ccy ? 'u' : 'd') + (ddx < ccx ? 'l' : 'r'));
+      if (tipP){ charHost.style.transform = ''; flip = false; C = charHost.getBoundingClientRect(); }
+    } catch(e){}
+    var x1 = C.left - F.left + C.width * (tipP ? tipP[0] : (flip ? 0.84 : 0.16)), y1 = C.top - F.top + C.height * (tipP ? tipP[1] : 0.34);
+    var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
+    leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
+    ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
+    ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
+    cd.setAttribute('cx', x2); cd.setAttribute('cy', y2);
+    leader.style.opacity = '1';
   }
 
   /* ---------- 그림들 ---------- */
@@ -607,6 +690,7 @@
     try { if (AU.lp){ AU.lp.disconnect(); AU.lp = null; } } catch(e3){}
     AU.playing = false; SND.on = false; SND.tl = null; SND.x = null;
     box.classList.remove('talk'); btnSnd.classList.remove('on');
+    if (window.BCChar) BCChar.talk(false, box);
   }
   function endText(){ var q = box.querySelector('.v13-les-endq'); var t = q ? (q.innerText || q.textContent || '') : ''; return t.replace(/\s+/g, ' ').trim() || '이걸 실전에서 연습해 볼까요?'; }
   function needTap(on){ btnSnd.classList.toggle('need', !!on); }
@@ -617,9 +701,11 @@
     var c = actx();
     try { if (c && c.state === 'suspended') c.resume(); } catch(e){}
     box.classList.add('talk'); btnSnd.classList.add('on');
+    if (window.BCChar) BCChar.talk(true, box);
     speak(textOnly || card.s, function(){
       if (tok !== AU.tok) return;
       box.classList.remove('talk');
+      if (window.BCChar) BCChar.talk(false, box);
       if (textOnly || !card.x || !window.BCSound || !BCSound.voice){ btnSnd.classList.remove('on'); goMotion(); return; }
       var cc = actx(); if (!cc){ btnSnd.classList.remove('on'); goMotion(); return; }
       try { if (cc.state === 'suspended') cc.resume(); } catch(e){}
@@ -652,6 +738,7 @@
     /* 한 줄을 읽는 동안은 첫 자세로 멈춤 → 예시 소리와 같이 움직이기 시작 */
     if (MOT.go) drawFn((now - t0) / 1000, sndT()); else drawFn(0, -1);
     if (LBL) LBL.update();
+    charLeader();
     raf = requestAnimationFrame(loop);
   }
   function goMotion(){
@@ -669,14 +756,14 @@
       /* 새 해부도 그림: 부위 좌표표(BCPartLabel.MAP)로 그림 위 층에 */
       var pid = card.lb.p, dfn = drawFn;
       try {
-        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56 });
+        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
       } catch(e0){ LBL = null; if (window.console) console.warn(e0); }
       return;
     }
     var svg = drawFn && drawFn.hf ? drawFn.hf.svg : art.querySelector('svg');
     if (!svg) return;
     try {
-      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56 });
+      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
     } catch(e){ LBL = null; if (window.console) console.warn(e); }
   }
   /* 진행 막대 = 카드 칸들. 칸을 누르면 그 카드로 */
@@ -726,7 +813,8 @@
       setColor(C.sand);
       box.removeAttribute('data-tone'); fig.removeAttribute('data-tone');
       var T = (typeof THEORY !== 'undefined' && THEORY[topic]) ? THEORY[topic] : null;
-      art.innerHTML = '<div class="v13-les-end"><span class="v13-les-bigface" style="background-image:url(\'' + faceSrc() + '\')" aria-hidden="true"></span>' +
+      setChar('praise');
+      art.innerHTML = '<div class="v13-les-end">' +
         '<p class="v13-les-endq">이걸 실전에서<br>연습해 볼까요?</p>' +
         (T && T.goLabel ? '<p class="v13-les-endsub">' + T.goLabel + '</p>' : '') + '</div>';
       line.textContent = '';
@@ -743,7 +831,7 @@
     line.textContent = card.s;
     /* 소리 없을 때 그림이 조용히 되풀이할 시간표 */
     DRY = card.x ? buildEx(card.x, 0, true) : { tl:null, end:0 };
-    face.style.backgroundImage = 'url(\'' + faceSrc() + '\')';
+    setChar(poseFor(card));
     var f = card.f;
     if (f.k === 'xr') drawFn = figXR(f);
     else if (f.k === 'folds') drawFn = figFolds(f);
@@ -897,9 +985,15 @@
     '@keyframes v13LesLong{0%{clip-path:inset(0 100% 0 0 round 9999px)}60%,100%{clip-path:inset(0 0 0 0 round 9999px)}}' +
     /* 말풍선 + 작은 얼굴 */
     '.v13-les-say{display:flex;align-items:center;gap:12px;min-height:64px}' +
-    '.v13-les-face{flex:none;width:52px;height:52px;border-radius:50%;background:#F5F7F8 no-repeat 52% 16%/240%;box-shadow:inset 0 0 0 1.5px #E5E8EB}' +
-    '.v13-les-line{position:relative;flex:1;margin:0;padding:12px 16px;border-radius:16px;background:#F5F7F8;font-size:20px;line-height:28px;font-weight:700;color:#09131F;word-break:keep-all}' +
-    '.v13-les-line::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#F5F7F8}' +
+    '.v13-les-char{position:absolute;right:6px;bottom:0;z-index:4;height:min(64%,300px);pointer-events:none;line-height:0}' +
+    '.v13-les-char .bc-char{height:100%}' +
+    '.v13-les-charimg{height:100%;width:auto;display:block}' +
+    '.v13-les-leader{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s ease}' +
+    '.v13-les-leadline{stroke:#09131F;stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}' +
+    '.v13-les-leaddot{fill:#fff;stroke:#09131F;stroke-width:2}' +
+    '.v13-les-face{display:none}' +
+    '.v13-les-line{position:relative;flex:1;margin:0;padding:14px 16px;border-radius:18px;background:#fff;font-size:18px;line-height:26px;font-weight:700;color:#09131F;word-break:keep-all;box-shadow:0 2px 10px rgba(9,19,31,.10)}' +
+    '.v13-les-line::before{content:"";position:absolute;right:64px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}' +
     '.v13-les.talk .v13-les-line{box-shadow:inset 0 0 0 2px #09131F}' +
     /* 🔊 다시 듣기 */
     '.v13-les-snd{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
@@ -925,7 +1019,7 @@
     '.v13-les.is-last .v13-les-go,.v13-les.is-last .v13-les-later{display:block}' +
     /* 마지막 카드 */
     '.v13-les-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}' +
-    '.v13-les-bigface{width:96px;height:96px;border-radius:50%;background:#fff no-repeat 52% 16%/240%}' +
+    '.v13-les-bigface{display:none}' +
     '.v13-les-endq{margin:0;font-size:32px;line-height:40px;font-weight:800;color:#09131F;letter-spacing:-0.02em;word-break:keep-all}' +
     '.v13-les-endsub{margin:0;font-size:17px;line-height:24px;font-weight:600;color:#09131F}' +
     /* 완료 표시: 네이비 원 + 흰 체크 */

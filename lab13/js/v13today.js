@@ -214,7 +214,8 @@
     STEP[s.plan[s.next]].go();
   }
   function start(){
-    if (state().next >= 0 && !neckToday() && neck){ pendingStart = true; openSheetV(neckSheet); return; }
+    /* bc-59(사용자): 시작을 누르면 목 상태를 묻지 않고 바로 연습 시작(묻는 창 호출만 끊음) */
+    if (window.BC_NECK_ASK && state().next >= 0 && !neckToday() && neck){ pendingStart = true; openSheetV(neckSheet); return; }
     goNext();
   }
   if (typeof CTA !== 'undefined' && CTA.today){

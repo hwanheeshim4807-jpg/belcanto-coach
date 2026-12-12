@@ -22,7 +22,7 @@ view.classList.add('lx13');
 /* ---------- 그림 ---------- */
 var HOME=160;/* 후두 편안한 자리(그림 좌표) */
 var fig=document.createElement('figure');fig.className='lx-fig';
-fig.innerHTML='<svg class="lx-svg" viewBox="50 34 180 164" role="img" aria-label="목 옆모습: 음이 올라도 후두가 제자리에 있는지 보여 주는 그림">'+
+fig.innerHTML='<svg class="lx-svg" viewBox="70 58 150 137" role="img" aria-label="목 옆모습: 음이 올라도 후두가 제자리에 있는지 보여 주는 그림">'+
  '<defs><pattern id="lxRing" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#A9C6D6" fill-opacity=".35"/><rect width="6" height="3" fill="#A9C6D6" fill-opacity=".9"/></pattern>'+
  '<clipPath id="lxNeck"><path d="M78 196 C78 170 74 150 66 130 C52 104 50 70 70 46 C92 20 140 16 164 36 C178 48 184 62 184 76 L196 96 C199 101 196 104 190 104 L188 104 C190 110 190 114 186 118 C189 122 188 128 182 130 C180 140 172 144 158 142 L150 141 C148 156 150 176 154 196 Z"/></clipPath></defs>'+
  /* 머리·목 */
