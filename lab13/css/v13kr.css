@@ -29,12 +29,13 @@
 .kr-scr .kr-res .kr-gcard>.kr-sm:first-child,
 .kr-scr .kr-sing .kr-bot>.kr-ctl:not(.kr-mode){display:none !important}
 .kr-scr .kr-sing .kr-shead{justify-content:flex-end}
-/* 가사 상자: 악보 아래 가사와 같은 글이라 숨김. 발음 보기를 켠 외국어 곡만 발음 한 줄 */
-.kr-scr:not([data-pron="1"]) .kr-sing .kr-lyr{display:none !important}
-.kr-scr[data-pron="1"] .kr-sing .kr-lyr .kr-lab,.kr-scr[data-pron="1"] .kr-sing .kr-lyr .kr-l1,.kr-scr[data-pron="1"] .kr-sing .kr-lyr .kr-l2{display:none !important}
-.kr-scr[data-pron="1"] .kr-sing .kr-lyr{padding:8px 14px !important;margin-top:8px}
-.kr-scr[data-pron="1"] .kr-sing .kr-pron{color:#fff !important;font-size:15px !important;margin:0}
-.kr-scr[data-pron="1"] .kr-sing .kr-pron .kr-pc{color:rgba(255,255,255,.8) !important}
+/* 가사: 지금 부르는 한 줄만 악보 바로 아래 크게(채움 효과 그대로). 상자 바탕·테두리·이름표·다음 줄은 숨김 */
+.kr-scr .kr-sing .kr-lyr{background:transparent !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding:0 4px !important;margin-top:10px !important}
+.kr-scr .kr-sing .kr-lyr .kr-lab,.kr-scr .kr-sing .kr-lyr .kr-l2,.kr-scr .kr-sing .kr-qw{display:none !important}
+.kr-scr .kr-sing .kr-l1{font-size:20px !important;line-height:28px !important;font-weight:700 !important;margin:0 !important;min-height:28px}
+.kr-scr .kr-sing .kr-pron{color:rgba(255,255,255,.85) !important;font-size:15px !important;margin:2px 0 0}
+.kr-scr .kr-sing .kr-pron .kr-pc{color:rgba(255,255,255,.75) !important}
+@media (orientation:landscape) and (max-height:639px){.kr-scr .kr-sing .kr-lyr{margin-top:4px !important}.kr-scr .kr-sing .kr-l1{font-size:18px !important;line-height:24px !important;min-height:24px}}
 
 /* 경고 한 줄(이어폰 권함·다른 소리 섞임 등)만 위에 잠깐. 마디 팁은 안 보임 */
 .kr-scr .kr-sing .kr-tip{display:none !important}
@@ -120,3 +121,19 @@
   .kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{height:44px;min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-sw,.kr-sw::after{transition:none !important}.kr-ib:active,.kr-pp:active,.kr-endb:active,.kr-mrow:active{transform:none}}
+
+/* 결과 화면: 회색 평가 카드 안 글은 진한 글자(무대 흰 글이 물려 안 보이던 것 고침) */
+.kr-scr .kr-res .kr-gcard,.kr-scr .kr-res .kr-gcard .kr-eval{color:#191F28 !important}
+.kr-scr .kr-res .kr-gcard .kr-sub{color:#4E5968 !important}
+/* 구간 반복: 범위는 악보 위 칠한 마디가 보여 줌 → '○마디부터 ○마디까지' 글은 숨김('끝 마디를 눌러 주세요'는 남김) */
+.kr-scr .kr-lpg:has(.kr-lpg1){display:none !important}
+
+/* ---------- 곡 화면(노래 연습): 노래방이 맡아 쓰이지 않거나 되풀이하던 칸 숨김 ---------- */
+#view-song .label:has(+ .acc-card),#view-song .acc-card,#view-song .tip-card{display:none !important}
+#view-song #songFeedback:not(.done){display:none !important}
+
+/* ---------- 악보 확인 화면: 흰·회색 카드 안 글은 진한 글자(무대 흰 글이 물려 안 보이던 것 고침) ---------- */
+.kr-scr .kr-check .kr-card,.kr-scr .kr-check .kr-gcard,.kr-scr .kr-check .kr-card .kr-st,.kr-scr .kr-check .kr-gcard p,.kr-scr .kr-check .kr-exn,.kr-scr .kr-check .kr-exkey{color:#191F28 !important}
+.kr-scr .kr-check .kr-card .kr-sm,.kr-scr .kr-check .kr-gcard .kr-sm,.kr-scr .kr-check .kr-i3,.kr-scr .kr-check .kr-lic summary,.kr-scr .kr-check .kr-lic p{color:#4E5968 !important}
+/* 결과 화면 '고칠 마디가 없어요' 등 빈 칸 글: 무대 위에서 읽히게 */
+.kr-scr .kr-res .kr-none{color:rgba(255,255,255,.8) !important}

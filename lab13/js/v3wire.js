@@ -217,7 +217,8 @@ window.draw=function(p,mode){var F=FIG.lesson;if(!F){if(_drawOrig)_drawOrig(p,mo
 window.draw2=function(p,mode){var F=FIG.voice;if(!F)return;var t=performance.now()/1000,st=VOICE_ST||null,P;
   if(!mode||!st)P=BCFig.bodyParams(BCFig.GOOD_ST,'rest',1);
   else{var ph=BCFig.phaseAt(t)[0]==='phon'?'phon':'phon';P=BCFig.bodyParams(st,'phon',0.3+0.2*Math.sin(t*0.7));}
-  F.x.update(P,t);};
+  var fx=vfFx();if(fx)P.fx=fx;/* 고침 12-12 fb6: 예전처럼 문제 부위를 빨갛게(목 조임 → 후두, 숨 섞임 → 성대, 음 흔들림 → 횡격막) */
+  F.x.update(P,t);if(fx)vfFxPaint(F,fx);};
 var VOICE_ST=null;
 function stFor(kind){var X=BCFig.XPRESETS,G=BCFig.GOOD_ST;return kind==='throat'?X.pressed.st:kind==='breath'?X.breathy.st:kind==='pitch'?Object.assign({},G,{support:'weak'}):G;}
 
@@ -289,8 +290,9 @@ function voiceJudged(J){
     VOICE_ST=null;tlPush('');draw2(0,'');return;}
   V3.lastJ=performance.now();
   var I=ISSUES[J.kind];
-  if(J.kind==='good'){setQuality('good','좋은 소리예요','목에 힘이 안 들어가요',false);voiceSay('좋아요. 이대로 계속 불러요.');V3.cnt.good++;}
-  else{setQuality(I.q,I.word,I.chip,J.kind==='throat');voiceSay(I.say);V3.cnt[I.q]++;}
+  /* 고침 12-12 fb6: 작은 줄은 '고칠 점' 한 줄만(색·그림이 이미 말하는 '목에 힘이 들어가요' 같은 말은 되풀이하지 않음) */
+  if(J.kind==='good'){setQuality('good','좋은 소리예요','이대로 계속 불러요',false);voiceSay('좋아요. 이대로 계속 불러요.');V3.cnt.good++;}
+  else{setQuality(I.q,I.word,I.fix||I.chip,J.kind==='throat');voiceSay(I.say);V3.cnt[I.q]++;}
   VOICE_ST=stFor(J.kind);draw2(0.6,'out');
   tlPush(J.q==='good'?'g':J.q==='bad'?'b':'w');
   var s=J.s;$('voiceVib1').textContent=s.vibRate!=null&&s.vibExt!=null&&s.vibExt>=20?'비브라토 1초에 '+s.vibRate.toFixed(1)+'번':'비브라토 거의 없음';/* 더함(디자인 11차 D2): Hz·¢ 대신 쉬운 말 */
@@ -332,6 +334,37 @@ window.voiceHzDraw=function(el,mode){if(V3.real&&V3.take)return;return _dVoiceHz
 window.stopVoice=function(){if(BCTake.recording())BCTake.finish();if(V3.take&&BCTake._src&&BCTake._src.length)BCTake.stop();
   V3.gen++;voiceWatch(false);if(MIC.on||MIC.pending)MIC.stop();wake(false);V3.real=false;V3.take=null;V3.segs=null;V3.analyzing=false;VOICE_ST=null;
   return _dStopVoice.apply(this,arguments);};
+/* ---------- 고침 12-12 fb6: 예전 '그냥 부르기'(bc-46, 커밋 921b3f0) 모양으로 되돌림 ----------
+   - 화면 전체 바탕 = 판정 색. 빨강 #E5484D → 노랑 #F5A400 → 초록 #16B364(13차 판정색), 판정 없으면 회색 #C4CBD3
+     예전처럼 부르는 동안은 앞 색과 섞어 넘어감(새 판정 65%: 두 번 이어지면 거의 그 색, 목 조임은 바로 빨강), 다시 듣기·미리 듣기는 바로 그 색. 바뀜은 css 0.45초
+   - 해부도 문제 부위 빨갛게: 목 조임 → 후두(빨간 빛·목 근육), 숨 섞임 → 성대(빨간 안개·빨간 이름표), 음 흔들림 → 횡격막(숨 받침)
+   - 모양은 css/v13voice.css(.phone.fb6v). 판정은 그대로 judgeRecent */
+var VF={s:null,raf:0,on:false,last:0,obs:null};
+var VF_C=[[229,72,77],[245,164,0],[22,179,100]];
+function vfMix(x){var i=x<0.5?0:1,k=x<0.5?x/0.5:(x-0.5)/0.5,a=VF_C[i],b=VF_C[i+1];return 'rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*k);}).join(',')+')';}
+function vfPhone(){return document.querySelector('.phone');}
+function vfQ(){var p=vfPhone();return p?(p.getAttribute('data-q')||''):'';}
+function vfPaint(){var ph=vfPhone();if(!ph||!VF.on)return;var q=vfQ(),t=q==='good'?1:q==='warn'?0.5:q==='bad'?0:null;
+  if(t==null){VF.s=null;ph.style.setProperty('--vf','#C4CBD3');if(ph.getAttribute('data-vf')!=='none')ph.setAttribute('data-vf','none');return;}
+  var live=V3.real&&voicePlaying&&!V3.analyzing;VF.s=(VF.s==null||!live||t===0)?t:VF.s*0.35+t*0.65;/* 목 조임(빨강)은 섞지 않고 바로 */
+  ph.style.setProperty('--vf',vfMix(VF.s));if(ph.getAttribute('data-vf')!==q)ph.setAttribute('data-vf',q);}
+function vfFx(){if(!VOICE_ST||!window.BCFig)return null;var q=vfQ();if(q!=='bad'&&q!=='warn')return null;var X=BCFig.XPRESETS;
+  if(VOICE_ST===X.pressed.st)return{neck:1};if(VOICE_ST===X.breathy.st)return{breathy:1};if(VOICE_ST.support==='weak')return{dia:1};return null;}
+function vfFxPaint(F,fx){var E=F.x&&F.x.el;if(E&&fx.breathy&&E['tg-lar'])E['tg-lar'].setAttribute('fill','#E5484D');}
+function vfInitFig(){var F=FIG.voice;if(!F||F.vfInit)return;F.vfInit=1;
+  /* 숨 섞임 안개를 이 그림에서만 빨갛게(예전 파랑 → 문제 부위 빨강) */
+  var g=F.host.querySelector('radialGradient[id$="mistg"]');if(g)[].forEach.call(g.querySelectorAll('stop'),function(s){s.setAttribute('stop-color','#ff4b3e');});
+  /* 위아래를 조금 잘라 머리~횡격막을 크게(예전 그림처럼) */
+  var svg=F.host.querySelector('svg');if(svg)svg.setAttribute('viewBox','0 0 340 430');}
+function vfLoop(){VF.raf=0;if(!VF.on)return;var now=performance.now();
+  if(V3.real&&voicePlaying&&!V3.analyzing&&now-VF.last>33){VF.last=now;draw2(0.6,VOICE_ST?'out':'');}
+  VF.raf=requestAnimationFrame(vfLoop);}
+function vfSet(on){var ph=vfPhone();if(!ph)return;on=!!on;if(on===VF.on)return;VF.on=on;ph.classList.toggle('fb6v',on);
+  if(on){vfInitFig();VF.s=null;vfPaint();if(!VF.obs&&window.MutationObserver){VF.obs=new MutationObserver(vfPaint);VF.obs.observe(ph,{attributes:true,attributeFilter:['data-q']});}if(!VF.raf)VF.raf=requestAnimationFrame(vfLoop);}
+  else{ph.style.removeProperty('--vf');ph.removeAttribute('data-vf');if(VF.raf){cancelAnimationFrame(VF.raf);VF.raf=0;}}}
+function vfSync(){vfSet(typeof current!=='undefined'&&current==='voice');}
+var _fbShow=window.show;if(typeof _fbShow==='function')window.show=function(){var r=_fbShow.apply(this,arguments);try{vfSync();}catch(e){console.warn(e);}return r;};
+setInterval(vfSync,400);
 
 /* =========================================================
    6. 소리 내기 — 디자인 패턴(롱톤·5도 스케일·아르페지오·음역대 이어 부르기) 그대로, 소리는 녹음 그랜드 피아노, 판정은 실제 마이크
