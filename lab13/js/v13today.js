@@ -58,7 +58,7 @@
       '<p class="v13t-big" aria-hidden="true"><b></b><span>일 연속</span></p>' +
       '<p class="v13t-d"></p>' +
     '</section>' +
-    '<section class="v13t-week" aria-label="이번 주 연습">' +
+    '<section class="v13t-week" aria-label="연습 달력">' +
       '<p class="v13t-streak"><b>0</b><span>일 연속</span></p>' +
       '<ol class="v13t-dots"></ol>' +
       '<p class="v13t-first">하루 3단계, 5분이면 돼요</p>' +
@@ -129,7 +129,8 @@
   function capRows(){
     var all = moreSheet.querySelectorAll('.sess-row:not(.th-card), .focus-row'), n = 0, i;
     for (i = 0; i < all.length; i++) all[i].classList.remove('v13t-cap');
-    for (i = 0; i < all.length; i++){ var r = all[i]; if (r.offsetParent === null) continue; n++; if (n > 8 && r.classList.contains('focus-row')) r.classList.add('v13t-cap'); }
+    /* 12-13 총괄: 고민 맞춤 레슨(.focus-row)은 늘 다 보임 — 8줄 제한은 그 밖의 줄에만 */
+    for (i = 0; i < all.length; i++){ var r = all[i]; if (r.offsetParent === null || r.classList.contains('focus-row')) continue; n++; if (n > 8) r.classList.add('v13t-cap'); }
   }
   function markRows(){
     decorate();
@@ -179,6 +180,7 @@
       lis[j].setAttribute('aria-label', DOW[j] + '요일 ' + (on ? '연습함' : '안 함') + (key === todayK ? ', 오늘' : ''));
     }
     week.setAttribute('aria-label', '이번 주 ' + cnt + '일 연습, ' + n + '일 연속');
+    calRender(s, n, all, days);
     var src = teacherSrc(); if (chr.getAttribute('src') !== src) chr.setAttribute('src', src);
     syncLabel();
   }
@@ -231,9 +233,40 @@
   card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); cardGo(); } });
 
   /* ---------- 화면 바뀔 때 ---------- */
+  /* 최종리뷰 12-13(레슨 선생 2): 오늘에서 들어간 연습 = 오늘 흐름.
+     - 그 흐름에서 ✕ → 오늘(v13close.js가 BCTodayV13.flow()를 봄)
+     - 흐름 중 오늘 단계를 다 끝내면 큰 단추 = '오늘 끝! 오늘로 가기' → 오늘 화면에서 '오늘 끝!'·불꽃
+     - 탭 화면(오늘·연습·이론·나)으로 가면 흐름 끝. 새 저장 키 없음 */
+  var FLOW = { on:false, all0:false, fin:false }, FLOW_TAB = { today:1, practice:1, theory:1, me:1, onboard:1 }, FIN_T = '오늘 끝! 오늘로 가기';
+  var FIN_SKIP = { today:1, lesson:1, done:1 };
+  function flowCheck(){
+    if (!FLOW.on || FLOW.all0 || FLOW.fin) return;
+    var cv = typeof current !== 'undefined' ? current : '';
+    if (FLOW_TAB[cv]) return;
+    try { if (state().next < 0){ FLOW.fin = true; finLabel(); } } catch(e){}
+  }
+  function finOn(){ var cv = typeof current !== 'undefined' ? current : ''; return FLOW.on && FLOW.fin && !FIN_SKIP[cv] && !FLOW_TAB[cv]; }
+  var finBusy = false;
+  function finLabel(){ if (!finOn() || finBusy) return; if (ctaB.textContent !== FIN_T){ finBusy = true; ctaB.textContent = FIN_T; finBusy = false; } if (ctaB.classList.contains('weak')) ctaB.classList.remove('weak'); }
+  if (window.MutationObserver) new MutationObserver(function(){ if (!finBusy) finLabel(); }).observe(ctaB, { childList:true, characterData:true, subtree:true });
+  ctaB.addEventListener('click', function(e){
+    if (!finOn()) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { if (typeof buzz === 'function') buzz(); } catch(x){}
+    try { stopAll(); } catch(x){}
+    show('today');
+  }, true);
+  setInterval(flowCheck, 500);
+
   var _show = window.show;
   window.show = function(name){
+    var prevV = typeof current !== 'undefined' ? current : '';
     var r = _show.apply(this, arguments);
+    try {
+      if (FLOW_TAB[name]){ FLOW.on = false; FLOW.fin = false; }
+      else if (prevV === 'today'){ FLOW.on = true; FLOW.fin = false; FLOW.all0 = state().next < 0; }
+      if (FLOW.on && FLOW.fin) finLabel();
+    } catch(e){}
     try {
       var on = name === 'today';
       document.body.classList.toggle('v13t-on', on);
@@ -247,10 +280,90 @@
   if (typeof window.setLevel === 'function'){ var _sl = window.setLevel; window.setLevel = function(){ var r = _sl.apply(this, arguments); try { render(); } catch(e){} return r; }; }
   if (typeof window.setPart === 'function'){ var _sp = window.setPart; window.setPart = function(){ var r = _sp.apply(this, arguments); try { render(); } catch(e){} return r; }; }
 
+  /* ---------- fb12(12-13 사용자): 'N일 연속' 주간 점 → 이번 달 달력 + 불꽃 연속 기록 ----------
+     - 기록은 bc3_log(logDays)와 BCStreak만 씀. 새 저장 키 없음
+     - 연습한 날 = 작은 불꽃(코랄→금색), 이어진 날은 옅은 코랄 띠로 연결, 오늘 = 네이비 테두리, 안 온 날 = 흐리게
+     - 기록 있는 날만 누를 수 있음 → 그날 한 연습을 작은 시트로
+     - 예전 주간 점(.v13t-streak/.v13t-dots/.v13t-first/.v13t-steps)은 그대로 두고 CSS로만 숨김 */
+  var FL_D = 'M12 1.5c1.2 4.6 6.8 7.6 6.8 15.3A6.8 6.8 0 0 1 5.2 16.8c0-3.1 1.5-5.2 3.1-6.7.1 2.2 1.1 3.6 2.4 3.9C9.6 9.4 10.4 5 12 1.5z';
+  var FL_IN = 'M12 14.2c.9 2.6 3.7 3.8 3.7 7.1a3.7 3.7 0 0 1-7.4 0c0-1.9 1.2-3 2-3.8.3 1.1.9 1.7 1.6 1.8-.4-1.9-.3-3.6.1-5.1z';
+  function flameSvg(fill){ return '<svg viewBox="0 0 24 26" aria-hidden="true"><path d="' + FL_D + '" fill="' + fill + '"/><path d="' + FL_IN + '" fill="#fff" fill-opacity=".5"/></svg>'; }
+  var KIND = { warm:'노래 전 풀기', breath:'숨 쉬기', lesson:'숨 쉬기', sound:'소리 내기', voice:'부르면서 확인하기', song:'노래 연습', vibrato:'비브라토', larynx:'후두 안정', resonance:'높은 음에서 턱 열기' };
+  var MDOW = ['월','화','수','목','금','토','일'];
+  var calDefs = '<svg class="v13t-defs" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="v13tFg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF8369"/><stop offset="1" stop-color="#E4B45E"/></linearGradient>' +
+    '<linearGradient id="v13tFgGold" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E4B45E"/><stop offset="1" stop-color="#F6D98E"/></linearGradient>' +
+    '<linearGradient id="v13tFgGrey" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B0B8C1"/><stop offset="1" stop-color="#D1D6DB"/></linearGradient></defs></svg>';
+  week.insertAdjacentHTML('afterbegin', calDefs +
+    '<div class="v13t-fire"><span class="v13t-flame" aria-hidden="true">' + flameSvg('url(#v13tFg)') + '</span>' +
+      '<div class="v13t-fire-tx"><p class="v13t-fire-h"></p><p class="v13t-fire-s"></p></div></div>' +
+    '<div class="v13t-cal">' +
+      '<div class="v13t-cal-hd"><h3 class="v13t-cal-m"></h3>' +
+        '<button type="button" class="v13t-cal-nav" data-d="-1" aria-label="지난달">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<button type="button" class="v13t-cal-nav" data-d="1" aria-label="다음 달">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
+      '<div class="v13t-cal-dow" aria-hidden="true"><span>' + MDOW.join('</span><span>') + '</span></div>' +
+      '<div class="v13t-cal-grid" role="grid"></div>' +
+    '</div>');
+  var fire = week.querySelector('.v13t-fire'), flame = fire.querySelector('.v13t-flame'), fireH = fire.querySelector('.v13t-fire-h'), fireS = fire.querySelector('.v13t-fire-s');
+  var calM = week.querySelector('.v13t-cal-m'), calGrid = week.querySelector('.v13t-cal-grid'), calNav = week.querySelectorAll('.v13t-cal-nav');
+  var calOff = 0, calAll = null, calDays = {};
+  var daySheet = mkSheet('v13tDaySheet', '그날 한 연습');
+  daySheet.insertAdjacentHTML('beforeend', '<h2 class="v13t-sh-t"></h2><ul class="v13t-day-list"></ul>');
+  phone.appendChild(daySheet);
+  function logsOn(key){ var L = logs(), o = {}, order = []; for (var i = 0; i < L.length; i++){ var x = L[i]; if (!x || typeof x.t !== 'number' || dk(new Date(x.t)) !== key) continue; var nm = KIND[x.k] || '연습'; if (!o[nm]){ o[nm] = 0; order.push(nm); } o[nm]++; } return { o:o, order:order }; }
+  function openDay(key){
+    var p = key.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), r = logsOn(key);
+    if (!r.order.length) return;
+    daySheet.querySelector('.v13t-sh-t').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + MDOW[(d.getDay() + 6) % 7] + ')';
+    var h = '';
+    for (var i = 0; i < r.order.length; i++){ var nm = r.order[i]; h += '<li><span class="v13t-day-ic" aria-hidden="true">' + flameSvg('url(#v13tFg)') + '</span><span class="v13t-day-t">' + nm + '</span>' + (r.o[nm] > 1 ? '<span class="v13t-day-n">' + r.o[nm] + '번</span>' : '') + '</li>'; }
+    daySheet.querySelector('.v13t-day-list').innerHTML = h;
+    openSheetV(daySheet);
+  }
+  function calRender(s, n, all, days){
+    calDays = days || logDays();
+    var now = new Date(), todayK = dk(now), didToday = !!calDays[todayK];
+    /* 머리줄: 불꽃 + 문구 */
+    flame.classList.toggle('grey', n === 0);
+    flame.classList.toggle('gold', n >= 7);
+    var path = flame.querySelector('path'); path.setAttribute('fill', n === 0 ? 'url(#v13tFgGrey)' : (n >= 7 ? 'url(#v13tFgGold)' : 'url(#v13tFg)'));
+    if (n === 0){ fireH.innerHTML = '오늘 시작해 볼까요?'; fireS.textContent = '하루 3단계, 5분이면 돼요'; }
+    else if (!didToday){ fireH.innerHTML = '<b>' + n + '</b>일 연속 연습했어요!'; fireS.textContent = '오늘 하면 ' + (n + 1) + '일!'; }
+    else if (n === 1){ fireH.innerHTML = '<b>1</b>일째, 좋은 출발!'; fireS.textContent = all ? '내일 하면 2일!' : '오늘 3단계까지 해 봐요'; }
+    else { fireH.innerHTML = '<b>' + n + '</b>일 연속 연습했어요!'; fireS.textContent = all ? '내일 하면 ' + (n + 1) + '일!' : '오늘 3단계까지 해 봐요'; }
+    fire.setAttribute('aria-label', fireH.textContent + '. ' + fireS.textContent);
+    /* 3단계를 다 끝낸 순간 불꽃이 한 번 커짐 */
+    if (calAll === false && all){ flame.classList.remove('pop'); void flame.offsetWidth; flame.classList.add('pop'); setTimeout(function(){ flame.classList.remove('pop'); }, 1200); }
+    calAll = all;
+    /* 달력 */
+    var base = new Date(now.getFullYear(), now.getMonth() + calOff, 1), y = base.getFullYear(), m = base.getMonth();
+    calM.textContent = (y !== now.getFullYear() ? y + '년 ' : '') + (m + 1) + '월';
+    var first = earliest(), minOff = first ? Math.min(0, (first.getFullYear() - now.getFullYear()) * 12 + first.getMonth() - now.getMonth()) : 0;
+    calNav[0].disabled = calOff <= Math.max(minOff, -24); calNav[1].disabled = calOff >= 0;
+    var lead = (base.getDay() + 6) % 7, dimN = new Date(y, m + 1, 0).getDate(), rows = Math.ceil((lead + dimN) / 7), h = '', cnt = 0;
+    week.style.setProperty('--cal-rows', rows);
+    for (var b = 0; b < lead; b++) h += '<span class="v13t-c v13t-c-x"></span>';
+    for (var dd = 1; dd <= dimN; dd++){
+      var d = new Date(y, m, dd), key = dk(d), on = !!calDays[key], col = (lead + dd - 1) % 7;
+      var pv = new Date(y, m, dd - 1), nx = new Date(y, m, dd + 1);
+      var l = on && col > 0 && !!calDays[dk(pv)], r = on && col < 6 && !!calDays[dk(nx)];
+      var later = d > now && key !== todayK, isT = key === todayK;
+      var cls = 'v13t-c' + (on ? ' on' : '') + (l ? ' l' : '') + (r ? ' r' : '') + (isT ? ' today' : '') + (later ? ' later' : '');
+      var lab = (m + 1) + '월 ' + dd + '일' + (isT ? ', 오늘' : '') + (on ? ', 연습함' : '');
+      if (on){ cnt++; h += '<button type="button" class="' + cls + '" data-k="' + key + '" aria-label="' + lab + '"><i class="v13t-c-band" aria-hidden="true"></i>' + flameSvg('url(#v13tFg)') + '<span>' + dd + '</span></button>'; }
+      else h += '<span class="' + cls + '" aria-label="' + lab + '"><span>' + dd + '</span></span>';
+    }
+    calGrid.innerHTML = h;
+    calGrid.setAttribute('aria-label', (m + 1) + '월 달력, ' + cnt + '일 연습');
+  }
+  function earliest(){ var L = logs(), t = 0; for (var i = 0; i < L.length; i++){ var x = L[i]; if (x && typeof x.t === 'number' && (!t || x.t < t)) t = x.t; } return t ? new Date(t) : null; }
+  for (var cn = 0; cn < calNav.length; cn++) calNav[cn].addEventListener('click', function(){ var d = +this.getAttribute('data-d'); calOff = Math.min(0, calOff + d); try { if (typeof buzz === 'function') buzz(); } catch(e){} render(); });
+  calGrid.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button.v13t-c'); if (!b) return; try { if (typeof buzz === 'function') buzz(); } catch(er){} openDay(b.getAttribute('data-k')); });
+
   var onToday = typeof current !== 'undefined' && current === 'today';
   document.body.classList.toggle('v13t-on', onToday);
   render();
-  window.BCTodayV13 = { render:render, state:state, plan:plan, openMore:function(){ openSheetV(moreSheet); }, openNeck:function(){ openSheetV(neckSheet); }, close:function(){ closeSheets(); } };
+  window.BCTodayV13 = { flow:function(){ return !!FLOW.on; }, render:render, state:state, plan:plan, openMore:function(){ openSheetV(moreSheet); }, openNeck:function(){ openSheetV(neckSheet); }, close:function(){ closeSheets(); } };
 })();
 
 /* =====================================================================

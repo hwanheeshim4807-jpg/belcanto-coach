@@ -85,8 +85,8 @@ function bz(){if(typeof buzz==='function')try{buzz();}catch(e){}}
 '.kr-sys .kr-cur .kr-st{stroke:#09131F}',
 '.kr-sys .kr-ly{font-size:14px;fill:#191F28;text-anchor:middle;font-family:inherit}',
 '.kr-sys .kr-ly.kr-cur{fill:#09131F;font-weight:700}',
-'.kr-sys .kr-mn{font-size:11px;fill:#6B7280;font-family:inherit}',
-'.kr-sys .kr-vs{font-size:12px;fill:#09131F;font-weight:700;font-family:inherit}',
+'.kr-sys .kr-mn{font-size:14px;fill:#6B7280;font-family:inherit}',
+'.kr-sys .kr-vs{font-size:14px;fill:#09131F;font-weight:700;font-family:inherit}',
 '.kr-sys .kr-ts{font-size:15px;font-weight:800;fill:#191F28;text-anchor:middle;font-family:inherit}',
 '.kr-bar{position:absolute;left:0;top:0;width:2.5px;margin-left:-1.25px;background:#09131F;pointer-events:none}',
 '.kr-bar::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#09131F}',
@@ -223,7 +223,7 @@ function bz(){if(typeof buzz==='function')try{buzz();}catch(e){}}
 '.kr-lpg{margin:6px 0 0;font-size:13px;line-height:18px;color:#6B7280}.kr-lpg[hidden]{display:none}',
 '.kr-sys .kr-lp{animation:kr-fd .15s ease}@keyframes kr-fd{from{opacity:0}to{opacity:1}}',
 '.kr-sys .kr-mnh{fill:transparent;cursor:pointer}',
-'.kr-sys .kr-mn.on{fill:#fff;font-size:13px;font-weight:700}.kr-sys .kr-mn.on2{fill:#09131F;font-size:13px;font-weight:700}',
+'.kr-sys .kr-mn.on{fill:#fff;font-size:14px;font-weight:700}.kr-sys .kr-mn.on2{fill:#09131F;font-size:14px;font-weight:700}',
 /* D12 발음 줄 */
 '.kr-pron{margin:2px 0 0;font-size:13px;line-height:19px;font-weight:600;color:#4E5968;word-break:keep-all;overflow-wrap:anywhere}.kr-pron[hidden]{display:none}',
 '.kr-pron.kr-pin{animation:kr-fd .15s ease}',
@@ -499,6 +499,14 @@ function tsdSync(d){try{var v=parseFloat(getComputedStyle(document.documentEleme
 function geo(compact){if(compact){G.top=18;G.bot=12;G.lyr=18;}else{G.top=26;G.bot=22;G.lyr=22;}TSD=tsdNow();G.lyr+=TSD;}
 function sysH(){return G.top+G.s*4+G.bot+G.lyr;}
 function yOf(p){return G.top+(8-p)*G.s/2;}
+/* fb13b(12-13) 최종리뷰 큼-3: 곡 전체에서 오선 위·아래로 가장 멀리 나간 음표(머리·덧줄·기둥·꼬리)를 재서
+   단 위 여백(마디 번호 자리)과 아래 여백(가사 자리)을 늘림 — 가사는 가장 낮은 음표 아래, 마디 번호는 가장 높은 음표 위. 모든 단이 같은 높이(커서·줄 넘김 계산 그대로) */
+function fitExt(M,T){if(!M||!T)return;var up=0,dn=0,seen={},STEM=21;M.seq.forEach(function(sq){var mi=sq.mi;if(seen[mi])return;seen[mi]=1;var ck=clefKind(T.clefM[mi]||firstClef(T,mi),T);
+  (T.byM[mi]||[]).forEach(function(e){if(e.rest||!e.heads.length)return;var ps=e.heads.map(function(h){return posOf(h,ck);}),top=Math.max.apply(null,ps),bot=Math.min.apply(null,ps),stemUp=(top+bot)/2<4,stemless=e.type==='whole'||e.type==='breve',bm=e.beam?4:0;
+    var rTop=(8-top)*G.s/2,rBot=(8-bot)*G.s/2;/* 오선 맨 윗줄 = 0, 맨 아랫줄 = 4*s */
+    up=Math.max(up,4-rTop+(e.heads.some(function(h){return h.acc;})?6:0));dn=Math.max(dn,rBot+4-G.s*4);
+    if(!stemless){if(stemUp)up=Math.max(up,STEM-rTop+bm);else dn=Math.max(dn,rBot+STEM+bm-G.s*4);}});});
+  G.bot=Math.max(G.bot,Math.min(48,Math.ceil(dn)+5));G.top=Math.max(G.top,22,Math.min(58,Math.ceil(up)+20));}
 /* 뮤즈 11차 D16: 베이스·바리톤은 테너 보표(G8) 대신 낮은음자리표(F)로 — '높은음자리표로 보기'(bc3_kr_clefG)로 되돌림. 그리는 보표만 바꿈(소리·판정 그대로) */
 function lowF(){var p=partNow();return (p==='바리톤'||p==='베이스')&&!LS.get('bc3_kr_clefG',false);}
 function clefKind(c,T){var k=clefKind0(c,T);return k==='G8'&&lowF()?'F':k;}
@@ -579,7 +587,7 @@ function drawLine(M,T,K,L,W,N,first){var s=G.s,H=sysH(),o=[],seq=M.seq,s0=seq[L.
     pts[pts.length-1]=[len,x0+mw-(sc<1?nd.rp*sc:nd.rp)];
     var mmo={si:si,b0:sq.b0,len:len,x0:x0,x1:x0+mw,pts:pts};L.meas.push(mmo);
     /* 뮤즈 11차 D24: 마디 번호·절 표시는 음표를 다 그린 뒤 — 번호 자리(왼쪽 끝)에 닿는 음표 기둥·머리보다 위로, 절 표시는 번호 끝에서 10px 띄움 */
-    var pv=prevVerse(K,si),vi=(T.verses.length>1&&vk&&(!pv||pv!==vk))?T.verses.indexOf(vk)+1:0,numS=String(M.meas[mi].num),numW=textW0(numS)*12/14+1,lblW=numW+(vi?14+textW0(vi+'절')*12/14:0)+3,ltop=1e9;
+    var pv=prevVerse(K,si),vi=(T.verses.length>1&&vk&&(!pv||pv!==vk))?T.verses.indexOf(vk)+1:0,numS=String(M.meas[mi].num),numW=textW0(numS)+2,/* fb13b: 번호 14px */lblW=numW+(vi?14+textW0(vi+'절'):0)+7,ltop=1e9;
     var last=si===seq.length-1;o.push('<line x1="'+f1(x0+mw)+'" x2="'+f1(x0+mw)+'" y1="'+G.top+'" y2="'+(G.top+4*s)+'" stroke="'+STAFF+'" stroke-width="'+(last?2.4:1)+'"/>');
     if(last)o.push('<line x1="'+f1(x0+mw-4)+'" x2="'+f1(x0+mw-4)+'" y1="'+G.top+'" y2="'+(G.top+4*s)+'" stroke="'+STAFF+'" stroke-width="1"/>');
     var groups=[],g=null;evs.forEach(function(e,ei){if(e.rest||!e.heads.length){g=null;return;}if(e.beam==='begin'){g=[ei];groups.push(g);}else if(g&&(e.beam==='continue'||e.beam==='end')){g.push(ei);if(e.beam==='end')g=null;}});
@@ -610,10 +618,10 @@ function drawLine(M,T,K,L,W,N,first){var s=G.s,H=sysH(),o=[],seq=M.seq,s0=seq[L.
     gInfo.forEach(function(gI){if(!gI||gI.xs.length<2)return;var a=gI.xs[0],b=gI.xs[gI.xs.length-1],th=3.5,dy=gI.up?1:-1;
       o.push('<path d="M'+f1(a.x-0.6)+' '+f1(gI.y)+'L'+f1(b.x+0.6)+' '+f1(gI.y)+'L'+f1(b.x+0.6)+' '+f1(gI.y+dy*th)+'L'+f1(a.x-0.6)+' '+f1(gI.y+dy*th)+'Z" fill="'+INK+'"/>');
       for(var r=0;r<gI.xs.length-1;r++){var c1=gI.xs[r],c2=gI.xs[r+1];if(flagN(c1.t)>=2&&flagN(c2.t)>=2){var yy=gI.y+dy*6;o.push('<path d="M'+f1(c1.x)+' '+f1(yy)+'L'+f1(c2.x)+' '+f1(yy)+'L'+f1(c2.x)+' '+f1(yy+dy*th)+'L'+f1(c1.x)+' '+f1(yy+dy*th)+'Z" fill="'+INK+'"/>');}}});
-    var ny=G.top-7;if(ltop<ny+4)ny=Math.max(G.top-21,8,Math.min(ny,ltop-4));
-    o.push('<text class="kr-mn" data-si="'+si+'" x="'+f1(x0+3)+'" y="'+f1(ny)+'">'+esc(numS)+'</text>');
-    if(vi)o.push('<text class="kr-vs" x="'+f1(x0+3+numW+14)+'" y="'+f1(ny)+'">'+vi+'절</text>');/* 재리뷰 D24: 마디 번호와 띄움 */
-    if(DRAW_HIT)o.push('<rect class="kr-mnh" data-si="'+si+'" x="'+f1(x0+3+numW/2-22)+'" y="'+f1(ny-26)+'" width="44" height="44"/>');/* 뮤즈 11차 D6: 번호를 눌러 반복 구간 고르기(44px 누름 영역) */});
+    var ny=G.top-7;if(ltop<ny+4)ny=Math.max(G.top-21,14,Math.min(ny,ltop-4));/* fb13b: 굵은 13px 번호도 단 위로 잘리지 않게 13 */
+    o.push('<text class="kr-mn" data-si="'+si+'" x="'+f1(x0+7)+'" y="'+f1(ny)+'">'+esc(numS)+'</text>');
+    if(vi)o.push('<text class="kr-vs" x="'+f1(x0+7+numW+14)+'" y="'+f1(ny)+'">'+vi+'절</text>');/* 재리뷰 D24: 마디 번호와 띄움 */
+    if(DRAW_HIT)o.push('<rect class="kr-mnh" data-si="'+si+'" x="'+f1(x0+7+numW/2-22)+'" y="'+f1(ny-26)+'" width="44" height="44"/>');/* 뮤즈 11차 D6: 번호를 눌러 반복 구간 고르기(44px 누름 영역) */});
   heads.forEach(function(h,i){if(!h.tS)return;var nx=null;for(var j=i+1;j<heads.length&&j<i+8;j++)if(heads[j].m===h.m){nx=heads[j];break;}
     var x2=nx?nx.x-5:endX-2,yy=h.y+(h.up?5:-5),cy=h.y+(h.up?10:-10);o.push('<path d="M'+f1(h.x+5)+' '+f1(yy)+'Q'+f1((h.x+5+x2)/2)+' '+f1(cy)+' '+f1(x2)+' '+f1(yy)+'" fill="none" stroke="'+INK+'" stroke-width="1.1"/>');});
   L.x0=hx;L.x1=endX;
@@ -692,7 +700,7 @@ function ensureScr(){if(K.scr&&document.body.contains(K.scr))return K.scr;
   document.body.appendChild(d);K.scr=d;
   $('krCkBack').onclick=function(){bz();closeScr();};$('krResBack').onclick=function(){bz();closeScr();};
   $('krReload').onclick=function(){bz();pickAgain();};$('krPick').onclick=function(){bz();pickAgain();};
-  $('krGo').onclick=function(){bz();K.checked=K.M?K.M.id:'';sing(0);};
+  $('krGo').onclick=function(){bz();lsnStop();if(K.demo)stopExample(true);K.checked=K.M?K.M.id:'';sing(0);};/* fb13: 듣던 녹음은 멈추고 부르기로 */
   $('krAgain').onclick=function(){bz();sing(0);};
   $('krShare').onclick=function(){bz();if(window.BCShareResult)window.BCShareResult();};/* 10차 결과 나누기(feature-share.js) */
   $('krExPlay').onclick=function(){bz();exFromCheck();};
@@ -724,7 +732,7 @@ function landPhone(){var w=window.innerWidth,h=window.innerHeight;return w>h&&h<
 function tablet(){return Math.min(window.innerWidth,window.innerHeight)>=640;}
 
 /* 미리보기·확인 화면용 정적 악보(처음 rows줄) */
-function staticHTML(W,rows){var T=K.T,M=K.M,N=landPhone()||tablet()?6:4,out=[],g0={top:G.top,bot:G.bot,lyr:G.lyr};geo(false);
+function staticHTML(W,rows){var T=K.T,M=K.M,N=landPhone()||tablet()?6:4,out=[],g0={top:G.top,bot:G.bot,lyr:G.lyr};geo(false);fitExt(M,T);
   var Ls=breakLines(M,T,K.mine,W,N),fn=K.mine.notes[0],st=0;/* 전주는 건너뛰고 노래가 시작하는 줄부터 보여 줌 */
   if(fn)Ls.forEach(function(L,i){var z=M.seq[L.sis[L.sis.length-1]];if(!st&&i&&fn.b>=M.seq[L.sis[0]].b0&&fn.b<z.b0+z.len)st=i;});
   Ls.slice(st,st+rows).forEach(function(L,li){out.push(drawLine(M,T,K.mine,L,W,N,li===0));});
@@ -759,7 +767,7 @@ function openScr(mode){var d=ensureScr();tsdSync(d);var pv0=$('krPv');if(pv0)tsd
   if(mode==='check'){var M=K.M,dt=dispTitle(M);$('krCkTitle').textContent=dt;$('krCkMeta').textContent=[dt!==M.title?M.title:'',dispComp(M),LANG[M.lang]||'',partNow()].filter(Boolean).join(' · ');
     exCard();checkExtras();
     var box=$('krCkScore');box.innerHTML='';var W=Math.floor(box.getBoundingClientRect().width)||300;if(W<200)W=300;box.innerHTML=staticHTML(W,(landPhone()||(K.M&&K.exShown&&window.innerWidth<=480&&window.innerHeight<=860))?1:2);/* 예시 카드가 있는 짧은 세로 화면은 악보 1줄(카드가 '이대로 부르기' 위에 다 보이게) */var it=infoTexts();$('krCkInfo1').textContent=it[0];$('krCkInfo2').textContent=it[1];
-    setTimeout(function(){try{$('krGo').focus({preventScroll:true});}catch(e){}},30);}}
+    setTimeout(function(){try{$('krGo').focus({preventScroll:true});}catch(e){}},30);lsnOnCheck();}}
 /* 뮤즈 11차: 악보 확인 화면 덧붙임 — D7 들어 있는 곡은 '맞는지 봐요'·'다시 넣기' 숨김 · D3 녹음과 다른 점 딱지 · D16 낮은음자리표 단추 · 음역이 안 맞으면 조옮김 권하기 */
 function srcNow(){var X=window.BCScoreX,c=X&&X.cur;if(c&&c.src&&K.name&&c.name===K.name)return c.src;
   if(X&&X.list&&K.name&&X.list.some(function(e){return e.file===K.name;}))return 'builtin';
@@ -790,7 +798,7 @@ function exKeyInfo(e){if(!e||!K.M)return null;var sk=scoreKey(),mine=keyName(key
   return{t:'녹음 '+rec+' · '+(d?'반음 '+Math.abs(d)+(d>0?' 높아요':' 낮아요'):'같은 조예요'),d:d};}/* 고침 12차 #2: '녹음 라장조 · 반음 2 높아요' 형식(내 조는 위 정보 카드에 있음) */
 /* 예시 카드 딱지(최대 2개): 조 차이 · 다른 말 가사('영어로 불러요') */
 function exDifs(e){var out=[];if(!e)return out;var cr=e.credit||'',ki=exKeyInfo(e);
-  if(ki&&ki.d)out.push('조가 달라요 · 반음 '+Math.abs(ki.d));/* 고침 12차 #4: 조를 모르면 조 딱지도 없음 */
+  if(ki&&ki.d)out.push('녹음은 '+Math.abs(ki.d)+'칸 '+(ki.d>0?'높게':'낮게')+' 불러요');/* fb13b 보통-9: 쉬운 말 *//* 고침 12차 #4: 조를 모르면 조 딱지도 없음 */
   var lm=/(\S+) 가사로 부름/.exec(cr);if(lm)out.push(lm[1]+'로 불러요');return out;}
 /* 재리뷰 디자인 12: 녹음 파트 말 — 베이스 묶음이라도 가수가 바리톤이면 '바리톤' */
 function partWord(e){var cr=e&&e.credit||'';if(e.part==='bass'&&/\(바리톤\)/.test(cr))return '바리톤';if(e.part==='bass'&&/베이스바리톤/.test(cr))return '베이스바리톤';return PKO[e.part]||'';}
@@ -808,7 +816,7 @@ function exCard(){var c=$('krExCard'),e=K.M&&exPick();if(!c)return;K.exShown=!!(
   /* 뮤즈 11차 D19: 옛 녹음 딱지는 회색 · 누르면 'NNNN년 녹음이라 잡음이 있어요' 한 줄(출처 글의 같은 말은 뺌) · D16: 옮겨 부르면 '예시는 원래 조예요' */
   var yr=(/(\d{4})년 녹음이라 소리가 거칠/.exec(cr)||[])[1];src=src.replace(/\s*·\s*\d{4}년 녹음이라 소리가 거칠 수 있어요/,'');
   src=src.replace(/\s*·\s*녹음(은| 조는)[^·]*(옮겨 부름|다를 수 있어요)/g,'').replace(/\s*·\s*\S+ 가사로 부름/,'');/* 재리뷰 D3: 조·가사 이야기는 위 조 줄·딱지로(출처 줄에 섞지 않음) */
-  var q=$('krExQ');q.textContent=old?'옛 녹음이에요':'깨끗해요';q.className='kr-exq'+(old?' old':'');
+  var q=$('krExQ');q.textContent=old?'옛 녹음이에요':'잡음 없는 녹음';/* fb13b 보통-9 */q.className='kr-exq'+(old?' old':'');
   if(old){q.setAttribute('role','button');q.setAttribute('tabindex','0');}else{q.removeAttribute('role');q.removeAttribute('tabindex');}
   var eo=$('krExOld');eo.hidden=true;eo.textContent=yr?yr+'년 녹음이라 잡음이 있어요':'옛날 녹음이라 잡음이 있어요';
   $('krExName').textContent=((who[0]||'성악가').replace('(노래)','').trim()||'성악가')+(yr?' · '+yr+'년 녹음':'');
@@ -825,7 +833,7 @@ function pickAgain(){closeScr();if(curView()!=='song'&&typeof window.show==='fun
 /* 노래방 화면 그리기 */
 function layoutSing(keepB){if(!K.M)return;var d=ensureScr(),sc=$('krScroll'),stage=$('krStage');
   var compact=landPhone();geo(compact);if(compact&&window.innerHeight<=500){G.top=15;G.bot=10;}/* 뮤즈 11차 D25: 낮은 가로는 단 높이를 조금 줄여 2단이 들어가게(오선 간격·음표 크기 그대로) */
-  if(!compact&&window.innerWidth<=480&&window.innerHeight<=860)geo(true);/* 뮤즈 8차: 짧은 세로 휴대폰(375×812 등)은 단 높이 102→86(오선 간격·음표 크기 그대로) — CSS kr-fix와 같은 조건 */
+  if(!compact&&window.innerWidth<=480&&window.innerHeight<=860)geo(true);fitExt(K.M,K.T);/* fb13b: 낮은·높은 음표만큼 가사·번호 자리 */ /* 뮤즈 8차: 짧은 세로 휴대폰(375×812 등)은 단 높이 102→86(오선 간격·음표 크기 그대로) — CSS kr-fix와 같은 조건 */
   var W=Math.floor(stage.getBoundingClientRect().width)||Math.floor((d.clientWidth||360)-60);if(W<200)W=300;K.W=W;
   K.perLine=(compact||tablet())?6:4;
   var H=sysH();
@@ -902,7 +910,7 @@ function vEnv(e,sp){var len=e.d*sp;if(e.nlg)return{sec:Math.max(0.15,len+0.03),r
     return{sec:Math.max(Math.min(0.15,len*0.75),len-g),rel:r,tau:0};}
   return{sec:Math.max(0.15,len*0.95),rel:0,tau:0.07};}
 function vSec(e,sp){return vEnv(e,sp).sec;}
-function buildEvents(){var M=K.M,T0=K.T0,n=K.shift,ev=[],mode=K.demo?'mine':K.listen,dl=dynLevels(),myV=PART_V[partNow()]||voiceOfTrack(T0),voc=vocals(),solo=voc.length<2;
+function buildEvents(){var M=K.M,T0=K.T0,n=K.shift,ev=[],mode=K.demo?(K.demo.m||(K.demo.all?'all':'mine')):K.listen,dl=dynLevels(),myV=PART_V[partNow()]||voiceOfTrack(T0),voc=vocals(),solo=voc.length<2;
   var acc=M.hasPiano?M.tracks.filter(function(t){return t.piano;}):[];
   acc.forEach(function(t){flat(M,t).forEach(function(x){var s=M.seq[x.si],down=Math.abs(x.b-s.b0)<1e-3;ev.push({b:x.b,d:x.d,m:x.m+n,v:Math.min(0.62,0.44*dl[x.si]*(down?1.08:1))});});});
   var guide=mode==='all'||mode==='mine',accOnly=mode==='mine'||mode==='piano';/* 12-11 부르기 기본 '반주만'(piano): 합성 목소리 없이 피아노 반주만 */
@@ -966,7 +974,7 @@ function countGap(){var c=spb();while(c<0.5)c*=2;while(c>1.25)c/=2;return c;}
 
 function startAt(b,count,demo){if(!K.M)return;var c=ctx();if(!c||!window.BCSound)return;
   BCSound.stop();killClicks();stopExample(true);clearInterval(K.iv);cancelAnimationFrame(K.raf);
-  K.demo=demo?{b0:b}:null;/* 앱 예시: 카운트다운·마이크 없이 내 파트 목소리 + 피아노 */
+  K.demo=demo?{b0:b,all:demo==='all',m:(demo==='all'||demo==='piano')?demo:'mine'}:null;/* fb13c: 'piano' = 반주만 듣기 *//* fb13: 'all' = 합창(모든 파트 목소리+피아노)으로 듣기 *//* 앱 예시: 카운트다운·마이크 없이 내 파트 목소리 + 피아노 */
   K.st='load';K.startB=b;K.pauseB=b;if(K.demo)exShow(true);setBtns();showCount('…');
   var tok=K.tok=(K.tok||0)+1;
   var ready=function(){if(tok!==K.tok||K.st!=='load')return;buildEvents();var b1=b+8/spb();K.pfB=b1;prefetch(b,b1);if(!VC.q.length&&!VC.busy){go();return;}showCount('…');vWait(3000).then(go);};
@@ -978,7 +986,7 @@ function startAt(b,count,demo){if(!K.M)return;var c=ctx();if(!c||!window.BCSound
     K.st='play';setBtns();sched();K.iv=setInterval(sched,60);K.raf=requestAnimationFrame(frame);if(K.noMic)K.mic=false;else if(!K.demo)micOn();};/* 고침 12차 #10: 마이크 없이 부르기면 켜지 않음 */
   if(BCSound.piano.isReady&&BCSound.piano.isReady())ready();else BCSound.piano.ready().then(ready,ready);}
 /* 듣는 방식·빠르기를 바꾸면 지금 자리부터 다시 예약 */
-function reanchor(){if(K.st!=='play')return;var started=K.segs.length&&audT()>=K.segs[0].ctx;if(!started){startAt(K.startB,K.cnt?K.cnt.n:(K.demo?0:4),!!K.demo);return;}
+function reanchor(){if(K.st!=='play')return;var started=K.segs.length&&audT()>=K.segs[0].ctx;if(!started){startAt(K.startB,K.cnt?K.cnt.n:(K.demo?0:4),K.demo?(K.demo.m||(K.demo.all?'all':true)):false);return;}
   BCSound.stop();killClicks();buildEvents();var c=S.ctx,t=c.currentTime+0.15,b2=beatAt(t);K.segs.push({ctx:t,b:b2,spb:spb()});K.sb=b2;K.ei=lowerB(b2);K.pfB=b2;sched();}
 function setListen(m){K.listen=m;LS.set('bc3_kr_listen2',m);listenBtns();reanchor();}/* 12-11: 새 열쇠(bc3_kr_listen2) — 부르기 기본은 '반주만'(합성 목소리 꺼짐). 예전 열쇠 bc3_kr_listen은 쓰지 않음 */
 function listenBtns(){var solo=!!(K.M&&vocals().length<2);if(K.listen==='minus'){K.listen='piano';LS.set('bc3_kr_listen2','piano');}/* fb4: '내 파트만 빼고'는 숨김(기능 코드는 남김) *//* 혼자 부르는 곡은 '내 파트만 빼고' = '반주만' */
@@ -1142,7 +1150,7 @@ function qJudge(k,cents){if(K.view!=='color')return;if(!K.cq||K.cq.k!==k)K.cq={k
   Q.un=0;Q.c.push(cents);if(Q.c.length>4)Q.c.shift();if(Q.c.length<2)return;/* 음이 바뀐 뒤 처음 한 점은 미끄러져 들어오는 소리라 기다림 */
   var a=Q.c.slice().sort(function(x,y){return x-y;}),md=a.length%2?a[a.length>>1]:(a[a.length/2-1]+a[a.length/2])/2,ab=Math.abs(md);
   var q=ab<=50?'g':ab<=150?'w':'b',w=q==='g'?'맞아요':(q==='w'?'조금 ':'많이 ')+(md<0?'낮아요':'높아요');
-  var J=K.qual;if(q==='g'&&J&&performance.now()-J.t<1600){if(J.q==='bad'){q='b';w='목에 힘이 들어가요';}else if(J.q==='warn'){q='w';w=J.kind==='breath'?'숨이 새요':'소리가 흔들려요';}}
+  var J=K.qual;if(q==='g'&&J&&performance.now()-J.t<1600){if(J.q==='bad'){q='b';w='목에 힘이 들어가요';}else if(J.q==='warn'){q='w';w=J.kind==='breath'?'숨이 새요':J.kind==='throat'?'목에 힘이 조금 들어가요':'소리가 흔들려요';}}
   qSet(q,w);qQual();}
 function qQual(){if(!KR_QUAL||K.view!=='color'||K.qBusy||guideOn())return;var now=performance.now();if(K.qLast&&now-K.qLast<1200)return;
   var V=window.BCV3;if(!V||typeof V.judgeRecent!=='function')return;K.qLast=now;K.qBusy=true;var tok=K.tok;
@@ -1322,10 +1330,10 @@ function toggleLoop(){if(!K.M)return;if(K.st==='ex')return;/* F19: 성악가 녹
   if(K.demo){startAt(K.loop.b0,0,true);return;}/* F19: 앱 예시 중이면 예시 안에서 그 구간을 되풀이(카운트다운·마이크 없이) */
   startAt(K.loop.b0,4);}
 /* 앱 예시(12-11): 녹음이 없는 곡 — 지금 마디부터(끝이면 처음부터) 내 파트 목소리 + 피아노, 커서·가사가 따라감 */
-function startDemo(b){if(!K.M||!K.mine||!K.mine.notes.length)return;b=measStartAt(Math.max(0,b||0));if(b>=K.M.total-0.01)b=0;
+function startDemo(b,all){if(!K.M||!K.mine||!K.mine.notes.length)return;b=measStartAt(Math.max(0,b||0));if(b>=K.M.total-0.01)b=0;
   var fn=K.mine.notes[0];if(b<0.01&&fn&&fn.b>=6)b=measStartAt(Math.max(0,fn.b-3));/* 처음부터면 긴 전주는 건너뛰고 첫 음 한 마디쯤 앞에서 */
-  try{var c=ctx();if(c&&c.state!=='running')c.resume();}catch(er){}startAt(b,0,true);}
-function demoEnd(){var b0=K.demo?K.demo.b0:0;K.tok++;clearInterval(K.iv);cancelAnimationFrame(K.raf);killClicks();K.demo=null;K.st='pause';K.pauseB=b0;exDoneUI();}
+  try{var c=ctx();if(c&&c.state!=='running')c.resume();}catch(er){}startAt(b,0,all===true?'all':(typeof all==='string'&&all?all:true));}/* fb13c: all에 'all'·'piano'·'mine'도 받음 */
+function demoEnd(){var b0=K.demo?K.demo.b0:0;if(K.mode==='check'&&LSN.kind==='choir')LSN.ended=true;/* fb13 */K.tok++;clearInterval(K.iv);cancelAnimationFrame(K.raf);killClicks();K.demo=null;K.st='pause';K.pauseB=b0;exDoneUI();}
 function playExample(){if(!K.M)return;var e=exPick();if(!e){var b=K.st==='play'?visBeat():K.pauseB;if(K.st==='play'||K.st==='load')pause();startDemo(b);return;}/* 녹음이 없으면 앱 예시 */pause();K.st='ex';K.ex=e;exShow(true);hideCount();exClean();var a=K.exAudio=new Audio(e.url);a.ontimeupdate=function(){if(K.exAudio===a)exProg(a);};a.onended=function(){if(K.exAudio===a)exEnded();};
   a.addEventListener('error',function(){if(K.exAudio!==a)return;stopExample();openSheet('예시 녹음을 불러오지 못했어요','인터넷이 연결돼 있는지 보고 다시 눌러 주세요.','','닫기',function(){});});/* 10차 A23 *//* 화면이 쉬어 rAF가 멈춰도 막대가 감 */a.preload='auto';try{a.preservesPitch=true;a.playbackRate=K.rate;}catch(er){}
   a.play().then(function(){},function(){stopExample();setTip('예시 녹음을 틀지 못했어요',false);});
@@ -1359,7 +1367,7 @@ function exSyncFrame(a){var s=exSync();if(!s||K.mode!=='sing'||!K.lines.length)r
   if(ph==='post')setTip('여기부터는 악보에 없는 부분이에요',false);else if(ph==='pre')setTip('',false);/* fb4: 전주는 위 띠가 말함 */
   K.exPh=ph;}
 function stopAllMine(reset){K.tok=(K.tok||0)+1;qClear();var was=K.st==='play'||K.st==='load'||K.st==='ex';if(K.st==='play')K.pauseB=Math.max(0,visBeat());
-  clearInterval(K.iv);cancelAnimationFrame(K.raf);clearTimeout(K.tipT);killClicks();stopExample(true);if(was){if(window.BCSound)BCSound.stop();micOff();}hideCount();K.st=K.M?'pause':'idle';if(reset){K.pauseB=0;K.loop=null;}setBtns();}
+  clearInterval(K.iv);cancelAnimationFrame(K.raf);clearTimeout(K.tipT);killClicks();stopExample(true);lsnStop();if(was){if(window.BCSound)BCSound.stop();micOff();}hideCount();K.st=K.M?'pause':'idle';if(reset){K.pauseB=0;K.loop=null;}setBtns();}
 function setBtns(){var on=K.st==='play'||K.st==='load'||K.st==='ex',p=$('krPlay');
   if(p){p.innerHTML=on?IC.pause:IC.play;p.setAttribute('aria-label',on?'멈춤':'재생');p.setAttribute('data-name',on?'멈춤':'재생');p.hidden=false;}/* fb4: 큰 원형 ▶/⏸ (예시 중에는 예시 멈춤) */
   var lp=$('krLoop');if(lp)lp.hidden=K.st==='ex';/* F19 *//* 예시 듣는 중에는 '예시 멈추기' 하나만(같은 일 하는 단추 둘 → 하나) */
@@ -1499,13 +1507,65 @@ function showTag(b,ms,up){if(!K.scr||!b||b.hidden)return;var nm=b.getAttribute('
   var w=t.getBoundingClientRect().width,x=Math.max(6,Math.min(window.innerWidth-w-6,r.left+r.width/2-w/2)),below=r.top<60;
   t.style.left=Math.round(x)+'px';t.style.top=Math.round(below?r.bottom+6:r.top-t.getBoundingClientRect().height-6-(up||0))+'px';
   setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},ms||1600);}
+/* fb13(12-13): 곡을 고르면(악보 확인 화면) 성악가 녹음을 바로 들려줌 — 큰 ▶/⏸ + 진행 막대 한 줄.
+   녹음이 없으면 합창(모든 파트 목소리+피아노)으로, 그것도 없으면(혼자 부르는 곡·녹음 없음) 숨김. 브라우저가 막으면 ▶가 깜빡이며 '눌러서 듣기' */
+var LSN={id:null,a:null,kind:'',sel:'',raf:0,blocked:false,ended:false,began:false};
+/* fb13c(12-13): 듣기 칸 — 성악가(녹음 있을 때 기본) · 반주만 · 합창(여러 파트 곡, 녹음 없으면 기본) · 내 파트. 칸을 바꾸면 같은 자리에서 이어 들려줌 */
+function lsnKind(){if(!K.M)return'';if(exPick())return'rec';if(K.mine&&K.mine.notes.length)return'choir';return'';}
+function lsnOpts(){var o=[];if(!K.M)return o;if(exPick())o.push(['rec','성악가']);if(K.mine&&K.mine.notes.length){o.push(['piano','반주만']);if(vocals().length>=2)o.push(['all','합창']);o.push(['mine','내 파트']);}return o;}
+function lsnDef(){var o=lsnOpts();if(!o.length)return'';if(o[0][0]==='rec')return'rec';for(var i=0;i<o.length;i++)if(o[i][0]==='all')return'all';return'mine';}
+function lsnMap(){var e=exPick(),S=window.BC_SINGSYNC,s=e&&S&&e.url?S[e.url]:null;return (s&&s.pts&&s.pts.length>1)?s.pts:null;}
+function lsnT2B(t){var P=lsnMap(),n,a=0,z,m;if(!P)return Math.max(0,t/spb());n=P.length;z=n-1;if(t<=P[0][0])return P[0][1];if(t>=P[n-1][0])return P[n-1][1];while(z-a>1){m=(a+z)>>1;if(P[m][0]<=t)a=m;else z=m;}return P[a][1]+(P[z][1]-P[a][1])*(t-P[a][0])/Math.max(1e-6,P[z][0]-P[a][0]);}
+function lsnB2T(b){var P=lsnMap(),n,a=0,z,m;if(!P)return Math.max(0,b*spb());n=P.length;z=n-1;if(b<=P[0][1])return P[0][0];if(b>=P[n-1][1])return P[n-1][0];while(z-a>1){m=(a+z)>>1;if(P[m][1]<=b)a=m;else z=m;}return P[a][0]+(P[z][0]-P[a][0])*(b-P[a][1])/Math.max(1e-6,P[z][1]-P[a][1]);}
+function lsnChips(){var w=$('krLsnC');if(!w)return;var o=lsnOpts(),h=o.map(function(x){return '<button type="button" class="kr-lsnc" data-m="'+x[0]+'" aria-pressed="'+(LSN.sel===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join('');if(w._h!==h){w._h=h;w.innerHTML=h;}w.hidden=o.length<2;}
+function lsnTitle(){var t=$('krLsnT');if(!t)return;var s=LSN.sel,e=s==='rec'?exPick():null,who=e&&e.credit?String(e.credit).split(',')[0].split('·')[0].replace(/\(.*?\)/g,'').trim():'';
+  t.textContent=s==='rec'?(who?who+' 노래':'성악가 녹음'):s==='piano'?'반주만 듣기':s==='mine'?'내 파트 듣기':'합창으로 듣기';}
+function lsnSet(m){if(!K.M||m===LSN.sel)return;var was=lsnPlaying(),b=0;
+  if(LSN.sel==='rec'){var a=LSN.a;if(a){b=lsnT2B(+a.currentTime||0);try{a.pause();}catch(er){}}}else{b=K.demo&&K.st==='play'?Math.max(0,visBeat()):K.pauseB;if(K.demo)stopExample(true);}
+  if(LSN.ended){b=0;LSN.ended=false;}LSN.sel=m;LSN.kind=m==='rec'?'rec':'choir';
+  if(m==='rec'){lsnAud();var t=lsnB2T(b),a2=LSN.a;if(a2){if(a2.readyState>=1){try{a2.currentTime=t;}catch(er){}}else a2._seek=t;}}else{K.pauseB=Math.max(0,Math.min(b,K.M.total-0.01));}
+  LSN.began=true;lsnChips();lsnTitle();if(was)lsnPlay();else lsnPaint();}
+function lsnAud(){var e=exPick(),a=LSN.a;if(!e)return null;
+  if(!a||a._u!==e.url){lsnKill();a=LSN.a=new Audio(e.url);a._u=e.url;a.preload='auto';
+    a.onloadedmetadata=function(){if(a._seek!=null){try{a.currentTime=a._seek;}catch(er){}a._seek=null;}};
+    a.onended=function(){if(LSN.a===a){LSN.ended=true;lsnPaint();}};
+    a.onerror=function(){if(LSN.a!==a)return;lsnKill();LSN.err=true;lsnPaint();};}
+  return a;}
+function lsnDom(){var b=$('krLsn');if(b)return b;var sec=K.scr&&K.scr.querySelector('.kr-check');if(!sec)return null;
+  b=document.createElement('div');b.className='kr-lsn';b.id='krLsn';b.hidden=true;
+  b.innerHTML='<div class="kr-lsncs" id="krLsnC" role="group" aria-label="듣기 방식"></div><button type="button" class="kr-lsnb" id="krLsnB" aria-label="듣기">'+IC.play+'</button><div class="kr-lsnr"><p class="kr-lsnt" id="krLsnT"></p><div class="kr-lsnp" aria-hidden="true"><i id="krLsnP"></i></div><p class="kr-lsnm" id="krLsnM"></p></div>';
+  var card=sec.querySelector('.kr-card');sec.insertBefore(b,card?card.nextSibling:null);
+  $('krLsnB').onclick=function(){bz();lsnToggle();};$('krLsnC').onclick=function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('.kr-lsnc'):null;if(!t)return;bz();lsnSet(t.getAttribute('data-m'));};return b;}
+function lsnOnCheck(){var b=lsnDom();if(!b||!K.M)return;var k=lsnKind();b.hidden=!k;if(K.scr)K.scr.setAttribute('data-lsn',k||'');if(!k){lsnStop();return;}
+  if(LSN.id!==K.M.id){LSN.id=K.M.id;lsnStop();LSN.sel=lsnDef();lsnChips();lsnTitle();lsnPlay();}else{var ok=lsnOpts().some(function(x){return x[0]===LSN.sel;});if(!ok)LSN.sel=lsnDef();lsnChips();lsnTitle();}
+  lsnLoop();}
+function lsnPlaying(){if(LSN.kind==='rec'){var a=LSN.a;return !!(a&&!a.paused&&!a.ended);}return !!(K.demo&&(K.st==='play'||K.st==='load'));}
+function lsnPlay(){if(!K.M)return;if(!LSN.sel)LSN.sel=lsnDef();var k=LSN.sel==='rec'?'rec':LSN.sel?'choir':'';LSN.kind=k;LSN.blocked=false;var c=null;try{c=ctx();if(c&&c.state!=='running')c.resume();}catch(er){}
+  if(k==='rec'){var a=lsnAud();if(!a)return;
+    if(LSN.ended||a.ended){try{a.currentTime=0;}catch(er){}}LSN.ended=false;LSN.err=false;LSN.began=true;
+    var p=a.play();if(p&&p.then)p.then(function(){lsnPaint();},function(){if(LSN.a!==a)return;LSN.blocked=true;lsnPaint();});}
+  else if(k==='choir'){var b0=LSN.began&&!LSN.ended&&K.pauseB>0&&K.pauseB<K.M.total-0.01?K.pauseB:0;LSN.ended=false;LSN.began=true;startDemo(b0,LSN.sel==='rec'?true:LSN.sel);
+    setTimeout(function(){if(c&&c.state!=='running'&&LSN.kind==='choir'){LSN.blocked=true;if(K.demo)stopExample(true);lsnPaint();}},600);}
+  lsnPaint();}
+function lsnToggle(){if(lsnPlaying()){if(LSN.kind==='rec')LSN.a.pause();else stopExample();lsnPaint();return;}lsnPlay();}
+function lsnKill(){var a=LSN.a;LSN.a=null;if(a){try{a.pause();a.removeAttribute('src');a.load();}catch(e){}}}
+function lsnStop(){lsnKill();LSN.began=false;LSN.ended=false;LSN.blocked=false;if(LSN.raf){cancelAnimationFrame(LSN.raf);LSN.raf=0;}}
+function lsnLoop(){if(LSN.raf)return;var f=function(){LSN.raf=0;if(!K.scr||K.scr.hidden||K.mode!=='check')return;lsnPaint();LSN.raf=requestAnimationFrame(f);};LSN.raf=requestAnimationFrame(f);}
+function lsnPaint(){var bt=$('krLsnB');if(!bt||!K.M)return;var on=lsnPlaying(),blk=LSN.blocked&&!on;
+  var ic=on?'p':'s';if(bt.getAttribute('data-ic')!==ic){bt.setAttribute('data-ic',ic);bt.innerHTML=on?IC.pause:IC.play;bt.setAttribute('aria-label',on?'멈춤':'듣기');}
+  bt.classList.toggle('kr-blink',blk);
+  var cur=0,tot=0;if(LSN.kind==='rec'){var a=LSN.a;tot=a&&isFinite(a.duration)?a.duration:0;cur=a?(a.currentTime||0):0;}
+  else{tot=K.M.total*spb();cur=(K.demo&&K.st==='play'?Math.max(0,visBeat()):(LSN.began?K.pauseB:0))*spb();}
+  if(LSN.ended)cur=tot;var pr=$('krLsnP');if(pr)pr.style.width=(tot>0?Math.min(100,cur/tot*100):0).toFixed(1)+'%';
+  var m=LSN.err?'녹음을 불러오지 못했어요':blk?'눌러서 듣기':LSN.ended?'다 들었어요 · 이제 불러 봐요':(mmss(cur)+(tot?' / '+mmss(tot):''));
+  var me=$('krLsnM');if(me&&me.textContent!==m)me.textContent=m;}
 /* 곡 화면으로 바로 나가기(재생·마이크·타이머 모두 멈춤, 결과는 저장 안 함) */
 function singLeave(){moreOpen(false);clearTimeout(K.hintT);var h=$('krHint');if(h)h.hidden=true;if(K.scr)K.scr.querySelectorAll('.kr-tag').forEach(function(t){t.parentNode.removeChild(t);});
   closeScr();if(curView()!=='song'&&typeof window.show==='function')window.show('song');}
 /* 처음 부를 때 한 번만 3초: 색 뜻·안전 한 줄 + 아래 단추 이름표 */
 function fb4First(){if(LS.get('bc3_kr_fb4hint',false))return;LS.set('bc3_kr_fb4hint',true);
   var st=$('krStage');if(!st)return;var h=$('krHint');if(!h){h=document.createElement('p');h.className='kr-hint';h.id='krHint';h.setAttribute('role','status');
-    h.innerHTML='<i class="g"></i>맞으면 초록 <i class="b"></i>틀리면 빨강<br>목이 따끔하면 멈춰요';st.appendChild(h);}
+    h.innerHTML='<i class="g"></i>맞으면 초록 · <i class="b"></i>틀리면 빨강';st.appendChild(h);}
   h.hidden=false;clearTimeout(K.hintT);K.hintT=setTimeout(function(){h.hidden=true;},3000);
   setTimeout(function(){['krLoop','krRestart','krPlay','krSlow','krEnd'].forEach(function(id,i){showTag($(id),2900,i%2?30:0);});},120);}/* 이름표가 겹치지 않게 하나 건너 한 칸 위 */
 /* ---------- 박자(음 시작) 판정 ----------

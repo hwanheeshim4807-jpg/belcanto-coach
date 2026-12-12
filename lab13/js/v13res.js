@@ -43,7 +43,7 @@
         '</g>' +
         '<g class="v13r-tense"><circle class="v13r-c1" r="10" fill="none" stroke="#E5484D" stroke-width="4"/><circle class="v13r-c2" r="10" fill="none" stroke="#E5484D" stroke-width="4"/>' +
           '<path class="v13r-neck" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/></g>' +
-        '<g class="v13r-arrow" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v13r-ar"/></g>' +
+        '<g class="v13r-arrow" stroke="#09131F" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="v13r-ar"/></g>' +
       '</svg>' +
       '<div class="v13r-note" aria-live="off"><b></b><span class="v13r-pbar"><i></i></span></div>' +
       '<div class="v13r-res" hidden><p></p></div>' +
@@ -64,7 +64,7 @@
     var cx = 150, cy = 112 + o*14;
     var rx = 34 + sp*30 - o*6, ry = 5 + o*34;
     var chin = 196 + o*22;
-    face.setAttribute('d', 'M40 0 L40 110 C40 ' + (chin-30) + ' 95 ' + chin + ' 150 ' + chin + ' C205 ' + chin + ' 260 ' + (chin-30) + ' 260 110 L260 0 Z');
+    face.setAttribute('d', 'M48 -60 L48 110 C48 ' + (chin-30) + ' 98 ' + chin + ' 150 ' + chin + ' C202 ' + chin + ' 252 ' + (chin-30) + ' 252 110 L252 -60');
     lip.setAttribute('cx', cx); lip.setAttribute('cy', cy); lip.setAttribute('rx', (rx+7).toFixed(1)); lip.setAttribute('ry', (ry+7).toFixed(1));
     var hr = Math.max(0.8, ry - 2), hx = Math.max(4, rx - 2);
     hole.setAttribute('cx', cx); hole.setAttribute('cy', cy); hole.setAttribute('rx', hx.toFixed(1)); hole.setAttribute('ry', hr.toFixed(1));
@@ -77,9 +77,62 @@
     lip.setAttribute('stroke', te > 0.5 ? '#E5484D' : '#09131F');
     /* 세로 화살표(턱 내림)는 예시에서만 */
     var ay0 = cy - ry - 14, ay1 = cy + ry + 14;
-    ar.setAttribute('d', 'M272 ' + (ay0).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' M265 ' + (ay1-8).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' L279 ' + (ay1-8).toFixed(1));
+    ar.setAttribute('d', 'M24 ' + (ay0).toFixed(1) + ' L24 ' + (ay1).toFixed(1) + ' M17 ' + (ay0+8).toFixed(1) + ' L24 ' + (ay0).toFixed(1) + ' L31 ' + (ay0+8).toFixed(1) + ' M17 ' + (ay1-8).toFixed(1) + ' L24 ' + (ay1).toFixed(1) + ' L31 ' + (ay1-8).toFixed(1));
     ar.parentNode.setAttribute('opacity', arw.toFixed(2));
+    sidePaint(o, te, arw);
   }
+  /* ---------- 고침 12-13 anat: 뮤즈 새 해부도 그림 — 옆 단면을 크게, 앞모습 입은 왼쪽 위 작은 판으로 ----------
+     바른 예(턱 세로로 열림) = oral_side_ma, 틀린 예·덜 열림 = oral_side_basic. 같은 구도라 0.4초 교차 페이드.
+     빛·화살표·이름표 칩은 그림 위 층(그림 좌표 = 원본 1440×960 픽셀: 입 (695,478) · 턱 끝 (660,560)) */
+  var NSs = 'http://www.w3.org/2000/svg', side = document.createElementNS(NSs, 'svg'), SK = { k:'', q:'-' };
+  side.setAttribute('class', 'v13r-side'); side.setAttribute('viewBox', '390 250 400 470'); side.setAttribute('preserveAspectRatio', 'xMidYMid slice'); side.setAttribute('aria-hidden', 'true');
+  side.innerHTML = '<defs><filter id="v13rBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter></defs>' +
+    '<rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="img/anat/oral_side_basic.webp" x="0" y="0" width="1440" height="960"/>' +
+    '<g class="v13r-sim" data-k="ma"><rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="img/anat/oral_side_ma.webp" x="0" y="0" width="1440" height="960"/></g>' +
+    '<ellipse class="v13r-sglow" cx="712" cy="492" rx="30" ry="52" filter="url(#v13rBlur)"/>' +
+    '<path class="v13r-sar" d="M752 430 L752 560 M738 546 L752 562 L766 546"/>';
+  fig.insertBefore(side, svg);
+  var sCss = document.createElement('style');
+  sCss.textContent =
+    '.v13r-side{position:absolute;left:6px;top:6px;bottom:6px;width:calc(100% - 62px);height:calc(100% - 12px);background:#fff;border-radius:12px}' +
+    '.v13r-fig .v13r-svg{position:absolute;left:14px;top:14px;z-index:1;width:36%;height:auto;max-height:44%;background:#C3BDE9;border-radius:12px;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(9,19,31,.18)}' +
+    '.v13r-sim{opacity:0;transition:opacity .4s ease}.v13r-sim.on{opacity:1}' +
+    '.v13r-sglow{opacity:0;transition:opacity .25s}.v13r-sglow.on{opacity:.5}' +
+    '.v13r-sar{fill:none;stroke:#09131F;stroke-opacity:.7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}' +
+    '.v13r-chip{position:absolute;z-index:2;display:flex;flex-direction:column;gap:1px;padding:6px 11px 7px 13px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(9,19,31,.22);opacity:0;transition:opacity .3s;pointer-events:none}' +
+    '.v13r-chip.on{opacity:1}.v13r-chip i{position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:9999px}' +
+    '.v13r-chip b{font-size:15px;line-height:20px;font-weight:700;color:#09131F}.v13r-chip span{font-size:14px;line-height:19px;font-weight:600;color:#09131F;white-space:nowrap}' +
+    '.v13r-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}' +
+    '.v13r-chip.on + .v13r-lead{opacity:1}.v13r-lead line{stroke:#09131F;stroke-width:1.5}.v13r-lead circle{fill:#09131F;stroke:#fff;stroke-width:1.5}' +
+    '.v13r-fig[data-res] .v13r-side,.v13r-fig[data-res] .v13r-chip,.v13r-fig[data-res] .v13r-lead{visibility:hidden}' +
+    '@media (prefers-reduced-motion:reduce){.v13r-sim,.v13r-sglow,.v13r-chip,.v13r-lead{transition:none}}';
+  document.head.appendChild(sCss);
+  var sChip = document.createElement('div'); sChip.className = 'v13r-chip'; sChip.setAttribute('aria-hidden', 'true'); sChip.innerHTML = '<i></i><b>턱</b><span></span>'; fig.appendChild(sChip);
+  var sLead = document.createElementNS(NSs, 'svg'); sLead.setAttribute('class', 'v13r-lead'); sLead.setAttribute('aria-hidden', 'true'); sLead.innerHTML = '<line/><circle r="4"/>'; fig.appendChild(sLead);
+  function sidePaint(o, te, arw){
+    SK.last = [o, te, arw];/* 12-13 화면 배치: 화면을 돌리거나 크기를 바꾸면 이름표 자리를 다시 놓음(아래 resize) */
+    var k = (o >= 0.5 && te < 0.5) ? 'ma' : 'basic', q = fig.getAttribute('data-q') || '', gl = side.querySelector('.v13r-sglow');
+    if (SK.k !== k){ SK.k = k; side.querySelector('.v13r-sim').classList.toggle('on', k === 'ma'); }
+    side.querySelector('.v13r-sar').style.opacity = arw > 0.5 ? 1 : 0;
+    var col = q === 'good' ? COL.good : (q === 'bad' ? COL.bad : (q === 'warn' ? COL.warn : ''));
+    gl.style.fill = col || 'transparent'; gl.classList.toggle('on', !!col);
+    if (SK.q !== q){ SK.q = q; sChip.classList.toggle('on', !!col);
+      sChip.querySelector('i').style.background = col || '#8B95A1';
+      sChip.querySelector('span').textContent = q === 'good' ? '세로로 열려요' : (q === 'bad' ? '덜 열렸어요' : (q === 'warn' ? '조금 더 열어요' : '')); }
+    if (!col) return;
+    try {
+      var c = side.getScreenCTM(), F = fig.getBoundingClientRect(); if (!c || !F.width) return;
+      var p = side.createSVGPoint(); p.x = 690; p.y = 520; p = p.matrixTransform(c);
+      var px = p.x - F.left, py = p.y - F.top, ch = sChip.offsetHeight, cx = 12, cy = F.height - ch - 12;
+      sChip.style.left = cx + 'px'; sChip.style.top = cy + 'px';
+      var ln = sLead.firstChild, dt = sLead.lastChild, ex = cx + sChip.offsetWidth;
+      ln.setAttribute('x1', px.toFixed(1)); ln.setAttribute('y1', py.toFixed(1)); ln.setAttribute('x2', ex.toFixed(1)); ln.setAttribute('y2', (cy + ch/2).toFixed(1));
+      dt.setAttribute('cx', px.toFixed(1)); dt.setAttribute('cy', py.toFixed(1));
+    } catch(e){}
+  }
+  var rzT13 = 0;
+  function rePlace13(){ clearTimeout(rzT13); rzT13 = setTimeout(function(){ try { if (SK.last) sidePaint(SK.last[0], SK.last[1], SK.last[2]); } catch(e){} }, 120); }
+  window.addEventListener('resize', rePlace13); window.addEventListener('orientationchange', function(){ rePlace13(); setTimeout(rePlace13, 400); });
   function setQ(q){ if (fig.getAttribute('data-q') !== q) fig.setAttribute('data-q', q); }
   function setNote(m, lo, hi){
     if (m == null){ noteB.textContent = ''; noteBox.classList.remove('on'); return; }
@@ -201,7 +254,7 @@
     var q, t;
     if (n < 15){ q = 'none'; t = '소리를 거의 못 쟀어요'; }
     else if (bad/n >= 0.4){ q = 'bad'; t = '높은 음에서 입이 덜 열렸어요'; }
-    else if (thr >= 3){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
+    else if (thr >= 5){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
     else if (bad/n >= 0.2){ q = 'warn'; t = '높은 음에서 조금 덜 열렸어요'; }
     else { q = 'good'; t = '높은 음에서도 잘 열렸어요'; }
     resP.textContent = t; resBox.hidden = false; fig.setAttribute('data-res', q); setQ('');
@@ -304,7 +357,7 @@
     '#resCard .dx-plan .scale-row span.dx-c-good{background:#16B364 !important}#resCard .dx-plan .scale-row span.dx-c-warn{background:#F5A400 !important}#resCard .dx-plan .scale-row span.dx-c-bad{background:#E5484D !important}' +
     /* 입 그림 */
     '.v13r{margin-top:12px;display:flex;flex-direction:column;gap:10px}' +
-    '.v13r-fig{position:relative;border-radius:16px;background:#C3BDE9;height:clamp(220px,calc(100dvh - 470px),400px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s ease,background-color .4s ease;overflow:hidden}' +
+    '.v13r-fig{position:relative;border-radius:16px;background:#C3BDE9;height:clamp(220px,calc(100dvh - 470px),400px);display:flex;align-items:center;justify-content:center;padding:0 56px 0 8px;box-sizing:border-box;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow .2s ease,background-color .4s ease;overflow:hidden}' +
     '.v13r-fig[data-q="good"]{box-shadow:inset 0 0 0 6px #16B364}.v13r-fig[data-q="warn"]{box-shadow:inset 0 0 0 6px #F5A400}.v13r-fig[data-q="bad"]{box-shadow:inset 0 0 0 6px #E5484D}' +
     '.v13r-svg{height:100%;width:auto;max-width:100%;display:block}' +
     '.v13r-note{position:absolute;right:12px;top:12px;bottom:12px;width:44px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .2s}' +
@@ -314,18 +367,18 @@
     '.v13r-pbar i{position:absolute;left:0;right:0;bottom:0;height:10%;border-radius:9999px;background:#09131F;transition:height .15s linear}' +
     '.v13r-res{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}' +
     '.v13r-res[hidden]{display:none}' +
-    '.v13r-res p{margin:0;font-size:26px;line-height:34px;font-weight:800;color:#09131F;word-break:keep-all}' +
+    '#view-resonance .v13r-res p{margin:0;font-size:26px;line-height:34px;font-weight:800;color:#09131F !important;opacity:1 !important;word-break:keep-all}' +
     '.v13r-fig[data-res="good"]{background:#16B364}.v13r-fig[data-res="warn"]{background:#F5A400}.v13r-fig[data-res="bad"]{background:#E5484D}.v13r-fig[data-res="none"]{background:#8B95A1}' +
     '.v13r-fig[data-res] .v13r-svg,.v13r-fig[data-res] .v13r-note{visibility:hidden}' +
-    '.v13r-fig[data-res="good"] .v13r-res p,.v13r-fig[data-res="bad"] .v13r-res p,.v13r-fig[data-res="none"] .v13r-res p{color:#fff}' +
-    '.v13r-cue{margin:0;min-height:28px;font-size:20px;line-height:28px;font-weight:700;color:#fff;text-align:center}' +
+    
+    '#view-resonance .v13r-cue{margin:0;min-height:28px;font-size:20px;line-height:28px;font-weight:700;color:#fff !important;opacity:1 !important;text-align:center}' +
     '.v13r-ex{display:flex;gap:8px}' +
     '.v13r-ex button{flex:1 1 0;min-height:48px;border-radius:9999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}' +
     '.v13r-ex button.on{background:#fff;color:#09131F;border-color:#fff}' +
     '.v13r-ex button:active{transform:scale(.97)}' +
     '.v13r-ex button[disabled]{opacity:.4;cursor:default}' +
     /* 가로: 왼쪽 그림, 오른쪽 아래 조작 */
-    '@media (orientation:landscape) and (max-height:560px){' +
+    '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){' +
       '#view-resonance.on{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-content:start}' +
       '#view-resonance.on > .back-btn,#view-resonance.on > h1{grid-column:1 / -1}' +
       '#view-resonance.on > h1{display:none}' +
@@ -338,14 +391,14 @@
   document.head.appendChild(css);
 
   /* 가로에서는 예시 단추를 오른쪽 칸(모음 칩 위)으로 옮겨 보이게 */
-  var exRow = Q('.v13r-ex'), mqL = window.matchMedia ? matchMedia('(orientation:landscape) and (max-height:560px)') : null;
+  var exRow = Q('.v13r-ex'), mqL = window.matchMedia ? matchMedia('(orientation:landscape) and (max-height:560px) and (max-width:1023px)') : null;
   function placeEx(){
     var land = mqL && mqL.matches;
     if (land && exRow.parentNode !== card){ card.appendChild(exRow); exRow.classList.add('in-card'); }
     else if (!land && exRow.parentNode !== wrap){ wrap.appendChild(exRow); exRow.classList.remove('in-card'); }
   }
   var css2 = document.createElement('style');
-  css2.textContent = '@media (orientation:landscape) and (max-height:560px){.v13r-ex.in-card{position:static;visibility:visible}}';
+  css2.textContent = '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){.v13r-ex.in-card{position:static;visibility:visible}}';
   document.head.appendChild(css2);
   placeEx(); if (mqL){ if (mqL.addEventListener) mqL.addEventListener('change', placeEx); else if (mqL.addListener) mqL.addListener(placeEx); }
 

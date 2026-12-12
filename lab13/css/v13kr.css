@@ -137,3 +137,36 @@
 .kr-scr .kr-check .kr-card .kr-sm,.kr-scr .kr-check .kr-gcard .kr-sm,.kr-scr .kr-check .kr-i3,.kr-scr .kr-check .kr-lic summary,.kr-scr .kr-check .kr-lic p{color:#4E5968 !important}
 /* 결과 화면 '고칠 마디가 없어요' 등 빈 칸 글: 무대 위에서 읽히게 */
 .kr-scr .kr-res .kr-none{color:rgba(255,255,255,.8) !important}
+
+/* ---------- fb13(12-13): 곡 고르면 성악가 녹음 자동 듣기 — 큰 ▶/⏸ + 진행 막대 한 줄 ---------- */
+.kr-scr .kr-lsn{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.kr-scr .kr-lsn[hidden]{display:none}
+.kr-scr .kr-lsnb{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:#09131F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.kr-scr .kr-lsnb svg{width:26px;height:26px;fill:currentColor}
+.kr-scr .kr-lsnb.kr-blink{animation:krBlink 1s ease-in-out infinite}
+@keyframes krBlink{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.kr-scr .kr-lsnr{flex:1;min-width:0}
+.kr-scr .kr-lsnt{margin:0 0 6px;font-size:16px;line-height:22px;font-weight:700;color:#fff !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr-scr .kr-lsnp{height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.kr-scr .kr-lsnp i{display:block;height:100%;width:0;background:#fff;border-radius:99px}
+.kr-scr .kr-lsnm{margin:6px 0 0;font-size:14px;line-height:20px;color:rgba(255,255,255,.78) !important;font-variant-numeric:tabular-nums}
+/* 위 막대가 듣기를 맡으니 예시 카드의 '▶ 예시 듣기' 줄은 숨김(카드의 가수·출처 글은 그대로) */
+.kr-scr[data-lsn="rec"] .kr-check .kr-exrow,.kr-scr[data-lsn="choir"] .kr-check .kr-exrow{display:none !important}
+@media (prefers-reduced-motion: reduce){.kr-scr .kr-lsnb.kr-blink{animation:none;outline:3px solid #fff;outline-offset:3px}}
+/* fb13c(12-13): 듣기 칸 — 성악가 · 반주만 · 합창 · 내 파트 (▶ 줄 위 한 줄) */
+.kr-scr .kr-lsn{flex-wrap:wrap}
+.kr-scr .kr-lsncs{flex:1 1 100%;display:flex;gap:6px;min-width:0}
+.kr-scr .kr-lsncs[hidden]{display:none}
+.kr-scr .kr-lsnc{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
+.kr-scr .kr-lsnc[aria-pressed="true"]{background:#fff;color:#09131F;border-color:#fff}
+/* 가로 휴대폰: 듣기 막대는 제목 줄 오른쪽(✕ 왼쪽)에 — 악보 확인 화면이 길어도 바로 보이게 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .kr-scr .kr-check{position:relative}
+  .kr-scr .kr-lsn{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));right:64px;width:min(50%,400px);margin:0;padding:6px 12px;gap:10px;box-sizing:border-box;background:#16222F}
+  .kr-scr .kr-lsnb{width:44px;height:44px}
+  .kr-scr .kr-lsnb svg{width:20px;height:20px}
+  .kr-scr .kr-lsnt{margin:0 0 4px;font-size:14px;line-height:18px}
+  .kr-scr .kr-lsnm{margin:2px 0 0}
+  .kr-scr .kr-lsncs{gap:4px}
+  .kr-scr .kr-lsnc{font-size:14px;padding:0 4px}
+}

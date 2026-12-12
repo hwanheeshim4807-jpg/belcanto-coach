@@ -9,8 +9,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#FFFFFF",
- "theme_color": "#FFFFFF",
+ "background_color": "#09131F",
+ "theme_color": "#09131F",
  "categories": [
   "education",
   "music"

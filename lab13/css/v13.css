@@ -341,7 +341,7 @@ body.v13-q-none .v13-glow{ box-shadow:inset 0 0 0 3px rgba(139,149,161,.6); }
 /* =====================================================================
    가로 화면: 왼쪽 그림·판정, 오른쪽 조작 2단. 주 단추가 내용을 덮지 않게
    ===================================================================== */
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .v13-day b{ font-size:56px; line-height:60px; }
   .v13-day{ margin:0 0 8px; }
   #view-today .lesson-card{ padding:14px 18px !important; }
@@ -403,7 +403,7 @@ body.v13-q-none .v13-glow{ box-shadow:inset 0 0 0 3px rgba(139,149,161,.6); }
 body.v13-kr .v13-glow{ z-index:9000; }
 
 /* ---------- 가로 2단: 오른쪽 칸 아래에 주 단추, 내용은 왼쪽(주 단추가 내용을 덮지 않음) ---------- */
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .view h1{ font-size:24px !important; line-height:32px !important; }
   .cta-bar,.ob-cta-bar{ left:auto !important; right:0 !important; transform:none !important; width:300px !important; max-width:300px !important; background:transparent !important; padding:8px 20px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) !important; }
   .view.has-cta,#view-onboard{ padding-right:320px !important; padding-bottom:22px !important; }
@@ -423,7 +423,7 @@ body.v13-kr .v13-glow{ z-index:9000; }
 }
 .v13-thfig .xr-hint,.v13-thfig p{ display:none !important; }
 .phone.v13-stage.v13-singing #view-sound .sound-main{ display:none !important; }
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .phone.v13-stage.v13-singing #view-sound .tone-card{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
   .phone.v13-stage.v13-singing #view-sound .sound-side{ grid-column:1 !important; }
   #view-theory-detail.on{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-content:start; }
@@ -433,14 +433,14 @@ body.v13-kr .v13-glow{ z-index:9000; }
   .v13-thfig .xr-host{ width:min(100%,190px) !important; }
   .v13-thfig img{ max-height:240px; object-fit:contain; }
 }
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .phone.v13-stage.v13-singing #view-sound .tone-card{ display:block !important; }
   .phone.v13-stage.v13-singing #view-sound .sound-side{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); column-gap:16px; align-items:start; }
   .phone.v13-stage.v13-singing #view-sound .sound-side > *{ grid-column:1; }
   .phone.v13-stage.v13-singing #view-sound .sound-side > .pitch-panel{ grid-column:2; grid-row:1 / span 5; margin-top:0 !important; }
   .phone.v13-stage #noteBig{ font-size:56px !important; line-height:60px !important; }
 }
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .m-tip{ right:10px !important; left:auto !important; width:280px !important; transform:none !important; }
 }
 .phone.v13-stage .view.on .drill-panel p,.phone.v13-stage .view.on .drill-panel span,.phone.v13-stage .view.on .drill-panel div,

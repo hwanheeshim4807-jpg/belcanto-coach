@@ -10,7 +10,7 @@
     <link rel="icon" href="icons/favicon-32.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#09131F" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="벨칸토 코치" />
@@ -64,6 +64,7 @@
       }
       @media (min-width:480px){
         .phone{ border-left:1px solid var(--line); border-right:1px solid var(--line); }
+        .phone.v13-stage,.phone.fb6v{ border-color:transparent; }/* 12-13: 어두운·색 바탕 화면에서 기둥 양옆 흰 줄 없앰 */
       }
 
       main{ flex:1; padding:calc(28px + env(safe-area-inset-top,0px)) 20px 24px; }
@@ -1069,17 +1070,15 @@
         .meter-card .tl-label,.meter-card .timeline,.meter-card .pitch-panel{ grid-column:2; }
         .meter-card .pitch-panel{ align-self:start; }
         .voice-review{ grid-column:1 / -1; }
-        .tone-card{ display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); column-gap:24px; align-items:center; padding:20px 24px; }
-        .tone-card .pitch-panel{ grid-column:2; grid-row:1 / span 4; margin-top:0; }
+        /* 12-13 화면 배치 정리: 옛 .tone-card 2단 격자는 뺌 — 13차 소리 내기는 세로 한 줄(css/v13sound.css). 가로 폰 규칙은 아래 블록에 그대로 */
         .pose-card{ display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:26px; align-items:start; padding:24px; }
         .pose-card .pose-fig{ grid-row:1 / span 10; width:100%; }
         .pose-card .pm-caption{ text-align:left; margin-top:2px; }
         .habit-list{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; }
-        #view-me .me-block{ max-width:760px; }
         .th-teacher{ width:120px; height:162px; }
       }
       /* ---------- landscape phones: side tab rail, everything core on one screen ---------- */
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         :root{ --app-w:100vw; }
         .phone{ padding-left:78px; }
         .tabbar{ left:0; transform:none; width:78px; max-width:78px; height:100dvh; flex-direction:column; border-top:0; border-right:1px solid var(--line); padding:10px 0 calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
@@ -1140,7 +1139,7 @@
         #view-voice.reviewing #voiceBody .anat-wrap svg{ height:clamp(210px,32dvh,300px); }
         .meter-card .hz-svg{ display:block; }
       }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         #voiceBody .anat-wrap svg{ height:calc(100dvh - 196px); }
         #view-voice.reviewing #voiceBody .anat-wrap svg{ height:calc(100dvh - 252px); }
         .vr-md{ display:block; }
@@ -1228,8 +1227,7 @@
       #view-sound .hz-svg, #view-sound .hz-foot{ display:none; }
       .sound-help{ margin:10px 2px 0; }
       @media (min-width:700px){
-        #view-sound .tone-card{ display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); column-gap:24px; align-items:start; padding:20px 22px; }
-        #view-sound .tone-card .pitch-panel{ grid-column:auto; grid-row:auto; margin-top:12px; }
+        /* 12-13 화면 배치 정리: 옛 2단 격자(align-items:start)가 13차 세로 카드의 피아노 폭을 0으로 만들어서 뺌 */
         .piano-keys{ height:78px; }
         .pkey.black{ height:47px; }
         .pattern-btn{ min-height:78px; padding:12px 16px; }
@@ -1237,7 +1235,7 @@
         .pattern-btn .pd{ font-size:13.5px; }
         .note-row{ margin-top:4px; }
       }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         .pattern-row{ margin-top:8px; }
         .pattern-btn{ min-height:54px; padding:7px 12px; }
         .pattern-btn .pd br{ display:none; }
@@ -1409,12 +1407,9 @@
       @media (min-width:700px){
         #voiceBody .anat-wrap svg{ height:clamp(280px,42dvh,380px); }
         #view-voice.reviewing #voiceBody .anat-wrap svg{ height:clamp(320px,48dvh,430px); }
-        .voice-review{
-          grid-column:2; grid-row:2 / span 4; align-self:start; margin-top:2px;
-          max-height:min(74dvh,780px); overflow-y:auto;
-        }
+        /* 12-13 화면 배치 정리: 옛 .voice-review 오른쪽 칸 규칙(align-self:start)은 뺌 — 13차 카드는 세로 한 줄이라 판이 반쪽 폭으로 줄었음 */
       }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         #voiceBody .anat-wrap svg{ height:calc(100dvh - 182px); min-height:140px; }
         #view-voice.reviewing #voiceBody .anat-wrap svg{ height:calc(100dvh - 176px); min-height:150px; }
         .voice-review{
@@ -1468,9 +1463,8 @@
         .pattern-btn .pd{ font-size:13.5px; line-height:18px; }
         .piano-keys{ height:196px; }
         .pkey .klabel{ font-size:13px; bottom:10px; }
-        #view-sound .tone-card{ grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr); }
       }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         .pattern-btn{ min-height:56px; padding:6px 10px; }
         .pattern-btn .pt{ font-size:16px; }
         .piano-keys{ height:clamp(104px,calc(100dvh - 286px),154px); }
@@ -1521,7 +1515,7 @@
       .cta-bar.m-cta-out{ animation:mCtaOut 150ms var(--m-out) forwards; pointer-events:none; }
       @keyframes mCtaIn{ from{ opacity:0; transform:translate(-50%,8px); } to{ opacity:1; transform:translate(-50%,0); } }
       @keyframes mCtaOut{ from{ opacity:1; transform:translate(-50%,0); } to{ opacity:0; transform:translate(-50%,8px); } }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         @keyframes mCtaIn{ from{ opacity:0; transform:translate(-50%,8px); } to{ opacity:1; transform:translate(-50%,0); } }
         @keyframes mCtaOut{ from{ opacity:1; transform:translate(-50%,0); } to{ opacity:0; transform:translate(-50%,8px); } }
       }
@@ -1643,7 +1637,7 @@
       .m-coach-title{ margin-top:6px; font-size:20px; line-height:28px; font-weight:700; }
       .m-coach-desc{ margin-top:4px; font-size:16px; line-height:24px; color:var(--ink-2); }
       .m-coach-card .btn-main{ margin-top:18px; }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         .m-coach-card{ left:auto; right:20px; transform:none; width:min(380px,calc(100vw - 150px)); }
         @keyframes mCoachIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
       }
@@ -1665,7 +1659,7 @@
         background:var(--teal); color:#fff; font-size:16px; font-weight:700;
         display:inline-flex; align-items:center; justify-content:center;
       }
-      @media (orientation:landscape) and (max-height:560px){
+      @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
         .m-tip{ left:auto; right:20px; transform:none; width:min(380px,calc(100vw - 150px)); bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         @keyframes mTipIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
       }
@@ -2159,10 +2153,10 @@
       <!-- ===== 호흡 자세와 습관 ===== -->
       <main class="view has-cta" id="view-neck">
         <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
-        <h1>호흡 자세와 습관</h1>
+        <h1>노래 전 풀기</h1><!-- 최종리뷰 12-13: 오늘·연습 탭 이름 하나로 -->
 
         <div class="bella-row" style="margin-top:20px">
-          <img class="bella-photo" id="neckTeacher" src="img/v3/9329512eb9.webp" alt="호흡 자세 선생님" />
+          <img class="bella-photo" id="neckTeacher" src="img/v3/9329512eb9.webp" alt="노래 전 풀기 선생님" />
           <div class="bubble">노래 전에 몸·숨·소리를 차례로 풀어주는 시간이에요.</div>
         </div>
 
@@ -2665,7 +2659,7 @@
           </button>
           <button type="button" class="prow press press-dark" data-go="sound">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4"/><path d="M8.5 7v10"/><path d="M13 4.5v15"/><path d="M17.5 8v8"/><path d="M21 10.5v3"/></svg></span>
-            <span class="txt"><span class="t">한 음 길게 · 도레미파솔 · 도미솔</span><span class="d" style="display:block">피아노 건반 소리를 따라 불러요.</span><!-- 고침 fb7 12-12: '소리 내기' 대신 연습 이름 --></span>
+            <span class="txt"><span class="t">소리 내기</span><span class="d" style="display:block">한 음 길게 · 도레미파솔 · 도미솔, 피아노 소리를 따라 불러요.</span><!-- 최종리뷰 12-13: 오늘과 같은 이름 --><!-- 고침 fb7 12-12: '소리 내기' 대신 연습 이름 --></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="vibrato">
@@ -2675,7 +2669,7 @@
           </button>
           <button type="button" class="prow press press-dark" data-go="resonance">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></span>
-            <span class="txt"><span class="t">세로로 내는 소리 연습</span><span class="d" style="display:block">턱을 세로로 열어 울림을 음 높이에 맞춰요.</span></span>
+            <span class="txt"><span class="t">높은 음에서 턱 열기</span><span class="d" style="display:block">턱을 세로로 열어 울림을 음 높이에 맞춰요.</span></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="larynx">
@@ -2690,7 +2684,7 @@
           </button>
           <button type="button" class="prow press press-dark" data-go="neck">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v3"/><path d="M5 20c.8-4.5 3.4-6.5 7-6.5s6.2 2 7 6.5"/></svg></span>
-            <span class="txt"><span class="t">호흡 자세와 습관</span><span class="d" style="display:block">노래 전 준비 3장과 목 습관을 챙겨요.</span></span>
+            <span class="txt"><span class="t">노래 전 풀기</span><span class="d" style="display:block">숨 “스—”·빨대 사이렌·허밍과 목 습관을 챙겨요.</span><!-- 최종리뷰 12-13: 오늘과 같은 이름 --></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
@@ -2937,7 +2931,7 @@
         song:   { label:'반주 시작하기', weak:false, act:songCta },
         neck:   { label:'연습으로 돌아가기', weak:false, act:function(){ show('practice'); } },
         vibrato:  { label:'비브라토 연습 시작하기', weak:false, act:function(){ drillCta('vibrato'); } },
-        resonance:{ label:'세로로 내는 소리 연습 시작하기', weak:false, act:function(){ drillCta('resonance'); } },
+        resonance:{ label:'턱 열기 연습 시작하기', weak:false, act:function(){ drillCta('resonance'); } },
         larynx:   { label:'후두 안정 연습 시작하기', weak:false, act:function(){ drillCta('larynx'); } },
         vowel:    { label:'모음 연습 시작하기', weak:false, act:function(){ drillCta('vowel'); } },
         practice: null,
@@ -3422,7 +3416,7 @@
       var voiceGauge = makeGauge({ bar:'voiceHzBar', dot:'voiceBarDot', num:'voiceHzNum', note:'voiceNoteName', cents:'voiceCents', min:'voiceBarMin', mid:'voiceBarMid', max:'voiceBarMax' });
       var soundGauge = makeGauge({ bar:'soundHzBar', dot:'soundBarDot', num:'soundHzNum', note:'soundNoteName', cents:'soundCents', min:'soundBarMin', mid:'soundBarMid', max:'soundBarMax' });
       var ISSUES = {
-        throat: { q:'bad',  word:'목이 조여요',   chip:'목에 힘이 들어가요',   say:'목에 힘이 들어가요. 그림에서 목이 빨개졌어요.', fix:'어깨를 내리고 다시 해 봐요.', red:true },
+        throat: { q:'bad',  word:'목이 조여요',   chip:'목에 힘이 들어가요',   say:'목에 힘이 들어가요. 그림에서 목이 빨개졌어요.', fix:'소리를 반으로 줄여요.', red:true },
         breath: { q:'warn', word:'숨이 섞여요',   chip:'숨 소리가 많이 섞여요', say:'숨 소리가 많이 섞여요. 소리 시작을 부드럽게 붙여요, 숨을 더 넣지 않아요.', fix:'소리 시작을 부드럽게 붙여요. 숨을 더 넣지 않아요.', red:false }, /* 고침 재리뷰 function6 */
         pitch:  { q:'warn', word:'음이 흔들려요', chip:'음이 위아래로 흔들려요', say:'음이 흔들려요. 한 음을 짧게 끊어 내 봐요.', fix:'한 음을 짧게 끊어 내 봐요.', red:false }
       };
@@ -4113,7 +4107,7 @@
                  say:'스케일을 부르고 2초 뒤 반음 올려 이어요.',
                  done:'음역대 끝까지 이어 불렀어요', off:{ 2:'low', 5:'high', 7:'low' } }
       };
-      /* 파트별 연습 음역대 기본값 (MIDI, 소리 나는 높이 기준). 정확한 값은 클로드가 확인해요. */
+      /* 파트별 연습 음역대 기본값 (MIDI, 소리 나는 높이 기준) = 초보 연습 음역. 전문가 꼭대기·잰 음역은 아래 PART_FULL·partRangeFor (고침 최종리뷰 12-13) */
       var PART_RANGES = {
         '소프라노': { lo:60, hi:79 },
         '메조소프라노': { lo:57, hi:77 }, /* 더함(디자인 11차 D8): engine VOICES.mezzo(57~79) 안쪽 */
@@ -4137,8 +4131,46 @@
         var pc = ((m % 12) + 12) % 12;
         return ABS_WEST[pc] + (Math.floor(m / 12) - 1);
       }
+      /* 고침 최종리뷰 12-13: 파트 음역은 이 표 하나(PART_FULL)로 — 소리 내기(rangeForPart)·턱 열기(v3drills plan)·빨대 사이렌(v3prep)·첫 화면 음역 테스트(v13onboard PARTS)·v3more RANGE가 모두 여기서 읽음.
+         min = 파트 맨 아래(engine VOICES.lo), lo~hi = 초보 연습 음역(PART_RANGES와 같음, 안전), pro = 전문가 꼭대기(테너 C5·소프라노 A5·메조 G5·알토 E5·바리톤 G4·베이스 E4),
+         max = 잰 내 음역이 있을 때만 갈 수 있는 파트 한계(engine VOICES.hi를 넘지 않음). 테너는 초보 G4(67)·전문가 C5(72) 한 가지 값 */
+      var PART_FULL = {
+        '소프라노':     { id:'soprano',  min:60, lo:60, hi:79, pro:81, max:83 },
+        '메조소프라노': { id:'mezzo',    min:57, lo:57, hi:77, pro:79, max:79 },
+        '알토':         { id:'alto',     min:53, lo:55, hi:74, pro:76, max:77 },
+        '테너':         { id:'tenor',    min:48, lo:48, hi:67, pro:72, max:72 },
+        '바리톤':       { id:'baritone', min:43, lo:45, hi:64, pro:67, max:67 },
+        '베이스':       { id:'bass',     min:40, lo:40, hi:60, pro:64, max:64 }  /* 베이스 교수 3: 미2(E2)부터, 전문가는 미4(E4)까지 — 첫 화면·엔진과 같은 값 */
+      };
+      (function(){ for (var k in PART_FULL) if (PART_RANGES[k]){ PART_RANGES[k].lo = PART_FULL[k].lo; PART_RANGES[k].hi = PART_FULL[k].hi; } })();
+      function partFullOf(p){
+        if (PART_FULL[p]) return PART_FULL[p];
+        for (var k in PART_FULL) if (PART_FULL[k].id === p) return PART_FULL[k];
+        return null;
+      }
+      /* 파트(한글 이름 또는 soprano 같은 id)의 연습 음역 {lo,hi,top}. 전문가(expert)는 꼭대기를 pro까지 엶. 초보는 그대로.
+         잰 내 음역(BCDay.range = bc3_range)이 있으면 파트를 고른 뒤에도 씀 — 단 파트 음역(min~max) 안에서만:
+         아래 = 잰 낮은 끝(파트 min 밑으로는 안 감), 위 = 전문가는 잰 높은 끝(max까지), 초보는 초보 꼭대기를 넘지 않고 잰 값이 더 낮으면 낮춤 */
+      function partRangeFor(p, lv){
+        var F = partFullOf(p); if (!F) return null;
+        var ex = (lv != null ? lv : (typeof level !== 'undefined' ? level : 'beginner')) === 'expert';
+        var o = { lo:F.lo, hi:ex ? F.pro : F.hi, top:ex ? F.pro : F.hi };
+        var M = null; try { M = window.BCDay && BCDay.range ? BCDay.range() : null; } catch(e){}
+        if (M && M.hi >= F.min + 5 && M.lo <= F.max - 5){
+          o.lo = Math.max(F.min, Math.min(M.lo, F.lo + 5));
+          /* 총괄 결정 12-13: 잰 꼭대기는 사이렌 위쪽을 잘라 낮게 잡히므로 2반음 여유. 파트 상한(전문가 max · 초보 hi)은 넘지 않음 */
+          o.hi = ex ? Math.min(F.max, M.hi + 2) : Math.min(F.hi, M.hi + 2);
+          o.hi = Math.max(o.hi, o.lo + 9); o.mine = true;
+        }
+        return o;
+      }
+      /* 노래(곡 추천·조옮김)의 '편한 높이' = 파트 아래 끝 ~ 파트 고음(pro). 연습 사다리의 초보 꼭대기(hi)는 일부러 낮춘 값이라 곡에는 쓰지 않음
+         (베이스 도4·소프라노 솔5로 보면 거의 모든 곡을 낮춰 권하게 됨 — 베이스 교수 3·소프라노 교수 5). 잰 내 음역이 있으면 그 안으로 */
+      function partSongRange(p){ var o = partRangeFor(p, 'expert'); return o ? [o.lo, o.hi] : null; }
       function rangeForPart(){
         var p = (typeof profilePart !== 'undefined' && profilePart) ? profilePart : '모르겠어요';
+        var o = partRangeFor(p);
+        if (o) return { lo:o.lo, hi:o.hi };
         return PART_RANGES[p] || PART_RANGES['모르겠어요'];
       }
       function startMidi(){ return soundStartMidi; }
@@ -5044,7 +5076,7 @@
       /* ---------- theory-linked drills: vibrato / resonance / larynx / vowel ----------
          Demo shells like voice & sound: the panel shows what to watch.
          Real mic analysis hooks in later (Claude). */
-      var DRILL_LABEL = { vibrato:'비브라토 연습 시작하기', resonance:'세로로 내는 소리 연습 시작하기', larynx:'후두 안정 연습 시작하기', vowel:'모음 연습 시작하기' };
+      var DRILL_LABEL = { vibrato:'비브라토 연습 시작하기', resonance:'턱 열기 연습 시작하기', larynx:'후두 안정 연습 시작하기', vowel:'모음 연습 시작하기' };
       var drillState = {
         vibrato:{ mode:'straight', running:false, raf:null, start:0 },
         resonance:{ mode:'a', running:false, raf:null, start:0 },
@@ -5220,7 +5252,7 @@
           refs:'근거 · Watson & Hixon 1985; Thorpe 외 2001; Thomasson & Sundberg 1999; Sonninen 외 2005; Miller 1986' },
         { t:'성구와 파사지오', img:'img/v3/a781e90f66.webp', alt:'전문가 알토 선생님', go:'neck', card:1, goLabel:'빨대 사이렌 · 파사지오 띠 연습',
           sure:[
-            '성구는 무엇보다 성대가 떨리는 방식의 차이예요. 가슴 소리 쪽은 성대가 두껍게 길게 닿고, 머리 소리 쪽은 성대가 얇게 닿아요.', /* 고침 재리뷰 function6: 머리 소리 = 가성 아님 */
+            '성구는 무엇보다 성대가 떨리는 방식의 차이예요. 가슴 소리 쪽은 성대가 두껍게 오래 닿고, 머리 소리 쪽은 성대가 얇게 닿아요.', /* 고침 재리뷰 function6: 머리 소리 = 가성 아님 */
             '음계를 올라가면 어느 높이에서 가슴 소리에서 머리 소리로 바뀌어요. 그 근처가 전환 구간(파사지오)이에요.',
             '훈련은 이 경계에서 소리가 뚝 뒤집히지 않고 고르게 이어지게 하는 거예요. 믹스 소리가 바로 이 일이에요.',
             '전환 위치는 성부마다 달라요. 소프라노 첫 전환은 E4–F#4, 둘째는 E5–F#5예요.'
@@ -5240,7 +5272,7 @@
           recap:'눌린 소리와 숨 섞인 소리 사이, 성대가 부드럽게 끝까지 닫히고 숨이 고르게 흐르는 발성이 목표예요.',
           link:'부르면서 확인하기에서 바른 소리와 목 조인 소리를 화면 색으로 확인해요.',
           refs:'근거 · Gauffin & Sundberg 1989; Titze 1994; Sundberg 1987' },
-        { t:'울림 맞추기', img:'img/v3/1a998ac1ca.webp', alt:'전문가 바리톤 선생님', go:'resonance', goLabel:'세로로 내는 소리 연습',
+        { t:'울림 맞추기', img:'img/v3/1a998ac1ca.webp', alt:'전문가 바리톤 선생님', go:'resonance', goLabel:'높은 음에서 턱 열기',
           sure:[
             '목 안과 입 안은 울림통이에요. 그 안에서 울림이 큰 자리가 있어요(포먼트).', /* 고침 재리뷰 D2 */
             '남성과 낮은 성부에서는 훈련된 가수가 3 kHz 근처에 소리를 모아요(싱어즈 포먼트). 그래서 오케스트라를 뚫고 나가요.',
@@ -5250,7 +5282,7 @@
           ],
           honest:'싱어즈 포먼트를 “3 kHz 근처의 봉우리”로만 정의하면 거의 모든 모음에 있게 돼요. 그래서 “집중된 큰 봉우리”라고 설명해야 해요.',
           recap:'',
-          link:'세로로 내는 소리 연습에서 음이 올라갈수록 턱을 세로로 열어 울림을 맞춰 봐요.',
+          link:'턱 열기 연습에서 음이 올라갈수록 턱을 세로로 열어 울림을 맞춰 봐요.',
           refs:'근거 · Sundberg 1974; Joliveau 외 2004; Henrich 외 2011; Sundberg & Skoog 1997' },
         { t:'후두 위치', img:'img/v3/7b97b7b5c6.webp', alt:'전문가 테너 선생님', go:'larynx', goLabel:'후두 안정 연습',
           sure:[
@@ -5431,7 +5463,7 @@
         '목이 조여요': [
           { type:'이론', t:'올바른 발성', d:'바른 소리와 목 조인 소리 구분하기', th:2, sum:'바른 소리와 목 조인 소리는 어떻게 다를까요' },
           { type:'연습', t:'부르면서 확인하기', d:'목이 조이면 화면이 빨개져요. 흘깃 보며 힘 빼기', go:'voice' },
-          { type:'연습', t:'호흡 자세와 습관', d:'빨대 사이렌으로 목 힘 빼고 소리 풀기', go:'neck' }
+          { type:'연습', t:'노래 전 풀기', d:'빨대 사이렌으로 목 힘 빼고 소리 풀기', go:'neck' }
         ],
         '고음이 어려워요': [
           /* 더함(디자인 11차 D2): 고음에서 걸리는 곳은 파사지오 — 이론을 성구와 파사지오로, 셋째를 빨대 사이렌(호흡 자세 화면)으로 */
@@ -5447,7 +5479,7 @@
         '숨이 모자라요': [
           { type:'이론', t:'숨과 지지', d:'내쉬는 동안 숨 압력을 고르게 다루는 법', th:0, sum:'내쉬는 동안 숨 압력을 고르게 다루는 법' },
           { type:'연습', t:'숨 쉬기', d:'4초 들이쉬고 3초 머물고 8초 내쉬기', go:'lesson' }, /* 더함(디자인 11차 D5) */
-          { type:'연습', t:'호흡 자세와 습관', d:'갈비뼈 넓히고 “스—”로 숨 준비하기', go:'neck' }
+          { type:'연습', t:'노래 전 풀기', d:'갈비뼈 넓히고 “스—”로 숨 준비하기', go:'neck' }
         ]
       };
       function renderSession(){
@@ -5864,7 +5896,7 @@
         lesson: ['숨은 천천히, 갈비뼈와 배가 함께 넓어지게', '그림을 보면서 따라 하면 돼요.'], /* 더함(디자인 11차 D5) */
         sound: ['한 음씩 눌러서 확인해요', '건반을 누르면 그 음을 들려줘요.'],
         song: ['악보를 넣으면 반주가 나와요', '파트별로 따로 들을 수 있어요.'],
-        neck: ['자세를 따라 하면 돼요', '힘들면 바로 멈춰요.'],
+        neck: ['자세를 따라 하면 돼요', ''],
         vibrato: ['한 음을 길게 내며 파장을 봐요', '고르게 흔들리면 잘하고 있는 거예요.'],
         review: ['잘한 부분과 고칠 부분을 나눠서 들을 수 있어요', '구간을 누르면 그 부분만 다시 들려줘요.'],
         theory: ['모르는 건 여기서 읽어요', '연습하다 궁금한 게 생기면 다시 와요.']
@@ -5886,35 +5918,41 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=L1212-2233"></script>
-    <script src="js/parts.js?v=L1212-2233"></script>
-    <script src="js/voice.js?v=L1212-2233"></script>
-    <script src="js/choir-sound.js?v=L1212-2233"></script>
-    <script src="js/soundkit.js?v=L1212-2233"></script>
-    <script src="js/ear.js?v=L1212-2233"></script>
-    <script src="js/xrayfig.js?v=L1212-2233"></script>
-    <script src="js/v3wire.js?v=L1212-2233"></script>
-    <script src="js/v3more.js?v=L1212-2233"></script>
-    <script src="js/v3prep.js?v=L1212-2233"></script>
-    <script src="js/v3final.js?v=L1212-2233"></script>
-    <script src="js/v3vib.js?v=L1212-2233"></script>
-    <script src="js/v3drills.js?v=L1212-2233"></script>
-    <script src="js/v3breath.js?v=L1212-2233"></script>
-    <script src="js/v3score.js?v=L1212-2233"></script>
-    <script src="js/v3karaoke.js?v=L1212-2233"></script>
-    <script src="js/feature-keys.js?v=L1212-2233"></script>
-    <script src="js/feature-streak.js?v=L1212-2233"></script>
-    <script src="js/feature-share.js?v=L1212-2233"></script>
-    <script src="js/v3singsync.js?v=L1212-2233"></script>
-    <script src="js/v3singers.js?v=L1212-2233"></script>
-    <script src="js/v3install.js?v=L1212-2233"></script>
-    <script src="js/v3guard.js?v=L1212-2233"></script>
-    <script src="js/v13.js?v=L1212-2233"></script>
-    <script src="js/v13les.js?v=L1212-2233"></script>
-    <script src="js/v13res.js?v=L1212-2233"></script>
-    <script src="js/v13today.js?v=L1212-2233"></script>
-    <script src="js/v13larynx.js?v=L1212-2233"></script>
-    <script src="js/v13warm.js?v=L1212-2233"></script>
+      <script src="js/engine.js?v=L1213-0343d"></script>
+    <script src="js/parts.js?v=L1213-0343d"></script>
+    <script src="js/voice.js?v=L1213-0343d"></script>
+    <script src="js/choir-sound.js?v=L1213-0343d"></script>
+    <script src="js/soundkit.js?v=L1213-0343d"></script>
+    <script src="js/ear.js?v=L1213-0343d"></script>
+    <script src="js/xrayfig.js?v=L1213-0343d"></script>
+    <script src="js/v3wire.js?v=L1213-0343d"></script>
+    <script src="js/v3more.js?v=L1213-0343d"></script>
+    <script src="js/v3prep.js?v=L1213-0343d"></script>
+    <script src="js/v3final.js?v=L1213-0343d"></script>
+    <script src="js/v3vib.js?v=L1213-0343d"></script>
+    <script src="js/v3drills.js?v=L1213-0343d"></script>
+    <script src="js/v13tts.js?v=L1213-0343d"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Supertonic 3) 먼저, 없으면 기기 음성 -->
+    <script src="js/v3breath.js?v=L1213-0343d"></script>
+    <script src="js/v3score.js?v=L1213-0343d"></script>
+    <script src="js/v3karaoke.js?v=L1213-0343d"></script>
+    <script src="js/feature-keys.js?v=L1213-0343d"></script>
+    <script src="js/feature-streak.js?v=L1213-0343d"></script>
+    <script src="js/feature-share.js?v=L1213-0343d"></script>
+    <script src="js/v3singsync.js?v=L1213-0343d"></script>
+    <script src="js/v3singers.js?v=L1213-0343d"></script>
+    <script src="js/v3install.js?v=L1213-0343d"></script>
+    <script src="js/v3guard.js?v=L1213-0343d"></script>
+    <script src="js/v13.js?v=L1213-0343d"></script>
+    <script src="js/v13headfig.js?v=L1213-0343d"></script>
+    <script src="js/v13label.js?v=L1213-0343d"></script>
+    <script src="js/v13les.js?v=L1213-0343d"></script>
+    <script src="js/v13res.js?v=L1213-0343d"></script>
+    <script src="js/v13today.js?v=L1213-0343d"></script>
+    <script src="js/v13larynx.js?v=L1213-0343d"></script>
+    <script src="js/v13replay.js?v=L1213-0343d"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
+    <script src="js/v13close.js?v=L1213-0343d"></script>
+    <script src="js/v13warm.js?v=L1213-0343d"></script>
+    <script src="js/v13onboard.js?v=L1213-0343d"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 <style id="kr-motion">
 /* 뮤즈 10차 모션(kr-final-motion.css를 옮김, 순수 CSS). 실시간 음정 점·선·가사 차오름에는 모션을 주지 않음.
@@ -5955,12 +5993,16 @@
   .kr-sing.kr-mic .kr-scard::after{display:none}
 }
 </style>
-<link rel="stylesheet" href="css/v13.css?v=L1212-2233" />
-<link rel="stylesheet" href="css/v13today.css?v=L1212-2233" />
-<link rel="stylesheet" href="css/v13kr.css?v=L1212-2233" />
-<link rel="stylesheet" href="css/v13voice.css?v=L1212-2233" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
-<link rel="stylesheet" href="css/v13sound.css?v=L1212-2233" /><!-- fb7 12-12: 소리 내기 = 한 화면 큰 피아노(한 음 길게·도레미파솔·도미솔) -->
-<link rel="stylesheet" href="css/v13larynx.css?v=L1212-2233" /><!-- fb10 12-12: 후두 안정 연습 = 움직이는 해부 그림 -->
-<link rel="stylesheet" href="css/v13warm.css?v=L1212-2233" /><!-- fb11b 12-12: 노래 전 풀기 = 따라 하기/알아 두기 단추 2개, 느리게 -->
-<div id="labBadge">시험판 1212-2233</div></body>
+<link rel="stylesheet" href="css/v13.css?v=L1213-0343d" />
+<link rel="stylesheet" href="css/v13today.css?v=L1213-0343d" />
+<link rel="stylesheet" href="css/v13kr.css?v=L1213-0343d" />
+<link rel="stylesheet" href="css/v13voice.css?v=L1213-0343d" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
+<link rel="stylesheet" href="css/v13sound.css?v=L1213-0343d" /><!-- fb7 12-12: 소리 내기 = 한 화면 큰 피아노(한 음 길게·도레미파솔·도미솔) -->
+<link rel="stylesheet" href="css/v13nostop.css?v=L1213-0343d" /><!-- 12-12: 안전 안내 문구(멈춰요) 숨김 -->
+<link rel="stylesheet" href="css/v13larynx.css?v=L1213-0343d" /><!-- fb10 12-12: 후두 안정 연습 = 움직이는 해부 그림 -->
+<link rel="stylesheet" href="css/v13close.css?v=L1213-0343d" /><!-- fb13 12-13: 어디서나 바로 나가기 빨간 ✕ -->
+<link rel="stylesheet" href="css/v13warm.css?v=L1213-0343d" /><!-- fb11b 12-12: 노래 전 풀기 = 따라 하기/알아 두기 단추 2개, 느리게 -->
+<link rel="stylesheet" href="css/v13onboard.css?v=L1213-0343d" />
+<link rel="stylesheet" href="css/v13fit.css?v=L1213-0343d" /><!-- 12-13: 기기별 화면 배치(폰 세로·폰 가로·태블릿·PC) 마무리 --><!-- 12-13: 첫 화면 새 흐름 -->
+<div id="labBadge">시험판 1213-0343</div></body>
 </html>

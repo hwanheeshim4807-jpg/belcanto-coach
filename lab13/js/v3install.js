@@ -26,7 +26,7 @@ var cleanUrl=location.href.split('#')[0].replace(/([?&])install=1(&|$)/,'$1').re
 var css='.bci-dim{position:fixed;inset:0;background:rgba(25,31,40,.45);z-index:9000;display:flex;align-items:flex-end;justify-content:center;font-family:Pretendard Variable,-apple-system,sans-serif}'+
 '.bci-sheet{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;color:#191F28}'+
 '@media (min-width:700px){.bci-dim{align-items:center}.bci-sheet{border-radius:24px}}'+
-'@media (orientation:landscape) and (max-height:560px){.bci-dim{align-items:center}.bci-sheet{border-radius:20px;max-height:94vh;padding:18px 20px}}'+
+'@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){.bci-dim{align-items:center}.bci-sheet{border-radius:20px;max-height:94vh;padding:18px 20px}}'+
 '.bci-sheet h2{font-size:21px;font-weight:700;margin:0 0 6px;letter-spacing:-.02em}'+
 '.bci-sheet p.bci-s{font-size:15px;color:#4E5968;margin:0 0 16px;line-height:1.5}'+
 '.bci-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}'+

@@ -15,7 +15,7 @@
 /* 음마다 판정 글은 말하지 않음(그림 점 색으로만) */
 #view-larynx.lx13.dx6-run #larCard.dx-good #larStatus,
 #view-larynx.lx13.dx6-run #larCard.dx-warn #larStatus,
-#view-larynx.lx13.dx6-run #larCard.dx-bad #larStatus{ visibility:hidden; }
+#view-larynx.lx13.dx6-run #larCard.dx-bad #larStatus{ display:none !important; }
 #view-larynx.lx13 #larCard,#view-larynx.lx13 #larCard.dx-good,#view-larynx.lx13 #larCard.dx-warn,#view-larynx.lx13 #larCard.dx-bad,#view-larynx.lx13 #larCard.dx-wait,#view-larynx.lx13 #larCard.dx-base{
   background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin-top:10px !important;
   display:flex !important; flex-direction:column; gap:10px; }
@@ -82,7 +82,7 @@
 }
 
 /* ---- 가로(844x390 등): 왼쪽 그림, 오른쪽 단추·판정 ---- */
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   /* 다른 화면(소리 내기)의 가로 규칙이 꺼진 화면까지 보이게 해서, 후두 화면이 켜졌을 땐 감춤 */
   .phone.v13-stage:has(#view-larynx.on) #view-sound.has-cta:not(.on),.phone:has(#view-larynx.on) #view-sound.has-cta:not(.on){ display:none !important; }
   #view-larynx.lx13.on{ display:grid !important; grid-template-columns:auto minmax(0,1.05fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); column-gap:16px; align-items:start; padding:8px 14px 8px 14px !important; }
@@ -93,4 +93,34 @@
   #view-larynx.lx13 .lx-bars{ height:24px; margin-top:2px; }
   #view-larynx.lx13 .lx-round{ position:absolute; display:none; }
   #view-larynx.lx13 #larCard{ grid-column:3; grid-row:1 / 3; margin-top:0 !important; max-height:calc(100dvh - 92px); }
+}
+
+/* ---------- 고침 12-13 anat: 뮤즈 새 해부도 그림(js/v13larynx.js .lx-pic) ----------
+   옛 선 그림은 숨기고, 흰 판 위 수채 옆 단면 + 위 층(후두 점·편안한 자리 띠·화살표·이름표 칩) */
+#view-larynx.lx13 .lx-fig{ position:relative; }
+#view-larynx.lx13 .lx-svg{ display:none !important; }
+.lx-pic{ display:block; width:100%; height:auto; aspect-ratio:470 / 430; max-height:min(52vh,440px); background:#fff; border-radius:12px; }
+.lxp-im{ opacity:0; transition:opacity .4s ease; }
+.lxp-im.on{ opacity:1; }
+.lxp-home{ fill:#16B364; fill-opacity:.16; }
+.lxp-homeln{ stroke:#16B364; stroke-width:3; stroke-dasharray:12 9; }
+.lxp-glow{ opacity:0; transition:opacity .25s; }
+.lxp-glow.on{ opacity:.55; }
+.lxp-dot{ stroke:#FFFFFF; stroke-width:4; transition:fill .2s; filter:drop-shadow(0 1px 2px rgba(9,19,31,.45)); }
+.lxp-up,.lxp-dn{ fill:none; stroke:#E5484D; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .2s; }
+.lxp-wave path{ fill:none; stroke:#09131F; stroke-opacity:.55; stroke-width:4; stroke-linecap:round; opacity:0; }
+.lxp-voice .lxp-wave path{ animation:lxWave 1s ease-out infinite; }
+.lxp-voice .lxp-wave path:nth-child(2){ animation-delay:.18s; }
+.lxp-voice .lxp-wave path:nth-child(3){ animation-delay:.36s; }
+.lxp-chip{ position:absolute; z-index:2; display:flex; flex-direction:column; gap:1px; padding:6px 11px 7px 13px; background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(9,19,31,.22); pointer-events:none; }
+.lxp-chip i{ position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:9999px; }
+.lxp-chip b{ font-size:15px; line-height:20px; font-weight:700; color:#09131F; }
+.lxp-chip span{ font-size:14px; line-height:19px; font-weight:600; color:#09131F; white-space:nowrap; }
+.lxp-chip span:empty{ display:none; }
+.lxp-lead{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; z-index:1; }
+.lxp-lead line{ stroke:#09131F; stroke-width:1.5; }
+@media (prefers-reduced-motion: reduce){ .lxp-im,.lxp-dot,.lxp-up,.lxp-dn,.lxp-glow{ transition:none; } .lxp-voice .lxp-wave path{ animation:none; opacity:0; } }
+html[data-reduced="1"] .lxp-im{ transition:none; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-larynx.lx13 .lx-pic{ max-height:calc(100dvh - 120px); width:auto; margin:0 auto; }
 }

@@ -1,0 +1,4 @@
+/* 12-12 사용자 요청: "목이 따끔하거나 힘들면 멈춰요" 같은 안전 안내는 화면에서 뺌(사용자가 힘들면 알아서 멈춤).
+   요소·함수는 남기고 숨기기만. '알아 두기' 행동 카드(목 건강 정보)와 마이크·이어폰 경고는 그대로. */
+.pose-stop,#app .pose-stop,.kr-scr .kr-safe,.kr-safe{ display:none !important; }
+#mTipDesc:empty{ display:none !important; }

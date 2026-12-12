@@ -151,7 +151,12 @@ var NKO_F=['도','레b','레','미b','미','파','솔b','솔','라b','라','시b
 function koN(m,f){m=Math.round(m);return (f<0?NKO_F:NKO)[((m%12)+12)%12]+(Math.floor(m/12)-1);}/* v3drills.js ko()와 같은 표기(레3) */
 function keyAfter(f,n){f=+f||0;n=Math.round(+n||0);if(!n)return f;var g=((f+7*n)%12+12)%12;if(g>6)g-=12;return g;}/* 반음 n 옮긴 뒤 조표(v3karaoke newKey와 같음) */
 function comfOf(k){var ko2={soprano:'소프라노',mezzo:'메조소프라노',alto:'알토',tenor:'테너',baritone:'바리톤',bass:'베이스'}[k];
+  /* 고침 최종리뷰 12-13(베이스 교수 3·소프라노 교수 5): 곡의 편한 높이는 v3.html 음역 표의 파트 고음까지(partSongRange: 베이스 미2~미4, 소프라노 도4~라5 …). 예전엔 연습 사다리의 초보 꼭대기(PART_RANGES)를 써서 베이스·소프라노 곡을 대부분 낮춰 권했음 */
+  try{if(typeof partSongRange==='function'){var sr0=partSongRange(k);if(sr0)return sr0;}}catch(e){}
   try{if(typeof PART_RANGES!=='undefined'&&PART_RANGES[ko2])return[PART_RANGES[ko2].lo,PART_RANGES[ko2].hi];}catch(e){}return COMF0[k];}
+/* 고침 최종리뷰 12-13(소프라노 교수 5): 남성 화자의 곡(Der Atlas·Der Doppelgänger)은 음역이 맞아도 여성 파트의 '맞는 곡'에서 뒤로 */
+var MALE_SONG=/schubert_(atlas|doppelgaenger)/;
+function sexPen(o,k){try{if(!MALE[k]&&MALE_SONG.test(String(o.id||'')+' '+String(o.file||'')))return 8;}catch(e){}return 0;}
 function fullOf(k){try{if(typeof VOICES!=='undefined'&&VOICES[k])return[VOICES[k].lo,VOICES[k].hi];}catch(e){}return FULL0[k];}
 function curPart(){var b=document.querySelector('.part-row .part-btn.sel'),p=b&&b.getAttribute('data-part');
   if(!PK[p]){try{var pr=JSON.parse(localStorage.getItem('bc3_profile')||'null');p=pr&&pr.part;}catch(e){p=null;}}
@@ -185,7 +190,7 @@ function rateSong(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
   var r=singRange(o,k),l=r[0],h=r[1],C=comfOf(k),F=fullOf(k),lw=lowAllow(o,k);
   if(h>F[1]+1||l<F[0]-1-lw)return null;/* 원래 조로는 이 파트가 부르기 힘듦(합창곡 파트 줄은 맨 아래 3반음까지 봐줌) */
   var up=Math.max(0,h-C[1]),dn=Math.max(0,C[0]-lw-l),over=up+dn,span=h-l,spec=specOf(o,k);
-  var score=(over?4:0)+over*1.2+diffOf(o,span)-(spec?9:0)+(listed?0:1)+adjOf(o)+lvPen(o,span);
+  var score=(over?4:0)+over*1.2+diffOf(o,span)-(spec?9:0)+(listed?0:1)+adjOf(o)+lvPen(o,span)+sexPen(o,k);
   var why='음역 '+koN(l)+'~'+koN(h)+' · '+(!over?'편한 높이':(up>=dn?'맨 위 '+koN(h)+' 조금 높음':'맨 아래 '+koN(l)+' 조금 낮음'))+tail(o,l,h);
   return{score:score,over:over,spec:spec,shift:0,why:why,l:l,h:h};}
 /* 옮겨서 편해지는 곡: 반음 -6~+6. index.json의 shift[파트]가 맞으면 그 값, 아니면 0에 가까운 값 */
@@ -194,7 +199,7 @@ function rateShift(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
   if(typeof pref==='number'&&pref!==0&&Math.abs(pref)<=6&&fit(pref))s=pref;
   else for(var d=1;d<=6&&s==null;d++){if(fit(-d))s=-d;else if(fit(d))s=d;}
   if(s==null)return null;var l=r[0]+s,h=r[1]+s,spec=specOf(o,k),listed=o.voice.indexOf(k)>=0;
-  var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5)+adjOf(o)+lvPen(o,h-l);
+  var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5)+adjOf(o)+lvPen(o,h-l)+sexPen(o,k);
   return{score:score,over:0,spec:spec,shift:s,why:shiftKo(s)+' · '+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
 /* '반음 2 낮춰 불러요' */
 function shiftKo(s){s=+s||0;return s?'반음 '+Math.abs(s)+(s<0?' 낮춰':' 높여')+' 불러요':'';}
@@ -207,7 +212,7 @@ function bestFit(o,k,anyVoice){if(!o||!o.range||o.range.length<2||!o.voice||!k)r
   var sr=singRange(o,k),C=comfOf(k),F=fullOf(k),lo=Math.max(F[0],C[0]-2),hi=Math.min(F[1],C[1]+2),ok=function(s){return sr[0]+s>=lo&&sr[1]+s<=hi;},s=null,pref=o.shift&&o.shift[k];
   if(typeof pref==='number'&&Math.abs(pref)<=6&&ok(pref))s=pref;else for(var d=0;d<=6&&s==null;d++){if(ok(-d))s=-d;else if(d&&ok(d))s=d;}
   if(s==null)return null;var l=sr[0]+s,h=sr[1]+s,up=Math.max(0,h-C[1]),dn=Math.max(0,C[0]-l),over=up+dn,spec=specOf(o,k);
-  return{score:4+over*1.2+Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+adjOf(o)+lvPen(o,h-l),over:over,spec:spec,shift:s,why:(s?shiftKo(s)+' · ':'')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
+  return{score:4+over*1.2+Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+adjOf(o)+lvPen(o,h-l)+sexPen(o,k),over:over,spec:spec,shift:s,why:(s?shiftKo(s)+' · ':'')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
 /* L: loadList 결과, part: '테너' 등 → [{i,why,shift,...}] 3~6곡
    ① 원래 조로 편한 곡(성별이 맞는 곡은 1반음 넘침까지 허용, 가점 큼) ② 3곡이 안 되면 옮겨서 편해지는 곡으로 6곡까지 ③ 그래도 모자라면 원래 조 '조금 높음' */
 function recommend(L,part){var k=PK[part];if(!k)return[];var a=[],b=[];

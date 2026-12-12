@@ -47,6 +47,40 @@ fig.innerHTML='<svg class="lx-svg" viewBox="50 34 180 164" role="img" aria-label
 var figs=view.querySelector('.dx6-figs');view.insertBefore(fig,figs||card);
 var svg=fig.querySelector('svg'),G={lar:svg.querySelector('.lx-lar'),hy:svg.querySelector('.lx-hy'),dot:svg.querySelector('.lx-dot'),thy:svg.querySelector('.lx-thy'),
   trach:svg.querySelector('.lx-trach'),up:svg.querySelector('.lx-up'),dn:svg.querySelector('.lx-dn'),wave:svg.querySelector('.lx-wave')};
+/* ---------- 고침 12-13 anat: 뮤즈 새 해부도 그림(수채 옆얼굴 단면) ----------
+   선 그림 대신 oral_side_hum(허밍) → oral_side_ma('마' 입 열림) → oral_side_larynx_stable(바름) / oral_side_larynx_wrong(틀림).
+   그림끼리 같은 구도라 겹쳐 0.4초 교차 페이드. 후두 점·편안한 자리 띠·화살표·이름표는 그림 위 층(그림 좌표 = 원본 1440×960 픽셀).
+   후두 실제 자리: 제자리 (528,600) · 올라감(wrong) (540,545). 옛 선 그림 svg는 그대로 움직이되 안 보이게(css) */
+var PIC={k:'',dyK:2.3,LX:528,LY:600,DX:558};
+var pic=document.createElementNS(NS,'svg');pic.setAttribute('class','lx-pic');pic.setAttribute('viewBox','320 330 470 430');
+pic.setAttribute('role','img');pic.setAttribute('aria-label','목 옆 단면: 음이 올라도 후두가 제자리에 있는지 보여 주는 그림');
+(function(){var P='img/anat/',h='<defs><filter id="lxpBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter></defs>'+
+  '<rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="'+P+'oral_side_larynx_stable.webp" x="0" y="0" width="1440" height="960"/>';
+  ['hum','ma','wrong'].forEach(function(k){h+='<g class="lxp-im" data-k="'+k+'"><rect x="0" y="0" width="1440" height="960" fill="#fff"/><image href="'+P+(k==='wrong'?'oral_side_larynx_wrong':'oral_side_'+k)+'.webp" x="0" y="0" width="1440" height="960"/></g>';});
+  h+='<rect class="lxp-home" x="430" y="582" width="200" height="36" rx="18"/><line class="lxp-homeln" x1="430" x2="630" y1="600" y2="600"/>'+
+    '<ellipse class="lxp-glow" cx="528" cy="600" rx="46" ry="56" filter="url(#lxpBlur)"/>'+
+    '<circle class="lxp-dot" cx="558" cy="600" r="13"/>'+
+    '<path class="lxp-up" d="M612 612 L612 548 M598 562 L612 546 L626 562"/><path class="lxp-dn" d="M612 584 L612 648 M598 634 L612 650 L626 634"/>'+
+    '<g class="lxp-wave"><path d="M735 455 q12 14 0 28"/><path d="M752 445 q20 24 0 48"/><path d="M769 435 q28 34 0 68"/></g>';
+  pic.innerHTML=h;})();
+fig.insertBefore(pic,svg);
+var chipL=document.createElement('div');chipL.className='lxp-chip';chipL.setAttribute('aria-hidden','true');
+chipL.innerHTML='<i></i><b>후두</b><span></span>';fig.appendChild(chipL);
+var chipLn=document.createElementNS(NS,'svg');chipLn.setAttribute('class','lxp-lead');chipLn.setAttribute('aria-hidden','true');chipLn.innerHTML='<line/>';fig.appendChild(chipLn);
+var PG={dot:pic.querySelector('.lxp-dot'),glow:pic.querySelector('.lxp-glow'),up:pic.querySelector('.lxp-up'),dn:pic.querySelector('.lxp-dn'),
+  ims:[].slice.call(pic.querySelectorAll('.lxp-im')),cb:chipL.querySelector('i'),cs:chipL.querySelector('span'),ln:chipLn.firstChild};
+function setPic(k){if(PIC.k===k)return;PIC.k=k;PG.ims.forEach(function(g){g.classList.toggle('on',g.getAttribute('data-k')===k);});}
+function picPaint(dy,col,arrow,voice,pk,act){setPic(pk||'stable');
+  var y=PIC.LY+dy*PIC.dyK;PG.dot.setAttribute('cy',y.toFixed(1));PG.dot.style.fill=col;
+  PG.glow.setAttribute('cy',(y+2).toFixed(1));PG.glow.style.fill=col;PG.glow.classList.toggle('on',col===COL.bad||col===COL.warn);
+  PG.up.style.opacity=arrow==='up'?1:0;PG.dn.style.opacity=arrow==='dn'?1:0;pic.classList.toggle('lxp-voice',!!voice);
+  var line=(arrow==='dn'||arrow==='dnx')?'눌렀어요':(col===COL.bad?'올라갔어요':(col===COL.warn?'조금 올라갔어요':(col===COL.none?'':((voice||act)?'제자리예요':'이 자리에 둬요'))));
+  if(PG.cs.textContent!==line)PG.cs.textContent=line;PG.cb.style.background=col===COL.none?'#8B95A1':col;
+  /* 이름표 칩: 그림 오른쪽 빈 곳, 후두 점 높이(지시선은 점까지) */
+  try{var c=pic.getScreenCTM(),F=fig.getBoundingClientRect();if(!c||!F.width)return;var p=pic.createSVGPoint();p.x=PIC.DX;p.y=y;p=p.matrixTransform(c);
+    var px=p.x-F.left,py=p.y-F.top,cw=chipL.offsetWidth,ch=chipL.offsetHeight,P=pic.getBoundingClientRect(),cx=P.right-F.left-cw-8,cy=Math.max(P.top-F.top+8,Math.min(P.bottom-F.top-ch-8,py-ch/2+34));
+    chipL.style.left=cx.toFixed(1)+'px';chipL.style.top=cy.toFixed(1)+'px';
+    PG.ln.setAttribute('x1',(px+8).toFixed(1));PG.ln.setAttribute('y1',py.toFixed(1));PG.ln.setAttribute('x2',cx.toFixed(1));PG.ln.setAttribute('y2',(cy+ch/2).toFixed(1));}catch(e){}}
 var bars=fig.querySelector('.lx-bars'),roundP=fig.querySelector('.lx-round'),BAR=[];
 for(var i=0;i<STEPS.length;i++){var b=document.createElement('span');b.style.height=(8+STEPS[i]*2.6).toFixed(1)+'px';bars.appendChild(b);BAR.push(b);}
 
@@ -56,7 +90,7 @@ res.innerHTML='<p class="lx-res-w"></p><p class="lx-res-l"></p>';
 var oldRes=card.querySelector('.dx-result');card.insertBefore(res,oldRes||null);
 
 /* ---------- 상태 ---------- */
-var S={mode:'idle',dy:0,col:COL.idle,live:null,ex:null,still:null};
+var S={raised:{},wasRun:false,mode:'idle',dy:0,col:COL.idle,live:null,ex:null,still:null};
 function setBars(now,doneAll,dim){for(var k=0;k<BAR.length;k++){var c=dim?'':((doneAll||(now!=null&&k<now))?'done':(k===now?'now':''));if(BAR[k].className!==c)BAR[k].className=c;}}
 function paint(dy,col,arrow,voice){
   G.lar.setAttribute('transform','translate(0 '+dy.toFixed(2)+')');G.hy.setAttribute('transform','translate(0 '+(dy*0.7).toFixed(2)+')');
@@ -69,15 +103,15 @@ function paint(dy,col,arrow,voice){
 /* 예시 시간표: v3drills exPlay가 넘김 {wrong, chord, hum:{t,d}, notes:[{t,d,i,up}], press:{t,d}|null, end} */
 function exAt(tl,t){var o={dy:0,col:COL.good,arrow:'',voice:false,now:null,done:false};
   if(t==null)return o;
-  if(tl.hum&&t>=tl.hum.t&&t<tl.hum.t+tl.hum.d){o.voice=true;return o;}
+  if(tl.hum&&t>=tl.hum.t&&t<tl.hum.t+tl.hum.d){o.voice=true;o.pk='hum';return o;}
   var n=null;for(var k=0;k<tl.notes.length;k++){var x=tl.notes[k];if(t>=x.t&&t<x.t+x.d){n=x;break;}}
   if(n){o.voice=true;o.now=n.i;
-    if(tl.wrong){o.dy=-24*n.up;o.col=n.up>=0.5?COL.bad:(n.up>=0.25?COL.warn:COL.good);o.arrow=n.up>=0.5?'up':'';}
-    else o.dy=Math.sin(t*9)*0.8;return o;}
+    if(tl.wrong){o.dy=-24*n.up;o.col=n.up>=0.5?COL.bad:(n.up>=0.25?COL.warn:COL.good);o.arrow=n.up>=0.5?'up':'';o.pk=n.up>=0.5?'wrong':'ma';}
+    else{o.dy=Math.sin(t*9)*0.8;o.pk=(n.i>=2&&n.i<=6)?'stable':'ma';}return o;}
   var last=tl.notes[tl.notes.length-1];
-  if(t>=last.t+last.d){o.done=true;
+  if(t>=last.t+last.d){o.done=true;o.pk='stable';
     if(tl.press&&t>=tl.press.t&&t<tl.press.t+tl.press.d){o.voice=true;o.dy=13;o.col=COL.bad;o.arrow='dn';}
-    else if(tl.press&&t>=tl.press.t)o.col=COL.bad;}
+    else if(tl.press&&t>=tl.press.t){o.col=COL.bad;o.arrow='dnx';}}
   return o;}
 
 function segAt(D,t){for(var k=D.segs.length-1;k>=0;k--){var s=D.segs[k];if(t>=s.t0&&t<s.t1)return s;if(s.t1<=t)break;}return null;}
@@ -87,18 +121,22 @@ var shownRes=false;
 function tick(){
   if(!view.classList.contains('on')){shownRes=false;return;}
   var D=window.BCDrills&&BCDrills.DS?BCDrills.DS.larynx:null,t=ctxT(),rm=reduced();
-  var tgt=0,col=COL.idle,arrow='',voice=false,now=null,doneAll=false,dim=true,rtxt='';
-  if(D&&D.run){S.ex=null;dim=false;var seg=t!=null?segAt(D,t):null,N=nRounds();
+  var tgt=0,col=COL.idle,arrow='',voice=false,now=null,doneAll=false,dim=true,rtxt='',pk='stable';/* pk: 고침 12-13 anat 그림 */
+  if(D&&D.run){S.ex=null;dim=false;if(!S.wasRun){S.raised={};S.wasRun=true;}var seg=t!=null?segAt(D,t):null,N=nRounds();
     if(seg){rtxt=seg.r===0?'기준 잡기':(seg.r+' / '+N);
-      if(seg.kind==='open'){now=seg.i;var L=S.live;
-        if(L&&t-L.t<0.35){tgt=L.dy;col=L.col;arrow=L.dy<=-12&&L.q==='bad'?'up':'';voice=true;}else col=COL.none;}
+      if(seg.kind==='open'){now=seg.i;var L=S.live;pk=seg.i<=1?'ma':'stable';
+        if(L&&t-L.t<0.35){tgt=L.dy;col=L.col;voice=true;
+          /* 그림 자리와 점 색이 어긋나지 않게: 띠(±9)를 벗어나면 적어도 노랑, 많이 벗어나면 빨강 */
+          if(L.q!=='none'){if(L.dy<=-19)col=COL.bad;else if(L.dy<=-11&&col===COL.good)col=COL.warn;}
+          if(col===COL.bad){arrow='up';S.raised[seg.r+':'+seg.i]=1;pk='wrong';}}else col=COL.none;}
       else if(seg.kind==='rest'&&seg.r>0)doneAll=true;
-      else if(seg.kind==='hum'||seg.kind==='base'){voice=!!(S.live&&t-S.live.t<0.35);col=seg.kind==='base'&&D.base?COL.good:COL.idle;}}}
-  else if(S.ex){var tl=S.ex;dim=false;
-    if(rm){/* 정지 그림: 예시=제자리 초록, 틀린 예=올라간 빨강 */tgt=tl.wrong?-24:0;col=tl.wrong?COL.bad:COL.good;arrow=tl.wrong?'up':'';doneAll=true;}
-    else{var o=exAt(tl,t);tgt=o.dy;col=o.col;arrow=o.arrow;voice=o.voice;now=o.now;doneAll=o.done;}}
+      else if(seg.kind==='hum'||seg.kind==='base'){voice=!!(S.live&&t-S.live.t<0.35);col=seg.kind==='base'&&D.base?COL.good:COL.idle;pk='hum';}}}
+  else S.wasRun=false;
+  if(!(D&&D.run)&&S.ex){var tl=S.ex;dim=false;
+    if(rm){/* 정지 그림: 예시=제자리 초록, 틀린 예=올라간 빨강 */tgt=tl.wrong?-24:0;col=tl.wrong?COL.bad:COL.good;arrow=tl.wrong?'up':'';doneAll=true;pk=tl.wrong?'wrong':'stable';}
+    else{var o=exAt(tl,t);tgt=o.dy;col=o.col;arrow=o.arrow;voice=o.voice;now=o.now;doneAll=o.done;if(o.pk)pk=o.pk;}}
   S.dy=rm?tgt:S.dy+(tgt-S.dy)*0.22;if(Math.abs(S.dy-tgt)<0.05)S.dy=tgt;
-  paint(S.dy,col,arrow,voice&&!rm);setBars(now,doneAll,dim);
+  paint(S.dy,col,arrow,voice&&!rm);picPaint(S.dy,col,arrow,voice&&!rm,pk,!dim);setBars(now,doneAll,dim);
   if(roundP.textContent!==rtxt)roundP.textContent=rtxt;
   /* 결과: 원래 결과 카드가 보이는 동안만 내 판 */
   var on=!!(oldRes&&oldRes.style.display!=='none'&&!(D&&D.run));
@@ -108,12 +146,13 @@ function verdict(D){if(!D)return;var N=nRounds(),judged=0,good=0,anyWarn=false,i
   for(i=1;i<=N;i++){var w=D.rr&&D.rr[i]&&D.rr[i].worst;if(w){judged++;if(w==='good')good++;if(w==='warn')anyWarn=true;}}
   var ev=D.events||[],lm=null,nT=0,nD=0,nW=0;
   ev.forEach(function(e){if(e.k==='lar'&&e.q==='bad'&&e.midi!=null&&(lm==null||e.midi<lm))lm=e.midi;if(e.k==='lar'&&e.q==='warn')nW++;if(e.k==='throat')nT++;if(e.k==='dark')nD++;});
-  var q,w,l,stop=!D.done;
+  var q,w,l,stop=!D.done,nR=Object.keys(S.raised).length;
   if(D.msg==='nobase'){q='none';w='모름';l='기준을 못 잡아 후두 자리는 못 쟀어요';}
   else if(!judged){q='none';w='모름';l='후두 자리를 거의 못 쟀어요';}
   else if(lm!=null){q='bad';w='올라갔어요';l='높은 음('+ko(lm)+')에서 후두가 따라 올라갔어요';}
+  else if(nT&&(nW||nR>=3)){q='bad';w='올라갔어요';l='높은 음에서 후두가 올라가고 목이 조였어요';}
   else if(nT){q='bad';w='조였어요';l='목을 조인 소리가 있었어요';}
-  else if(anyWarn||nW){q='warn';w='조금 올라갔어요';l='높은 음에서 후두가 조금 올라갔어요';}
+  else if(anyWarn||nW||nR>=3){q='warn';w='조금 올라갔어요';l='높은 음에서 후두가 조금 올라갔어요';}
   else if(nD){q='warn';w='눌렀어요';l='후두를 눌러 소리가 무거웠어요';}
   else{q='good';w='편안했어요';l=judged>=Math.max(2,Math.ceil(N/2))?'끝까지 후두가 제자리에 있었어요':'잰 음에서는 후두가 제자리였어요';}
   if(stop)l+=' · 중간에 멈춤';

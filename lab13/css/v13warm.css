@@ -50,7 +50,7 @@
 @media (prefers-reduced-motion:reduce){ .v13w-dots i{ transition:none; } }
 
 /* 가로 휴대폰: 그림 왼쪽, 나머지 오른쪽 */
-@media (orientation:landscape) and (max-height:560px){
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .v13w-tabs{ margin-top:8px; max-width:420px; }
   .v13w-tab{ min-height:44px; }
   #view-neck .pose-card{ display:grid !important; grid-template-columns:minmax(0,190px) minmax(0,1fr); column-gap:20px; row-gap:0; align-items:start; align-content:start; padding:14px 16px !important; }

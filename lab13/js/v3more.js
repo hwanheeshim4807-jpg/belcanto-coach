@@ -30,8 +30,11 @@ var MG_UA=navigator.userAgent||'',MG_DEV=/iPhone|iPad|iPod/i.test(MG_UA)?'ios':/
 /* 고침 재리뷰 D30: 맥 사파리(아이패드 데스크톱 모드는 터치로 가림) */var MG_MACSAF=MG_DEV==='other'&&/Macintosh/.test(MG_UA)&&/Safari/.test(MG_UA)&&!/Chrome|Chromium|Edg|Firefox/.test(MG_UA);if(MG_MACSAF&&navigator.maxTouchPoints>1){MG_DEV='ios';MG_MACSAF=false;}
 var BCMicGate={
   state:async function(){if(!window.isSecureContext)return 'insecure';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'nodevice';
-    try{var q=await navigator.permissions.query({name:'microphone'});return q.state;}catch(e){return 'prompt';}},
-  ask:async function(){try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});return{ok:true};}
+    /* 12-13 마이크 고정: 한 번 허용했으면(브라우저 권한 또는 앱이 저장한 표시·쓰던 스트림) 다시 묻는 단계를 건너뜀 */
+    var rem=!!(window.BCMic&&((BCMic.on)||(BCMic.remembered&&BCMic.remembered())));
+    try{var q=await navigator.permissions.query({name:'microphone'});return q.state==='prompt'&&rem?'granted':q.state;}catch(e){return rem?'granted':'prompt';}},
+  ask:async function(){if(window.BCMic&&BCMic.granted){try{if(BCMic.on||(BCMic.warm&&BCMic.warm.stream&&BCMic.warm.stream.active))return{ok:true};}catch(e){}}
+    try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});try{localStorage.setItem('bc3_mic_ok','true');}catch(e2){}return{ok:true};}
     catch(e){return{ok:false,why:e&&e.name==='NotAllowedError'?'denied':e&&e.name==='NotFoundError'?'nodevice':'error'};}},
   MSG:{denied:{t:'마이크가 꺼져 있어요',d:MG_DEV==='ios'?'주소창 왼쪽 "ㅁ" 모양 → 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':MG_DEV==='android'?'주소창 옆 자물쇠 → 사이트 설정 → 마이크에서 "허용"을 눌러 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':(MG_MACSAF?'Safari 메뉴 → 이 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.':'주소창 왼쪽 자물쇠(조절) 모양 → 사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.')+' 소리는 이 기기 안에서만 분석하고 밖으로 보내지 않아요.'},/* 고침 재리뷰 D30: 컴퓨터는 컴퓨터 설명만 *//* 더함(디자인 11차 D30): 기기에 맞는 설명 하나만 */
     nodevice:{t:'마이크를 찾지 못했어요',d:'이어폰 마이크나 휴대폰 마이크가 연결돼 있는지 확인해 주세요.'},
@@ -146,6 +149,8 @@ var BCTake={
 /* 음역대 이어 부르기 구간: 앱 VOICES(교재 표준 음역)에서 위아래 끝을 덜어 낸 '연습용 편한 구간'. 패턴 맨 위 음이 이 구간 꼭대기를 넘지 않게 시작음을 올린다.
    소프라노 도4–파5 · 알토 솔3–도5 · 테너 도3–솔4 · 바리톤 라2–미4 · 베이스 파2–도4 (교수법 일반값, 사람마다 다름) */
 var RANGE={soprano:[60,77],mezzo:[57,74],alto:[55,72],tenor:[48,67],baritone:[45,64],bass:[41,60]};
+/* 고침 최종리뷰 12-13: 음역 값은 v3.html PART_FULL 한 곳 — 있으면 그 값(초보 연습 음역)으로 맞춤. 위 숫자는 표가 없을 때만 */
+(function(){try{if(typeof PART_FULL==='undefined')return;for(var k in PART_FULL){var F=PART_FULL[k];if(RANGE[F.id])RANGE[F.id]=[F.lo,F.hi];}}catch(e){}})();
 var PAT={long:{name:'롱톤',steps:[0],beat:4},fifth:{name:'5도 스케일',steps:[0,2,4,5,7,5,4,2,0],beat:0.55},arp:{name:'아르페지오',steps:[0,4,7,4,0],beat:0.7}};
 var DR={pat:'fifth',shift:0,start:null};
 var BCDrill={
