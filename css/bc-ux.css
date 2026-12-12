@@ -271,3 +271,149 @@ html[data-reduced="1"] .bc-stagger .bc-stagger-item{ animation:none !important; 
 .bc-sound-guide .bc-bubble{ margin-bottom:18px; font-size:16px; line-height:24px; }
 .bc-sound-guide.bc-hide{ display:none; }
 .phone.v13-stage #view-sound .bc-bubble{ background:#fff; color:#09131F; }
+
+/* ---------- bc-58: 남은 문제 고침 ---------- */
+/* 노래 탭 인사: '시작' 단추 뒤로 잘리지 않게 작게(달력 바로 아래 한 줄) */
+#view-today .bc-song-greet{ margin:4px 0 12px; gap:8px; }
+#view-today .bc-song-greet .bc-char{ height:68px; }
+#view-today .bc-song-greet .bc-bubble{ flex:0 1 auto; margin-bottom:12px; padding:8px 14px;
+  font-size:15px; line-height:22px; border-radius:14px; }
+#view-today .bc-song-greet .bc-bubble::before{ bottom:11px; }
+/* 설정 '정밀 읽기' 체크: 눌리는 영역 44px 이상 */
+.bsx-note.bsx-chk{ display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.bsx-note.bsx-chk #bsxPrecise{ flex:none; width:24px; height:24px; margin:0; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  /* 가로 폰 소리 내기: '부르기 시작'을 건반 위(안내 말풍선 오른쪽)로 올려 건반을 덮지 않게 */
+  html[data-v13x="sound"] .phone .cta-bar:not(#_){ top:calc(60px + env(safe-area-inset-top,0px)) !important;
+    bottom:auto !important; width:min(300px, calc(100vw - 400px)) !important; padding-top:8px !important; padding-bottom:8px !important; }
+  html[data-v13x="sound"] #view-sound #bcSoundGuide{ max-width:calc(100vw - 440px); }
+  /* 가로 폰 준비 카드: 갈비뼈 화살표가 '30초'에 닿지 않게 그림 칸과 글 칸 사이를 넓힘 */
+  #view-neck .pose-card{ column-gap:40px !important; }
+}
+
+/* ---------- bc-58: 준비 탭 = 목록 카드 → 상세(js/bc-prep.js) ---------- */
+#view-neck.bcp-on:not(.bcp-know) > *:not(h1):not(#bcPrep){ display:none !important; }
+#view-neck.bcp-on.bcp-know > *:not(h1):not(#bcPrep):not(.v13w-know){ display:none !important; }
+#view-neck.bcp-detail-on > h1{ display:none !important; }
+.phone.bcp-nocta .cta-bar{ display:none !important; }
+#view-neck #bcPrep [hidden]{ display:none !important; }
+#bcPrep .sess-list{ display:flex !important; flex-direction:column !important; grid-template-columns:none !important; gap:12px !important; margin-top:14px; }
+#bcPrep .th-card{ width:100% !important; min-height:76px !important; margin:0 !important; display:flex !important; align-items:center !important;
+  gap:16px !important; padding:12px 20px !important; border:0 !important; border-radius:20px !important; background:#F5F7F8 !important;
+  text-align:left; box-sizing:border-box; cursor:pointer; }
+#bcPrep .th-card .txt{ flex:1; min-width:0; }
+#bcPrep .th-card .t{ display:block; font-size:20px !important; line-height:28px !important; font-weight:700 !important; color:#09131F !important; }
+#bcPrep .th-card .d{ display:block; font-size:15px !important; line-height:22px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#4E5968 !important; }
+#bcPrep .th-card .chev{ flex:none; color:#09131F !important; }
+#bcPrep .v13-thic{ flex:none; width:56px; height:56px; border-radius:9999px; background:#fff; display:flex; align-items:center; justify-content:center; color:#09131F; }
+#bcPrep .v13-thic svg{ width:30px; height:30px; }
+#bcPrep .th-card:active{ transform:scale(.97); }
+#bcPrep .bcp-knowrow{ min-height:64px !important; background:#fff !important; box-shadow:inset 0 0 0 1.5px #E5E8EB; }
+#bcPrep .bcp-knowrow .v13-thic{ width:44px; height:44px; background:#F5F7F8; }
+#bcPrep .bcp-knowrow .v13-thic svg{ width:24px; height:24px; }
+#bcPrep .bcp-title{ margin:4px 0 0; font-size:20px; line-height:28px; font-weight:700; color:#09131F; }
+#bcPrep .bcp-fig{ background:#F5F7F8; height:clamp(260px, calc(100dvh - 400px), 620px); }
+#bcPrep .bcp-stage{ position:absolute; inset:0 0 54px 0; display:flex; align-items:flex-end; justify-content:center; }
+#bcPrep .bcp-stage .bc-char{ height:94%; }
+#bcPrep .bcp-stage .bc-char-spark{ display:none; }
+#bcPrep .bcp-stage .bc-char .bc-prep-fx{ position:absolute; inset:0; pointer-events:none; }
+#bcPrep .bcp-stage .bc-prep-fx svg{ width:100%; height:100%; display:block; overflow:visible; }
+#bcPrep .bcp-stage.bcp-sync .bc-fx2 *{ animation:none !important; }
+#bcPrep .bcp-stage.bcp-sync .bc-fx2 g,#bcPrep .bcp-stage.bcp-sync .bc-fx2 text{ transition:opacity .18s linear; }
+#bcPrep .bcp-cap{ position:absolute; left:0; right:0; bottom:10px; margin:0; text-align:center; font-size:24px; line-height:34px;
+  font-weight:800; color:#09131F; min-height:34px; z-index:2; }
+#bcPrep .bcp-sec{ position:absolute; right:12px; top:12px; z-index:2; padding:4px 12px; border-radius:9999px; background:#09131F; color:#fff;
+  font-size:16px; line-height:24px; font-weight:700; font-variant-numeric:tabular-nums; }
+#bcPrep .bcp-sec:empty{ display:none; }
+#bcPrep .v13-les-line::before{ display:none; }
+#bcPrep .v13-les-seg{ cursor:default; }
+#bcPrep .bcp-les .v13-les-next{ flex:2; width:auto; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #bcPrep .sess-list{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px !important; margin-top:8px; }
+  #bcPrep .th-card{ min-height:60px !important; padding:8px 14px !important; }
+  #bcPrep .v13-thic{ width:44px; height:44px; }
+  #bcPrep .bcp-title{ display:none; }
+  #bcPrep .bcp-fig{ height:calc(100dvh - 76px); min-height:200px; }
+  #bcPrep .bcp-detail{ position:relative; }
+  #bcPrep .bcp-detail > .back-btn{ position:absolute; left:calc(52% + 10px); top:0; z-index:3; }
+  #bcPrep .bcp-les .v13-les-top{ padding-left:96px; padding-right:52px; }
+  #view-neck.bcp-detail-on{ padding-right:calc(22px + env(safe-area-inset-right,0px)) !important; padding-bottom:12px !important; }
+}
+@media (min-width:700px) and (min-height:561px){
+  #bcPrep .bcp-fig{ height:clamp(300px, calc(100dvh - 420px), 560px); }
+}
+
+/* ---------- bc-58(사용자): 이론 밖 화면 = 코드로 그린 해부도. 수채화 덧그림은 숨김 ---------- */
+#view-larynx.lx13 .lx-svg{ display:block !important; }
+#view-larynx .lx-pic,#view-larynx .lxp-chip,#view-larynx .lxp-lead{ display:none !important; }
+.vb8-vfc.vb8-bf{ background:transparent !important; }
+.vb8-vfc.vb8-bf img{ display:none !important; }
+.vb8-vfc.vb8-bf svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* 숨 쉬기 레슨 바탕: 어제판처럼 단계 색(들숨 파랑·머물기 보라·날숨 산호) */
+body.br-lesson[data-brph="in"]{ --brc:#9CBFE9; }
+body.br-lesson[data-brph="hold"]{ --brc:#C3BDE9; }
+body.br-lesson[data-brph="out"]{ --brc:#FF8369; }
+/* 첫 화면 소리 진단: 코드 해부도 */
+.v13ob-side.v13ob-code,.v13ob-fig.m .v13ob-side.v13ob-code{ position:absolute; inset:0; left:0; top:0; width:100%; height:100%; margin:0; }
+.v13ob-side.v13ob-code svg{ width:100%; height:100%; display:block; }
+.v13ob-folds.v13ob-code{ background:transparent; }
+.v13ob-folds.v13ob-code svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* 해부도 크게(어제판보다 약 1.2배) + 한 화면에 들어오게 */
+.phone.fb6v #view-voice .xr-host{ height:min(50dvh, calc((100vw - 40px) * 1.265)); }
+body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.16); transform-origin:50% 42%; }
+/* 한 화면에 들어오면 스크롤 잠금(js BCFit) */
+html.bc-fit, html.bc-fit body{ overflow:hidden !important; height:100%; overscroll-behavior:none; }
+@media (orientation:portrait){ body.br-lesson #view-lesson .body-card .xr-host{ width:min(100%,calc((100dvh - 365px) * 0.66)) !important; } }
+body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.28); }
+/* 노래 탭 첫 화면: 한 화면에(달력 줄 낮춤, 인사·노래 연습 줄 낮춤) */
+@media (min-height:561px){
+  #view-today .v13t-week{ --cal-h:118px; margin-top:8px; padding-top:8px; }
+  #view-today .v13t-card{ margin-top:10px; padding-top:13px; padding-bottom:13px; }
+  #view-today .bc-song-greet{ margin:2px 0 4px; }
+  #view-today .bc-song-greet .bc-char{ height:54px; }
+  #view-today .bc-song-greet .bc-bubble{ margin-bottom:6px; }
+  #view-today .bc-song-row{ min-height:56px; margin-top:4px; padding:8px 18px; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-today .v13t-week{ --cal-h:112px; }
+  #view-today .bc-song-greet{ margin:0 0 2px; }
+  #view-today .bc-song-greet .bc-char{ height:44px; }
+  #view-today .bc-song-greet .bc-bubble{ margin-bottom:2px; padding:6px 12px; }
+  #view-today .bc-song-row{ width:calc(50% - 14px); min-height:48px; margin-top:2px; padding:5px 16px; }
+  #view-today .bc-song-row .d{ display:none; }
+}
+/* 부르면서 확인하기: 태블릿에서도 아래 칩이 가려지지 않게 */
+@media (min-width:700px) and (min-height:561px){ .phone.fb6v #view-voice .xr-host{ height:min(45dvh, calc((100vw - 40px) * 1.265)); } }
+/* 숨 쉬기 그림 크게: 세로 폰은 자리가 좁아 1.12배, 그 밖은 1.2배. 옆으로 화면이 넓어지지 않게 자름 */
+#view-lesson{ overflow:clip; }
+body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.2); transform-origin:50% 45%; }
+@media (max-width:699px) and (orientation:portrait){
+  body.br-lesson #view-lesson .body-card .xr-host{ width:min(100%,calc((100dvh - 404px) * 0.66)) !important; }
+  body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.15); transform-origin:50% 40%; }
+}
+/* 모음 연습: 세로에서 한 화면에 */
+@media (min-height:561px){
+  #view-vowel .dx6-figs,#view-vowel .dx6-fig{ max-height:132px; }
+  #view-vowel .dx6-fig svg,#view-vowel .dx6-fig img{ max-height:120px; width:auto; margin:0 auto; display:block; }
+  #view-vowel > p.sub{ display:none; }
+  #view-vowel #vowCard{ margin-top:8px; padding-top:10px; padding-bottom:10px; }
+  #view-vowel #vowCard > *{ margin-top:8px !important; }
+}
+/* ---------- bc-58: 설정 = 묶음 목록 → 눌러서 들어가기(js/bc-nav.js) ---------- */
+#view-me.bcme > section.bcme-sec{ display:none; }
+#view-me.bcme .me-block{ margin-top:14px; }
+#view-me.bcme > #bcgCopy{ display:none; }
+#bcmeBack{ display:none; }
+.bcme-list{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.bcme-row{ display:flex; align-items:center; justify-content:space-between; width:100%; min-height:52px; padding:10px 16px 10px 18px; border:0; border-radius:16px; background:#EEF1F4; color:#09131F; font:700 17px/24px "Pretendard Variable",Pretendard,sans-serif; text-align:left; cursor:pointer; }
+.bcme-row svg{ flex:none; color:#8B95A1; }
+#view-me.bcme.bcme-open > *:not(.bcme-cur):not(#bcmeBack){ display:none !important; }
+#view-me.bcme.bcme-open > section.bcme-cur{ display:block; margin-top:8px; }
+#view-me.bcme.bcme-open > #bcmeBack{ display:inline-flex; }
+#view-me.bcme.bcme-open > #bsxAdv.bcme-cur ~ #bcgCopy{ display:block !important; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ .bcme-list{ display:grid; grid-template-columns:1fr 1fr; } }
+/* 이론 카드 캐릭터: 작게(그림 높이의 약 1/3). 자리는 js(v13les charLeader)가 빈 구석으로 */
+.v13-les .v13-les-char,.v13-les-char{ height:min(34%,170px) !important; }
+@media (prefers-reduced-motion:reduce){ .v13-les-char{ transition:none; } }
+/* 좁은 가로 폰(700px 아래): 소리 내기 제목이 종류 칩과 겹치지 않게 제목 숨김 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){ #view-sound > h1{ display:none; } }

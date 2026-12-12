@@ -196,10 +196,31 @@
     if (!leader || !fig || !charHost) return;
     var dot = art.querySelector('circle.bcpl-lead');
     var ln = leader.querySelector('.v13-les-leadline'), cd = leader.querySelector('.v13-les-leaddot');
-    if (!dot || !ln || !cd){ leader.style.opacity = '0'; return; }
+    if (!dot || !ln || !cd){ leader.style.opacity = '0'; charHost.style.left = ''; charHost.style.top = ''; charHost.style.right = ''; charHost.style.bottom = ''; charHost.style.transform = ''; charHost.removeAttribute('data-corner'); return; }
     var F = fig.getBoundingClientRect(), C = charHost.getBoundingClientRect(), D = dot.getBoundingClientRect();
     if (!F.width || !C.width || (!D.width && !D.height)){ leader.style.opacity = '0'; return; }
-    var x1 = C.left - F.left + C.width * 0.16, y1 = C.top - F.top + C.height * 0.34;
+    /* bc-58(사용자): 캐릭터는 작게, 가리키는 부위 반대쪽 빈 구석에(네 구석 중 이름표·부위와 덜 겹치는 곳). 왼쪽에 서면 좌우를 뒤집어 지휘봉이 안쪽을 향함 */
+    var flip = false;
+    try {
+      var cw = C.width, ch = C.height, dx = D.left - F.left + D.width / 2, dy = D.top - F.top + D.height / 2, pad = 6;
+      var obs = [[dx - 46, dy - 46, dx + 46, dy + 46]];
+      [].forEach.call(fig.querySelectorAll('.bcpl-chip,.v13-les-tag,.bc-folds'), function(e){ var r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - F.left - 4, r.top - F.top - 4, r.right - F.left + 4, r.bottom - F.top + 4]); });
+      var tn = fig.getAttribute('data-tone'); if (tn === 'g' || tn === 'b') obs.push([F.width - 112, 6, F.width - 6, 46, 6]);/* 오른쪽 위 '바른 것·틀린 것' 표 */
+      var A = art.getBoundingClientRect(), ax = A.left - F.left + A.width / 2, ay = A.top - F.top + A.height / 2;
+      obs.push([ax - A.width * 0.2, ay - A.height * 0.28, ax + A.width * 0.2, ay + A.height * 0.28]);
+      var cand = [[pad, pad], [F.width - cw - pad, pad], [pad, F.height - ch - pad], [F.width - cw - pad, F.height - ch - pad]], best = 3, bs = 1e12, i, j, o, x, y, ov, w, h, sc;
+      for (i = 0; i < 4; i++){ x = cand[i][0]; y = cand[i][1]; ov = 0;
+        for (j = 0; j < obs.length; j++){ o = obs[j]; w = Math.min(x + cw, o[2]) - Math.max(x, o[0]); h = Math.min(y + ch, o[3]) - Math.max(y, o[1]); if (w > 0 && h > 0) ov += w * h * (j === 0 ? 3 : (o[4] || 1)); }
+        sc = ov - 0.6 * Math.sqrt((x + cw / 2 - dx) * (x + cw / 2 - dx) + (y + ch / 2 - dy) * (y + ch / 2 - dy)) - (i === 3 ? 20 : 0);
+        if (sc < bs){ bs = sc; best = i; } }
+      flip = best === 0 || best === 2;
+      charHost.style.right = 'auto'; charHost.style.bottom = 'auto';
+      charHost.style.left = cand[best][0].toFixed(1) + 'px'; charHost.style.top = cand[best][1].toFixed(1) + 'px';
+      charHost.style.transform = flip ? 'scaleX(-1)' : '';
+      charHost.setAttribute('data-corner', ['ul','ur','dl','dr'][best]);
+      C = charHost.getBoundingClientRect();
+    } catch(e){}
+    var x1 = C.left - F.left + C.width * (flip ? 0.84 : 0.16), y1 = C.top - F.top + C.height * 0.34;
     var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
     leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
     ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);

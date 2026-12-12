@@ -159,10 +159,10 @@ function bcFeedbackUrl(){
   }
   /* 그림 안 자리(폭·높이에 대한 비율). m=입, w=[허리 왼쪽 x, 오른쪽 x, y], t=[빨대 끝 x, y, 방향 x, y], j=턱 화살표 쪽(1 오른쪽, -1 왼쪽) */
   var PREP_A = {
-    bm:{ breath:{m:[.47,.346],w:[.07,.97,.51]}, straw:{m:[.52,.355],t:[.68,.20,.56,-.83]}, hum:{m:[.49,.355]}, trill:{m:[.48,.35]}, jaw:{m:[.49,.365]} },
-    bf:{ breath:{m:[.54,.356],w:[.05,.98,.55]}, straw:{m:[.48,.365],t:[.72,.18,.58,-.81]}, hum:{m:[.51,.355]}, trill:{m:[.50,.355]}, jaw:{m:[.49,.36]} },
-    em:{ breath:{m:[.56,.395],w:[.21,.80,.56]}, straw:{m:[.52,.365],t:[.80,.26,.87,-.49],u:-9}, hum:{m:[.58,.385]}, trill:{m:[.53,.40]}, jaw:{m:[.54,.40]} },
-    ef:{ breath:{m:[.50,.305],w:[.03,.95,.47]}, straw:{m:[.50,.325],t:[.86,.10,.59,-.81]}, hum:{m:[.48,.33]}, trill:{m:[.50,.33]}, jaw:{m:[.49,.355]} }
+    bm:{ breath:{m:[.47,.346],w:[.07,.97,.51]}, straw:{m:[.47,.375],t:[.02,.46,-.94,.35],u:104}, hum:{m:[.49,.355]}, trill:{m:[.48,.35]}, jaw:{m:[.49,.365]} },
+    bf:{ breath:{m:[.54,.356],w:[.05,.98,.55]}, straw:{m:[.475,.38],t:[.99,.39,1,.04]}, hum:{m:[.51,.355]}, trill:{m:[.50,.355]}, jaw:{m:[.49,.36]} },
+    em:{ breath:{m:[.56,.395],w:[.21,.80,.56]}, straw:{m:[.48,.395],t:[.415,.565,-.26,.97]}, hum:{m:[.58,.385]}, trill:{m:[.53,.40]}, jaw:{m:[.54,.40]} },
+    ef:{ breath:{m:[.50,.306],w:[.05,.95,.46]}, straw:{m:[.49,.31],t:[.50,.63,0,1]}, hum:{m:[.48,.33]}, trill:{m:[.50,.33]}, jaw:{m:[.49,.355]} }
   };
   function prepAnchor(who, pose){
     var d = { m:[0.5,0.36], w:[0.08,0.92,0.56], t:[0.3,0.3,-1,-0.6], j:1 };
@@ -235,6 +235,7 @@ function bcFeedbackUrl(){
       layer.innerHTML = prepFxSvg2(fx, pose, who, 100 * im.naturalHeight / im.naturalWidth);
     } catch(e){}
   }
+  window.BCPrepFx = { svg: prepFxSvg2, anchor: prepAnchor }; /* bc-58: 준비 상세 화면(js/bc-prep.js)이 같은 동작 표시를 씀 */
   function prepFxAll(){
     var list = qsa('.bc-prep-stage');
     for (var i = 0; i < list.length; i++) prepFxPaint(list[i]);
@@ -549,4 +550,30 @@ function bcFeedbackUrl(){
       .observe(obBody, { childList:true });
   }
   sync(typeof current !== 'undefined' ? current : '');
+})();
+
+/* ---------- bc-58(사용자): 한 화면에 다 들어오면 세로 스크롤을 잠금 ----------
+   화면 내용의 맨 아래(아래 여백 빼고)가 아래 버튼·탭 위에 있으면 html.bc-fit → 문서가 밀리지 않음.
+   내용이 실제로 넘칠 때(긴 목록 등)는 잠그지 않음. 0.7초마다 값 몇 개만 읽음 */
+(function(){
+  var last = null;
+  function vis(e){ if (!e) return false; var c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }
+  function check(){
+    try {
+      if (typeof current === 'undefined') return;
+      var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return;
+      var H = window.innerHeight, sy = window.scrollY || 0, r = v.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) || 0;
+      var bottom = r.bottom + sy - pb, lim = H, b = document.getElementById('ctaBtn'), t = document.querySelector('.tabbar'), q;
+      var bar = b && b.closest ? b.closest('.cta-bar') : null;
+      if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
+      if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
+      var fit = bottom <= lim + 3;
+      if (fit !== last){ last = fit; document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
+      else if (fit && sy > 0) window.scrollTo(0, 0);
+    } catch(e){}
+  }
+  window.BCFit = { check: check, on: function(){ return !!last; } };
+  window.addEventListener('resize', function(){ setTimeout(check, 60); });
+  setInterval(check, 700);
+  setTimeout(check, 300);
 })();

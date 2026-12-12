@@ -488,7 +488,8 @@ var VA_PART={throat:{b:'wrong',i:'',g:[538,552,50,62],c:[740,650,'r']},
   pitch:{b:'basic',i:'dia',g:[0,0,96,40],c:null}};
 function vaG(m){var r=VA_R,k=r[2]/128;return m.i?[r[0]+m.g[0]*k,r[1]+m.g[1]*k,m.g[2]*k,m.g[3]*k]:m.g;}
 function vaC(m){var r=VA_R;return m.c||[r[0]-r[2],r[1]+r[2]+14,'l'];}
-function vaBuild(F){var h=F&&F.host;if(!h)return null;if(VA.svg&&VA.svg.parentNode===h)return VA.svg;
+var VA_OFF=true;/* bc-58(사용자): 이론 밖 화면은 코드로 그린 해부도(xrayfig) — 수채화 덧그림 끔 */
+function vaBuild(F){var h=F&&F.host;if(!h)return null;if(VA_OFF)return null;if(VA.svg&&VA.svg.parentNode===h)return VA.svg;
   var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),r=VA_R,vs=2.3*r[2],vx=r[0]-vs/2,vy=r[1]-vs/2,bs=2*r[2]/900,P='img/anat/';
   s.setAttribute('class','fa-an');s.setAttribute('viewBox','190 110 560 709');s.setAttribute('aria-hidden','true');
   function im(k,f,x,y,w,hh,bg){return '<g class="fa-im" data-k="'+k+'">'+(bg?'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" fill="#fff"/>':'')+'<image href="'+P+f+'.webp" x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'"/></g>';}

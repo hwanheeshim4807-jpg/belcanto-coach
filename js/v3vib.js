@@ -428,15 +428,17 @@ function vb8Init(){var view=E('view-vibrato');if(!view||VB.stage||!window.BCFig|
   var im=document.createElement('div');im.className='vb8-im';im.setAttribute('aria-hidden','true');fig.insertBefore(im,ov);VB.im=im;VB.imgs=[];VB.IM={};
   /* 12-13 최종 리뷰(큼-2): 옆모습은 예전 코드 그림(어두운 바탕에서 또렷함). 수채화 옆모습은 안 불러옴. 작은 원 안 성대 그림만 새 그림 */
   var vfc=document.createElement('div');vfc.className='vb8-vfc';vfc.setAttribute('aria-hidden','true');fig.insertBefore(vfc,ov);VB.vfc=vfc;
-  ['open','vibrate'].forEach(function(n){var e=document.createElement('img');e.alt='';e.decoding='async';e.className='vb8-v-'+n;e.src='img/anat/vocal_folds_'+n+'.webp';vfc.appendChild(e);VB.IM['vf_'+n]=e;});
+  (window.BCFolds?[]:['open','vibrate']).forEach(function(n){var e=document.createElement('img');e.alt='';e.decoding='async';e.className='vb8-v-'+n;e.src='img/anat/vocal_folds_'+n+'.webp';vfc.appendChild(e);VB.IM['vf_'+n]=e;});
   var need=2,okN=0;function one(){okN++;if(okN===need){VB.vfOn=true;fig.classList.add('vb8-vfon');vbPLPlace();}}
-  ['vf_open','vf_vibrate'].forEach(function(k){var e=VB.IM[k];if(e.complete&&e.naturalWidth)one();else{e.addEventListener('load',one);e.addEventListener('error',function(){need=99;});}});
+  /* bc-58(사용자): 작은 원 안 성대 = 공용 BCFolds(수채화 그림 안 씀) */
+  if(window.BCFolds){try{VB.bf=BCFolds.create(vfc,{w:20,amp:12,hz:1.6,mode:'good'});vfc.classList.add('vb8-bf');VB.vfOn=true;fig.classList.add('vb8-vfon');setTimeout(function(){try{vbPLPlace();}catch(e){}},0);}catch(e){}}
+  (window.BCFolds?[]:['vf_open','vf_vibrate']).forEach(function(k){var e=VB.IM[k];if(e.complete&&e.naturalWidth)one();else{e.addEventListener('load',one);e.addEventListener('error',function(){need=99;});}});
   VB.vb=null;
   vbBox();vbPose(0,0);vbIdle();
   ex.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}if(VB.ex){vb8ExStop();return;}vb8Example();});
   try{window.addEventListener('resize',function(){vbBox();if(!S.on&&!VB.ex)vbIdle();});}catch(e){}}
 /* 몸 그림 자세: 소리 나는 동안 성대가 떨고 입이 열림 */
-function vbPose(open,t){if(VB.imgOn){var o=Math.max(0,Math.min(1,open));VB.IM.ma.style.opacity=o.toFixed(3);VB.IM.vf_vibrate.style.opacity=o>0.3?'1':'0';return;}if(VB.vfOn)VB.IM.vf_vibrate.style.opacity=open>0.3?'1':'0';if(!VB.xr)return;var P=BCFig.bodyParams(BCFig.GOOD_ST,open>0.05?'phon':'rest',open>0.05?0.25:1);P.wave=0;P.air=0;P.sh=0;if(open<=0.05){P.amp=0;}
+function vbPose(open,t){if(VB.imgOn){var o=Math.max(0,Math.min(1,open));VB.IM.ma.style.opacity=o.toFixed(3);VB.IM.vf_vibrate.style.opacity=o>0.3?'1':'0';return;}if(VB.bf){try{VB.bf.draw(performance.now()/1000,open>0.3);}catch(e){}}else if(VB.vfOn&&VB.IM.vf_vibrate)VB.IM.vf_vibrate.style.opacity=open>0.3?'1':'0';if(!VB.xr)return;var P=BCFig.bodyParams(BCFig.GOOD_ST,open>0.05?'phon':'rest',open>0.05?0.25:1);P.wave=0;P.air=0;P.sh=0;if(open<=0.05){P.amp=0;}
   try{VB.xr.update(P,t);}catch(e){}
   if(VB.mouth){var k=VB.k||1;VB.mouth.setAttribute('ry',((0.6+6.4*open)*k).toFixed(2));VB.mouth.setAttribute('rx',((3.2+1.2*open)*k).toFixed(2));}}
 /* 재피드백 b: 물결 한 색 한 줄 + 빨강 칸으로 삐져나온 부분 채움 + 닿은 칸 높이(위/아래) 돌려줌. segs = [{x,y,dev}|null] */

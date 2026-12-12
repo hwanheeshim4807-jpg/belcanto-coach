@@ -277,10 +277,25 @@ function confetti(){
   return h;
 }
 /* 4. 소리 진단 체험 */
+/* bc-58(사용자): 소리 진단 그림도 코드로 그린 해부도(BCHeadFig) + 공용 성대(BCFolds) */
+function obFigCode(){
+  try {
+    var h = $('v13obSide'), fo = $('v13obFolds'), fig = $('v13obFig');
+    if (h && !h.firstChild && window.BCHeadFig){ var f = BCHeadFig.create(h, { crop:'head' }); try { f.set(BCHeadFig.vowel('a')); } catch(e1){} }
+    if (fo && !fo.firstChild && window.BCFolds){
+      var bf = BCFolds.create(fo, { w:20, amp:12, hz:1.6, mode:'good' });
+      var tick = function(){ if (!fo.isConnected) return; var on = !!(fig && (fig.classList.contains('sing') || fig.classList.contains('done')));
+        try { bf.set({ mode: fig && fig.classList.contains('q-bad') ? 'pressed' : (fig && fig.classList.contains('q-warn') ? 'leak' : 'good') }); bf.draw(performance.now() / 1000, on); } catch(e2){}
+        requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  } catch(e){}
+}
 function figHtml(){
-  return '<div class="v13ob-fig' + (S.sex === 'm' ? ' m' : '') + '" id="v13obFig"><img class="v13ob-side" src="img/anat/oral_side_basic.webp" alt="머리와 목 옆 단면" decoding="async">' +
+  setTimeout(obFigCode, 0);
+  return '<div class="v13ob-fig' + (S.sex === 'm' ? ' m' : '') + '" id="v13obFig">' + (window.BCHeadFig ? '<div class="v13ob-side v13ob-code" id="v13obSide" role="img" aria-label="머리와 목 옆 단면"></div>' : '<img class="v13ob-side" src="img/anat/oral_side_basic.webp" alt="머리와 목 옆 단면" decoding="async">') +
     '<i class="v13ob-glow" aria-hidden="true"></i>' +
-    '<div class="v13ob-folds" aria-hidden="true"><img class="f-open" src="img/anat/vocal_folds_open.webp" alt=""><img class="f-vib" src="img/anat/vocal_folds_vibrate.webp" alt=""></div>' +
+    (window.BCFolds ? '<div class="v13ob-folds v13ob-code" id="v13obFolds" aria-hidden="true"></div>' : '<div class="v13ob-folds" aria-hidden="true"><img class="f-open" src="img/anat/vocal_folds_open.webp" alt=""><img class="f-vib" src="img/anat/vocal_folds_vibrate.webp" alt=""></div>') +
     '<div class="v13ob-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
 }
 R.diagIntro = function(){

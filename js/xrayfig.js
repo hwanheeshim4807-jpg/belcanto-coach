@@ -326,3 +326,21 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
   }
   window.BCFolds={create:create,still:still};
 })();
+
+/* ---------- bc-58(사용자): 코드 해부도(XRay)의 작은 성대 원도 BCFolds 하나로 ----------
+   예전 작은 원 그림(붉은 원)은 지우지 않고 숨기고, 같은 자리에 BCFolds를 넣어 XRay.update 때 함께 그림 */
+(function(){
+  if(!window.BCFig||!BCFig.XRay||!window.BCFolds)return;
+  var XP=BCFig.XRay.prototype,_u=XP.update;
+  function attach(x){
+    try{var ins=x.q?x.q('.inset'):null;if(!ins){x._bf=0;return;}
+      var kids=ins.children,i;for(i=0;i<kids.length;i++){if(kids[i].tagName.toLowerCase()!=='text')kids[i].style.display='none';}
+      var bf=BCFolds.create(null,{w:20,amp:12,hz:1.6,mode:'good'});
+      bf.svg.setAttribute('x','262');bf.svg.setAttribute('y','10');bf.svg.setAttribute('width','76');bf.svg.setAttribute('height','76');
+      ins.insertBefore(bf.svg,ins.firstChild);x._bf=bf;}catch(e){x._bf=0;}
+  }
+  XP.update=function(P,t){var r=_u.apply(this,arguments);
+    try{if(this._bf===undefined)attach(this);var b=this._bf;
+      if(b&&P){var on=P.amp>0,m=P.th?'pressed':(P.leak>0.3?'leak':'good');if(b.opts.mode!==m)b.set({mode:m});b.draw(t||0,on);}}catch(e){}
+    return r;};
+})();

@@ -337,7 +337,7 @@ function stageFix(){var a=$('segIn'),b=$('segOut'),fb=$('fb'),h=lessonHost();
   if(b&&b.classList.contains('sel')){b.classList.remove('sel');if(a)a.classList.add('sel');var org=fb&&fb.querySelector('.org');if(org)org.style.opacity='1';}
   if(h){h.style.display='';h.removeAttribute('role');h.setAttribute('tabindex','-1');h.setAttribute('aria-label','숨 쉬는 몸 속 그림');}
   if(fb&&h)fb.style.display='none';
-  if(h&&!STG.im)brImgInit(h);
+  if(h&&!STG.im&&window.BC_ANAT_PAINT)brImgInit(h);/* bc-58(사용자): 숨 쉬기 그림도 코드 해부도 — 수채화 층 끔 */
   if(!STG.ring&&h&&h.parentNode){STG.host=h;STG.wrap=h.parentNode;var r=document.createElement('div');r.className='br-ring';r.setAttribute('aria-hidden','true');STG.wrap.insertBefore(r,h);STG.ring=r;
     if(window.ResizeObserver)new ResizeObserver(ringSize).observe(h);else window.addEventListener('resize',ringSize);ringSize();}
   var card=$('card');if(card&&!STG.mic){var m=document.createElement('div');m.className='br-mic';m.setAttribute('role','img');m.setAttribute('aria-label','마이크가 숨소리를 듣고 있어요');
@@ -353,6 +353,7 @@ function stagePaint(p,mode){var ph=mode==='in'||mode==='hold'||mode==='out'?mode
   STG.ring.style.transform='scale('+s.toFixed(4)+')';
   try{brImg(ph,p);brLive(ph);brPart(ph);}catch(e){}}
 /* 12-13 새 그림 층: 호흡 정면 쉼·들이쉼·내쉼을 겹쳐 단계 길이에 맞춰 교차 페이드 + 작은 원(성대: 들이쉼 열림 / '스—' 떨림 쪽) */
+var BR_IMG_OFF=true;
 function brImgInit(h){var im=document.createElement('div');im.className='br-im';im.setAttribute('aria-hidden','true');STG.im=im;STG.I={};
   var L=[['rest','breath_front_rest'],['out','breath_front_exhale'],['in','breath_front_inhale']],need=5,ok=0;
   function one(){ok++;if(ok===need){h.classList.add('br-img');if(STG.ring)STG.ring.classList.add('br-ring-img');h.setAttribute('aria-label','숨 쉬는 몸 정면 그림');try{ringSize();}catch(e){}STG.plT=0;}}
