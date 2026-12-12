@@ -38,7 +38,7 @@ function frameBlock(){
     box.setAttribute('style','position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#fff;color:#191F28;font-family:Pretendard Variable,Pretendard,sans-serif;text-align:center;z-index:2147483647');
     var p=document.createElement('p');p.setAttribute('style','margin:0;font-size:17px;font-weight:600;line-height:1.5');p.textContent='벨칸토 코치는 다른 사이트 안에서 열리지 않아요.';
     var a=document.createElement('a');a.href=OFFICIAL_URL;a.target='_blank';a.rel='noopener';a.textContent='새 창에서 열기';
-    a.setAttribute('style','display:inline-block;padding:13px 22px;border-radius:14px;background:#18A5A5;color:#fff;font-size:16px;font-weight:700;text-decoration:none');
+    a.setAttribute('style','display:inline-block;padding:13px 22px;border-radius:14px;background:#09131F;color:#fff;font-size:16px;font-weight:700;text-decoration:none');
     box.appendChild(p);box.appendChild(a);b.appendChild(box);
   }
   if(document.body)paint();else document.addEventListener('DOMContentLoaded',paint);
@@ -171,7 +171,7 @@ function css(){
   if(document.getElementById('bcg-style'))return;
   var s=document.createElement('style');s.id='bcg-style';
   s.textContent='.bcg-note{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5E8EB;color:#191F28;font-family:inherit;font-size:14px;line-height:1.4}'+
-    '.bcg-note a{color:#18A5A5;font-weight:700;text-decoration:none}.bcg-note button{border:0;background:none;color:#6B7280;font:inherit;padding:6px 8px;cursor:pointer}'+
+    '.bcg-note a{color:#09131F;font-weight:700;text-decoration:none}.bcg-note button{border:0;background:none;color:#6B7280;font:inherit;padding:6px 8px;cursor:pointer}'+
     '.bcg-copy{margin:24px 4px env(safe-area-inset-bottom,0px);font-size:12px;line-height:1.5;color:#6B7280;text-align:center}'+/* 고침 12차 #12: 12px #6B7280 가운데 · 위 24px · 아래 안전 영역 */
     /* 고침 12차 #11: 공식 주소 안내 줄 — 맨 위 전체 너비 40px, 화면을 덮지 않고 아래를 밂(흐름 안 + 붙어 있음), 닫기 없음, 누르면 공식 주소로 */
     '.bcg-top{position:sticky;top:0;z-index:80;display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:calc(40px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;margin:0;background:#FFF3D6;color:#7A5200;font-family:inherit;font-size:13px;line-height:18px;font-weight:600;letter-spacing:-0.02em;text-decoration:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}'+

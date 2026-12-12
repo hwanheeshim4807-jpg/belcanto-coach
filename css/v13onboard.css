@@ -1,0 +1,196 @@
+/* 13차 시험판 — 첫 화면 새 흐름(v13onboard.js). 예전 첫 화면은 지우지 않고 숨김
+   네이비 #09131F · 판정색(초록 #16B364 · 노랑 #F5A400 · 빨강 #E5484D) · 글 14px 이상 · 터치 44px 이상 */
+#view-onboard.v13ob-on > :not(#v13ob){ display:none !important; }
+#view-onboard.v13ob-on{ padding:0 !important; background:#fff; }
+.v13ob{ position:relative; display:flex; flex-direction:column; min-height:100dvh; box-sizing:border-box; padding:max(12px, env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); color:#09131F; font-family:Pretendard,"Pretendard Variable",sans-serif; }
+.v13ob button{ font-family:inherit; }
+/* 위: 이전 · 진행 점 · 건너뛰기 */
+.v13ob-top{ display:flex; align-items:center; justify-content:space-between; min-height:48px; }
+.v13ob-back{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:0; background:transparent; color:#09131F; border-radius:9999px; margin-left:-10px; }
+.v13ob-back svg{ width:24px; height:24px; }
+.v13ob-dots{ display:flex; gap:8px; }
+.v13ob-dots i{ width:8px; height:8px; border-radius:9999px; background:#D1D6DB; transition:width .25s ease, background-color .25s ease; }
+.v13ob-dots i.done{ background:#09131F; }
+.v13ob-dots i.on{ width:24px; background:#09131F; }
+.v13ob-skip{ min-width:44px; min-height:44px; padding:0 4px; border:0; background:transparent; color:#8B95A1; font-size:15px; font-weight:600; margin-right:-4px; }
+.v13ob-body{ flex:1; display:flex; flex-direction:column; min-height:0; }
+.v13ob-h{ margin:20px 0 0; font-size:28px; line-height:36px; font-weight:800; letter-spacing:-0.03em; color:#09131F; }
+.v13ob-h:focus{ outline:none; }
+.v13ob-sub{ margin:8px 0 0; font-size:16px; line-height:24px; color:#4E5968; }
+.v13ob-k{ margin:16px 0 0; font-size:15px; line-height:20px; font-weight:700; color:#4E5968; }
+.v13ob-k + .v13ob-h{ margin-top:4px; }
+.v13ob-acts{ margin-top:auto; padding-top:16px; display:flex; flex-direction:column; gap:8px; }
+.v13ob-main{ min-height:56px; border:0; border-radius:9999px; background:#09131F; color:#fff; font-size:18px; font-weight:700; }
+.v13ob-main:disabled{ background:#D1D6DB; color:#fff; }
+.v13ob-sec{ min-height:48px; border:0; border-radius:9999px; background:#F2F4F6; color:#09131F; font-size:16px; font-weight:700; }
+.v13ob-link{ min-height:44px; border:0; background:transparent; color:#4E5968; font-size:16px; font-weight:600; }
+.v13ob-link.strong{ background:#09131F; color:#fff; border-radius:9999px; min-height:56px; font-size:18px; font-weight:700; }
+.v13ob-main:active,.v13ob-sec:active,.v13ob-sexc:active,.v13ob-pc:active{ transform:scale(.97); }
+.v13ob button:focus-visible{ outline:3px solid #09131F; outline-offset:2px; }
+/* 1. 성별 카드 */
+.v13ob-sex{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px; }
+.v13ob-sexc{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px; min-height:260px; padding:18px 10px 20px; border:0; border-radius:24px; background:#EEF1F4; color:#09131F; }
+.v13ob-sexc img{ width:100%; max-width:140px; height:170px; object-fit:contain; object-position:bottom; mix-blend-mode:multiply; }
+.v13ob-sexc b{ font-size:22px; line-height:28px; font-weight:800; }
+/* 3. 파트 */
+.v13ob-parts{ display:flex; flex-direction:column; gap:10px; margin-top:24px; }
+.v13ob-parts.six{ display:grid; grid-template-columns:1fr 1fr; }
+.v13ob-pc{ display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; min-height:72px; padding:12px 20px; border:0; border-radius:16px; background:#EEF1F4; color:#09131F; text-align:left; }
+.v13ob-pc b{ font-size:20px; line-height:28px; font-weight:800; }
+.v13ob-pc span{ font-size:15px; line-height:20px; color:#4E5968; }
+.v13ob-unk{ margin-top:10px; background:#fff; box-shadow:inset 0 0 0 1.5px #09131F; }
+/* 피아노 띠 */
+.v13ob-keys{ position:relative; display:flex; height:64px; border-radius:10px; overflow:hidden; box-shadow:inset 0 0 0 1px #D1D6DB; background:#fff; }
+.v13ob-keys i.w{ flex:1; position:relative; border-right:1px solid #E5E8EB; }
+.v13ob-keys i.w:last-of-type{ border-right:0; }
+.v13ob-keys i.w b{ position:absolute; left:2px; bottom:2px; font-size:14px; line-height:16px; font-weight:600; color:#8B95A1; font-style:normal; }
+.v13ob-keys .bk{ position:absolute; top:0; width:1.3%; height:58%; transform:translateX(-50%); background:#333D4B; border-radius:0 0 2px 2px; z-index:1; }
+.v13ob-mark{ position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px; border-radius:9999px; background:#FF8369; box-shadow:0 0 0 2px #fff; z-index:3; opacity:0; transition:left .08s linear; }
+.v13ob-mark.on{ opacity:1; }
+.v13ob-span{ position:absolute; bottom:22px; height:8px; background:#09131F; border-radius:9999px; z-index:2; opacity:.85; width:0; }
+.v13ob-introfig{ margin:28px 0 0; position:relative; }
+.v13ob-sweep{ position:absolute; top:0; bottom:0; width:6px; border-radius:9999px; background:#FF8369; z-index:3; animation:v13obSweep 3.2s ease-in-out infinite alternate; }
+@keyframes v13obSweep{ from{ left:12%; } to{ left:86%; } }
+/* 테스트 실시간 */
+.v13ob-live{ margin-top:20px; }
+.v13ob-note{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
+.v13ob-note b{ font-size:56px; line-height:60px; font-weight:900; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; min-width:96px; }
+.v13ob-note span{ font-size:16px; line-height:22px; font-weight:600; color:#4E5968; }
+.v13ob-bar{ margin-top:14px; height:8px; border-radius:9999px; background:#E5E8EB; overflow:hidden; }
+.v13ob-bar i{ display:block; height:100%; width:0; background:#09131F; border-radius:9999px; transition:width .1s linear; }
+.v13ob-hint{ margin:10px 0 0; min-height:20px; font-size:15px; line-height:20px; font-weight:600; color:#B4232A; }
+/* 결과 */
+.v13ob-big{ font-size:34px; line-height:42px; }
+.v13ob-range{ margin:8px 0 0; font-size:18px; line-height:26px; color:#4E5968; }
+.v13ob-range b{ color:#09131F; font-weight:800; }
+.v13ob-rbox{ margin-top:18px; }
+.v13ob-prange{ position:absolute; top:0; bottom:0; background:rgba(156,191,233,.55); z-index:0; }
+.v13ob-urange{ position:absolute; bottom:22px; height:12px; border-radius:9999px; background:#09131F; z-index:2; }
+.v13ob-legend{ display:flex; gap:16px; margin:10px 0 0; font-size:14px; line-height:20px; color:#4E5968; }
+.v13ob-legend span{ display:flex; align-items:center; gap:6px; }
+.v13ob-legend i{ width:16px; height:10px; border-radius:9999px; display:inline-block; }
+.v13ob-legend i.u{ background:#09131F; }
+.v13ob-legend i.p{ background:#9CBFE9; }
+.v13ob-line{ margin:16px 0 0; font-size:17px; line-height:25px; font-weight:700; }
+.v13ob-two{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.v13ob-conf{ position:absolute; left:50%; top:120px; width:0; height:0; pointer-events:none; z-index:5; }
+.v13ob-conf i{ position:absolute; width:9px; height:9px; border-radius:2px; opacity:0; animation:v13obConf 1.1s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes v13obConf{ 0%{ opacity:1; transform:rotate(var(--a)) translateY(0) scale(.6); } 70%{ opacity:1; } 100%{ opacity:0; transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) rotate(200deg) scale(1); } }
+.v13ob[data-step="result"] .v13ob-big{ animation:v13obPop .5s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes v13obPop{ 0%{ transform:scale(.85); opacity:0; } 100%{ transform:none; opacity:1; } }
+/* 2. 소리 진단: 해부도 */
+.v13ob-diag{ flex:1; display:flex; flex-direction:column; min-height:0; }
+.v13ob-dtx{ display:flex; flex-direction:column; flex:1; min-height:0; position:relative; }
+.v13ob-fig{ position:relative; margin-top:8px; width:100%; aspect-ratio:1 / 0.92; overflow:hidden; border-radius:24px; background:#FBF7F3; flex:none; }
+.v13ob-side{ position:absolute; left:-12%; top:0; margin-top:-9%; width:200%; max-width:none; height:auto; }
+.v13ob-glow{ position:absolute; left:61%; top:80%; width:30%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(9,19,31,.0) 30%, rgba(9,19,31,0) 70%); opacity:0; transition:opacity .25s ease, background .3s ease; }
+.v13ob-fig.sing .v13ob-glow{ opacity:1; background:radial-gradient(circle, rgba(156,191,233,.85) 0%, rgba(156,191,233,.35) 45%, rgba(156,191,233,0) 70%); animation:v13obPulse .6s ease-in-out infinite alternate; }
+.v13ob-fig.q-good .v13ob-glow{ opacity:1; background:radial-gradient(circle, rgba(22,179,100,.8) 0%, rgba(22,179,100,.3) 45%, rgba(22,179,100,0) 70%); }
+.v13ob-fig.q-warn .v13ob-glow{ opacity:1; background:radial-gradient(circle, rgba(245,164,0,.8) 0%, rgba(245,164,0,.3) 45%, rgba(245,164,0,0) 70%); }
+.v13ob-fig.q-bad .v13ob-glow{ opacity:1; background:radial-gradient(circle, rgba(229,72,77,.8) 0%, rgba(229,72,77,.3) 45%, rgba(229,72,77,0) 70%); }
+@keyframes v13obPulse{ from{ transform:translate(-50%,-50%) scale(.9); } to{ transform:translate(-50%,-50%) scale(1.1); } }
+.v13ob-folds{ position:absolute; right:4%; top:5%; width:38%; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#fff; box-shadow:0 0 0 4px #fff, 0 0 0 6px #D1D6DB; transition:box-shadow .3s ease; }
+.v13ob-folds img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .3s ease; }
+.v13ob-folds .f-vib{ opacity:0; }
+.v13ob-fig.sing .v13ob-folds .f-vib{ opacity:1; animation:v13obVib .09s linear infinite alternate; }
+.v13ob-fig.sing .v13ob-folds .f-open{ opacity:0; }
+@keyframes v13obVib{ from{ transform:scaleX(1); } to{ transform:scaleX(1.035); } }
+.v13ob-fig.q-good .v13ob-folds{ box-shadow:0 0 0 4px #fff, 0 0 0 7px #16B364; }
+.v13ob-fig.q-warn .v13ob-folds{ box-shadow:0 0 0 4px #fff, 0 0 0 7px #F5A400; }
+.v13ob-fig.q-bad .v13ob-folds{ box-shadow:0 0 0 4px #fff, 0 0 0 7px #E5484D; }
+.v13ob-fig.done .v13ob-folds .f-open{ opacity:0; }
+.v13ob-fig.done .v13ob-folds .f-vib{ opacity:1; }
+/* 남자: 아직 파트를 모르니 성별 기준 — 여자 옆얼굴이 드러나지 않게 입·목 부분만 크게(그림은 한 장뿐) */
+.v13ob-fig.m .v13ob-side{ width:360%; left:-106%; margin-top:-90%; }
+.v13ob-fig.m .v13ob-glow{ left:27%; top:71%; width:40%; }
+.v13ob-fig.m .v13ob-folds{ width:34%; }
+/* 분석 중: 해부도 위로 점이 돎 */
+.v13ob-load{ display:none; position:absolute; inset:0; background:rgba(9,19,31,.28); }
+.v13ob-fig.loading .v13ob-load{ display:block; }
+.v13ob-load i{ position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#fff; animation:v13obOrbit 1.2s linear infinite; }
+.v13ob-load i:nth-child(2){ animation-delay:-.2s; opacity:.85; }
+.v13ob-load i:nth-child(3){ animation-delay:-.4s; opacity:.7; }
+.v13ob-load i:nth-child(4){ animation-delay:-.6s; opacity:.55; }
+.v13ob-load i:nth-child(5){ animation-delay:-.8s; opacity:.4; }
+.v13ob-load i:nth-child(6){ animation-delay:-1s; opacity:.25; }
+@keyframes v13obOrbit{ from{ transform:rotate(0) translateX(44px); } to{ transform:rotate(360deg) translateX(44px); } }
+/* 5초 진행 원 */
+.v13ob-ring{ position:absolute; right:0; top:14px; width:64px; height:64px; }
+.v13ob-ring svg{ width:64px; height:64px; transform:rotate(-90deg); }
+.v13ob-ring circle{ fill:none; stroke-width:6; }
+.v13ob-ring .bg{ stroke:#E5E8EB; }
+.v13ob-ring .fg{ stroke:#09131F; stroke-linecap:round; transition:stroke-dashoffset .1s linear; }
+.v13ob-ring b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+.v13ob-ok{ width:48px; height:48px; margin:18px 0 0; border-radius:50%; background:#16B364; display:flex; align-items:center; justify-content:center; }
+.v13ob-ok svg{ width:28px; height:28px; }
+.v13ob-ok + .v13ob-h{ margin-top:10px; }
+.v13ob-res{ display:flex; align-items:center; gap:8px; margin:10px 0 0; font-size:17px; line-height:24px; font-weight:700; }
+.v13ob-res i{ width:12px; height:12px; border-radius:50%; flex:none; }
+.v13ob-res.good{ color:#0B7A43; } .v13ob-res.good i{ background:#16B364; }
+.v13ob-res.warn{ color:#8F5E00; } .v13ob-res.warn i{ background:#F5A400; }
+.v13ob-res.bad{ color:#B4232A; } .v13ob-res.bad i{ background:#E5484D; }
+@media (prefers-reduced-motion:reduce){
+  .v13ob *,.v13ob *::before{ animation:none !important; transition:none !important; }
+  .v13ob-conf{ display:none; }
+}
+/* 가로 휴대폰: 그림 왼쪽 · 글과 단추 오른쪽 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .v13ob{ padding:6px 28px 14px; min-height:100dvh; }
+  .v13ob-top{ min-height:44px; }
+  .v13ob-h{ margin-top:6px; font-size:24px; line-height:30px; }
+  .v13ob-sub{ margin-top:4px; }
+  .v13ob-sex{ grid-template-columns:1fr 1fr; margin-top:14px; max-width:560px; }
+  .v13ob-sexc{ min-height:0; flex-direction:row; justify-content:center; padding:10px 16px; }
+  .v13ob-sexc img{ width:90px; height:120px; }
+  .v13ob-parts{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:14px; }
+  .v13ob-parts.six{ grid-template-columns:repeat(3,1fr); }
+  .v13ob-pc{ min-height:64px; padding:8px 16px; }
+  .v13ob-unk{ margin-top:8px; }
+  .v13ob-diag{ flex-direction:row; gap:28px; align-items:stretch; }
+  .v13ob-fig{ width:auto; height:calc(100dvh - 76px); aspect-ratio:1 / 0.92; margin-top:0; }
+  .v13ob-dtx{ min-width:0; }
+  .v13ob-ring{ top:4px; }
+  .v13ob-live{ margin-top:8px; }
+  .v13ob-note b{ font-size:40px; line-height:44px; }
+  .v13ob-keys{ height:48px; }
+  .v13ob-acts{ flex-direction:row; flex-wrap:wrap; padding-top:8px; }
+  .v13ob-acts > *{ flex:1; }
+  .v13ob-introfig{ margin-top:16px; }
+  .v13ob-big{ font-size:28px; line-height:34px; }
+  .v13ob-rbox{ margin-top:10px; }
+  .v13ob-line{ margin-top:8px; }
+  .v13ob-conf{ top:60px; }
+}
+
+/* '나' 탭 내 설정: 부르는 곳·고민(예전 첫 화면 칩을 시트로 옮김) */
+.v13me-row{ display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:10px 16px; border:0; border-radius:16px; background:#EEF1F4; color:#09131F; text-align:left; }
+.v13me-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.v13me-tx b{ font-size:17px; line-height:24px; font-weight:700; }
+.v13me-tx span{ font-size:15px; line-height:20px; color:#4E5968; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.v13me-row svg{ flex:none; width:20px; height:20px; color:#8B95A1; }
+.v13me-row:focus-visible{ outline:3px solid #09131F; outline-offset:2px; }
+.v13me-dim{ position:fixed; inset:0; background:rgba(9,19,31,.42); opacity:0; pointer-events:none; transition:opacity .24s ease; z-index:70; }
+.v13me-dim.on{ opacity:1; pointer-events:auto; }
+.v13me-sheet{ position:fixed; left:50%; bottom:0; width:100%; max-width:var(--app-w,430px); box-sizing:border-box; transform:translate(-50%,105%); visibility:hidden;
+  background:#fff; border-radius:24px 24px 0 0; padding:10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); max-height:calc(100dvh - 40px); overflow-y:auto; z-index:71; transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+.v13me-sheet.on{ transform:translate(-50%,0); visibility:visible; }
+.v13me-grab{ width:40px; height:5px; border-radius:9999px; background:#D1D6DB; margin:0 auto 12px; }
+.v13me-h{ margin:6px 0 10px; font-size:20px !important; line-height:28px !important; font-weight:700 !important; color:#09131F; }
+.v13me-g2{ margin-bottom:4px; }
+.v13me-sub{ margin:-6px 0 10px; font-size:15px; line-height:20px; color:#4E5968; }
+.v13me-sheet .ob-chips{ margin-top:0; display:flex; flex-wrap:wrap; gap:8px; }
+.v13me-sheet .ob-chip{ min-height:44px; padding:0 16px; border-radius:9999px; font-size:16px; font-weight:600; background:#fff; color:#09131F; box-shadow:inset 0 0 0 1.5px #D1D6DB; border:0; }
+.v13me-sheet .ob-chip.sel{ background:#09131F; color:#fff; box-shadow:none; }
+.v13me-done{ width:100%; min-height:56px; margin-top:20px; border:0; border-radius:9999px; background:#09131F; color:#fff; font-size:18px; font-weight:700; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .v13me-sheet{ left:calc(78px + (100vw - 78px) / 2); width:min(620px,calc(100vw - 118px)); max-width:min(620px,calc(100vw - 118px)); max-height:calc(100dvh - 16px); padding-top:8px; }
+  .v13me-done{ margin-top:12px; min-height:50px; }
+}
+@media (prefers-reduced-motion:reduce){ .v13me-sheet,.v13me-dim{ transition:none !important; } }
+/* 고침 최종리뷰 12-13: 소리 진단 결과가 제목(주인공) — 색은 판정색, 마이크 준비는 작은 글 */
+.v13ob-dres.good{ color:#0B7A43; } .v13ob-dres.warn{ color:#8F5E00; } .v13ob-dres.bad{ color:#B4232A; }
+.v13ob-micok{ margin:14px 0 0; font-size:15px; line-height:20px; color:#4E5968; }
+/* 고침 최종리뷰 12-13(테너 9): 남자를 골랐을 때 왼쪽 가장자리에 여자 그림의 귀·귀걸이가 보임 → 그 자리만 살색 부드러운 덮개로 가림(그림은 한 장뿐) */
+.v13ob-fig.m::before{ content:""; position:absolute; left:-4%; top:9%; width:27%; height:36%; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse 62% 56% at 22% 50%, #EFE3D8 0%, #EFE3D8 62%, rgba(239,227,216,0) 100%); }
+.v13ob-fig .v13ob-load{ z-index:2; }

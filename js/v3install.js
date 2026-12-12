@@ -23,20 +23,20 @@ function LSset(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 var cleanUrl=location.href.split('#')[0].replace(/([?&])install=1(&|$)/,'$1').replace(/[?&]$/,'');
 
 /* ---------- 모양 ---------- */
-var css='.bci-dim{position:fixed;inset:0;background:rgba(25,31,40,.45);z-index:9000;display:flex;align-items:flex-end;justify-content:center;font-family:Pretendard,-apple-system,sans-serif}'+
+var css='.bci-dim{position:fixed;inset:0;background:rgba(25,31,40,.45);z-index:9000;display:flex;align-items:flex-end;justify-content:center;font-family:Pretendard Variable,-apple-system,sans-serif}'+
 '.bci-sheet{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;color:#191F28}'+
 '@media (min-width:700px){.bci-dim{align-items:center}.bci-sheet{border-radius:24px}}'+
-'@media (orientation:landscape) and (max-height:560px){.bci-dim{align-items:center}.bci-sheet{border-radius:20px;max-height:94vh;padding:18px 20px}}'+
+'@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){.bci-dim{align-items:center}.bci-sheet{border-radius:20px;max-height:94vh;padding:18px 20px}}'+
 '.bci-sheet h2{font-size:21px;font-weight:700;margin:0 0 6px;letter-spacing:-.02em}'+
 '.bci-sheet p.bci-s{font-size:15px;color:#4E5968;margin:0 0 16px;line-height:1.5}'+
 '.bci-steps{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}'+
 '.bci-steps li{display:flex;gap:12px;align-items:center;background:#F7F8FA;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45}'+
-'.bci-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7C7C;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}'+
-'.bci-pic{flex:0 0 auto;margin-left:auto;width:64px;height:44px;border-radius:10px;background:#fff;border:1px solid #E5E8EB;display:flex;align-items:center;justify-content:center;color:#18A5A5}'+
-'.bci-btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 17px Pretendard,sans-serif;cursor:pointer;margin-top:8px}'+
-'.bci-main{background:#0E7C7C;color:#fff}.bci-sub{background:#F2F4F6;color:#4E5968}'+
-'.bci-me{display:flex;align-items:center;gap:10px;width:100%;margin:16px 0 4px;padding:16px 18px;border:1.5px solid #18A5A5;border-radius:18px;background:#fff;color:#0E7C7C;/* 더함(디자인 11차 D23): 청록 글씨는 #0E7C7C */font:700 16px Pretendard,sans-serif;cursor:pointer;box-sizing:border-box;text-align:left}'+
-'.bci-me small{display:block;font-weight:500;font-size:13px;color:#0E7C7C;margin-top:2px}';
+'.bci-n{flex:0 0 26px;height:26px;border-radius:50%;background:#09131F;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}'+
+'.bci-pic{flex:0 0 auto;margin-left:auto;width:64px;height:44px;border-radius:10px;background:#fff;border:1px solid #E5E8EB;display:flex;align-items:center;justify-content:center;color:#09131F}'+
+'.bci-btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:700 17px Pretendard Variable,sans-serif;cursor:pointer;margin-top:8px}'+
+'.bci-main{background:#09131F;color:#fff}.bci-sub{background:#F2F4F6;color:#4E5968}'+
+'.bci-me{display:flex;align-items:center;gap:10px;width:100%;margin:16px 0 4px;padding:16px 18px;border:1.5px solid #09131F;border-radius:18px;background:#fff;color:#09131F;/* 더함(디자인 11차 D23): 청록 글씨는 #09131F */font:700 16px Pretendard Variable,sans-serif;cursor:pointer;box-sizing:border-box;text-align:left}'+
+'.bci-me small{display:block;font-weight:500;font-size:13px;color:#09131F;margin-top:2px}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 var ICON={

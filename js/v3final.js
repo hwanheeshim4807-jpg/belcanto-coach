@@ -12,7 +12,7 @@ var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSO
 function dayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var css=document.createElement('style');
 css.textContent='#view-neck .bella-photo{width:46px;height:60px;border-radius:14px}#view-lesson .bella-photo{width:46px;height:60px;border-radius:14px}#view-lesson .xr-host{width:min(100%,calc(62vh * 0.63),calc((100vh - 300px) * 0.63))}@media (orientation:landscape){#view-lesson .xr-host{width:min(100%,max(220px,calc((100vh - 390px) * 0.63)))}}'+
-  '@media (orientation:landscape) and (max-height:560px){.phone[data-onboard="1"] .ob-cta-bar{left:50%;width:min(620px,calc(100vw - 40px));max-width:min(620px,calc(100vw - 40px));box-sizing:border-box}}'+'#view-voice.reviewing .xr-host{width:min(100%,calc(58vh * 0.63))}@media (orientation:landscape){#view-voice.reviewing .xr-host{width:min(100%,340px)}}';
+  '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){.phone[data-onboard="1"] .ob-cta-bar{left:50%;width:min(620px,calc(100vw - 40px));max-width:min(620px,calc(100vw - 40px));box-sizing:border-box}}'+'#view-voice.reviewing .xr-host{width:min(100%,calc(58vh * 0.63))}@media (orientation:landscape){#view-voice.reviewing .xr-host{width:min(100%,340px)}}';
 document.head.appendChild(css);
 
 /* ---------- 숨쉬기 선생님 ---------- */
@@ -51,7 +51,7 @@ var _tip=window.mTipOnce;window.mTipOnce=function(key){_tip.apply(this,arguments
 /* 더함(디자인 11차 D22): 노래 연습 첫 화면 팁은 떠 있는 상자 대신 말풍선 아래 페이지 흐름 안에(악보·단추를 가리지 않게). 다른 화면 팁은 원래 자리로 */
 (function(){var t=$('mTip');if(!t)return;var home=t.parentNode,next=t.nextSibling;
   var st=document.createElement('style');st.textContent='.m-tip.m-inline{position:static;left:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;margin:12px 0 0;border-radius:16px;box-shadow:none;box-sizing:border-box}'+
-    '.m-tip.m-inline.on{animation:mFadeUp 250ms var(--m-in,ease)}.m-tip-ok{background:#0E7C7C}'+
+    '.m-tip.m-inline.on{animation:mFadeUp 250ms var(--m-in,ease)}.m-tip-ok{background:#09131F}'+
     '@media (prefers-reduced-motion:reduce){.m-tip.m-inline.on{animation:none}}';document.head.appendChild(st);
   /* 고침 재리뷰 design6·D5: 풀기(neck) 안내는 말풍선 아래, 숨 쉬기(lesson) 안내는 그림 아래(보기 단추 뒤) 흐름 안에 — 설명·시작하기·해부도를 가리지 않게 */
   var TIP_AT={song:'#view-song .bella-row',neck:'#view-neck .bella-row',lesson:'#view-lesson .seg-wrap'};
@@ -140,21 +140,30 @@ var warmFlow=false,neckCta=CTA.neck?{label:CTA.neck.label,act:CTA.neck.act}:null
 function nextLabel(){return '다음: '+nextStep(true).t;}/* 고침 재리뷰 design1: 세션 다음 항목 */
 /* 고침 재리뷰 design6: 풀기로 열면 제목도 '노래 전 풀기', 첫 카드(스—)부터 보이게(예전엔 둘째 카드로 내려 감) */
 var neckH1=document.querySelector('#view-neck h1'),neckH1T=neckH1?neckH1.textContent:'';
-function goWarm(){warmFlow=true;if(CTA.neck)CTA.neck.label=nextLabel();stopAll();if(neckH1)neckH1.textContent='노래 전 풀기';show('neck');}
+/* 최종리뷰 12-13(레슨 선생 1): 풀기를 아직 안 했으면 큰 단추 = 첫 카드 시작(예전 '다음: 숨 쉬기'가 첫 카드 '시작하기'를 가리고 풀기를 건너뛰게 함) */
+function warmCtaLabel(){return warmDone()?nextLabel():'풀기 시작하기';}
+function warmFirst(){var b=document.querySelector('.pose-btn[data-pose="0"]'),c=$('poseCard0');if(b&&!(poseState[0]&&poseState[0].running))b.click();
+  if(c&&c.scrollIntoView)try{c.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){c.scrollIntoView();}}
+function goWarm(){warmFlow=true;if(CTA.neck)CTA.neck.label=warmCtaLabel();stopAll();if(neckH1)neckH1.textContent='노래 전 풀기';show('neck');}
 function warmEnd(){warmFlow=false;if(CTA.neck&&neckCta)CTA.neck.label=neckCta.label;if(neckH1)neckH1.textContent=neckH1T;}
 if(CTA.neck&&neckCta)CTA.neck.act=function(){if(!warmFlow)return neckCta.act.apply(this,arguments);
+  if(!warmDone()){warmFirst();return;}/* 최종리뷰 12-13: 풀기 전에는 첫 카드부터 */
   warmEnd();stopAll();nextStep(true).go();};/* 고침 재리뷰 F7: '다음'만 눌러서는 풀기 한 것으로 치지 않음(카드를 시작해야 setWarm) */
 /* 빨대 사이렌·허밍 카드를 시작하면 오늘 풀기를 한 것으로 — 큰 단추는 다음부터 원래 일로 */
-document.querySelectorAll('.pose-btn').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-pose');if(i>=0&&poseState[i]&&poseState[i].running){setWarm();todayLabel();}});});/* 고침 재리뷰 F7: 풀기 화면 첫 카드(스—)를 시작해도 풀기로 침 */
+document.querySelectorAll('.pose-btn').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-pose');if(i>=0&&poseState[i]&&poseState[i].running){setWarm();todayLabel();
+    if(warmFlow&&CTA.neck&&typeof current!=='undefined'&&current==='neck'){CTA.neck.label=nextLabel();ctaBtn.textContent=CTA.neck.label;}}});});/* 고침 재리뷰 F7: 풀기 화면 첫 카드(스—)를 시작해도 풀기로 침 */
 /* 빨대·허밍 카드를 끝까지 하면 연습 기록에 한 번(하루 한 번) */
 var _pr2=window.poseRender;window.poseRender=function(i){var r=_pr2.apply(this,arguments);
+  if(poseState[i]&&!poseState[i].running&&poseState[i].left<=0&&poseBtns[i])poseBtns[i].textContent='다시 하기';/* 최종리뷰 12-13(레슨 선생 9): 다 한 카드는 '계속하기' 대신 */
   if(i>=1&&poseState[i]&&poseState[i].left<=0&&LS.get('bc3_warmlog','')!==dayKey()&&window.BCWire){LS.set('bc3_warmlog',dayKey());BCWire.log('warm',{card:i});}return r;};
 /* 오늘 큰 단추: 풀기 전이면 풀기부터(전문가도), 목이 뻐근하면 노래 대신 숨쉬기 */
 var _todayAct=CTA.today.act;
 CTA.today.act=function(){nextStep(false).go();};/* 고침 재리뷰 design1: 큰 단추 = 세션 다음 항목(옛 _todayAct는 남겨 둠) */
 function todayLabel(){syncTop();if(typeof current==='undefined'||current!=='today')return;
   ctaBtn.textContent=nextStep(false).cta;}/* 고침 재리뷰 design1 */
-var _sl2=window.setLevel;window.setLevel=function(){var r=_sl2.apply(this,arguments);todayLabel();renumber();return r;};
+var _sl2=window.setLevel;window.setLevel=function(){var r=_sl2.apply(this,arguments);todayLabel();renumber();
+  /* 고침 최종리뷰 12-13: 수준(초보·전문가)에 따라 파트 꼭대기가 달라짐 → 소리 내기 음역·건반을 다시 잡음 */
+  try{if(typeof soundPlaying!=='undefined'&&!soundPlaying&&typeof applyPartRange==='function')applyPartRange();}catch(e){}return r;};
 
 /* ---------- F8: 목이 뻐근한 날 = 가볍게(노래 연습·음역대 이어 부르기 빼고, 음역 낮춤) ---------- */
 var soundRow=list&&list.querySelector('.sess-row[data-go="sound"] .d'),soundD=soundRow?soundRow.textContent:'';
@@ -173,7 +182,7 @@ var NECK_T={'뻐근해요':'오늘은 가볍게 해요.','보통이에요':'평�
 function neckApply(){if(typeof neckVal!=='undefined'&&NECK_T[neckVal])$('neckHelp').textContent=NECK_T[neckVal];
   if(typeof window.renderSession==='function')window.renderSession();else dayApply();/* 노래 연습 줄을 되살릴 때도 원래 규칙(전문가·성가대)대로 */
   if(typeof soundPlaying!=='undefined'&&!soundPlaying&&typeof applyPartRange==='function')applyPartRange();
-  if(CTA.neck&&warmFlow)CTA.neck.label=nextLabel();todayLabel();}
+  if(CTA.neck&&warmFlow){CTA.neck.label=warmCtaLabel();if(typeof current!=='undefined'&&current==='neck')ctaBtn.textContent=CTA.neck.label;}todayLabel();}
 document.querySelectorAll('.neck-btn').forEach(function(b){b.addEventListener('click',neckApply);});
 
 /* ---------- F20: '음정이 흔들려요' 맞춤 레슨 — 비브라토 대신 롱톤 → 5도 스케일 → 부르면서 확인하기 ---------- */
@@ -290,11 +299,11 @@ var _da=dayApply;dayApply=function(){var r=_da.apply(this,arguments);lightIntro(
 
 /* 모양: 풀기 단추 색 · 그림 이름표는 그림 밖 14px · 안내 그만 보기 44px · 꼭 읽는 회색 글 #4E5968 · 게이지 Hz(초보) */
 (function(){var st=document.createElement('style');st.id='bcRR';st.textContent=
-  '.phone:not([data-level="expert"]) .pose-btn:not(.weak){background:#0E7C7C}'+
+  '.phone:not([data-level="expert"]) .pose-btn:not(.weak){background:#09131F}'+
   '.pose-fig .fig-label,.pose-fig .fig-label-sm{display:none}'+
   '.m-tip.m-inline{margin-bottom:12px}.bc-figtags{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin:8px 0 0;padding:0;list-style:none}'+
   '.bc-figtag{font-size:14px;line-height:20px;font-weight:700;color:#4E5968;background:#F2F4F6;border-radius:9999px;padding:4px 12px}.bc-figtag .x{color:#E5484D;margin-right:4px}'+
-  '@media (orientation:landscape) and (max-height:560px),(min-width:768px){.pose-card .bc-figtags{justify-content:flex-start}}'+
+  '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px),(min-width:768px){.pose-card .bc-figtags{justify-content:flex-start}}'+
   '.m-coach-skip{min-height:44px;min-width:44px;padding:10px 14px;font-size:16px;color:#4E5968}'+
   '#sheetBody{white-space:pre-line}'+
   '.sub,.prow .d,.th-card .d,.focus-row .d,.set-row .sd,.step-d,.score-btn .sc-d,.sf-empty,.pose-d,.kr-sub,.kr-sm,.kr-pv-note,.kr-lpg,.kr-i3,.kr-l2{color:#4E5968}'+
@@ -302,6 +311,10 @@ var _da=dayApply;dayApply=function(){var r=_da.apply(this,arguments);lightIntro(
   '.phone:not([data-level="expert"]) #view-voice .pitch-panel,.phone:not([data-level="expert"]) #view-sound .pitch-panel{position:relative;padding-bottom:26px}'+
   '.phone:not([data-level="expert"]) .pp-hz{display:flex;position:absolute;right:14px;bottom:8px;gap:2px;align-items:baseline;justify-content:flex-end;margin:0}'+
   '.phone:not([data-level="expert"]) #voiceHzNum,.phone:not([data-level="expert"]) #soundHzNum,.phone:not([data-level="expert"]) .pp-hz .hz-unit{font-size:11px;line-height:14px;font-weight:600;color:#6B7280;letter-spacing:0}';
+  document.head.appendChild(st);})();
+/* 최종리뷰 12-13(레슨 선생 7·8): 초보 화면에서는 Hz 숫자를 숨김(막대 색과 '높았어요·낮았어요' 글로 충분). 전문가는 그대로 */
+(function(){var st=document.createElement('style');st.id='bcRRhz';st.textContent=
+  '.phone:not([data-level="expert"]) #view-sound #toneCard .pp-hz,.phone:not([data-level="expert"]) #view-sound .pitch-panel .pp-hz,.phone:not([data-level="expert"]) #view-voice #voiceCard .pp-hz,.phone:not([data-level="expert"]) #view-voice .pitch-panel .pp-hz{display:none !important}';
   document.head.appendChild(st);})();
 /* design6: 그림 속 작은 이름표 → 그림 아래(캡션 다음) 14px 칩 */
 [].forEach.call(document.querySelectorAll('#view-neck .pose-card'),function(card){var fig=card.querySelector('.pose-fig');if(!fig||card.querySelector('.bc-figtags'))return;

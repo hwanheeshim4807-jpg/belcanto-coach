@@ -18,23 +18,23 @@ window.BCScoreX=X;
 '#sheet{max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}',
 '.bsx{width:100%;display:flex;flex-direction:column;gap:8px;min-width:0}',
 '.bsx-note{font-size:13px;line-height:19px;color:var(--sub);margin:0}',
-'.bsx-note b{color:#0E7C7C;font-weight:700}',
+'.bsx-note b{color:#09131F;font-weight:700}',
 '.bsx-search{width:100%;box-sizing:border-box;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:inherit}',
-'.bsx-search:focus,.bsx-key:focus{outline:2px solid #18A5A5;outline-offset:1px}',
+'.bsx-search:focus,.bsx-key:focus{outline:2px solid #09131F;outline-offset:1px}',
 '.bsx-list{max-height:min(38vh,calc(100dvh - 400px));min-height:96px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}',
 '.bsx-row{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}',
 '.bsx-row:last-child{border-bottom:0}',
-'.bsx-row:active,.bsx-row:hover{background:#E7F4F4}',
+'.bsx-row:active,.bsx-row:hover{background:#F5F7F8}',
 '.bsx-row .t{font-size:15px;font-weight:600;line-height:21px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.bsx-row .d{font-size:12px;color:var(--sub);line-height:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-'.bsx-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:14px;border:1px solid #18A5A5;background:#fff;color:#0F7F7F;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 12px;box-sizing:border-box;text-align:center}',
-'.bsx-btn.fill{background:#0E7C7C;color:#fff}',
+'.bsx-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:14px;border:1px solid #09131F;background:#fff;color:#09131F;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 12px;box-sizing:border-box;text-align:center}',
+'.bsx-btn.fill{background:#09131F;color:#fff}',
 '.bsx-btn[disabled]{opacity:.5;cursor:default}',
 '.bsx-keybox>*+*{margin-top:6px}.bsx-keybox{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}',
 '.bsx-sum{cursor:pointer;font-size:14px;font-weight:700;line-height:22px;list-style-position:inside;padding:2px 4px;margin:-2px -4px;border-radius:8px}.bsx-sum span{font-weight:500;color:var(--sub);margin-left:4px}',
 '.bsx-keyrow{display:flex;gap:6px;min-width:0}',
 '.bsx-key{flex:1;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:16px}',
-'.bsx-mini{flex:none;height:40px;border:0;border-radius:10px;background:#0E7C7C;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}',
+'.bsx-mini{flex:none;height:40px;border:0;border-radius:10px;background:#09131F;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}',
 '.bsx-mini.ghost{background:#F2F4F6;color:inherit}',
 '.bsx-stat{font-size:13px;line-height:19px;margin:0;color:var(--sub)}',
 '.bsx-stat.ok{color:var(--good-dark,#0B7A43)}.bsx-stat.bad{color:var(--bad-dark,#B4232A)}',
@@ -43,35 +43,35 @@ window.BCScoreX=X;
 '.bsx-warn.red{background:var(--bad-soft,#FDECEC);color:var(--bad-dark,#B4232A)}',
 '.bsx-warn.good{background:var(--good-soft,#E6F7EE);color:var(--good-dark,#0B7A43)}',
 '.bsx-grid{display:flex;gap:8px}.bsx-grid>*{flex:1;min-width:0}',
-'.bsx-chk{display:flex;gap:6px;align-items:flex-start}.bsx-chk input{margin-top:3px;accent-color:#18A5A5}',
+'.bsx-chk{display:flex;gap:6px;align-items:flex-start}.bsx-chk input{margin-top:3px;accent-color:#09131F}',
 '.bsx-orig{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.bsx-orig img{height:160px;width:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.bsx-orig .bsx-btn{flex:none;width:auto;text-decoration:none}',
 '.bsx-edbox{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}',
-'.bsx-mchip{border:1px solid var(--line);background:#fff;border-radius:9999px;min-width:32px;height:44px;margin:2px 2px 0 0;font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer;padding:0 8px}.bsx-mchip.on{background:#0E7C7C;border-color:#0E7C7C;color:#fff}',
+'.bsx-mchip{border:1px solid var(--line);background:#fff;border-radius:9999px;min-width:32px;height:44px;margin:2px 2px 0 0;font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer;padding:0 8px}.bsx-mchip.on{background:#09131F;border-color:#09131F;color:#fff}',
 '.bsx-mnum{width:72px;height:44px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;padding:0 6px}',
 '.bsx-staff{border-radius:10px;background:#F7F9FA;padding:4px}',
 '.bsx-prow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-bottom:2px;margin-top:-12px}',/* 메조가 더해져 6개 → 3칸 두 줄(375에서 가려지지 않게) */
 '@media (min-width:700px){.bsx-prow{grid-template-columns:repeat(6,auto);justify-content:start}}',
 '.bsx-pchip{flex:none;height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:0 8px;cursor:pointer;white-space:nowrap}',
-'.bsx-pchip.on{background:#0E7C7C;border-color:#0E7C7C;color:#fff}',
-'.bsx-pchip:focus-visible,.bsx-card:focus-visible,.bsx-add:focus-visible{outline:2px solid #18A5A5;outline-offset:2px}',
+'.bsx-pchip.on{background:#09131F;border-color:#09131F;color:#fff}',
+'.bsx-pchip:focus-visible,.bsx-card:focus-visible,.bsx-add:focus-visible{outline:2px solid #09131F;outline-offset:2px}',
 '.bsx .bsx-search{height:40px;border:0;border-radius:14px;background:#F2F4F6;font-size:16px;padding:0 14px}',
 '.bsx .bsx-list{border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;gap:8px;max-height:min(56vh,calc(100dvh - 330px));min-height:160px;padding:0 2px 2px}',
 '.bsx-sec{display:flex;align-items:baseline;gap:8px;padding:8px 2px 0}.bsx-sec:first-child{padding-top:0}',
 '.bsx-sh{font-size:16px;font-weight:700;line-height:22px;color:var(--ink,#191F28)}',
 '.bsx-ss{font-size:13px;line-height:18px;color:var(--sub)}',
 '.bsx-card{display:flex;align-items:center;gap:8px;width:100%;flex:none;min-height:69px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:#fff;padding:9px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}',
-'.bsx-card:hover,.bsx-card:active{background:#EDF8F8}',
+'.bsx-card:hover,.bsx-card:active{background:#F5F7F8}',
 '.bsx-cbody{flex:1;min-width:0;display:flex;flex-direction:column}',
 '.bsx-ct{display:flex;align-items:center;gap:6px;min-width:0}',
 '.bsx-ctn{font-size:16px;font-weight:700;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}',
 '.bsx-cm{color:#4E5968!important}',
 '.bsx-cc,.bsx-cm{font-size:13px;line-height:18px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.bsx-chev{flex:none;font-size:22px;line-height:1;color:#6B7280}',
-'.bsx-xtag{flex:none;display:inline-block;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:700;line-height:20px;background:#0E7C7C;color:#fff}',
+'.bsx-xtag{flex:none;display:inline-block;padding:0 7px;border-radius:9999px;font-size:12px;font-weight:700;line-height:20px;background:#09131F;color:#fff}',
 '.bsx-xtag.old{background:#F5F7F7;color:#4E5968}.bsx-xtag.app{background:#E5E7EB;color:#374151}',/* 12-11 예시곡 딱지: 녹음(청록) · 옛 녹음(회색 — 뮤즈 11차 D19: 노랑은 판정 색) · 앱 예시(회색) — 노래방 예시 카드와 같은 색 */
-'.bsx-shl{color:#0E7C7C!important;font-weight:700}.bsx-rk{color:var(--warn-dark,#8F5E00);font-weight:600}',/* 12-11 F6 '녹음은 원래 조예요' */
-'.bsx-rtag{flex:none;display:inline-block;padding:0 7px;border-radius:9999px;background:#0E7C7C;color:#fff;font-size:12px;font-weight:700;line-height:20px}',
-'.bsx-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;border-radius:9999px;border:1.5px solid #18A5A5;background:#fff;color:#0E7C7C;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}',
+'.bsx-shl{color:#09131F!important;font-weight:700}.bsx-rk{color:var(--warn-dark,#8F5E00);font-weight:600}',/* 12-11 F6 '녹음은 원래 조예요' */
+'.bsx-rtag{flex:none;display:inline-block;padding:0 7px;border-radius:9999px;background:#09131F;color:#fff;font-size:12px;font-weight:700;line-height:20px}',
+'.bsx-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;border-radius:9999px;border:1.5px solid #09131F;background:#fff;color:#09131F;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}',
 '#sheet .bsx-addsub,#sheet .bsx-stat,#sheet .bsx-note,#sheet .bsx-info{margin:0}',
 '.bsx-addsub{font-size:13px;line-height:18px;color:#4E5968}',
 '.bsx-ed{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;min-width:0}.bsx-ed input{width:100%;box-sizing:border-box;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-family:inherit;font-size:16px;font-weight:500}',
@@ -151,7 +151,12 @@ var NKO_F=['도','레b','레','미b','미','파','솔b','솔','라b','라','시b
 function koN(m,f){m=Math.round(m);return (f<0?NKO_F:NKO)[((m%12)+12)%12]+(Math.floor(m/12)-1);}/* v3drills.js ko()와 같은 표기(레3) */
 function keyAfter(f,n){f=+f||0;n=Math.round(+n||0);if(!n)return f;var g=((f+7*n)%12+12)%12;if(g>6)g-=12;return g;}/* 반음 n 옮긴 뒤 조표(v3karaoke newKey와 같음) */
 function comfOf(k){var ko2={soprano:'소프라노',mezzo:'메조소프라노',alto:'알토',tenor:'테너',baritone:'바리톤',bass:'베이스'}[k];
+  /* 고침 최종리뷰 12-13(베이스 교수 3·소프라노 교수 5): 곡의 편한 높이는 v3.html 음역 표의 파트 고음까지(partSongRange: 베이스 미2~미4, 소프라노 도4~라5 …). 예전엔 연습 사다리의 초보 꼭대기(PART_RANGES)를 써서 베이스·소프라노 곡을 대부분 낮춰 권했음 */
+  try{if(typeof partSongRange==='function'){var sr0=partSongRange(k);if(sr0)return sr0;}}catch(e){}
   try{if(typeof PART_RANGES!=='undefined'&&PART_RANGES[ko2])return[PART_RANGES[ko2].lo,PART_RANGES[ko2].hi];}catch(e){}return COMF0[k];}
+/* 고침 최종리뷰 12-13(소프라노 교수 5): 남성 화자의 곡(Der Atlas·Der Doppelgänger)은 음역이 맞아도 여성 파트의 '맞는 곡'에서 뒤로 */
+var MALE_SONG=/schubert_(atlas|doppelgaenger)/;
+function sexPen(o,k){try{if(!MALE[k]&&MALE_SONG.test(String(o.id||'')+' '+String(o.file||'')))return 8;}catch(e){}return 0;}
 function fullOf(k){try{if(typeof VOICES!=='undefined'&&VOICES[k])return[VOICES[k].lo,VOICES[k].hi];}catch(e){}return FULL0[k];}
 function curPart(){var b=document.querySelector('.part-row .part-btn.sel'),p=b&&b.getAttribute('data-part');
   if(!PK[p]){try{var pr=JSON.parse(localStorage.getItem('bc3_profile')||'null');p=pr&&pr.part;}catch(e){p=null;}}
@@ -185,7 +190,7 @@ function rateSong(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
   var r=singRange(o,k),l=r[0],h=r[1],C=comfOf(k),F=fullOf(k),lw=lowAllow(o,k);
   if(h>F[1]+1||l<F[0]-1-lw)return null;/* 원래 조로는 이 파트가 부르기 힘듦(합창곡 파트 줄은 맨 아래 3반음까지 봐줌) */
   var up=Math.max(0,h-C[1]),dn=Math.max(0,C[0]-lw-l),over=up+dn,span=h-l,spec=specOf(o,k);
-  var score=(over?4:0)+over*1.2+diffOf(o,span)-(spec?9:0)+(listed?0:1)+adjOf(o)+lvPen(o,span);
+  var score=(over?4:0)+over*1.2+diffOf(o,span)-(spec?9:0)+(listed?0:1)+adjOf(o)+lvPen(o,span)+sexPen(o,k);
   var why='음역 '+koN(l)+'~'+koN(h)+' · '+(!over?'편한 높이':(up>=dn?'맨 위 '+koN(h)+' 조금 높음':'맨 아래 '+koN(l)+' 조금 낮음'))+tail(o,l,h);
   return{score:score,over:over,spec:spec,shift:0,why:why,l:l,h:h};}
 /* 옮겨서 편해지는 곡: 반음 -6~+6. index.json의 shift[파트]가 맞으면 그 값, 아니면 0에 가까운 값 */
@@ -194,7 +199,7 @@ function rateShift(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
   if(typeof pref==='number'&&pref!==0&&Math.abs(pref)<=6&&fit(pref))s=pref;
   else for(var d=1;d<=6&&s==null;d++){if(fit(-d))s=-d;else if(fit(d))s=d;}
   if(s==null)return null;var l=r[0]+s,h=r[1]+s,spec=specOf(o,k),listed=o.voice.indexOf(k)>=0;
-  var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5)+adjOf(o)+lvPen(o,h-l);
+  var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5)+adjOf(o)+lvPen(o,h-l)+sexPen(o,k);
   return{score:score,over:0,spec:spec,shift:s,why:shiftKo(s)+' · '+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
 /* '반음 2 낮춰 불러요' */
 function shiftKo(s){s=+s||0;return s?'반음 '+Math.abs(s)+(s<0?' 낮춰':' 높여')+' 불러요':'';}
@@ -207,7 +212,7 @@ function bestFit(o,k,anyVoice){if(!o||!o.range||o.range.length<2||!o.voice||!k)r
   var sr=singRange(o,k),C=comfOf(k),F=fullOf(k),lo=Math.max(F[0],C[0]-2),hi=Math.min(F[1],C[1]+2),ok=function(s){return sr[0]+s>=lo&&sr[1]+s<=hi;},s=null,pref=o.shift&&o.shift[k];
   if(typeof pref==='number'&&Math.abs(pref)<=6&&ok(pref))s=pref;else for(var d=0;d<=6&&s==null;d++){if(ok(-d))s=-d;else if(d&&ok(d))s=d;}
   if(s==null)return null;var l=sr[0]+s,h=sr[1]+s,up=Math.max(0,h-C[1]),dn=Math.max(0,C[0]-l),over=up+dn,spec=specOf(o,k);
-  return{score:4+over*1.2+Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+adjOf(o)+lvPen(o,h-l),over:over,spec:spec,shift:s,why:(s?shiftKo(s)+' · ':'')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
+  return{score:4+over*1.2+Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+adjOf(o)+lvPen(o,h-l)+sexPen(o,k),over:over,spec:spec,shift:s,why:(s?shiftKo(s)+' · ':'')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
 /* L: loadList 결과, part: '테너' 등 → [{i,why,shift,...}] 3~6곡
    ① 원래 조로 편한 곡(성별이 맞는 곡은 1반음 넘침까지 허용, 가점 큼) ② 3곡이 안 되면 옮겨서 편해지는 곡으로 6곡까지 ③ 그래도 모자라면 원래 조 '조금 높음' */
 function recommend(L,part){var k=PK[part];if(!k)return[];var a=[],b=[];

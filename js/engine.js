@@ -129,18 +129,30 @@ JUDGE_CRIT.coach4_v1={src:'뮤즈 4차 코치 영상 474구간(2026-12-10)',f0:[
 const VIB_CRIT={bleat:{m:5.74,f:5.3},wobble:{rate:5.0,extLo:75,extHi:600,cv:0.25},straight:20,good:{rate:[4.2,6.8],ext:[25,110]},src:'coach4_v1',
   /* 한 음(take)·거울 음표(note): 길게 끄는 한 음은 흔들림을 정확히 잼(합성 6.0회 → 5.9–6.05회로 잼). 코치 영상 녹음 단위 값(좋은 비브라토 3.9–5.2회)은
      선율 이동이 섞여 실제보다 낮게 잡힌 값이라 한 음에 그대로 쓰면 건강한 6회 비브라토를 염소 떨림으로 봄(합성 시험 18/18) → 한 음은 문헌값(Prame 1994 평균 6회, 7회 넘으면 빠름). */
-  take:{bleat:7.0,wobbleRate:4.6,wobbleExt:60,wideExt:140,good:{rate:[4.8,6.8],ext:[30,110]}}};
+  /* 최종리뷰 12-13(소프라노·테너): 비브라토 화면(v3vib ZN·RZ)과 기준을 하나로 — 좋은 폭 ±25~110¢, 좋은 빠르기 4.8~7.4회(7.5회부터 '조금 빠름').
+     빨강은 워블(±130¢ 넘음, 또는 4.5회 아래로 느리고 넓음)·염소 떨림(8회 넘음, 또는 7회 넘고 폭이 ±20¢ 아래로 잘게 떪)뿐 */
+  take:{bleat:8.0,bleatNarrow:7.0,/* 7~8회는 폭이 ±30¢ 아래로 잘 때만 염소 떨림(넓으면 빠른 비브라토 — '가장자리') */wobbleRate:4.5,wobbleExt:60,wideExt:130,good:{rate:[4.8,7.4],ext:[25,110]}}};
 window.VIB_CRIT=VIB_CRIT;
-function vibJudge(r,x,cv,female,mode){const C=VIB_CRIT;if(x==null)return null;if(x<C.straight)return 'straight';if(r==null)return null;
-  if(mode==='take'||mode==='note'){const T=C.take;if(r>T.bleat)return 'bleat';if((r<T.wobbleRate&&x>T.wobbleExt&&(cv==null||cv<0.35))||x>T.wideExt)return 'wobble';
+function vibJudge(r,x,cv,female,mode){const C=VIB_CRIT;if(x==null)return null;
+  /* 잘고 빠른 떨림(7회 넘고 고름)은 폭이 ±20¢ 아래로 잡혀도 직선음이 아니라 염소 떨림(자유 부르기는 빠른 떨림의 폭을 30%쯤 작게 잼) */
+  if(x<C.straight)return (mode==='take'||mode==='note')&&r!=null&&x>=15&&r>C.take.bleatNarrow&&cv!=null&&cv<0.2?'bleat':'straight';if(r==null)return null;
+  if(mode==='take'||mode==='note'){const T=C.take;if(r>T.bleat||(r>T.bleatNarrow&&x<30))return 'bleat';if((r<T.wobbleRate&&x>T.wobbleExt&&(cv==null||cv<0.35))||x>T.wideExt)return 'wobble';
     if(r>=T.good.rate[0]&&r<=T.good.rate[1]&&x>=T.good.ext[0]&&x<=T.good.ext[1])return 'good';return 'ok';}
   if(r>(female?C.bleat.f:C.bleat.m))return 'bleat';
   if(r<C.wobble.rate&&x>C.wobble.extLo&&x<C.wobble.extHi&&cv!=null&&cv<C.wobble.cv)return 'wobble';
   if(r>=C.good.rate[0]&&r<=C.good.rate[1]&&x>=C.good.ext[0]&&x<=C.good.ext[1])return 'good';return 'ok';}
 window.vibJudge=vibJudge;
 /* 눌림·숨섞임 한 번에(coach4_v1) — 값 {hnr,cpp,h1h2,alpha}, 반환 'breathy'|'pressed'|'good'|null */
-function phonJudge(v,female){const R=JUDGE_CRIT.coach4_v1,W=female?R.f:R.m;if(!v||[v.hnr,v.cpp,v.h1h2,v.alpha].some(x=>x==null||!isFinite(x)))return null;
-  if(critEval(W.breathy,v))return 'breathy';if(W.pressed.k2.filter(e=>critEval(e,v)).length>=2)return 'pressed';return 'good';}
+/* 최종리뷰 12-13: ① 알토·콘트랄토·메조(o.dark)는 '배음 선명도 낮음 + 알파비 아주 낮음' 갈래를 뺀다 — 어둡고 깨끗한 소리(기울기 가파름)가 '숨이 섞여요'로 나왔다. H1−H2 갈래는 그대로.
+   ② 남성 아주 낮은 음(G2 98 Hz 아래)은 CPP가 저절로 낮게 나와(맑은 E2 0.6~0.7) 숨 섞임·눌림·잡음의 CPP 문턱을 0.72배로 낮춘다(숨 섞임 0.695 → 0.5, cppLowK) */
+function cppLowK(f0,female){return !female&&f0&&f0<98?0.72:1;}
+window.cppLowK=cppLowK;
+function phonJudge(v,female,o){const R=JUDGE_CRIT.coach4_v1,W=female?R.f:R.m;if(!v||[v.hnr,v.cpp,v.h1h2,v.alpha].some(x=>x==null||!isFinite(x)))return null;
+  const k=cppLowK(v.f0,female),vv=k<1?Object.assign({},v,{cpp:v.cpp/k}):v;
+  const dk=(o&&o.dark)||v.voice==='alto'||v.voice==='mezzo'||v.voice==='contralto';
+  /* 자유 부르기는 H1−H2가 둘(±6 dB로 묶은 값 h1h2 · 묶지 않은 값 h1h2Full): 숨 섞임(높음)은 둘 중 낮은 값, 눌림(낮음)은 둘 중 높은 값으로 — 모음 가정이 어느 쪽이든 성립할 때만 */
+  const hF=v.h1h2Full!=null&&isFinite(v.h1h2Full)?v.h1h2Full:v.h1h2,vB=Object.assign({},vv,{h1h2:Math.min(v.h1h2,hF)}),vP=Object.assign({},vv,{h1h2:Math.max(v.h1h2,hF)});
+  if(dk?(critEval(W.breathy.all[0],vB)&&critEval(W.breathy.all[1].any[0],vB)):critEval(W.breathy,vB))return 'breathy';if(W.pressed.k2.filter(e=>critEval(e,vP)).length>=2)return 'pressed';return 'good';}
 window.phonJudge=phonJudge;
 
 function critEval(e,s){if(e==null)return true;if(e.any)return e.any.some(x=>critEval(x,s));if(e.all)return e.all.every(x=>critEval(x,s));
@@ -150,7 +162,7 @@ function phraseJudge(s,opt,V){const R=JUDGE_CRIT.coach4_v1;if(!V||!s||!s.f0||s.f
   if([s.alpha,s.hnr,s.cpp,s.h1h2].some(v=>v==null||!isFinite(v)))return null;
   if(s.mode==='take'&&V.female&&s.f0>=500)return null;              /* 한 음(모음 하나)·여성 고음은 판정 쉼 */
   if(s.mode!=='take'&&(s.voicedSec||s.dur||0)<1)return null;        /* 녹음 단위 — 1초 넘는 소리의 중앙값(4차: 1–2초 구간도 예전 규칙보다 나음) */
-  const k=phonJudge(s,!!V.female);return k?{k,R}:null;}
+  const vo=opt&&opt.voice,k=phonJudge(s,!!V.female,{dark:vo==='alto'||vo==='mezzo'||vo==='contralto'||!!(vo&&typeof PartCfg!=='undefined'&&PartCfg.isDarkVoice&&PartCfg.isDarkVoice(vo))});return k?{k,R}:null;}
 window.phraseJudge=phraseJudge;
 const isProMode=()=>{try{return JSON.parse(localStorage.getItem('bc_mode'))==='pro';}catch(e){return false;}};
 
@@ -237,8 +249,14 @@ class Analyzer{
     let [tau,clar]=refine(pk[0]);let f0=sr/tau;
     // 옥타브 튐 바로잡기: 바로 앞 음에서 정확히 한 옥타브 뛰었고, 다른 옥타브에도 강한 주기 증거가 있으면 이어지는 쪽을 택함
     if(this.pf){const jump=1200*Math.log2(f0/this.pf);
-      if(Math.abs(jump-1200)<90&&tau*2<=tMax){const [t2,c2]=refine(tau*2);if(c2>0.8*clar){tau=t2;clar=c2;f0=sr/tau;out.octFix=-1;}}
-      else if(Math.abs(jump+1200)<90&&tau/2>=tMin){const [t2,c2]=refine(tau/2);if(c2>0.8*clar){tau=t2;clar=c2;f0=sr/tau;out.octFix=1;}}}
+      /* 최종리뷰(베이스) 12-13: 주기 신호는 2τ에도 봉우리가 거의 같은 높이라 진짜 옥타브 도약(G2→G3)까지 늘 되돌렸다 →
+         같은 쪽 튐이 4프레임까지만 '튐'으로 고치고, 5프레임째도 이어지면 진짜 도약으로 받아들인다(octN = 이어서 고친 횟수).
+         단 다른 옥타브의 주기 증거가 지금 것보다 뚜렷하게 더 세면(위로 튐: 2τ가 +0.02 넘게 높음 = 홀수 배음이 있는 진짜 낮은 음 / 아래로 튐: τ/2가 −0.02 안쪽 = 반 주기로도 똑같이 되풀이) 계속 고친다 */
+      let fx=0;
+      if(Math.abs(jump-1200)<90&&tau*2<=tMax){const [t2,c2]=refine(tau*2);if(c2>0.8*clar){fx=-1;if(c2>clar+0.02||(this.octD===-1?this.octN:0)<4){tau=t2;clar=c2;f0=sr/tau;out.octFix=-1;}}}
+      else if(Math.abs(jump+1200)<90&&tau/2>=tMin){const [t2,c2]=refine(tau/2);if(c2>0.8*clar){fx=1;if(c2>=clar-0.02||(this.octD===1?this.octN:0)<4){tau=t2;clar=c2;f0=sr/tau;out.octFix=1;}}}
+      if(fx&&out.octFix){this.octN=(this.octD===fx?(this.octN||0):0)+1;this.octD=fx;}else{this.octN=0;this.octD=0;}}
+    else{this.octN=0;this.octD=0;}
     /* bc-final W3: 낮은 음(베이스 E2 아래) 옥타브 위로 잘못 잡기 바로잡기 — 휴대폰 마이크는 기본음을 약하게 받아
        홀수 배음이 약하면 주기 절반(한 옥타브 위)이 먼저 잡힌다. 긴 창(N 전체)에서 두 배 주기의 자기상관이 뚜렷하게 더 높고,
        스펙트럼에 '반 음높이'의 홀수 배음(1.5·f0, 2.5·f0)이 실제로 있을 때만 한 옥타브 내린다(배음 간격 기반). */
@@ -314,6 +332,7 @@ function formantGainDb(f,F,B){const b=B/2,num=(F*F+b*b)**2,den=((f-F)**2+b*b)*((
 function h1h2Corr(h,f0,voice,vowel){if(h==null||!f0)return h;const V=VOICES[voice]||VOICES.tenor,vw=VOW[V.female?'f':'m'][vowel||'a'];
   let F1=Math.max(vw[0],f0*1.08),F2=Math.max(vw[1],F1*1.25);const c=f=>formantGainDb(f,F1,90)+formantGainDb(f,F2,110);
   return h-c(f0)+c(2*f0);}
+const H12_FREE_CAP=6;
 function ringLimits(voice,vowel){const fem=(VOICES[voice]||{}).female,back='ou'.includes(vowel||'a');const off=(fem?5:0)+(back?6:0);return{good:-15-off,bad:-25-off};}
 function vibrato(c,hop){
   const n=c.length,W=(Math.round(0.5/hop))|1;if(n<W+12)return null;
@@ -338,6 +357,7 @@ function summarize(frames,opt){
   if(vIdx.length<15)return {ok:false,reason:'소리(유성음)가 0.3초보다 짧게 잡혔습니다. 조금 더 크게, 길게 불러 주세요.'};
   const first=vIdx[0],last=vIdx[vIdx.length-1];
   const s={ok:true,mode:opt.mode,hop};
+  try{Object.defineProperty(s,'voice',{value:opt.voice||null,configurable:true,enumerable:false});}catch(e){}
   s.dur=(last-first+1)*hop;
   let sus;
   if(opt.mode==='take'){
@@ -349,7 +369,10 @@ function summarize(frames,opt){
   s.f0=median(sus.map(f=>f.f0));s.midi=hzToMidi(s.f0);
   ['h1h2','hnr','ring','alpha','F1','F2','cpp'].forEach(k=>s[k]=medOf(sus,k));
   if(opt.cal)calApply(s);
-  if(opt.mode==='take'&&s.h1h2!=null&&opt.vowel){s.h1h2Uncorr=s.h1h2;s.h1h2=h1h2Corr(s.h1h2,s.f0,opt.voice,opt.vowel);}
+  /* 최종리뷰(테너) 12-13: 자유롭게 부르기(opt.free)는 모음을 모르는데 '아'로 가정해 보정하면 둘째 배음이 가정한 F1에 걸리는 곳(테너 파사지오)에서
+     +17 dB까지 올라가 눌린 소리가 '좋은 소리'가 됐다 → free에서는 보정 폭을 ±6 dB로 묶는다. h1h2Full = 묶지 않은 값, h1h2Uncorr = 보정 전 */
+  if(opt.mode==='take'&&s.h1h2!=null&&opt.vowel){s.h1h2Uncorr=s.h1h2;s.h1h2Full=h1h2Corr(s.h1h2,s.f0,opt.voice,opt.vowel);
+    s.h1h2=opt.free?s.h1h2Uncorr+Math.max(-H12_FREE_CAP,Math.min(H12_FREE_CAP,s.h1h2Full-s.h1h2Uncorr)):s.h1h2Full;}
   s.db=median(sus.map(f=>f.db));
   if(opt.mode==='take'){
     const ref=opt.targetMidi!=null?midiToHz(opt.targetMidi):midiToHz(Math.round(s.midi));
@@ -454,6 +477,14 @@ function diagnose(s,opt){
     else if(PV.k==='good')add({key:'phon',cat:'발성',level:'good',src:'coach4_v1',title:'성대 접촉이 균형 잡혀 있습니다',ev:pvEv(),why:'누르지도 새지도 않는 범위예요(코치 영상 474구간 기준 — 참고).'});
     else add({key:'phon',cat:'발성',level:'good',hold:true,src:'coach4_v1',title:'성대 판정은 단정하지 않아요',ev:pvEv(),why:'눌림·숨 섞임 흔적이 뚜렷하지 않지만 바르다고 단정할 근거도 모자라요.'});
   }
+  /* 최종리뷰(테너) 12-13: 코치 기준의 남성 눌림은 '맑기·배음 선명도·H1−H2 셋 중 둘'이라 잡음 없이 맑게 눌린 소리는 못 잡았다 → 약한 근거 하나짜리 '참고'(pressSoft, 노랑)를 따로 낸다.
+     - 확실히 낮음: H1−H2가 보정을 어떻게 하든(묶은 값·묶지 않은 값 모두) 남 −1 dB·여 −4.5 dB 아래
+     - 파사지오(남성만): 묶은 값은 −3 dB 아래인데 '아' 가정 보정으로만 올라가는 곳 — 울림(2–4 kHz)까지 약할 때만
+     혼자서는 빨강을 만들지 않는다(v3wire judgeRecent가 다른 근거와 겹칠 때만 조임으로). 남성 F3 아래(휴대폰 마이크가 기본음을 약하게 받아 H1−H2가 흔들림 — parts.js lowMale과 같은 기준)·여성 고음은 쉼 */
+  if(PV&&(PV.k==='good'||PV.k==='unsure')&&take&&s.h1h2!=null&&!highFemale&&!(!V.female&&s.f0<175)){
+    const hC=s.h1h2,hF=s.h1h2Full!=null?s.h1h2Full:s.h1h2,hi=Math.max(hC,hF),T=V.female?-4.5:-1;
+    const sure=hi<T,zone=!sure&&!V.female&&hC<-3&&s.ring!=null&&s.ring<-15;
+    if(sure||zone){ev.pressSoft=sure?'low':'zone';add({key:'pressSoft',cat:'발성',level:'warn',title:'조금 눌린 듯해요(참고)',ev:`H1−H2 ${f1(hC)} dB${hF!==hC?` (모음 '아' 가정 ${f1(hF)} dB)`:''}${zone?` · 울림 ${f1(s.ring)} dB`:''}`,why:'잡음 없이 맑은데 기본음이 둘째 배음보다 약해요. 성대를 세게 붙여 낼 때 나오는 모양이지만, 모음에 따라서도 이렇게 보일 수 있어 참고로만 보여요. 소리를 반으로 줄이고 "하" 하듯 가볍게 시작해 보세요.',fix:EX.sovt,demo:'pressed'});}}
   else if(takeHiRest)add({key:'phon',cat:'발성',level:'good',hold:true,title:'고음 — 눌림·숨 섞임 판정은 쉬어요',ev:`기본음 ${s.f0.toFixed(0)} Hz (500 Hz 넘음)`,why:'이 높이의 모음 하나로는 눌린 소리와 바른 소리를 가르지 못해요(여성 성악가 녹음에서도). 대신 이렇게 연습해 보세요: 같은 음을 립트릴이나 빨대로 3번 → 바로 "우"로 → "오" → "아"로 입을 세로로 열어 가며 부르고, 목이 편한지 스스로 확인해요. 여러 모음을 이어 부른 2초 넘는 녹음은 \'녹음 살펴보기\'에서 판정해요.',fix:EX.sovt});
   if(!PV&&!takeHiRest&&s.h1h2!=null&&!highFemale){
     /* bc-final E6 (P27·P30): 숨 섞임을 H1−H2 하나로 내지 않는다. 여성 중저음은 H1−H2가 본래 10 dB를 넘기도 해(가짜 마이크 알토 F3 11~14 dB) '숨이 섞여요'가 계속 떴다.
@@ -471,7 +502,8 @@ function diagnose(s,opt){
     else add({key:'phon',cat:'발성',level:'good',title:'성대 접촉이 균형 잡혀 있습니다',ev:`H1−H2 ${f1(s.h1h2)} dB`,why:'누르지도 새지도 않는 "흐르는 발성" 범위입니다.'});
   }
   /* bc-final H15 (적용안 A2): HNR 단독 '잡음' 경고는 뺐다(휴대폰 위치·기기에 따라 평균이 10–25% 움직임) — CPP로만 */
-  if(s.cpp!=null&&s.cpp<0.6&&phon!=='breathy'&&!(PV&&PV.k==='good'))add({key:'noisy',cat:'발성',level:'warn',title:'소리에 잡음(숨소리·거칠음)이 많습니다',ev:`배음 선명도(CPP) ${s.cpp.toFixed(2)}${s.hnr!=null?` · 맑기(HNR) ${f1(s.hnr)} dB(참고)`:''}`,why:'배음이 깨끗하게 이어지지 않습니다. 성대 접촉이 불안정하거나 목이 피곤할 때도 나타납니다. 방 소음이 크면 이 값이 낮아질 수 있습니다.',fix:EX.onset});
+  const cpK=cppLowK(s.f0,!!V.female);
+  if(s.cpp!=null&&s.cpp<0.6*cpK&&phon!=='breathy'&&!(PV&&PV.k==='good'))add({key:'noisy',cat:'발성',level:'warn',title:'소리에 잡음(숨소리·거칠음)이 많습니다',ev:`배음 선명도(CPP) ${s.cpp.toFixed(2)}${s.hnr!=null?` · 맑기(HNR) ${f1(s.hnr)} dB(참고)`:''}`,why:'배음이 깨끗하게 이어지지 않습니다. 성대 접촉이 불안정하거나 목이 피곤할 때도 나타납니다. 방 소음이 크면 이 값이 낮아질 수 있습니다.',fix:EX.onset});
   // --- 울림대
   let ringState='ok';const RL=ringLimits(opt.voice,s.mode==='take'?opt.vowel:'a');
   if(s.ring!=null){
@@ -500,7 +532,7 @@ function diagnose(s,opt){
     if(s.dur>1.5&&((s.slope!=null&&s.slope<-2.5)||(s.levelDrop!=null&&s.levelDrop<-4)))ind.push(`음이 끝으로 갈수록 작아짐 (${s.slope.toFixed(1)} dB/초, 끝부분 ${f1(s.levelDrop)} dB)`);
     if(s.endDrift!=null&&s.endDrift<-20)ind.push(`끝에서 음정이 처짐 (${fmtC(s.endDrift)})`);
     if(opt.hold&&s.dur<opt.hold*0.7)ind.push(`목표 ${opt.hold}초 중 ${s.dur.toFixed(1)}초만 유지`);
-    if(phon==='breathy'||(s.cpp!=null&&s.cpp<0.6))ind.push('바람 섞임·잡음');
+    if(phon==='breathy'||(s.cpp!=null&&s.cpp<0.6*cpK))ind.push('바람 섞임·잡음');
     /* 적용안 H 4·F-2: 숨이 모자라 누르는 경로 — 끝 1/3에서 H1−H2가 앞보다 3 dB 넘게 떨어지고 크기·2–4 kHz도 함께 떨어짐 */
     const endP=s.endH12!=null&&s.endH12<-3&&s.endDb!=null&&s.endDb<-1&&s.endRing!=null&&s.endRing<-1;
     if(endP){ind.push(`숨이 모자라 누르는 중 — 끝 1/3에서 H1−H2 ${s.endH12.toFixed(1)} dB · 크기 ${s.endDb.toFixed(1)} dB · 울림 ${s.endRing.toFixed(1)} dB`);ev.endPress=true;}

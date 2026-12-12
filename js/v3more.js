@@ -55,7 +55,7 @@ var BCMicGate={
 function mgCss(){if(document.getElementById('mgCss'))return;var st=document.createElement('style');st.id='mgCss';
   st.textContent='#sheetChips .mg-box{width:100%;display:block}.mg-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}'+
   '.mg-steps li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:22px;color:#191F28;font-weight:500}'+
-  '.mg-n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#F5F7F7;color:#0E7C7C;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}'+
+  '.mg-n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#F5F7F7;color:#09131F;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}'+
   '.mg-one{margin:4px 0 0;font-size:15px;line-height:22px;color:#191F28}.mg-safe{margin:14px 0 0;font-size:14px;line-height:20px;color:#4E5968}';
   document.head.appendChild(st);}
 /* 더함(디자인 11차 D30): 마이크를 켜려다 거부되면(v3wire MIC.denied) 안내 시트를 띄우고, 다시 켜기가 되면 방금 누른 시작 단추를 한 번 더 누름.
@@ -146,6 +146,8 @@ var BCTake={
 /* 음역대 이어 부르기 구간: 앱 VOICES(교재 표준 음역)에서 위아래 끝을 덜어 낸 '연습용 편한 구간'. 패턴 맨 위 음이 이 구간 꼭대기를 넘지 않게 시작음을 올린다.
    소프라노 도4–파5 · 알토 솔3–도5 · 테너 도3–솔4 · 바리톤 라2–미4 · 베이스 파2–도4 (교수법 일반값, 사람마다 다름) */
 var RANGE={soprano:[60,77],mezzo:[57,74],alto:[55,72],tenor:[48,67],baritone:[45,64],bass:[41,60]};
+/* 고침 최종리뷰 12-13: 음역 값은 v3.html PART_FULL 한 곳 — 있으면 그 값(초보 연습 음역)으로 맞춤. 위 숫자는 표가 없을 때만 */
+(function(){try{if(typeof PART_FULL==='undefined')return;for(var k in PART_FULL){var F=PART_FULL[k];if(RANGE[F.id])RANGE[F.id]=[F.lo,F.hi];}}catch(e){}})();
 var PAT={long:{name:'롱톤',steps:[0],beat:4},fifth:{name:'5도 스케일',steps:[0,2,4,5,7,5,4,2,0],beat:0.55},arp:{name:'아르페지오',steps:[0,4,7,4,0],beat:0.7}};
 var DR={pat:'fifth',shift:0,start:null};
 var BCDrill={
