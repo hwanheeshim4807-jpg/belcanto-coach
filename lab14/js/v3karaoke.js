@@ -1505,7 +1505,7 @@ function singLeave(){moreOpen(false);clearTimeout(K.hintT);var h=$('krHint');if(
 /* 처음 부를 때 한 번만 3초: 색 뜻·안전 한 줄 + 아래 단추 이름표 */
 function fb4First(){if(LS.get('bc3_kr_fb4hint',false))return;LS.set('bc3_kr_fb4hint',true);
   var st=$('krStage');if(!st)return;var h=$('krHint');if(!h){h=document.createElement('p');h.className='kr-hint';h.id='krHint';h.setAttribute('role','status');
-    h.innerHTML='<i class="g"></i>맞으면 초록 <i class="b"></i>틀리면 빨강<br>목이 따끔하면 멈춰요';st.appendChild(h);}
+    h.innerHTML='<i class="g"></i>맞으면 초록 · <i class="b"></i>틀리면 빨강';st.appendChild(h);}
   h.hidden=false;clearTimeout(K.hintT);K.hintT=setTimeout(function(){h.hidden=true;},3000);
   setTimeout(function(){['krLoop','krRestart','krPlay','krSlow','krEnd'].forEach(function(id,i){showTag($(id),2900,i%2?30:0);});},120);}/* 이름표가 겹치지 않게 하나 건너 한 칸 위 */
 /* ---------- 박자(음 시작) 판정 ----------

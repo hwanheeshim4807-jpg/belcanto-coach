@@ -248,13 +248,30 @@ drawIdle();
      연한 초록 띠(통로) = 바른 폭(±CR.ext[1]=110¢ 안). 띠 안 = 판정색(좋음 초록·조금 어긋남 노랑·빠름/워블 빨강), 띠 밖으로 삐져나온 조각만 빨강, 곧은 소리 = 평평한 회색
    - '예시': 성악가 녹음에서 고른 비브라토 2.4초(여자 파트 García 64.2초·초당 6.1번 ±78¢ / 남자 파트 Fanning 37.6초·초당 5.8번 ±78¢) + 초록 물결
    - 한 번 부르고 소리가 끝나면: 큰 색 한 면 + 아주 짧은 한 줄
+   13차 재피드백(12-12 b): 물결은 입→오른쪽으로 흘러감(점 위치 = (지금 − 소리 난 시각) × 속도, 입 쪽이 밝고 오른쪽으로 옅어짐)
+     물결 선은 한 색(흰색). 판정은 뒤 칸으로: 가운데부터 초록(±25~60¢)·노랑(±60~90¢)·빨강(±90¢ 넘음) 위아래 대칭 칸
+     물결이 닿은 가장 바깥 칸이 진하게 켜짐(노랑·빨강은 깜빡임), 빨강 칸으로 삐져나온 부분은 빨갛게 채움
+     빠르기 칸(물결 밑 줄): 빨강 <4.5 · 노랑 4.5~5 · 초록 5~6.5 · 노랑 6.5~7.5 · 빨강 >7.5 (1초에 몇 번)
+     결과 한 줄도 이 칸 기준(vbJ). 위 judge()·CR은 그대로(숨긴 카드용)
+     예시: 새 기준 초록 칸에 드는 구간으로 바꿈 — 여자 García 85.4초(6.3번 ±34~38¢), 남자 Caruso 'Ideale' 145.8초(6.2번 ±26~28¢)
+       (Fanning 녹음은 어느 구간도 ±60¢ 안 + 고른 떨림이 안 나와서 뺌)
    ===================================================================== */
-var VB={stage:null,host:null,xr:null,svg:null,g:null,P:{},mouth:null,band:null,res:null,resT:null,exBtn:null,ex:null,buf:{},cnt:{},sound:false,open:0,lastRed:0,vb:null};
-var MOUTH={x:255,y:137},KY=0.4,VIEWT=1.6,YMAX=92;
-var EXC={f:{src:'audio/singers/wandrers_nachtlied_garcia.mp3',at:64.2,dur:2.4,rate:6.1,ext:78},m:{src:'audio/singers/widmung_fanning.mp3',at:37.6,dur:2.4,rate:5.8,ext:78}};
-var RES={good:['good','고르게 떨렸어요'],straight:['warn','떨림이 없어요'],narrow:['warn','떨림이 작아요'],slow:['warn','조금 느려요'],fast:['warn','조금 빨라요'],
-  wide:['warn','조금 크게 흔들려요'],uneven2:['warn','조금 고르지 않아요'],bleat:['bad','떨림이 너무 빨라요'],wobble:['bad','너무 크게 흔들려요'],drift:['bad','음이 출렁여요'],uneven:['bad','흔들림이 불규칙해요']};
-var WCOL={good:'#16B364',warn:'#F5A400',bad:'#E5484D',gray:'#8B95A1',live:'#DDE3EA'};
+var VB={stage:null,host:null,xr:null,svg:null,g:null,P:{},mouth:null,band:null,res:null,resT:null,exBtn:null,ex:null,buf:{},cnt:{},sound:false,open:0,lastRed:0,vb:null,ov:null,Z:{},spd:[],lv:null,rate:null};
+var MOUTH={x:255,y:137},KY=0.5,VIEWT=1.6,YMAX=72;
+/* 칸 기준(반폭 ¢): none 아래 = 떨림 없음, small 아래 = 너무 작음(노랑), g까지 초록, y까지 노랑, 넘으면 빨강. RZ = 빠르기(1초에 몇 번) */
+var ZN={none:15,small:25,g:60,y:90,top:140},RZ={g:[5,6.5],y:[4.5,7.5]};
+var EXC={f:{src:'audio/singers/wandrers_nachtlied_garcia.mp3',at:85.4,dur:2.2,rate:6.3,ext:36},m:{src:'audio/singers/ideale_caruso.mp3',at:145.8,dur:2.2,rate:6.2,ext:28}};
+var RES={good:['good','고르게 떨렸어요'],straight:['warn','떨림이 없어요'],small:['warn','떨림이 작아요'],big:['warn','조금 크게 흔들려요'],slow:['warn','조금 느려요'],fast:['warn','조금 빨라요'],
+  uneven2:['warn','조금 고르지 않아요'],wobble:['bad','너무 크게 흔들려요'],bleat:['bad','떨림이 너무 빨라요'],crawl:['bad','너무 느리게 흔들려요'],drift:['bad','음이 출렁여요'],uneven:['bad','흔들림이 불규칙해요']};
+var WCOL={good:'#16B364',warn:'#F5A400',bad:'#E5484D',gray:'#8B95A1',live:'#DDE3EA',wave:'#F4F6F8'};
+/* 칸 판정: 폭 칸과 빠르기 칸 중 나쁜 쪽 */
+function vbJ(M){if(!M||!M.ok)return null;var r=M.rate,xr=M.xr,e=M.ext!=null?M.ext:xr,cv=M.cv,reg=r!=null&&cv!=null&&cv<CR.cvBad&&xr>=8;
+  if(xr<ZN.none)return reg&&r>RZ.y[1]?'bleat':'straight';
+  if(r==null||r<3)return 'drift';if(cv!=null&&cv>CR.cvBad)return 'uneven';
+  var ez=e>ZN.y?3:(e>ZN.g||e<ZN.small)?2:1,rz=(r<RZ.y[0]||r>RZ.y[1])?3:(r<RZ.g[0]||r>RZ.g[1])?2:1;
+  if(ez===3)return 'wobble';if(rz===3)return r>RZ.g[1]?'bleat':'crawl';
+  if(ez===2)return e<ZN.small?'small':'big';if(rz===2)return r>RZ.g[1]?'fast':'slow';
+  if(cv!=null&&cv>CR.cvWarn)return 'uneven2';return 'good';}
 function vbReduced(){try{return !!((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.documentElement.getAttribute('data-reduced')==='1');}catch(e){return false;}}
 function vbLand(){try{return matchMedia('(orientation:landscape) and (max-height:560px)').matches;}catch(e){return false;}}
 var css8=document.createElement('style');
@@ -272,6 +289,13 @@ css8.textContent=
   '.vb8-res[hidden]{display:none}.vb8-res.good{background:#16B364}.vb8-res.warn{background:#F5A400}.vb8-res.bad{background:#E5484D}.vb8-res.none{background:rgba(255,255,255,.12);color:#fff}'+
   '.vb8-res svg{flex:0 0 40px;width:40px;height:40px}'+
   '.vb8 .bcmic-hint{width:100%;max-width:560px}'+
+  /* 재피드백 b: 물결·칸은 해부도 위 따로 겹친 svg(아래 흐림 가림막 밖) */
+  '.vb8-ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}'+
+  '.vb8-z{transition:fill-opacity .18s ease}.vb8-z.zg{fill-opacity:.13}.vb8-z.zy{fill-opacity:.11}.vb8-z.zr{fill-opacity:.11}'+
+  '.vb8-z.zg.on{fill-opacity:.42}.vb8-z.zy.on{fill-opacity:.62}.vb8-z.zr.on{fill-opacity:.7}'+
+  '.vb8-z.zy.on,.vb8-z.zr.on{animation:vb8fl .42s ease-in-out infinite alternate}@keyframes vb8fl{from{fill-opacity:.38}to{fill-opacity:.8}}'+
+  '.vb8-sc{transition:fill-opacity .18s ease;fill-opacity:.2}.vb8-sc.on{fill-opacity:1}'+
+  '@media (prefers-reduced-motion:reduce){.vb8-z.zy.on,.vb8-z.zr.on{animation:none}}html[data-reduced="1"] .vb8-z.on{animation:none!important}'+
   '@media (orientation:landscape) and (max-height:560px){#view-vibrato.on > h1{display:none}.vb8{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;margin-top:4px}'+
   '.vb8-fig{grid-column:1/-1;max-width:none}.vb8-ex{grid-column:2;grid-row:2}.vb8-res{grid-column:1;grid-row:2;padding:10px 16px;font-size:19px}.vb8-res svg{width:30px;height:30px;flex-basis:30px}}';
 document.head.appendChild(css8);
@@ -280,8 +304,24 @@ var RIC={good:'<svg viewBox="0 0 40 40" fill="none" stroke="#09131F" stroke-widt
   bad:'<svg viewBox="0 0 40 40" fill="none" stroke="#09131F" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-width="3"/><path d="M14 14l12 12M26 14L14 26"/></svg>',none:''};
 function svgE(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
 function vbBox(){/* 세로: 머리 크게 · 가로: 물결을 길게 */var land=vbLand(),vb=land?[110,30,520,205]:[110,30,360,205];
-  if(VB.svg&&VB.vb!==vb.join(' ')){VB.vb=vb.join(' ');VB.svg.setAttribute('viewBox',VB.vb);VB.x0=MOUTH.x+8;VB.x1=vb[0]+vb[2]-6;
-    if(VB.band){VB.band.setAttribute('x',VB.x0);VB.band.setAttribute('width',VB.x1-VB.x0);VB.mid.setAttribute('x1',VB.x0);VB.mid.setAttribute('x2',VB.x1);}}}
+  if(VB.svg&&VB.vb!==vb.join(' ')){VB.vb=vb.join(' ');VB.svg.setAttribute('viewBox',VB.vb);if(VB.ov)VB.ov.setAttribute('viewBox',VB.vb);VB.x0=MOUTH.x+8;VB.x1=vb[0]+vb[2]-6;
+    if(VB.band){VB.band.setAttribute('x',VB.x0);VB.band.setAttribute('width',VB.x1-VB.x0);VB.mid.setAttribute('x1',VB.x0);VB.mid.setAttribute('x2',VB.x1);}
+    vbZoneBox();}}
+/* 칸(위아래 대칭): 가운데 초록 하나 + 위·아래 노랑 + 위·아래 빨강. 칸 사이 1.5 틈 */
+function vbZoneBox(){var Z=VB.Z;if(!Z.g)return;var x=VB.x0,w=VB.x1-VB.x0,gp=0.75,hg=ZN.g*KY,hy=ZN.y*KY,ht=ZN.top*KY,cy=MOUTH.y;
+  function put(el,y0,y1){el.setAttribute('x',x);el.setAttribute('width',w);el.setAttribute('y',y0.toFixed(2));el.setAttribute('height',Math.max(0,y1-y0).toFixed(2));}
+  put(Z.g,cy-hg+gp,cy+hg-gp);put(Z.yu,cy-hy+gp,cy-hg-gp);put(Z.yd,cy+hg+gp,cy+hy-gp);put(Z.ru,cy-ht,cy-hy-gp);put(Z.rd,cy+hy+gp,cy+ht);
+  if(VB.fade){VB.fade.setAttribute('x1',x);VB.fade.setAttribute('x2',VB.x1);}
+  /* 빠르기 칸: 물결 밑 한 줄(느림 그림 · 5칸 · 빠름 그림) */
+  var sy=cy+ht+9,gx0=x+18,gx1=VB.x1-18,cw=(gx1-gx0-4*3)/5;
+  for(var i=0;i<VB.spd.length;i++){var c=VB.spd[i];c.setAttribute('x',(gx0+i*(cw+3)).toFixed(2));c.setAttribute('y',sy-4);c.setAttribute('width',cw.toFixed(2));c.setAttribute('height',8);}
+  if(VB.gSlow)VB.gSlow.setAttribute('transform','translate('+(x+2)+' '+sy+')');if(VB.gFast)VB.gFast.setAttribute('transform','translate('+(VB.x1-14)+' '+sy+')');}
+/* 칸 켜기: lv = {u:0~3, d:0~3} (0 없음·1 초록·2 노랑·3 빨강) — 가장 바깥에 닿은 칸만 진하게 */
+function vbZones(lv){var Z=VB.Z;if(!Z.g)return;var u=lv?lv.u:0,d=lv?lv.d:0,m=Math.max(u,d);
+  Z.g.classList.toggle('on',m===1);Z.yu.classList.toggle('on',u===2);Z.yd.classList.toggle('on',d===2);Z.ru.classList.toggle('on',u===3);Z.rd.classList.toggle('on',d===3);}
+/* 빠르기 칸 켜기 */
+function vbSpd(r){var idx=-1;if(r!=null&&r>=3){idx=r<RZ.y[0]?0:r<RZ.g[0]?1:r<=RZ.g[1]?2:r<=RZ.y[1]?3:4;}
+  for(var i=0;i<VB.spd.length;i++)VB.spd[i].classList.toggle('on',i===idx);VB.rate=r;}
 function vb8Init(){var view=E('view-vibrato');if(!view||VB.stage||!window.BCFig||!BCFig.XRay)return;
   var h1=view.querySelector('h1'),st=document.createElement('div');st.className='vb8';st.id='vb8';
   var fig=document.createElement('div');fig.className='vb8-fig';var host=document.createElement('div');host.className='xr-host';fig.appendChild(host);st.appendChild(fig);
@@ -294,12 +334,25 @@ function vb8Init(){var view=E('view-vibrato');if(!view||VB.stage||!window.BCFig|
   var svg=host.querySelector('svg');VB.svg=svg;var bgs=svg.querySelectorAll('svg > rect');for(var b=0;b<2&&b<bgs.length;b++)bgs[b].parentNode.removeChild(bgs[b]);
   svg.setAttribute('aria-hidden','true');svg.setAttribute('preserveAspectRatio','xMidYMid meet');host.setAttribute('role','img');host.removeAttribute('tabindex');host.removeAttribute('aria-pressed');
   host.setAttribute('aria-label','입에서 소리 물결이 나가는 머리 옆모습');
-  var g=svgE('g',{'class':'vb8-g','pointer-events':'none'},svg);VB.g=g;
-  VB.band=svgE('rect',{y:MOUTH.y-CR.ext[1]*KY,height:2*CR.ext[1]*KY,rx:10,fill:'#16B364','fill-opacity':.16},g);
-  VB.mid=svgE('line',{y1:MOUTH.y,y2:MOUTH.y,stroke:'rgba(255,255,255,.18)','stroke-width':1.2,'stroke-dasharray':'3 5'},g);
-  ['gray','live','good','warn','bad'].forEach(function(k){VB.P[k]=svgE('path',{fill:'none',stroke:WCOL[k],'stroke-width':k==='bad'?4:3.4,'stroke-linecap':'round','stroke-linejoin':'round'},g);});
+  /* 덧그림은 해부도 svg 위에 겹친 따로 svg(같은 viewBox) — 해부도 아래쪽 흐림 가림막에 칸이 안 묻히게 */
+  var ov=svgE('svg',{'class':'vb8-ov','aria-hidden':'true',preserveAspectRatio:'xMidYMid meet',viewBox:svg.getAttribute('viewBox')||'0 0 600 300'},null);fig.appendChild(ov);VB.ov=ov;
+  var defs=svgE('defs',{},ov);VB.fade=svgE('linearGradient',{id:'vb8fade',gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:1,y2:0},defs);
+  svgE('stop',{offset:0,'stop-color':WCOL.wave,'stop-opacity':1},VB.fade);svgE('stop',{offset:0.55,'stop-color':WCOL.wave,'stop-opacity':0.85},VB.fade);svgE('stop',{offset:1,'stop-color':WCOL.wave,'stop-opacity':0.3},VB.fade);
+  var g=svgE('g',{'class':'vb8-g','pointer-events':'none'},ov);VB.g=g;
+  VB.Z.g=svgE('rect',{'class':'vb8-z zg',rx:8,fill:WCOL.good},g);
+  ['yu','yd'].forEach(function(k){VB.Z[k]=svgE('rect',{'class':'vb8-z zy',rx:4,fill:WCOL.warn},g);});
+  ['ru','rd'].forEach(function(k){VB.Z[k]=svgE('rect',{'class':'vb8-z zr',rx:4,fill:WCOL.bad},g);});
+  VB.band=svgE('rect',{y:MOUTH.y,height:0,fill:'none'},g);/* (옛 통로 자리: 크기 맞춤용으로만 남김) */
+  VB.mid=svgE('line',{y1:MOUTH.y,y2:MOUTH.y,stroke:'rgba(255,255,255,.2)','stroke-width':1.2,'stroke-dasharray':'3 5'},g);
+  VB.P.spk=svgE('path',{fill:WCOL.bad,'fill-opacity':.9,stroke:WCOL.bad,'stroke-width':1.5,'stroke-linejoin':'round'},g);
+  VB.P.wave=svgE('path',{fill:'none',stroke:'url(#vb8fade)','stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  /* 빠르기 칸 + 양 끝 그림(느린 물결 · 빠른 물결) */
+  var sc=[WCOL.bad,WCOL.warn,WCOL.good,WCOL.warn,WCOL.bad];for(var s=0;s<5;s++)VB.spd.push(svgE('rect',{'class':'vb8-sc',rx:4,fill:sc[s]},g));
+  VB.gSlow=svgE('path',{d:'M0 0 C3 -6 6 -6 6 0 S9 6 12 0',fill:'none',stroke:'rgba(255,255,255,.7)','stroke-width':1.6,'stroke-linecap':'round'},g);
+  VB.gFast=svgE('path',{d:'M0 0 l1.5 -4 l1.5 8 l1.5 -8 l1.5 8 l1.5 -8 l1.5 8 l1.5 -8 l1.5 4',fill:'none',stroke:'rgba(255,255,255,.7)','stroke-width':1.4,'stroke-linecap':'round','stroke-linejoin':'round'},g);
   /* 입: '아' 모양으로 열리는 구멍(입술 사이) */
   VB.mouth=svgE('ellipse',{cx:MOUTH.x-3,cy:MOUTH.y,rx:6.5,ry:0.6,fill:'#2a1216',stroke:'#e59aa1','stroke-width':1.6},g);
+  VB.vb=null;
   vbBox();vbPose(0,0);vbIdle();
   ex.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}if(VB.ex){vb8ExStop();return;}vb8Example();});
   try{window.addEventListener('resize',function(){vbBox();if(!S.on&&!VB.ex)vbIdle();});}catch(e){}}
@@ -307,29 +360,40 @@ function vb8Init(){var view=E('view-vibrato');if(!view||VB.stage||!window.BCFig|
 function vbPose(open,t){if(!VB.xr)return;var P=BCFig.bodyParams(BCFig.GOOD_ST,open>0.05?'phon':'rest',open>0.05?0.25:1);P.wave=0;P.air=0;P.sh=0;if(open<=0.05){P.amp=0;}
   try{VB.xr.update(P,t);}catch(e){}
   if(VB.mouth){VB.mouth.setAttribute('ry',(0.6+8.4*open).toFixed(2));VB.mouth.setAttribute('rx',(6.5+1.5*open).toFixed(2));}}
-function vbPaths(segs){var d={gray:'',live:'',good:'',warn:'',bad:''},prev=null,i,s;
-  for(i=0;i<segs.length;i++){s=segs[i];if(!s){prev=null;continue;}
-    if(prev){var k=s.k;if(prev.k!==k&&k!=='bad'&&prev.k==='bad')k='bad';d[k]+='M'+prev.x.toFixed(1)+' '+prev.y.toFixed(1)+' L'+s.x.toFixed(1)+' '+s.y.toFixed(1)+' ';}
-    prev=s;}
-  for(var k in VB.P)VB.P[k].setAttribute('d',d[k]);}
+/* 재피드백 b: 물결 한 색 한 줄 + 빨강 칸으로 삐져나온 부분 채움 + 닿은 칸 높이(위/아래) 돌려줌. segs = [{x,y,dev}|null] */
+function vbLv(a){return a>ZN.y?3:a>ZN.g?2:a>=ZN.small?1:0;}
+function vbPaths(segs){var d='',sp='',pen=false,i,s,run=[],sgn=0,lv={u:0,d:0},rn={u:[0,0,0,0],d:[0,0,0,0]},yb;
+  function flush(){if(run.length>=2){yb=yOf(sgn*ZN.y);sp+='M'+run[0].x.toFixed(1)+' '+yb.toFixed(1);for(var j=0;j<run.length;j++)sp+=' L'+run[j].x.toFixed(1)+' '+run[j].y.toFixed(1);sp+=' L'+run[run.length-1].x.toFixed(1)+' '+yb.toFixed(1)+' Z ';}run=[];sgn=0;}
+  for(i=0;i<segs.length;i++){s=segs[i];
+    if(!s){pen=false;flush();rn={u:[0,0,0,0],d:[0,0,0,0]};continue;}
+    d+=(pen?' L':' M')+s.x.toFixed(1)+' '+s.y.toFixed(1);pen=true;
+    var a=Math.abs(s.dev),sd=s.dev>=0?'u':'d',od=sd==='u'?'d':'u',L=vbLv(a);
+    for(var q=1;q<=3;q++){rn[sd][q]=q<=L?rn[sd][q]+1:0;rn[od][q]=0;if(rn[sd][q]>=3&&lv[sd]<q)lv[sd]=q;}
+    if(a>ZN.y){var sg=s.dev>0?1:-1;if(sgn&&sg!==sgn)flush();sgn=sg;run.push(s);}else flush();}
+  flush();
+  if(VB.P.wave)VB.P.wave.setAttribute('d',d);if(VB.P.spk)VB.P.spk.setAttribute('d',sp);
+  return lv;}
 function yOf(dev){return MOUTH.y-Math.max(-YMAX/KY,Math.min(YMAX/KY,dev))*KY;}
-function vbIdle(){if(!VB.P.gray)return;vbPaths([]);VB.P.gray.setAttribute('d','');vbPose(0,performance.now()/1000);}
+function vbIdle(){if(!VB.P.wave)return;vbPaths([]);vbZones(null);vbSpd(null);vbPose(0,performance.now()/1000);}
 /* 내 소리: S.pts(10 ms 음높이)·S.ref(평균 음)·S.shown(판정)으로 그림. 새 소리가 입 쪽, 오래된 소리가 오른쪽 */
 function baseKey(){var sh=S.shown;if(!sh)return 'live';var k=sh.k;
   if(k==='straight'||k==='narrow')return 'gray';if(k==='good'||k==='wide'||k==='wobble')return 'good';/* 너무 크게 흔들림: 통로 안은 초록, 삐져나온 조각만 빨강 */return sh.q==='bad'?'bad':sh.q==='warn'?'warn':'live';}
 function vb8Live(tn,M){if(!VB.g||VB.ex)return;var now=performance.now(),red=vbReduced();
   var sounding=!M.silent;VB.open+=((sounding?1:0)-VB.open)*0.25;
   /* 판정 모으기: 소리가 이어지는 동안 판정 종류별 시간 */
-  if(M.ok&&S.shown){VB.cnt[S.shown.k]=(VB.cnt[S.shown.k]||0)+1;VB.silT=0;if(!VB.res.hidden)vbRes(null);}
+  /* 재피드백 b: 결과는 칸 기준 판정(vbJ)을 모음 */
+  var jk=M.ok?vbJ(M):null;
+  if(jk){VB.cnt[jk]=(VB.cnt[jk]||0)+1;VB.silT=0;if(!VB.res.hidden)vbRes(null);if(M.rate!=null)vbSpd(M.rate);}
   else if(M.collect){if(!VB.res.hidden)vbRes(null);VB.silT=0;}
   else if(M.silent){if(!VB.silT)VB.silT=now;if(now-VB.silT>600&&vbHasCnt())vbFinal();}
   if(red&&now-(VB.lastDraw||0)<700){vbPose(VB.open,now/1000);return;}VB.lastDraw=now;
-  var P=S.pts,ref=S.ref,segs=[],bk=baseKey(),x0=VB.x0,x1=VB.x1;
+  /* 방향: 점의 x = 입 + (지금 − 그 소리가 난 시각) × 속도 → 한 번 난 소리는 시간이 갈수록 오른쪽으로 밀려 나감 */
+  var P=S.pts,ref=S.ref,segs=[],x0=VB.x0,x1=VB.x1,sp=(x1-x0)/VIEWT;
   if(ref!=null)for(var i=0;i<P.length;i++){var p=P[i],age=tn-p.t;if(age>VIEWT||age<0)continue;
     if(p.c==null||Math.abs(p.c-ref)>400){segs.push(null);continue;}
     var a=P[i-1]&&P[i-1].c!=null?P[i-1].c:p.c,b=P[i+1]&&P[i+1].c!=null?P[i+1].c:p.c,c=Math.max(Math.min(a,b),Math.min(Math.max(a,b),p.c)),dev=c-ref;
-    var out=Math.abs(dev)>CR.ext[1];segs.push({x:x0+age/VIEWT*(x1-x0),y:yOf(bk==='gray'&&!out?dev*0.5:dev),k:out?'bad':bk});}
-  vbPaths(segs);vbPose(VB.open,now/1000);}
+    segs.push({x:x0+age*sp,y:yOf(dev),dev:dev});}
+  VB.lv=vbPaths(segs);vbZones(VB.lv);vbPose(VB.open,now/1000);}
 function vbHasCnt(){for(var k in VB.cnt)return true;return false;}
 function vbFinal(){var best=null,n=0;for(var k in VB.cnt){n+=VB.cnt[k];if(!best||VB.cnt[k]>VB.cnt[best])best=k;}VB.cnt={};VB.silT=0;if(!best||n<10)return;
   var r=RES[best]||['warn','다시 해 봐요'];vbRes(r[0],r[1]);VB.last={k:best,q:r[0],t:Date.now()};}
@@ -355,8 +419,8 @@ function exFrame(){var X=VB.ex;if(!X)return;var now=performance.now()/1000,el=no
   VB.open+=((el>=0&&el<X.dur?1:0)-VB.open)*0.25;
   var segs=[],x0=VB.x0,x1=VB.x1,N=180;
   for(var i=0;i<=N;i++){var age=i/N*VIEWT,ts=red?(X.dur-age):(el-age);/* 움직임 줄이기: 물결 전체를 한 번에 정지 그림으로 */
-    if(ts<0||ts>X.dur){segs.push(null);continue;}var dev=X.ext*Math.sin(2*Math.PI*X.rate*ts);segs.push({x:x0+age/VIEWT*(x1-x0),y:yOf(dev),k:'good'});}
-  vbPaths(segs);vbPose(red?1:VB.open,now);X.raf=requestAnimationFrame(exFrame);}
+    if(ts<0||ts>X.dur){segs.push(null);continue;}var dev=X.ext*Math.sin(2*Math.PI*X.rate*ts);segs.push({x:x0+age/VIEWT*(x1-x0),y:yOf(dev),dev:dev});}
+  VB.lv=vbPaths(segs);vbZones(VB.lv);vbSpd(el>=0?X.rate:null);vbPose(red?1:VB.open,now);X.raf=requestAnimationFrame(exFrame);}
 
 /* 판정은 늘 '비브라토' 기준(곧은 소리 단추는 숨김) */
 function vbMode(){var st=drillState.vibrato;if(st.mode!=='vib'){st.mode='vib';document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function(b){var on=b.getAttribute('data-drill')==='vibrato:vib';b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on?'true':'false');});}}

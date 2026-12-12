@@ -11,7 +11,9 @@ var NOTES=[
  {n:1,title:'숨 쉬기 레슨',items:[
   {sel:'#view-lesson #brSndBtn',text:'남자 파트는 남자 선생님 목소리'}]},
  {n:2,title:'이론',items:[
-  {sel:'#v13Les .v13-les-fig, #v13Les .v13-les-art',text:'움직이는 그림 + 한 줄'},
+  {sel:'#v13Les .v13-les-fig[data-tone], #v13Les .v13-les-fig',text:'바른 것 초록·틀린 것 빨강'},
+  {sel:'#v13Les .v13-les-snd',text:'설명과 예시 소리'},
+  {sel:'#v13Les .v13-les-hfw svg',text:'후두·모음 해부 단면'},
   {sel:'#v13Les .v13-les-bar',text:'근거 글 없앰'},
   {sel:'#v13Les.is-last .v13-les-endq, #v13Les .is-last .v13-les-endq',text:'끝에 \'실전에서 연습해 볼까요?\''}]},
  {n:3,title:'오늘',items:[
@@ -39,7 +41,7 @@ var NOTES=[
   {sel:'#view-sound .transpose-row',text:'반음 버튼 바로 소리'},
   {sel:'#view-sound #soundChain',text:'이어 부르기'}]},
  {n:8,title:'비브라토',items:[
-  {sel:'#view-vibrato .vb8-fig',text:'입에서 물결, 길 밖은 빨강'},
+  {sel:'#view-vibrato .vb8-fig',text:'물결은 입→오른쪽, 뒤 칸이 초록·노랑·빨강'},
   {sel:'#view-vibrato .vb8-ex',text:'예시'}]},
  {n:9,title:'높은 음에서 턱 열기(옛 세로로 내는 소리)',items:[
   {sel:'#view-resonance .v13r-fig',text:'큰 입 그림이 소리에 맞춰 열려요'},
