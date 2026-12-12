@@ -47,7 +47,10 @@ body:has(.phone.fb6v) .v13-glow{ display:none !important; }
 /* 해부도: 흰 판 위에 크게 */
 .phone.fb6v #voiceCard .anat-wrap{ background:#fff !important; border-radius:20px !important; padding:6px 0 !important; box-shadow:0 2px 14px rgba(9,19,31,.12); }
 .phone.fb6v #view-voice .xr-host{ width:auto !important; height:clamp(200px,36dvh,330px); aspect-ratio:340 / 430; max-width:100%; margin:0 auto; }
-.phone.fb6v #view-voice #voiceBody .anat-wrap .xr-host svg{ width:100% !important; height:100% !important; max-width:none !important; }
+.phone.fb6v #view-voice #voiceBody .anat-wrap .xr-host svg{ width:100% !important; height:100% !important; max-width:none !important; overflow:hidden; }
+.phone.fb6v #voiceCard .anat-wrap{ overflow:hidden; }
+/* 문제 이름표(빨간 받침)의 흰 글씨가 밝은 그림 규칙(.xr-light text 회색)에 덮이지 않게 */
+.phone.fb6v #view-voice .xr-light text[fill="#fff"]{ fill:#fff !important; font-weight:800; }
 /* 부르기 전(대기)에는 음 막대 숨김 — 부를 때·다시 들을 때만 */
 .phone.fb6v:not(.v13-singing) #view-voice:not(.reviewing) #voiceCard .pitch-panel{ display:none !important; }
 .phone.fb6v #view-voice.reviewing .xr-host{ height:clamp(150px,24dvh,240px); }

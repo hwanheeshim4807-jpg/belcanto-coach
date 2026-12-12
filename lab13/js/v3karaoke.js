@@ -853,7 +853,7 @@ function layoutSing(keepB){if(!K.M)return;var d=ensureScr(),sc=$('krScroll'),sta
   var shortP=!compact&&!tablet()&&window.innerHeight<=700&&window.innerHeight>window.innerWidth,minR=shortP?2:1;d.classList.remove('kr-tight');d.classList.remove('kr-lean');/* 고침 12차 #1: 높이 700 이하 세로 휴대폰은 악보 2단 유지(팁 숨김·칩 30px은 CSS kr-m12) */
   if(compact||tablet()||TSD>0||window.innerHeight<=700)while(K.rows>minR&&d.scrollHeight>d.clientHeight+1){/* 재리뷰 디자인 8: 짧은 세로 휴대폰(375×667)도 *//* F5: 글자를 키운 세로 휴대폰도 넘치면 줄 수를 줄임 */K.rows--;stage.style.height=(H*K.rows)+'px';}
   if(!compact&&window.innerHeight>window.innerWidth){/* fb4: 가사 상자를 숨겨 생긴 빈 곳만큼 악보 줄을 늘림(세로 휴대폰, 최대 5줄) */
-    var tp0=d.querySelector('.kr-sing .kr-tp'),sc0=d.querySelector('.kr-sing .kr-scard');if(tp0&&sc0){var gp=tp0.getBoundingClientRect().top-sc0.getBoundingClientRect().bottom-20,ad=Math.floor(gp/H);if(ad>0){K.rows=Math.min(tablet()?6:5,K.rows+ad);stage.style.height=(H*K.rows)+'px';}}
+    var tp0=d.querySelector('.kr-sing .kr-tp'),sc0=d.querySelector('.kr-sing .kr-lyr');if(!sc0||!sc0.getBoundingClientRect().height)sc0=d.querySelector('.kr-sing .kr-scard');if(tp0&&sc0){var gp=tp0.getBoundingClientRect().top-sc0.getBoundingClientRect().bottom-20,ad=Math.floor(gp/H);if(ad>0){K.rows=Math.min(tablet()?6:5,K.rows+ad);stage.style.height=(H*K.rows)+'px';}}
     while(K.rows>2&&d.scrollHeight>d.clientHeight+1){K.rows--;stage.style.height=(H*K.rows)+'px';}}
   fitShort();}
 /* 고침 12차 #1: 높이 700 이하 세로 휴대폰 — 2단으로도 넘치면 ① 가사 칸 이름표('지금 부를 줄'·'다음 줄')를 줄이고(휴대폰 가로와 같은 모양) ② 그래도 넘치면 고정 단추를 풀어 색 설명 줄을 덮지 않음 */
