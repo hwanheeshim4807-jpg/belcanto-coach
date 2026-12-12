@@ -26,7 +26,7 @@
 #view-neck .pose-card .pose-fig{ order:1; width:100%; max-height:min(42vh,320px); }
 #view-neck .pose-card .pm-caption{ order:2; margin:10px 0 0; text-align:center; font-size:24px !important; line-height:32px; font-weight:800; color:#09131F; min-height:32px; }
 #view-neck .pose-card .pose-t{ order:3; margin-top:10px; font-size:17px !important; line-height:24px; font-weight:700; color:#191F28; }
-#view-neck .pose-card .pose-effect{ order:4; margin:2px 0 0; font-size:15px !important; line-height:22px; color:#4E5968; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#view-neck .pose-card .pose-effect{ order:4; margin:2px 0 0; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:0; font-size:15px !important; line-height:22px; color:#4E5968; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #view-neck .pose-card .pose-row{ order:5; margin-top:12px; gap:14px; }
 #view-neck .pose-card .pose-sec{ font-size:40px !important; line-height:44px; font-weight:800; color:#09131F; min-width:92px; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
 #view-neck .pose-card .pose-btn{ flex:1; min-height:52px; border-radius:9999px !important; background:#09131F !important; color:#fff !important; font-size:17px !important; font-weight:700 !important; }
@@ -53,11 +53,15 @@
 @media (orientation:landscape) and (max-height:560px){
   .v13w-tabs{ margin-top:8px; max-width:420px; }
   .v13w-tab{ min-height:44px; }
-  #view-neck .pose-card{ display:grid !important; grid-template-columns:minmax(0,240px) minmax(0,1fr); column-gap:20px; row-gap:0; align-items:start; align-content:start; padding:14px 16px !important; }
+  #view-neck .pose-card{ display:grid !important; grid-template-columns:minmax(0,190px) minmax(0,1fr); column-gap:20px; row-gap:0; align-items:start; align-content:start; padding:14px 16px !important; }
   #view-neck .pose-card .pose-fig{ grid-column:1; grid-row:1 / span 6; max-height:calc(100dvh - 150px); }
   #view-neck .pose-card > *:not(.pose-fig){ grid-column:2; }
   #view-neck .pose-card .pm-caption{ text-align:left; margin-top:4px; font-size:22px !important; line-height:28px; }
-  #view-neck .pose-card .pose-sec{ font-size:34px !important; line-height:40px; min-width:80px; }
+  #view-neck .pose-card .pose-sec{ font-size:30px !important; line-height:36px; min-width:0; }
+  #view-neck .pose-card .pose-row{ gap:10px; }
+  #view-neck .pose-card .pose-btn{ min-width:96px; min-height:48px; padding:0 12px; white-space:nowrap; }
+  #view-neck .pose-card .pose-t{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #view-neck .habit-list{ grid-template-columns:minmax(0,1fr) !important; }
   /* 다른 담당 css(v13sound.css)의 가로 규칙 때문에 소리 내기 화면이 다른 화면 위에 같이 보이던 것을 막음 */
   .phone #view-sound.has-cta:not(.on){ display:none !important; }
 }
