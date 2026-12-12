@@ -128,24 +128,27 @@ body.v13t-on #v13tMoreBtn{ display:flex; align-items:center; justify-content:cen
 
 /* ---------- 가로 휴대폰(844x390 등): 왼쪽 카드 · 오른쪽 이번 주, 단추는 한 줄 ---------- */
 @media (orientation:landscape) and (max-height:560px){
-  #view-today.on{ padding-bottom:calc(74px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  .v13t{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:28px; align-content:start; }
+  /* 가로에서는 큰 단추 묶음이 오른쪽 아래(300px). 이번 주 판은 그 위 오른쪽 칸, 카드는 왼쪽 */
+  #view-today.on{ padding-right:20px !important; padding-bottom:22px !important; }
+  .v13t{ display:grid; grid-template-columns:minmax(0,1fr) 260px; grid-template-rows:auto auto 1fr; column-gap:40px; align-content:start; }
   .v13t-head{ grid-column:1; grid-row:1; }
   #view-today .v13t-head h1{ font-size:32px !important; line-height:38px !important; margin:0; }
   .v13t-char{ width:44px; height:62px; }
   .v13t-prog{ grid-column:1; grid-row:2; margin-top:10px; }
-  .v13t-card{ grid-column:1; grid-row:3; margin-top:12px; padding:14px 46px 14px 18px; align-self:start; }
-  #view-today .v13t-t{ font-size:26px !important; line-height:32px !important; }
+  .v13t-card{ grid-column:1; grid-row:3; margin-top:14px; padding:16px 46px 16px 20px; align-self:start; }
+  #view-today .v13t-t{ font-size:28px !important; line-height:34px !important; }
   .v13t-d{ margin-top:2px; }
-  .v13t-card.done{ padding-right:18px; }
+  .v13t-card.done{ padding-right:20px; }
   .v13t-big b{ font-size:52px; line-height:56px; }
-  .v13t-week{ grid-column:2; grid-row:1 / span 3; margin:0; padding:14px 16px 12px; align-self:center; }
-  .v13t-steps li{ width:44px; height:44px; }
+  .v13t-week{ grid-column:2; grid-row:1 / span 3; margin:6px 0 0; padding:14px 14px 12px; align-self:start; }
+  .v13t-streak{ margin-bottom:8px; }
   .v13t-streak b{ font-size:36px; line-height:40px; }
   .v13t-dots i{ width:28px; height:28px; }
-  body.v13t-on .cta-bar.on{ flex-direction:row; align-items:center; gap:10px; padding-bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  body.v13t-on .cta-bar.on #ctaBtn{ flex:1; }
-  body.v13t-on #v13tMoreBtn{ width:auto; flex:none; padding:0 16px; min-height:50px; }
+  .v13t-steps li{ width:44px; height:44px; }
+  .v13t-steps li svg{ width:22px; height:22px; }
+  body.v13t-on .cta-bar.on{ flex-direction:row; align-items:center; gap:6px; }
+  body.v13t-on .cta-bar.on #ctaBtn{ flex:1; min-width:0; }
+  body.v13t-on #v13tMoreBtn{ width:auto; flex:none; padding:0 10px; min-height:50px; }
   .v13t-sheet{ left:calc(78px + (100vw - 78px) / 2); width:min(620px,calc(100vw - 118px)); max-width:min(620px,calc(100vw - 118px)); max-height:calc(100dvh - 16px); padding-top:8px; }
   .v13t-grab{ margin-bottom:8px; }
   .v13t-sheet .sess-list{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
