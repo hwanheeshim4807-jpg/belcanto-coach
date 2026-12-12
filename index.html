@@ -1699,7 +1699,7 @@
 
         <section class="ob-step on" data-obstep="1" aria-label="파트 고르기">
           <h1>내 파트는 어디예요?</h1>
-          <p class="sub ob-sub">파트에 맞는 음역과 선생님으로 연습을 맞춰요. 나중에 ‘나’에서 바꿀 수 있어요.</p>
+          <p class="sub ob-sub">파트에 맞는 음역과 선생님으로 연습을 맞춰요. 나중에 ‘설정’에서 바꿀 수 있어요.</p>
           <div class="ob-parts" role="group" aria-label="내 파트 고르기">
             <button type="button" class="part-btn press press-dark" data-part="소프라노"><span class="ob-pn">소프라노</span><span class="ob-pd">높은 여자 목소리</span></button>
             <!-- 더함(디자인 11차 D8): 메조소프라노 칩 -->
@@ -1826,7 +1826,7 @@
 
       <!-- ===== 오늘 ===== -->
       <main class="view has-cta" id="view-today">
-        <h1>오늘의 연습</h1>
+        <h1>노래</h1>
         <!-- 13차(시험판): 큰 숫자 하나 + 오늘 할 일 카드 하나 + 아래 주 단추 + '연습 더 보기' 접기 -->
         <p class="v13-day" aria-live="polite"><b id="v13DayNum">1</b><span>일째</span></p>
         <section class="lesson-card" id="todayCardBeginner" aria-label="오늘 레슨">
@@ -2152,15 +2152,14 @@
 
       <!-- ===== 호흡 자세와 습관 ===== -->
       <main class="view has-cta" id="view-neck">
-        <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
-        <h1>노래 전 풀기</h1><!-- 최종리뷰 12-13: 오늘·연습 탭 이름 하나로 -->
+        <h1>노래 전 준비</h1><!-- 최종리뷰 12-13: 오늘·연습 탭 이름 하나로 -->
 
         <div class="bella-row" style="margin-top:20px">
-          <img class="bella-photo" id="neckTeacher" src="img/v3/9329512eb9.webp" alt="노래 전 풀기 선생님" />
+          <img class="bella-photo" id="neckTeacher" src="img/v3/9329512eb9.webp" alt="노래 전 준비 선생님" />
           <div class="bubble">노래 전에 몸·숨·소리를 차례로 풀어주는 시간이에요.</div>
         </div>
 
-        <p class="label" style="margin-top:4px">노래 전 준비</p>
+        
         <div class="pose-card" id="poseCard0">
           <svg class="pose-fig" id="poseFig0" viewBox="0 0 150 112" role="img" aria-label="갈비뼈 넓히고 스— 동작 그림">
             <rect x="30" y="4" width="90" height="104" rx="45" fill="#F5F7F8"/>
@@ -2682,17 +2681,12 @@
             <span class="txt"><span class="t">모음 연습과 딕션</span><span class="d" style="display:block">고음 모음 수정과 또렷한 자음을 연습해요.</span></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button type="button" class="prow press press-dark" data-go="neck">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v3"/><path d="M5 20c.8-4.5 3.4-6.5 7-6.5s6.2 2 7 6.5"/></svg></span>
-            <span class="txt"><span class="t">노래 전 풀기</span><span class="d" style="display:block">숨 “스—”·빨대 사이렌·허밍과 목 습관을 챙겨요.</span><!-- 최종리뷰 12-13: 오늘과 같은 이름 --></span>
-            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
         </div>
       </main>
 
-      <!-- ===== 나 ===== -->
+      <!-- ===== 설정 ===== -->
       <main class="view no-cta" id="view-me">
-        <h1>나</h1>
+        <h1>설정</h1>
 
         <section class="me-block">
           <p class="label">내 파트</p>
@@ -2733,7 +2727,7 @@
           <div class="set-row">
             <div>
               <div class="st">진동</div>
-              <div class="sd">큰 단추를 누를 때 한 번 울려요.</div>
+              <div class="sd">누를 때 울려요</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="setVibrate" checked />
@@ -2743,7 +2737,7 @@
           <div class="set-row">
             <div>
               <div class="st">글자 크기</div>
-              <div class="sd">글자만 조절돼요. 단추 크기는 그대로예요.</div>
+              <div class="sd">글자만 커져요</div>
             </div>
             <div class="stepper">
               <button type="button" class="stepper-btn press" id="tsDown" aria-label="글자 작게">−</button>
@@ -2754,7 +2748,7 @@
           <div class="set-row">
             <div>
               <div class="st">연습 알림</div>
-              <div class="sd">앱이 열려 있을 때 알려 줘요.</div><!-- 더함(리뷰 F23 12-11): 알림은 앱이 열려 있을 때만 옴(v3wire 30초 확인) — 사실대로 -->
+              <div class="sd">열려 있을 때만</div><!-- 더함(리뷰 F23 12-11): 알림은 앱이 열려 있을 때만 옴(v3wire 30초 확인) — 사실대로 -->
             </div>
             <label class="switch">
               <input type="checkbox" id="setRemind" />
@@ -2764,7 +2758,7 @@
           <div class="set-row off" id="remindTimeRow">
             <div>
               <div class="st">알림 시간</div>
-              <div class="sd">알림을 켜면 시간을 고를 수 있어요.</div>
+              <div class="sd">켜면 고를 수 있어요</div>
             </div>
             <div class="stepper">
               <button type="button" class="stepper-btn press" id="rtPrev" aria-label="이전 시간">−</button>
@@ -2775,7 +2769,7 @@
           <div class="set-row">
             <div>
               <div class="st">화면 꺼짐 방지</div>
-              <div class="sd">레슨 중에는 화면이 꺼지지 않아요.</div>
+              <div class="sd">레슨 중 켜 둠</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="setAwake" checked />
@@ -2785,7 +2779,7 @@
           <div class="set-row">
             <div>
               <div class="st">안내 음량</div>
-              <div class="sd">피아노 반주와 가이드 소리 크기예요.</div>
+              <div class="sd">반주·가이드 크기</div>
             </div>
             <div class="vol-seg" role="group" aria-label="안내 음량" id="volSeg">
               <button type="button" data-vol="작게">작게</button>
@@ -2796,7 +2790,7 @@
           <div class="set-row">
             <div>
               <div class="st">연습 기록 초기화</div>
-              <div class="sd">연습 기록과 목 상태, 습관 체크, 내 녹음이 모두 처음으로 돌아가요.</div>
+              <div class="sd">기록·녹음 모두 지움</div>
             </div>
             <button type="button" class="set-btn danger press" id="resetBtn">지우기</button>
           </div>
@@ -2810,7 +2804,7 @@
           <div class="set-row">
             <div>
               <div class="st">앱 안내</div>
-              <div class="sd">오늘·연습·나 탭을 차례로 짚어줘요.</div>
+              <div class="sd">탭 차례로 보기</div>
             </div>
             <button type="button" class="set-btn press" id="mCoachReplay">보기</button>
           </div>
@@ -2886,23 +2880,27 @@
         <button type="button" class="m-tip-ok press" id="mTipOk">알겠어요</button>
       </div>
 
-      <!-- tab bar -->
+      <!-- tab bar: 이론 · 노래 · 연습 · 준비 · 설정 -->
       <nav class="tabbar" aria-label="주요 화면">
         <button type="button" class="tab" data-tab="theory">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4-2.2-7.5-2.2v14.4c3.5 0 5.7.7 7.5 2.2 1.8-1.5 4-2.2 7.5-2.2V3.8C16 3.8 13.8 4.5 12 6Z"/><path d="M12 6v14.4"/></svg>
           이론
         </button>
         <button type="button" class="tab on" data-tab="today">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-          오늘
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg>
+          노래
         </button>
         <button type="button" class="tab" data-tab="practice">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h13M4 12h16M4 17.5h10"/></svg>
           연습
         </button>
+        <button type="button" class="tab" data-tab="neck">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg>
+          준비
+        </button>
         <button type="button" class="tab" data-tab="me">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg>
-          나
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+          설정
         </button>
       </nav>
     </div>
@@ -2925,11 +2923,11 @@
         theory: null,
         today:  { label:'숨 쉬기 시작하기', weak:false, act:function(){ if (typeof level !== 'undefined' && level === 'expert'){ stopAll(); show('song'); } else startLesson(); } },
         lesson: { label:'숨 쉬기 시작하기', weak:false, act:lessonCta },
-        done:   { label:'오늘로 돌아가기', weak:false, act:function(){ show('today'); } },
+        done:   { label:'노래로 돌아가기', weak:false, act:function(){ show('today'); } },
         voice:  { label:'부르기 시작하기', weak:false, act:voiceCta },
         sound:  { label:'부르기 시작', weak:false, act:soundCta }, /* 고침 fb7 */
         song:   { label:'반주 시작하기', weak:false, act:songCta },
-        neck:   { label:'연습으로 돌아가기', weak:false, act:function(){ show('practice'); } },
+        neck:   { label:'준비 시작하기', weak:false, act:function(){ var b = document.querySelector('.pose-btn[data-pose="0"]'); if (b) b.click(); } },
         vibrato:  { label:'비브라토 연습 시작하기', weak:false, act:function(){ drillCta('vibrato'); } },
         resonance:{ label:'턱 열기 연습 시작하기', weak:false, act:function(){ drillCta('resonance'); } },
         larynx:   { label:'후두 안정 연습 시작하기', weak:false, act:function(){ drillCta('larynx'); } },
@@ -2944,7 +2942,7 @@
         document.querySelector('.phone').setAttribute('data-onboard', name === 'onboard' ? '1' : '0');
         for (var k in views) views[k].classList.toggle('on', k === name);
         var tabs = document.querySelectorAll('.tab');
-        var tabName = (name === 'lesson' || name === 'done') ? 'today' : ((name === 'voice' || name === 'sound' || name === 'song' || name === 'neck' || name === 'vibrato' || name === 'resonance' || name === 'larynx' || name === 'vowel') ? 'practice' : ((name === 'theory-detail') ? thFrom : name));
+        var tabName = (name === 'lesson' || name === 'done' || name === 'song') ? 'today' : ((name === 'voice' || name === 'sound' || name === 'vibrato' || name === 'resonance' || name === 'larynx' || name === 'vowel') ? 'practice' : ((name === 'theory-detail') ? thFrom : name));
         for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === tabName);
         var c = CTA[name];
         if (c){
@@ -4095,15 +4093,15 @@
                  say:'건반을 꾹 누르면 그 음이 쭉 이어져요.',
                  done:'롱톤, 끝까지 길게 냈어요', off:{ 0:'low' } },
         scale: { name:'5도 스케일', notes:[0,2,4,5,7,5,4,2,0],
-                 sol:['도','레','미','파','솔','파','미','레','도'], sec:1.7,
+                 sol:['도','레','미','파','솔','파','미','레','도'], sec:1.1,
                  say:'불러야 하는 음을 하나씩 들려줄게요.',
                  done:'5도 스케일 한 바퀴, 다 했어요', off:{ 2:'low', 5:'high', 7:'low' } },
         arp:   { name:'아르페지오', notes:[0,4,7,4,0],
-                 sol:['도','미','솔','미','도'], sec:1.9,
+                 sol:['도','미','솔','미','도'], sec:1.2,
                  say:'불러야 하는 음을 하나씩 들려줄게요.',
                  done:'아르페지오, 다 했어요', off:{ 2:'high' } },
         range: { name:'음역대 이어 부르기', notes:[0,2,4,5,7,5,4,2,0],
-                 sol:['도','레','미','파','솔','파','미','레','도'], sec:1.7,
+                 sol:['도','레','미','파','솔','파','미','레','도'], sec:1.1,
                  say:'스케일을 부르고 2초 뒤 반음 올려 이어요.',
                  done:'음역대 끝까지 이어 불렀어요', off:{ 2:'low', 5:'high', 7:'low' } }
       };
@@ -5815,11 +5813,11 @@
       /* ---------- coachmark tutorial ---------- */
       var mCoachSeen = false, mCoachSkipped = false, mCoachIdx = 0, mCoachOn = false;
       var M_COACH = [
-        { view:'today', sel:'.tab[data-tab="today"]', t:'오늘은 여기서 시작해요', d:'오늘 할 연습이 여기에 모여 있어요.' },
+        { view:'today', sel:'.tab[data-tab="today"]', t:'노래는 여기서 시작해요', d:'오늘 할 연습이 여기에 모여 있어요.' },
         { view:'today', sel:'#ctaBtn', t:'이 단추를 누르면 오늘 연습이 시작돼요', d:'누르고 바로 부르면 돼요.' },
         { view:'voice', sel:'#view-voice .pitch-panel', t:'부르면서 바로 확인해요', d:'부르는 동안 음이 맞는지 게이지로 바로 보여줘요.' },
         { view:'voice', sel:'#fb2', t:'몸속 그림을 봐요', d:'목이 조여지면 그림에서 어디가 조여지는지 보여줘요.' },
-        { view:null, sel:'.tab[data-tab="me"]', t:'내 기록은 여기에 있어요', d:'연습 기록과 설정은 여기서 확인해요.' }
+        { view:null, sel:'.tab[data-tab="me"]', t:'설정은 여기에 있어요', d:'내 파트와 연습 기록을 여기서 확인해요.' }
       ];
       function mCoachPlace(){
         if (!mCoachOn) return;
@@ -5918,40 +5916,44 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=84d"></script>
-    <script src="js/parts.js?v=84d"></script>
-    <script src="js/voice.js?v=84d"></script>
-    <script src="js/choir-sound.js?v=84d"></script>
-    <script src="js/soundkit.js?v=84d"></script>
-    <script src="js/ear.js?v=84d"></script>
-    <script src="js/xrayfig.js?v=84d"></script>
-    <script src="js/v3wire.js?v=84d"></script>
-    <script src="js/v3more.js?v=84d"></script>
-    <script src="js/v3prep.js?v=84d"></script>
-    <script src="js/v3final.js?v=84d"></script>
-    <script src="js/v3vib.js?v=84d"></script>
-    <script src="js/v3drills.js?v=84d"></script>
-    <script src="js/v3breath.js?v=84d"></script>
-    <script src="js/v3score.js?v=84d"></script>
-    <script src="js/v3karaoke.js?v=84d"></script>
-    <script src="js/feature-keys.js?v=84d"></script>
-    <script src="js/feature-streak.js?v=84d"></script>
-    <script src="js/feature-share.js?v=84d"></script>
-    <script src="js/v3singsync.js?v=84d"></script>
-    <script src="js/v3singers.js?v=84d"></script>
-    <script src="js/v3install.js?v=84d"></script>
-    <script src="js/v3guard.js?v=84d"></script>
-    <script src="js/v13.js?v=84d"></script>
-    <script src="js/v13headfig.js?v=84d"></script>
-    <script src="js/v13label.js?v=84d"></script>
-    <script src="js/v13les.js?v=84d"></script>
-    <script src="js/v13res.js?v=84d"></script>
-    <script src="js/v13today.js?v=84d"></script>
-    <script src="js/v13larynx.js?v=84d"></script>
-    <script src="js/v13replay.js?v=84d"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
-    <script src="js/v13close.js?v=84d"></script>
-    <script src="js/v13warm.js?v=84d"></script>
-    <script src="js/v13onboard.js?v=84d"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
+      <script src="js/engine.js?v=85a"></script>
+    <script src="js/parts.js?v=85a"></script>
+    <script src="js/voice.js?v=85a"></script>
+    <script src="js/choir-sound.js?v=85a"></script>
+    <script src="js/soundkit.js?v=85a"></script>
+    <script src="js/ear.js?v=85a"></script>
+    <script src="js/xrayfig.js?v=85a"></script>
+    <script src="js/v3wire.js?v=85a"></script>
+    <script src="js/v13audiofix.js?v=85a"></script>
+    <script src="js/v3more.js?v=85a"></script>
+    <script src="js/v3prep.js?v=85a"></script>
+    <script src="js/v3final.js?v=85a"></script>
+    <script src="js/v3vib.js?v=85a"></script>
+    <script src="js/v3drills.js?v=85a"></script>
+    <script src="js/v13tts.js?v=85a"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Supertonic 3) 먼저, 없으면 기기 음성 -->
+    <script src="js/v3breath.js?v=85a"></script>
+    <script src="js/v3score.js?v=85a"></script>
+    <script src="js/v3karaoke.js?v=85a"></script>
+    <script src="js/feature-keys.js?v=85a"></script>
+    <script src="js/feature-streak.js?v=85a"></script>
+    <script src="js/feature-share.js?v=85a"></script>
+    <script src="js/v3singsync.js?v=85a"></script>
+    <script src="js/v3singers.js?v=85a"></script>
+    <script src="js/v3install.js?v=85a"></script>
+    <script src="js/v3guard.js?v=85a"></script>
+    <script src="js/v13.js?v=85a"></script>
+    <script src="js/v13headfig.js?v=85a"></script>
+    <script src="js/v13label.js?v=85a"></script>
+    <script src="js/v13les.js?v=85a"></script>
+    <script src="js/v13res.js?v=85a"></script>
+    <script src="js/v13today.js?v=85a"></script>
+    <script src="js/v13larynx.js?v=85a"></script>
+    <script src="js/v13replay.js?v=85a"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
+    <script src="js/v13close.js?v=85a"></script>
+    <script src="js/v13warm.js?v=85a"></script>
+    <script src="js/v13onboard.js?v=85a"></script>
+    <script src="js/bc-char.js?v=85a"></script>
+    <script src="js/bc-ux.js?v=85a"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 <style id="kr-motion">
 /* 뮤즈 10차 모션(kr-final-motion.css를 옮김, 순수 CSS). 실시간 음정 점·선·가사 차오름에는 모션을 주지 않음.
@@ -5992,16 +5994,17 @@
   .kr-sing.kr-mic .kr-scard::after{display:none}
 }
 </style>
-<link rel="stylesheet" href="css/v13.css?v=84d" />
-<link rel="stylesheet" href="css/v13today.css?v=84d" />
-<link rel="stylesheet" href="css/v13kr.css?v=84d" />
-<link rel="stylesheet" href="css/v13voice.css?v=84d" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
-<link rel="stylesheet" href="css/v13sound.css?v=84d" /><!-- fb7 12-12: 소리 내기 = 한 화면 큰 피아노(한 음 길게·도레미파솔·도미솔) -->
-<link rel="stylesheet" href="css/v13nostop.css?v=84d" /><!-- 12-12: 안전 안내 문구(멈춰요) 숨김 -->
-<link rel="stylesheet" href="css/v13larynx.css?v=84d" /><!-- fb10 12-12: 후두 안정 연습 = 움직이는 해부 그림 -->
-<link rel="stylesheet" href="css/v13close.css?v=84d" /><!-- fb13 12-13: 어디서나 바로 나가기 빨간 ✕ -->
-<link rel="stylesheet" href="css/v13warm.css?v=84d" /><!-- fb11b 12-12: 노래 전 풀기 = 따라 하기/알아 두기 단추 2개, 느리게 -->
-<link rel="stylesheet" href="css/v13onboard.css?v=84d" />
-<link rel="stylesheet" href="css/v13fit.css?v=84d" /><!-- 12-13: 기기별 화면 배치(폰 세로·폰 가로·태블릿·PC) 마무리 --><!-- 12-13: 첫 화면 새 흐름 -->
+<link rel="stylesheet" href="css/v13.css?v=85a" />
+<link rel="stylesheet" href="css/v13today.css?v=85a" />
+<link rel="stylesheet" href="css/v13kr.css?v=85a" />
+<link rel="stylesheet" href="css/v13voice.css?v=85a" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
+<link rel="stylesheet" href="css/v13sound.css?v=85a" /><!-- fb7 12-12: 소리 내기 = 한 화면 큰 피아노(한 음 길게·도레미파솔·도미솔) -->
+<link rel="stylesheet" href="css/v13nostop.css?v=85a" /><!-- 12-12: 안전 안내 문구(멈춰요) 숨김 -->
+<link rel="stylesheet" href="css/v13larynx.css?v=85a" /><!-- fb10 12-12: 후두 안정 연습 = 움직이는 해부 그림 -->
+<link rel="stylesheet" href="css/v13close.css?v=85a" /><!-- fb13 12-13: 어디서나 바로 나가기 빨간 ✕ -->
+<link rel="stylesheet" href="css/v13warm.css?v=85a" /><!-- fb11b 12-12: 노래 전 풀기 = 따라 하기/알아 두기 단추 2개, 느리게 -->
+<link rel="stylesheet" href="css/v13onboard.css?v=85a" />
+<link rel="stylesheet" href="css/v13fit.css?v=85a" />
+<link rel="stylesheet" href="css/bc-ux.css?v=85a" /><!-- 12-13: 기기별 화면 배치(폰 세로·폰 가로·태블릿·PC) 마무리 --><!-- 12-13: 첫 화면 새 흐름 -->
 </body>
 </html>

@@ -59,9 +59,15 @@ MIC.gen=0;MIC.start=function(opts){var want=micNorm(opts);
   MIC.pgen=MIC.gen;MIC.pending=MIC._start(opts).then(function(r){MIC.pending=null;return r;},function(e){MIC.pending=null;console.warn(e);return false;});return MIC.pending;};
 MIC._start=async function(opts){var c=ensureCtx(),g0=MIC.gen,want=micNorm(opts),st=null,err=null;
   try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='play-and-record';}catch(e){}/* 아이폰(17.4~): 녹음과 재생을 함께 */
-  try{st=await navigator.mediaDevices.getUserMedia({audio:want});}catch(e){err=e;}
-  if(!st&&err&&(err.name==='OverconstrainedError'||err.name==='ConstraintNotSatisfiedError')){try{st=await navigator.mediaDevices.getUserMedia({audio:true});err=null;}catch(e2){err=e2;}}
+  /* 12-13 마이크 고정: 앱이 켜져 있는 동안은 스트림 하나를 계속 씀 — 앞 화면에서 쓰던 스트림(MIC.warm)이 살아 있고 제약이 같으면 새로 묻지 않고 그대로 씀 */
+  var W0=MIC.warm,fresh=false;MIC.warm=null;
+  if(W0&&W0.key===micKey(want)&&micStLive(W0.stream)){st=W0.stream;try{st.getAudioTracks()[0].enabled=true;}catch(e){}}
+  else{if(W0)micStKill(W0.stream);
+    try{st=await navigator.mediaDevices.getUserMedia({audio:want});fresh=true;}catch(e){err=e;}
+    if(!st&&err&&(err.name==='OverconstrainedError'||err.name==='ConstraintNotSatisfiedError')){try{st=await navigator.mediaDevices.getUserMedia({audio:true});err=null;fresh=true;}catch(e2){err=e2;}}}
+  if(fresh){try{LS.set('bc3_mic_ok',true);}catch(e){}micIosHint();}
   if(!st){var nm=(err&&err.name)||'',kd=micErrKind(nm);MIC.errName=nm||kd;MIC.denied=kd==='denied';MIC.err=MIC_ERR[kd][0];MIC.errShort=MIC_ERR[kd][1];
+    if(MIC.denied){try{LS.set('bc3_mic_ok',false);}catch(e){}}
     if(MIC.denied)setTimeout(function(){if(window.BCMicGate&&BCMicGate.autoSheet)BCMicGate.autoSheet();},0);/* 더함(디자인 11차 D30): 거부되면 기기별 안내 + 다시 켜기 시트 */
     return false;}
   MIC.denied=false;MIC.err=null;MIC.errShort=null;MIC.errName=null;
@@ -69,10 +75,7 @@ MIC._start=async function(opts){var c=ensureCtx(),g0=MIC.gen,want=micNorm(opts),
   if(c.state!=='running'){try{await Promise.race([c.resume(),new Promise(function(r){setTimeout(r,800);})]);}catch(e){}}
   if(g0!==MIC.gen){st.getTracks().forEach(function(t){t.stop();});MIC.err='멈췄어요.';return false;}/* 켜는 동안 멈춤을 눌렀으면 바로 끔 */
   MIC.stream=st;MIC.optKey=micKey(want);MIC.optsIn=opts||null;
-  var tr=st.getAudioTracks()[0];MIC.track=tr||null;MIC.dead=false;MIC.muted=!!(tr&&tr.muted);
-  if(tr){tr.onended=function(){if(MIC.track!==tr||!MIC.on)return;MIC.dead=true;MIC.err='마이크가 끊겼어요. 다시 켜 주세요.';MIC.errShort='마이크가 끊겼어요';micEmit('dead');if(MIC.track===tr)MIC.stop();};
-    tr.onmute=function(){if(MIC.track!==tr)return;MIC.muted=true;micEmit('muted');};
-    tr.onunmute=function(){if(MIC.track!==tr)return;MIC.muted=false;micEmit('unmuted');};}
+  var tr=micTrackSet(st);
   MIC.src=c.createMediaStreamSource(MIC.stream);MIC.A=new Analyzer(c.sampleRate);MIC.an=c.createAnalyser();MIC.an.fftSize=MIC.A.N;MIC.an.smoothingTimeConstant=0;
   MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.A.N);MIC.frames=[];MIC.on=true;MIC.t0=performance.now()/1000;MIC.stall0=0;MIC.stallShown=false;
   /* 판정용 원본: 최근 2.5초를 그대로 모음(앱 자체 점검과 같은 0.02초 분석을 하려고) */
@@ -99,9 +102,55 @@ function micToast(on){if(on&&!MIC_TOAST){var st=document.createElement('style');
 function micWakeTap(){document.removeEventListener('pointerdown',micWakeTap,true);if(S.ctx&&S.ctx.state!=='running'){try{S.ctx.resume().catch(function(){});}catch(e){}}
   setTimeout(function(){if(MIC.stallShown&&S.ctx&&S.ctx.state!=='running')document.addEventListener('pointerdown',micWakeTap,true);},300);}
 MIC.stop=function(){MIC.gen++;if(window.BCVib&&BCVib._on&&BCVib._on())BCVib.stop();if(!MIC.on)return;MIC.on=false;clearInterval(MIC.iv);try{MIC.src.disconnect();MIC.sp.disconnect();MIC.sp.onaudioprocess=null;}catch(e){}
-  if(MIC.stream)MIC.stream.getTracks().forEach(function(t){t.stop();});MIC.stream=null;MIC.track=null;MIC.cbs=[];MIC.stall0=0;if(MIC.stallShown){MIC.stallShown=false;micToast(false);}wake(false);};
+  /* 12-13 마이크 고정: 화면을 옮길 때마다 껐다 켜지 않음 — 분석(위 연결·콜백·최근 소리)은 모두 끊고 지우되, 살아 있는 스트림은 소리를 막아 둔 채(enabled=false) 다음 화면이 다시 씀.
+     트랙이 끊겼거나 화면이 숨겨졌으면(또는 MIC.release) 진짜로 끔 */
+  var st0=MIC.stream;MIC.stream=null;MIC.track=null;MIC.cbs=[];MIC.stall0=0;MIC.away=false;clearTimeout(MIC.awayT);micBand(false);
+  try{if(MIC.ring)MIC.ring.fill(0);}catch(e){}MIC.rn=0;MIC.rw=0;
+  if(st0){if(!MIC.hard&&!MIC.dead&&micStLive(st0)&&document.visibilityState!=='hidden'){try{st0.getAudioTracks()[0].enabled=false;}catch(e){}MIC.warm={stream:st0,key:MIC.optKey};}else micStKill(st0);}
+  if(MIC.stallShown){MIC.stallShown=false;micToast(false);}wake(false);};
+/* 스트림까지 완전히 끔(남겨 둔 것 포함) */
+MIC.release=function(){MIC.hard=true;try{if(MIC.on||MIC.pending)MIC.stop();}finally{MIC.hard=false;}if(MIC.warm){micStKill(MIC.warm.stream);MIC.warm=null;}};
+function micStLive(st){var t=st&&st.getAudioTracks&&st.getAudioTracks()[0];return !!(t&&t.readyState==='live'&&!t.muted);}
+function micStKill(st){try{st.getTracks().forEach(function(t){t.onended=t.onmute=t.onunmute=null;t.stop();});}catch(e){}}
+/* 트랙 알림 달기(처음 켤 때·조용히 다시 얻을 때 같이 씀). 끊기면 먼저 조용히 다시 얻어 보고, 안 되면 '마이크 다시 켜기' 띠 */
+function micTrackSet(st){var tr=st.getAudioTracks()[0];MIC.track=tr||null;MIC.dead=false;MIC.muted=!!(tr&&tr.muted);
+  if(tr){tr.onended=function(){if(MIC.track!==tr||!MIC.on)return;if(MIC.away||document.visibilityState==='hidden')return;/* 숨겨진 동안 끊김: 돌아올 때 다시 얻음 */MIC.reacquire();};
+    tr.onmute=function(){if(MIC.track!==tr)return;MIC.muted=true;micEmit('muted');};
+    tr.onunmute=function(){if(MIC.track!==tr)return;MIC.muted=false;micEmit('unmuted');};}
+  return tr;}
+/* 한 번 허용했는지: 브라우저 권한이 'granted'이거나(물어볼 수 있는 브라우저), 앱이 저장해 둔 '허용함' 표시가 있으면 true */
+MIC.remembered=function(){try{return LS.get('bc3_mic_ok',false)===true;}catch(e){return false;}};
+MIC.granted=async function(){if(MIC.on||(MIC.warm&&micStLive(MIC.warm.stream)))return true;
+  try{var q=await navigator.permissions.query({name:'microphone'});if(q.state==='granted')return true;if(q.state==='denied')return false;}catch(e){}return MIC.remembered();};
+/* 조용히 다시 얻기: 듣던 콜백·분석기는 그대로 두고 스트림만 새로 받아 끼움(연습은 끊긴 자리에서 이어짐). 브라우저가 터치를 요구해 안 되면 '마이크 다시 켜기' 띠 */
+MIC.reacquire=function(){if(MIC.reacq)return MIC.reacq;if(!MIC.on)return Promise.resolve(false);var g0=MIC.gen,c=ensureCtx(),want=micNorm(MIC.optsIn);
+  var fin=function(ok){MIC.reacq=null;if(g0===MIC.gen&&MIC.on)micBand(!ok);return ok;};
+  MIC.reacq=navigator.mediaDevices.getUserMedia({audio:want}).catch(function(){return navigator.mediaDevices.getUserMedia({audio:true});}).then(function(st){
+    if(g0!==MIC.gen||!MIC.on){micStKill(st);return false;}
+    var old=MIC.stream;try{MIC.src.disconnect();}catch(e){}MIC.track=null;if(old)micStKill(old);
+    MIC.stream=st;micTrackSet(st);MIC.src=c.createMediaStreamSource(st);MIC.src.connect(MIC.an);MIC.src.connect(MIC.sp);
+    MIC.err=null;MIC.errShort=null;micEmit('restarted');return true;}).then(fin,function(){return fin(false);});
+  return MIC.reacq;};
+/* '마이크 다시 켜기' 띠: 자동으로 못 켰을 때만. 누르면(사용자 터치) 다시 얻고, 그래도 안 되면 예전처럼 '끊김'을 알림 */
+var MIC_BAND=null;
+function micBand(on){if(!on&&!MIC_BAND)return;if(!MIC_BAND){micToast(false);if(!MIC_TOAST){micToast(true);micToast(false);}
+    MIC_BAND=document.createElement('button');MIC_BAND.type='button';MIC_BAND.className='bcmic-toast';MIC_BAND.textContent='마이크가 끊겼어요 · 눌러서 다시 켜기';document.body.appendChild(MIC_BAND);
+    MIC_BAND.addEventListener('click',function(){MIC_BAND.classList.remove('on');try{if(S.ctx&&S.ctx.state!=='running')S.ctx.resume().catch(function(){});}catch(e){}
+      MIC.reacquire().then(function(ok){if(ok||!MIC.on)return;micBand(false);MIC.dead=true;MIC.err='마이크가 끊겼어요. 다시 켜 주세요.';MIC.errShort='마이크가 끊겼어요';micEmit('dead');MIC.stop();});});}
+  MIC_BAND.classList.toggle('on',!!on);}
+/* 아이폰·아이패드: 브라우저가 매번 다시 물을 수 있음(우리가 못 막음) → 고정하는 방법 한 줄. 처음 한 번만 띄우고 '나' 탭에도 둠 */
+var MIC_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1);
+var MIC_IOS_TXT='마이크를 매번 묻나요? 아이폰 설정 > Safari > 마이크 > ‘허용’으로 바꾸면 한 번만 허락해도 돼요.';
+function micIosHint(){if(!MIC_IOS)return;try{if(LS.get('bc3_mic_ioshint',false))return;LS.set('bc3_mic_ioshint',true);}catch(e){return;}
+  if(!MIC_TOAST){micToast(true);micToast(false);}
+  var b=document.createElement('button');b.type='button';b.className='bcmic-toast on';b.style.borderRadius='16px';b.textContent=MIC_IOS_TXT;document.body.appendChild(b);
+  var off=function(){if(b.parentNode)b.parentNode.removeChild(b);};b.addEventListener('click',off);setTimeout(off,9000);}
+function micIosMe(){if(!MIC_IOS)return;var v=document.getElementById('view-me');if(!v||document.getElementById('bcMicIosTip'))return;
+  var p=document.createElement('p');p.id='bcMicIosTip';p.style.cssText='margin:16px 4px 0;padding:12px 14px;border-radius:12px;background:#F2F4F6;color:#4E5968;font:500 14px/1.5 Pretendard Variable,Pretendard,sans-serif';p.textContent=MIC_IOS_TXT;v.appendChild(p);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',micIosMe);else micIosMe();
+MIC.iosTip=MIC_IOS?MIC_IOS_TXT:'';
 /* 다시 켜기: 듣던 콜백은 그대로 두고 마이크만 새로 엶(새 MIC.src는 'restarted' 알림으로 알려 줌) */
-MIC.restart=function(){var keep=MIC.cbs.slice(),o=MIC.optsIn;if(MIC.on||MIC.pending)MIC.stop();
+MIC.restart=function(){var keep=MIC.cbs.slice(),o=MIC.optsIn;MIC.release();/* 사용자가 '다시 켜기'를 눌렀을 때: 남겨 둔 스트림도 버리고 새로 받음 */
   return MIC.start(o).then(function(ok){if(ok){keep.forEach(function(cb){if(MIC.cbs.indexOf(cb)<0)MIC.cbs.push(cb);});micEmit('restarted');}return ok;});};
 MIC.raw=function(sec){var n=Math.min(MIC.rn||0,Math.round((MIC.sr||48000)*sec));if(!n)return null;var R=MIC.ring,L=R.length,o=new Float32Array(n);for(var i=0;i<n;i++)o[i]=R[(MIC.rw-n+i+L)%L];return o;};
 MIC.recent=function(sec){var t=MIC.frames.length?MIC.frames[MIC.frames.length-1].t:0;return MIC.frames.filter(function(f){return t-f.t<=sec;});};
@@ -132,12 +181,28 @@ MIC.watch=function(o){o=o||{};if(!MIC_HCSS){MIC_HCSS=true;var st=document.create
     el.classList.toggle('on',show);if(show){var t=L.text+(L.sub&&!L.act?' · '+L.sub:'');if(!bt.disabled&&sp.textContent!==t)sp.textContent=t;bt.style.display=L.act?'':'none';}}
   W.iv=setInterval(tick,250);W.stop=function(){clearInterval(W.iv);if(el.parentNode)el.parentNode.removeChild(el);};W.tick=tick;return W;};
 /* 화면을 떠나면(잠금·앱 전환) 마이크 정리, 돌아오면 오디오 깨움 */
-function micHidden(){if(!(MIC.on||MIC.pending))return;micEmit('hidden');
+/* 12-13 마이크 고정: 앱을 나갔다 들어와도 끊기지 않게.
+   - 숨겨짐: 연습은 그대로 두고 마이크 소리만 막음(트랙 enabled=false — 숨겨진 동안 녹음·분석 없음). 쓰지 않던 스트림(warm)은 바로 끔.
+     MIC.GRACE(90초) 넘게 안 돌아오거나 페이지를 떠나면(pagehide) 예전처럼 연습을 끝내고 마이크를 완전히 끔
+   - 돌아옴(visibilitychange·pageshow·focus): 오디오를 깨우고, 트랙이 끝났거나 음소거로 남았으면 조용히 다시 얻음(MIC.reacquire) → 연습은 끊긴 자리에서 이어짐.
+     자동으로 안 되면 '마이크 다시 켜기' 띠 */
+MIC.GRACE=90000;
+function micHidden(){if(!(MIC.on||MIC.pending))return;MIC.away=false;clearTimeout(MIC.awayT);micEmit('hidden');
   try{if(V3.real&&voicePlaying&&V3.ready&&!V3.analyzing)window.finishSinging();else if(V3.real)window.stopVoice();}catch(e){console.warn(e);}
   try{if(typeof soundPlaying!=='undefined'&&soundPlaying)window.stopSound();}catch(e){console.warn(e);}
-  if(MIC.on||MIC.pending)MIC.stop();}
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')micHidden();else if(S.ctx&&S.ctx.state!=='running')ensureCtx();});
-window.addEventListener('pagehide',micHidden);
+  MIC.release();}
+function micAway(){if(MIC.warm)MIC.release();if(!(MIC.on||MIC.pending)||MIC.away)return;MIC.away=true;MIC.hidAt=Date.now();
+  try{if(MIC.track)MIC.track.enabled=false;}catch(e){}
+  clearTimeout(MIC.awayT);MIC.awayT=setTimeout(function(){if(MIC.away&&document.visibilityState==='hidden')micHidden();},MIC.GRACE);}
+function micBack(){if(document.visibilityState==='hidden')return;if(S.ctx&&S.ctx.state!=='running')ensureCtx();
+  if(!MIC.away)return;clearTimeout(MIC.awayT);
+  if(Date.now()-(MIC.hidAt||0)>MIC.GRACE){micHidden();return;}/* 숨겨진 동안 타이머가 멈춰 있었을 때 */
+  MIC.away=false;try{if(MIC.track)MIC.track.enabled=true;}catch(e){}
+  var g=MIC.gen,chk=function(){if(g!==MIC.gen||!MIC.on||MIC.away)return;if(S.ctx&&S.ctx.state!=='running')ensureCtx();if(!micLive())MIC.reacquire();};
+  if(MIC.track&&MIC.track.readyState!=='live')chk();else{setTimeout(chk,500);setTimeout(chk,1800);}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')micAway();else micBack();});
+window.addEventListener('pageshow',micBack);window.addEventListener('focus',micBack);
+window.addEventListener('pagehide',function(){if(MIC.on||MIC.pending)micHidden();else MIC.release();});
 window.BCMic=MIC;
 
 /* 성부: 노래 연습에서 고른 파트를 따르고, 없으면 부른 높이로 짐작 */
@@ -173,9 +238,15 @@ window.bcPressLevel=function(F,female,midi,free,f0,voice,alpha){var hi=female&&(
           oth=(has('포먼트 상승')?1:0)+(has('딱딱한 시작음')?1:0)+(!free&&has('음정이 위로 뜸')?1:0);
       var n=(rough?1:0)+(bl?1:0)+(endP?1:0)+oth+(soft?1:0);
       if(rough&&str)return 2;if(soft&&n>=2)return 2;if(rough&&!female&&alpha!=null&&alpha>-2)return 2;/* 남성: 높은 배음이 낮은 쪽과 거의 같은 세기(알파비 −2 dB 위)로 퍼지고 울림 핵은 없음 — 밀어 올린 고음 */if(n>=2&&(rough||bl||endP))return 2;
-      if(bl||endP||(rough&&!female))lv=1;}}
-  if(soft)lv=Math.max(lv,1);
+      /* 고침 12-13 깐깐하게: 초보도 전문가 기준 — 근거 둘이면 종류 상관없이 빨강, 포먼트 상승·딱딱한 시작음·음 뜸 하나도 노랑 */
+      if(n>=2)return 2;
+      if(bl||endP||(rough&&!female)||oth>=1)lv=1;
+      /* 전문가는 한 단계 더: 여성 고음역 거칢 혼자·곧은 소리(비브라토 없음)에 다른 근거 하나만 있어도 노랑→빨강 */
+      if(bcExpert()){if(rough&&female)lv=1;if(str&&n>=1)return 2;if(str)lv=1;}}}
+  if(soft)lv=Math.max(lv,1);/* 최종리뷰 12-13: 전문가의 '맑게 눌린 흔적 혼자 = 빨강'은 한 단계 풂(노랑) — 성악가 녹음(테너·알토)에서 빨강이 7→10·8→10/29로 늘어서 */
   return lv;};
+/* 고침 12-13: 수준(전문가)을 읽음 — 판정을 더 깐깐하게 할 때만 씀 */
+function bcExpert(){try{return String(localStorage.getItem('bc3_level')||'').indexOf('expert')>=0;}catch(e){return false;}}
 window.bcPressed=function(F,female,midi,free,f0,voice){return window.bcPressLevel(F,female,midi,free,f0,voice)===2;};
 var PRESS_K=['pressed','pressGuard','throat'],BREATH_K=['breathy','noisy','onsetB'],PITCH_K=['wobble','bleat'];
 /* 고침 12-11 마이크: 무음과 소리 시작이 섞인 창을 그대로 분석하면 깨끗한 '아—'도 시작마다 '목이 조여요'가 뜸.
@@ -501,10 +572,10 @@ function srSol(){var keys=Object.keys(SOUND_PATTERNS);for(var i=0;i<keys.length;
 var _dRenderSound=window.renderSoundSetup;window.renderSoundSetup=function(){srSol();srAfterShow(false);return _dRenderSound.apply(this,arguments);};/* 고침 12-11 스케일 끝까지: 다시 그리면 끝난 뒤 단추는 숨김 */
 /* 고침 fb7 12-12: 미리 듣기 — 반음을 바꾸거나 연습을 고르면 불러야 할 음들을 피아노로 바로 들려주고, 소리에 맞춰 건반이 하나씩 초록으로 눌림(한 음 길게는 그 음 하나) */
 var _dGuidePrev=window.playGuidePreview;window.playGuidePreview=function(){srSol();if(soundPlaying)return;srPrevStop();srClearKeys();
-  var ms=patternMidis(),long=soundPattern==='long',gap=soundPattern==='arp'?560:480,i=0,tok={};SR.prev=tok;
+  var ms=patternMidis(),long=soundPattern==='long',gap=long?480:Math.round(SOUND_PATTERNS[soundPattern].sec*1000),i=0,tok={};SR.prev=tok;/* 고침 12-13: 미리 듣기·들려주기·부르기 같은 박(패턴 sec) */
   srWhenPiano(function(){if(SR.prev!==tok)return;
     (function step(){if(SR.prev!==tok)return;if(i>=ms.length){SR.prevT=setTimeout(function(){if(SR.prev!==tok)return;SR.prev=null;markPiano(null);},long?1100:gap);return;}
-      markPiano(ms[i]);try{BCSound.piano.note(ms[i],{dur:long?1.1:gap/1000*1.1,vel:0.72});}catch(e){}i++;SR.prevT=setTimeout(step,long?0:gap);})();});};
+      markPiano(ms[i]);try{BCSound.piano.note(ms[i],{dur:long?1.1:gap/1000*0.95,vel:0.72});}catch(e){}i++;SR.prevT=setTimeout(step,long?0:gap);})();});};
 function srPrevStop(){SR.prev=null;clearTimeout(SR.prevT);}
 var _dStopGuide=window.stopGuidePreview;window.stopGuidePreview=function(){srPrevStop();return _dStopGuide.apply(this,arguments);};
 /* 고침 fb7 12-12: 꾹 누르는 동안 이어지는 소리 = 녹음 피아노 한 음(자연 감쇠, 14초까지), 떼면 0.3초에 걸쳐 줄어듦. 디자인의 사인 지속음은 더 깔지 않음 */
@@ -517,7 +588,7 @@ window.stopSustainTone=function(){try{_dStopSustain();}catch(e){}var h=SRH;SRH=n
 window.startSound=function(){srPrevStop();srClearKeys();_dStartSound();srChainReset();SR.real=false;SR.idx=-1;SR.res=[];SR.tempo=srIsTempo();SR.rres=[];SR.nf={};SR.lastFt=-1;SR.muteAt=0;SR.rpUntil=0;SR.r0=null;srAfterShow(false);/* 고침 12-11 스케일 끝까지 */
   srRun(true);srPiano();try{srScrollPiano();}catch(e){}/* 고침 fb7: 한 화면 그대로(건반을 숨기지 않음), 피아노 음원 준비. fb7b: 시작하면 부를 건반이 보이게 옮김 */
   $('soundSay').textContent='마이크를 켜는 중이에요.';$('toneStatus').textContent='마이크를 켜는 중이에요';$('toneFix').textContent='';
-  MIC.start().then(function(ok){if(!soundPlaying)return;if(!ok){window.stopSound();soundMicFail();return;}/* 고침 12-11 마이크: stopSound가 원래 글로 되돌리므로 끈 다음에 이유를 씀 */
+  MIC.start(srIsTempo()?{echoCancellation:true}:undefined).then(function(ok){if(!soundPlaying)return;if(!ok){window.stopSound();soundMicFail();return;}/* 고침 12-13: 피아노가 계속 깔리니 메아리 거르기 *//* 고침 12-11 마이크: stopSound가 원래 글로 되돌리므로 끈 다음에 이유를 씀 */
     soundWatch(true);srIntro();});};
 function soundMicFail(msg,short){$('soundSay').textContent=msg||MIC.err||'마이크를 쓸 수 없어요.';$('toneCard').className='tone-card q-bad';
   $('toneStatus').textContent='마이크가 안 켜졌어요';$('toneFix').textContent=short||MIC.errShort||'마이크를 확인해 주세요.';}
@@ -526,14 +597,14 @@ function soundWatch(on){if(SR.watch){SR.watch.stop();SR.watch=null;}if(!on)retur
   SR.watch=MIC.watch({after:$('toneFix'),onRetry:function(){return MIC.restart().then(function(ok){if(!ok&&soundPlaying){window.stopSound();soundMicFail();}return ok;});}});}
 MIC.listen(function(e){if(e.type==='dead'&&typeof soundPlaying!=='undefined'&&soundPlaying&&(SR.real||SR.intro)){window.stopSound();soundMicFail(MIC.err,MIC.errShort);}});
 /* 시작하면 먼저 불러야 할 음을 피아노로 한 번 들려줌(마이크는 아직 판정 안 함) → '이제 따라 불러요' → 한 음씩 */
-function srIntro(){srSol();var pat=SOUND_PATTERNS[soundPattern],ms=patternMidis(),i=0,gap=soundPattern==='long'?1600:620;SR.intro=true;wake(true);
+function srIntro(){srSol();var pat=SOUND_PATTERNS[soundPattern],ms=patternMidis(),i=0,gap=soundPattern==='long'?1600:Math.round(pat.sec*1000);SR.intro=true;wake(true);
   $('soundSay').textContent='먼저 불러야 할 음을 들어요. 시작음은 '+absName(startMidi())+'예요.';$('toneStatus').textContent='먼저 피아노를 들어요';$('toneFix').textContent='';
   srWhenPiano(function(){(function step(){if(!soundPlaying||!SR.intro)return;if(i>=ms.length){SR.introT=setTimeout(function(){if(!soundPlaying||!SR.intro)return;SR.intro=false;markPiano(null);
       $('soundSay').textContent='이제 따라 불러요. 피아노가 한 음씩 짚어 줘요.';SR.real=true;SR.idx=-1;SR.lt=Date.now();
       $('toneStatus').textContent=soundPattern==='long'?'이제 같은 음을 길게 불러요':'이제 끝까지 이어 불러요';},700);return;}/* 고침 fb7: 안내는 한 줄(toneStatus)로 */
     $('noteBig').textContent=pat.sol[i];$('soundPos').textContent='듣기 '+(i+1)+' / '+ms.length;
     for(var c=0;c<scaleChips.length;c++)scaleChips[c].className=c<i?'done':(c===i?'now':'');markPiano(ms[i]);
-    try{BCSound.piano.note(ms[i],{dur:soundPattern==='long'?1.5:0.7,vel:0.75});}catch(e){}i++;SR.introT=setTimeout(step,gap);})();},2500);}
+    try{BCSound.piano.note(ms[i],{dur:soundPattern==='long'?1.5:gap/1000*0.95,vel:0.75});}catch(e){}i++;SR.introT=setTimeout(step,gap);})();},2500);}
 /* 지금 불러야 할 음 다시 듣기(더한 단추) — 듣는 동안은 판정을 잠깐 쉼 */
 (function(){var b=document.getElementById('soundReplay');if(b)b.addEventListener('click',function(){buzz();srReplay();});})();
 function srReplay(){ensureCtx();srSol();var pat=SOUND_PATTERNS[soundPattern];
@@ -564,7 +635,8 @@ function srNext(now){var pat=SOUND_PATTERNS[soundPattern];SR.idx++;
    판정 기준은 기존과 같음: 한 옥타브 아래·위로 불러도 같은 음, ±20¢ 맞음, ±50¢ 넘으면 많이, 15¢ 넘으면 연습할 음.
    음마다 그 음 구간에서 음이 바뀌는 첫 0.12초와, 피아노가 울리는 동안(+0.12초, 스피커 소리를 노래로 잘못 듣지 않게)을 빼고
    가운데 안정된 부분의 가운데값(중앙값)으로 봄. 끝 0.05초도 뺌. */
-var TP={piano:0.38,cut:0.45,skip:0.12,tail:0.05,minF:4,good:20,big:50};
+var TP={piano:0.38,cut:0.45,skip:0.12,tail:0.05,minF:4,good:15,big:40};/* 고침 12-13 깐깐하게: 초보도 ±15¢(예전 ±20), 많이 어긋남 40¢. 전문가는 srTol()에서 ±10¢·30¢ */
+function srTol(){return bcExpert()?{good:10,big:30}:{good:TP.good,big:TP.big};}
 function srIsTempo(){return typeof soundPattern!=='undefined'&&soundPattern!=='long';}
 /* 끝난 뒤 단추: '다시 부르기'(같은 높이) · '다음 높이로'(반음 올려 다음 판). 칩 색 CSS도 여기서 */
 var SRA=null;
@@ -594,14 +666,14 @@ function srJudge(idx){var pat=SOUND_PATTERNS[soundPattern],sec=pat.sec,midi=star
   var r={n:pat.sol[idx],midi:midi,c:null,q:'none'};
   var pk=pat.notes.indexOf(Math.max.apply(null,pat.notes));if(pat.notes.indexOf(pat.notes[idx])!==pat.notes.lastIndexOf(pat.notes[idx]))r.dir=idx<pk?'올라갈 때':'내려올 때';/* 고침 fb7: 같은 음을 두 번 부르면 어디서 어긋났는지(올라갈 때·내려올 때) 한 줄에 */
   if(fs.length>=TP.minF){var f0=median(fs),k=Math.round(Math.log2(f0/tf)),c=1200*Math.log2(f0/(tf*Math.pow(2,k)));r.c=Math.round(c);
-    r.q=Math.abs(c)<=TP.good?'good':Math.abs(c)<=TP.big?'warn':'bad';}
+    var tl=srTol();r.q=Math.abs(c)<=tl.good?'good':Math.abs(c)<=tl.big?'warn':'bad';}
   delete SR.nf[idx];return r;}
 function srBeat(idx,pnow){var pat=SOUND_PATTERNS[soundPattern],midi=startMidi()+pat.notes[idx];SR.idx=idx;soundIdx=idx;SR.t0=pnow;
   if(idx===0)srClearKeys();/* 고침 fb7: 새 판을 시작하면 앞 판 결과 색을 지움 */
   $('noteBig').textContent=pat.sol[idx];
   $('soundPos').textContent=soundPattern==='range'?'+'+transposeSemi+'반음 · '+(idx+1)+' / '+pat.notes.length:(idx+1)+' / '+pat.notes.length;
   for(var i=0;i<scaleChips.length;i++)scaleChips[i].className=i===idx?'now':'';/* 부르는 동안은 지금 음만 표시 — 맞고 틀림은 끝나고 */
-  markPiano(midi);if(window.BCSound){try{BCSound.stop();BCSound.piano.note(midi,{dur:TP.piano,vel:0.75});}catch(e){playPianoTone(midi);}}else playPianoTone(midi);
+  markPiano(midi);if(window.BCSound){try{if(idx===0)BCSound.stop();BCSound.piano.note(midi,{dur:pat.sec*0.95,vel:0.5});}catch(e){playPianoTone(midi);}}else playPianoTone(midi);/* 고침 12-13: 매 박 끊지 않고 이어지게(배경처럼 작게), 박은 미리 듣기와 같음 */
   SR.muteAt=pnow+TP.cut*1000;
   $('toneCard').className='tone-card q-none';document.querySelector('.phone').setAttribute('data-q','');
   $('toneStatus').textContent='박자대로 쭉 불러요';$('toneFix').textContent='어긋나도 박자대로 이어요. 끝나고 알려 줄게요.';/* 고침 최종리뷰 12-13(알토 3): '멈추지 말고'로 밀지 않음 */
@@ -711,8 +783,8 @@ window.soundTick=function(){
   soundGauge.set(f0,T,absName(midi+12*k));SR.cents.push(c);
   $('soundTarget').textContent='목표 '+pat.sol[idx]+' '+T.toFixed(1)+' Hz';
   var p=$('soundHzPath');if(p){p.setAttribute('d',tracePath(MIC.recent(3),T));p.classList.add('on');}
-  $('soundHzNote').textContent=Math.abs(c)<=15?'목표에 가깝게 유지 중이에요':'목표보다 '+(Math.abs(c)<=50?'조금 ':'많이 ')+(c<0?'낮아요':'높아요');/* 더함(디자인 11차 D2) */
-  var ok=Math.abs(c)<=20,big=Math.abs(c)>50;
+  $('soundHzNote').textContent=Math.abs(c)<=srTol().good?'목표에 가깝게 유지 중이에요':'목표보다 '+(Math.abs(c)<=50?'조금 ':'많이 ')+(c<0?'낮아요':'높아요');/* 더함(디자인 11차 D2) */
+  var _tl=srTol(),ok=Math.abs(c)<=_tl.good,big=Math.abs(c)>_tl.big;/* 고침 12-13 깐깐하게(한 음 길게도 같은 폭) */
   if(ok)SR.hold+=dt;else{SR.hold=Math.max(0,SR.hold-dt*0.5);SR.offT+=dt;if(SR.offT>0.6)SR.fixed=true;}
   /* 고침 12-11 마이크: 색·글은 같은 판정이 0.4초 이어져야 바뀜(넓은 비브라토로 0.5초마다 깜빡이지 않게) */
   var qk=ok?'good':(big?'bad':'warn')+(c<0?'L':'H');
@@ -935,7 +1007,7 @@ var TH_TEXT=[
   ['연습에서','"소리 내기"에서 한 음을 길게 끌면 비브라토 속도가 숫자로 나와요. 이론 확인용으로 "부르면서 확인하기"의 "음이 흔들리는 소리 들어 보기"를 눌러 좋은 소리와 견줘 보세요.','—']],
  [['핵심','목은 쓰는 만큼 쉬어야 해요. 물을 자주 마시고, 헛기침·속삭임·소리 지르기를 줄이는 게 기본이에요. 헛기침은 성대를 세게 부딪치게 해요.','Sivasankar & Leydon(2010) 수분과 성대 · 음성 위생 지침(ASHA)'],
   ['몸에서','성대 겉면은 얇은 점막이라 마르면 진동하기 어려워지고, 세게 부딪치면 붓거나 굳은살(결절)이 생길 수 있어요. 속삭이면 오히려 목을 더 조이는 사람이 많아요(한 연구에서 100명 중 69명). 모두 그런 건 아니에요.','Rubin 외(2006) J Voice 20:121 속삭임 · Titze(1994)'],
-  ['연습에서','목이 답답하면 헛기침 대신 물 한 모금을 삼키거나 가볍게 침을 삼켜요. "오늘" 화면에서 목 상태를 매일 고르면 "나"에서 달라지는 걸 볼 수 있어요. 목이 4주 넘게 쉬어 있으면 이비인후과(후두 내시경)에 가 보세요. 숨이 차거나 피가 섞이면 바로 가세요.','Stachler 외(2018) 미국 이비인후과학회 쉰 목소리 진료 지침']]
+  ['연습에서','목이 답답하면 헛기침 대신 물 한 모금을 삼키거나 가볍게 침을 삼켜요. "노래" 화면에서 목 상태를 매일 고르면 "설정"에서 달라지는 걸 볼 수 있어요. 목이 4주 넘게 쉬어 있으면 이비인후과(후두 내시경)에 가 보세요. 숨이 차거나 피가 섞이면 바로 가세요.','Stachler 외(2018) 미국 이비인후과학회 쉰 목소리 진료 지침']]
 ];
 function fillTheory(i){/* 더함(디자인 11차 D2): TH_TEXT 순서(발성·숨·후두·세로·비브라토·목)가 디자인 THEORY 순서(숨·성구·발성·울림·후두·모음)와 달라, '정직하게 덧붙일 것' 칸에 다른 이론 글(H1−H2·F1 같은 어려운 말 포함)이 들어가던 것을 멈춤 — 디자인 THEORY의 honest/recap을 그대로 보여 줌 */if(!fillTheory.on)return;var T=TH_TEXT[i];if(!T)return;document.querySelectorAll('.th-step').forEach(function(st,k){var box=st.querySelector('.slot-note')||st.querySelector('.th-fill');if(!box)return;
   var div=document.createElement('div');div.className='th-fill';div.innerHTML='<p class="body-txt" style="margin:0 0 10px">'+T[k][1]+'</p><p class="sub" style="margin:0;font-size:calc(13px + var(--ts-d,0px))">근거: '+T[k][2]+'</p>';

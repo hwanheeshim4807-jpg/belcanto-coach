@@ -1,0 +1,273 @@
+/* =====================================================================
+   벨칸토 코치 UX 수정 (bc-ux) — 탭 5칸 · 설정 · 캐릭터 · 판정 바탕색
+   index.html 맨 마지막에 불러 기존 모양 위에 얹는다. 남색 #09131F 기본.
+   글자 14px 이상, 눌리는 곳 44px 이상, 휴대폰 390x844 세로 기준.
+   ===================================================================== */
+
+/* ---------- 탭 5칸: 이론 · 노래 · 연습 · 준비 · 설정 ---------- */
+.tabbar .tab{ flex:1 1 0; min-width:0; min-height:52px; font-size:14px; }
+.tabbar .tab svg{ width:24px; height:24px; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .tabbar .tab{ min-height:44px; }
+}
+
+/* ---------- 캐릭터 전신 + 말풍선 ---------- */
+.bc-char{ position:relative; display:inline-block; flex:none; line-height:0;
+  animation:bcCharBreath 3.6s ease-in-out infinite; transform-origin:50% 100%; }
+.bc-char-img{ display:block; height:100%; width:auto; max-width:none;
+  object-fit:contain; object-position:50% 100%; pointer-events:none;
+  -webkit-user-drag:none; user-select:none; }
+.bc-char-spark{ position:absolute; left:6%; top:30%; width:14px; height:14px;
+  pointer-events:none; opacity:0;
+  background:radial-gradient(circle,#fff 0 22%,#E4B45E 34%,rgba(228,180,94,0) 72%);
+  animation:bcCharSpark 2.8s ease-in-out infinite; }
+@keyframes bcCharBreath{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+@keyframes bcCharSpark{ 0%,72%,100%{ opacity:0; transform:scale(.5); }
+  82%{ opacity:1; transform:scale(1.25); } 92%{ opacity:.35; transform:scale(.8); } }
+.bc-char.bc-talk{ animation:bcCharTalk .9s ease-in-out infinite; }
+@keyframes bcCharTalk{ 0%,100%{ transform:translateY(0) rotate(0deg); }
+  35%{ transform:translateY(2px) rotate(-1.6deg); }
+  70%{ transform:translateY(0) rotate(1.2deg); } }
+.bc-char-row{ display:flex; align-items:flex-end; gap:12px; }
+.bc-char-row .bc-char{ height:168px; }
+.bc-bubble{ position:relative; flex:1; min-width:0; margin-bottom:34px;
+  background:#fff; color:#09131F; border-radius:18px; padding:14px 16px;
+  font-size:17px; line-height:25px; font-weight:700; word-break:keep-all;
+  box-shadow:0 2px 10px rgba(9,19,31,.10); }
+.bc-bubble::before{ content:""; position:absolute; left:-7px; bottom:26px;
+  border:8px solid transparent; border-left:0; border-right-color:#fff; }
+
+/* 노래 탭 맨 위 인사(오늘 할 일과 한 화면) */
+#view-today .v13t-head{ align-items:flex-end; }
+#view-today .bc-song-greet{ display:flex; align-items:flex-end; gap:10px; margin:2px 0 14px; }
+#view-today .bc-song-greet .bc-char{ height:150px; }
+#view-today .bc-song-greet .bc-bubble{ margin-bottom:26px; }
+#view-today .v13t-char{ display:none !important; }
+.bc-song-row{ display:flex; align-items:center; gap:14px; width:100%;
+  min-height:64px; margin-top:12px; padding:14px 18px; border:0;
+  border-radius:20px; background:#09131F; color:#fff; text-align:left; cursor:pointer; }
+.bc-song-row .t{ display:block; font-size:19px; line-height:26px; font-weight:800; }
+.bc-song-row .d{ display:block; margin-top:2px; font-size:14px; line-height:20px;
+  color:rgba(255,255,255,.78); }
+.bc-song-row svg{ flex:none; margin-left:auto; }
+.bc-song-row:active{ transform:scale(.985); }
+
+/* 안내 자리(연습 시작 안내): 예전 원형 사진 대신 전신+말풍선 */
+.bella-row .bc-char{ height:132px; }
+.bella-row .bella-photo.bc-replaced{ display:none !important; }
+.bella-row .bubble{ background:#fff !important; color:#09131F !important;
+  font-size:16px !important; line-height:24px !important;
+  box-shadow:0 2px 10px rgba(9,19,31,.10); }
+.phone.v13-stage .view.on .bella-row .bubble{ background:#fff !important; color:#09131F !important; }
+.phone.v13-stage .view.on .bella-row .bubble::before{ background:#fff !important; }
+
+/* 첫 화면 남/여 고르기: 전신 캐릭터 카드 */
+.v13ob-sex .v13ob-sexc img.bc-full{ height:190px; width:auto; max-width:100%;
+  object-fit:contain; object-position:50% 100%; }
+.bc-ob-bubble{ position:relative; margin:14px auto 4px; max-width:320px;
+  background:#fff; color:#09131F; border-radius:18px; padding:12px 16px;
+  font-size:17px; line-height:25px; font-weight:700; text-align:center;
+  box-shadow:0 2px 10px rgba(9,19,31,.10); }
+.bc-ob-bubble::after{ content:""; position:absolute; left:50%; bottom:-7px;
+  margin-left:-8px; border:8px solid transparent; border-bottom:0;
+  border-top-color:#fff; }
+
+/* ---------- 준비 탭 카드: 만화 대신 자세 그림 + 움직이는 표시 ---------- */
+#view-neck .pose-fig.bc-replaced{ display:none !important; }
+.bc-prep-stage{ position:relative; order:1; height:min(42vh,320px);
+  display:flex; align-items:flex-end; justify-content:center;
+  border-radius:16px; background:#F5F7F8; overflow:hidden; }
+.bc-prep-stage .bc-char{ height:96%; }
+.bc-prep-fx{ position:absolute; inset:0; pointer-events:none; color:#09131F; }
+.bc-prep-fx svg{ width:100%; height:100%; display:block; overflow:visible; }
+.bc-prep-fx .bc-fx-wind{ fill:none; stroke:#09131F; stroke-width:3;
+  stroke-linecap:round; stroke-dasharray:7 9; opacity:.75;
+  animation:bcFxWind 1.6s linear infinite; }
+@keyframes bcFxWind{ to{ stroke-dashoffset:-32; } }
+.bc-prep-fx .bc-fx-wave{ fill:none; stroke:#09131F; stroke-width:3;
+  stroke-linecap:round; opacity:0; transform-origin:50% 26%;
+  animation:bcFxWave 2.2s ease-out infinite; }
+.bc-prep-fx .bc-fx-wave.w2{ animation-delay:.7s; }
+.bc-prep-fx .bc-fx-wave.w3{ animation-delay:1.4s; }
+@keyframes bcFxWave{ 0%{ opacity:.8; transform:scale(.55); }
+  100%{ opacity:0; transform:scale(1.35); } }
+.bc-prep-fx .bc-fx-rib{ fill:none; stroke:#09131F; stroke-width:4;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.8;
+  animation:bcFxRib 3.6s ease-in-out infinite; }
+.bc-prep-fx .bc-fx-rib.r{ animation-name:bcFxRibR; }
+@keyframes bcFxRib{ 0%,100%{ transform:translateX(7px); } 50%{ transform:translateX(-7px); } }
+@keyframes bcFxRibR{ 0%,100%{ transform:translateX(-7px); } 50%{ transform:translateX(7px); } }
+.bc-prep-fx .bc-fx-jaw{ fill:none; stroke:#09131F; stroke-width:4;
+  stroke-linecap:round; stroke-linejoin:round; opacity:.8;
+  animation:bcFxJaw 2.4s ease-in-out infinite; }
+@keyframes bcFxJaw{ 0%,100%{ transform:translateY(-4px); } 50%{ transform:translateY(6px); } }
+.bc-prep-fx .bc-fx-txt{ font-size:22px; font-weight:800; fill:#09131F; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-neck .pose-card .bc-prep-stage{ grid-column:1; grid-row:1 / span 6;
+    height:calc(100dvh - 150px); max-height:none; }
+  #view-neck .pose-card > *:not(.bc-prep-stage):not(.pose-fig){ grid-column:2; }
+}
+@media (min-width:700px) and (min-height:561px){
+  #view-neck .pose-card .bc-prep-stage{ grid-column:1; grid-row:1 / span 6;
+    height:clamp(200px, calc(100dvh - 430px), 320px); } /* bc-57: 높이를 정해 그림이 잘리지 않게 */
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-neck .pose-card .bc-prep-stage{ overflow:visible; background:transparent; }
+  .bc-prep-fx .bc-fx2-txt{ display:none; }
+}
+/* bc-57: 준비 동작 표시 — 크게·진하게·되풀이(그림 안 입·허리 자리에 맞춤, js prepFxSvg2) */
+.bc-prep-stage .bc-char-spark{ display:none; }
+.bc-prep-stage .bc-char .bc-prep-fx{ inset:0; }
+.bc-fx2 .bc-fx2-halo{ fill:none; stroke:#fff; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; }
+.bc-fx2 .bc-fx2-ink{ fill:none; stroke:#09131F; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
+.bc-fx2 .bc-fx2-txt{ font-size:17px; font-weight:800; fill:#09131F; stroke:#fff; stroke-width:5;
+  stroke-linejoin:round; paint-order:stroke; font-family:inherit; }
+.bc-fx2 .bc-fx2-outl{ animation:bcFx2OutL 2.4s ease-in-out infinite; }
+.bc-fx2 .bc-fx2-outr{ animation:bcFx2OutR 2.4s ease-in-out infinite; }
+@keyframes bcFx2OutL{ 0%{ transform:translateX(18px); opacity:.2; } 55%,80%{ transform:translateX(-8px); opacity:1; } 100%{ transform:translateX(-8px); opacity:0; } }
+@keyframes bcFx2OutR{ 0%{ transform:translateX(-18px); opacity:.2; } 55%,80%{ transform:translateX(8px); opacity:1; } 100%{ transform:translateX(8px); opacity:0; } }
+.bc-fx2 .bc-fx2-up{ animation:bcFx2Up 2.6s ease-in-out infinite; }
+@keyframes bcFx2Up{ 0%{ transform:translateY(26px); opacity:.2; } 60%,85%{ transform:translateY(-10px); opacity:1; } 100%{ transform:translateY(-10px); opacity:0; } }
+.bc-fx2 .bc-fx2-down{ animation:bcFx2Down 1.9s ease-in-out infinite; }
+@keyframes bcFx2Down{ 0%{ transform:translateY(-12px); opacity:.2; } 55%,82%{ transform:translateY(12px); opacity:1; } 100%{ transform:translateY(12px); opacity:0; } }
+.bc-fx2 .bc-fx2-dash path{ stroke-dasharray:7 8; animation:bcFx2Dash .75s linear infinite; }
+.bc-fx2 .bc-fx2-dash .bc-fx2-halo{ stroke-dasharray:none; animation:none; opacity:.7; stroke-width:9; }
+@keyframes bcFx2Dash{ to{ stroke-dashoffset:-30; } }
+.bc-fx2 .bc-fx2-ring{ transform-box:fill-box; transform-origin:50% 50%; opacity:.9;
+  animation:bcFx2Ring 2.1s ease-out infinite; }
+.bc-fx2 .bc-fx2-ring.r1{ animation-delay:.7s; }
+.bc-fx2 .bc-fx2-ring.r2{ animation-delay:1.4s; }
+.bc-fx2 .bc-fx2-ring .bc-fx2-halo{ stroke-width:8; }
+.bc-fx2 .bc-fx2-ring .bc-fx2-ink{ stroke-width:4.5; }
+.bc-fx2 .bc-fx2-arc{ animation:bcFx2Arc 1.8s ease-in-out infinite; }
+.bc-fx2 .bc-fx2-arc.r1{ animation-delay:.3s; }
+.bc-fx2 .bc-fx2-arc.r2{ animation-delay:.6s; }
+@keyframes bcFx2Arc{ 0%,100%{ opacity:.12; } 30%,55%{ opacity:1; } }
+@keyframes bcFx2Ring{ 0%{ transform:scale(.2); opacity:1; } 100%{ transform:scale(1.15); opacity:0; } }
+.bc-fx2 .bc-fx2-zz{ animation:bcFx2Zz .13s linear infinite alternate; }
+.bc-fx2 .bc-fx2-zz.z2{ animation-delay:-.065s; }
+@keyframes bcFx2Zz{ from{ transform:translateY(-3px); } to{ transform:translateY(3px); } }
+@media (prefers-reduced-motion:reduce){
+  .bc-fx2 *{ animation:none !important; }
+  .bc-fx2 .bc-fx2-ring.r0{ transform:scale(.45); } .bc-fx2 .bc-fx2-ring.r1{ transform:scale(.75); opacity:.7; } .bc-fx2 .bc-fx2-ring.r2{ transform:scale(1.05); opacity:.45; }
+}
+html[data-reduced="1"] .bc-fx2 *{ animation:none !important; }
+html[data-reduced="1"] .bc-fx2 .bc-fx2-ring.r0{ transform:scale(.45); }
+html[data-reduced="1"] .bc-fx2 .bc-fx2-ring.r1{ transform:scale(.75); opacity:.7; }
+html[data-reduced="1"] .bc-fx2 .bc-fx2-ring.r2{ transform:scale(1.05); opacity:.45; }
+
+/* ---------- 설정: 토글 스위치(iOS 표준 51x31, 동그라미 27) ---------- */
+.switch{ position:relative; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; width:51px; min-width:51px; height:44px; min-height:44px;
+  padding:0; margin:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.switch input{ position:absolute; inset:0; width:100%; height:100%;
+  margin:0; opacity:0; cursor:pointer; }
+.switch .track{ position:relative; display:block; flex:none;
+  width:51px; height:31px; border-radius:9999px; background:#E5E8EB;
+  box-shadow:inset 0 0 0 1px rgba(9,19,31,.06); overflow:hidden;
+  transition:background-color .2s ease; }
+.switch .track::after{ content:""; position:absolute; top:2px; left:2px;
+  width:27px; height:27px; border-radius:50%; background:#fff;
+  box-shadow:0 2px 5px rgba(9,19,31,.22), 0 0 0 1px rgba(9,19,31,.05);
+  transition:transform .2s ease; }
+.switch input:checked + .track{ background:#16B364; }
+.switch input:checked + .track::after{ left:2px; transform:translateX(20px); }
+.switch input:focus-visible + .track{ outline:3px solid #09131F; outline-offset:2px; }
+.switch input:active + .track::after{ width:31px; }
+.switch input:checked:active + .track::after{ transform:translateX(16px); }
+
+/* 설정 목록: 한 묶음, 굵은 그림자·선 정리, 설명은 짧게 */
+#view-me .bc-set-group{ background:#F5F7F8; border-radius:20px;
+  padding:2px 16px; margin-top:10px; box-shadow:none; }
+#view-me .bc-set-group .set-row{ display:flex; align-items:center;
+  justify-content:space-between; gap:14px; min-height:60px; padding:10px 0;
+  margin:0; border:0; border-bottom:1px solid rgba(9,19,31,.08);
+  border-radius:0; background:transparent; box-shadow:none; }
+#view-me .bc-set-group .set-row:last-child{ border-bottom:0; }
+#view-me .bc-set-group .st{ font-size:17px; line-height:24px; font-weight:700; color:#09131F; }
+#view-me .bc-set-group .sd{ margin-top:1px; font-size:14px; line-height:20px; color:#4E5968; }
+#view-me .bc-set-group .set-btn{ min-height:44px; }
+#view-me .bc-set-group .stepper-btn{ width:44px; height:44px; min-height:44px; }
+#view-me .bc-set-group .vol-seg button{ min-height:44px; font-size:14px; }
+.bc-feedback-row{ width:100%; border:0; background:transparent; cursor:pointer;
+  font:inherit; text-align:left; color:#09131F; }
+.bc-feedback-row .bc-fb-ic{ flex:none; width:28px; height:28px; color:#09131F; }
+.bc-feedback-row:active{ opacity:.65; }
+
+/* ---------- 판정 표시: 테두리 대신 화면 바탕 전체가 은은한 색 ----------
+   대상: 부르면서 확인하기 · 후두 · 턱 열기 · 숨 쉬기 · 비브라토 · 첫 화면 진단.
+   색을 정하는 일은 js/bc-ux.js(BCJudge)가 .phone[data-bcq]로 표시한다. */
+.v13-glow{ display:none !important; }
+.phone[data-bcq]{ transition:background-color .3s ease; }
+.phone[data-bcq="good"]{ background:#D9F2E4 !important; }
+.phone[data-bcq="warn"]{ background:#FDF0D3 !important; }
+.phone[data-bcq="bad"]{ background:#FBE3E4 !important; }
+.phone[data-bcq] .cta-bar,.phone[data-bcq] .tabbar{
+  transition:background-color .3s ease; border-color:rgba(9,19,31,.12) !important; }
+.phone[data-bcq="good"] .cta-bar,.phone[data-bcq="good"] .tabbar{ background:#D9F2E4 !important; }
+.phone[data-bcq="warn"] .cta-bar,.phone[data-bcq="warn"] .tabbar{ background:#FDF0D3 !important; }
+.phone[data-bcq="bad"] .cta-bar,.phone[data-bcq="bad"] .tabbar{ background:#FBE3E4 !important; }
+body.br-lesson .phone[data-bcq="good"]{ background:#D9F2E4 !important; }
+body.br-lesson .phone[data-bcq="warn"]{ background:#FDF0D3 !important; }
+body.br-lesson .phone[data-bcq="bad"]{ background:#FBE3E4 !important; }
+/* 옅은 바탕에서는 글·단추를 남색으로 되돌려 읽히게 */
+.phone.v13-stage[data-bcq] .view.on,
+.phone.v13-stage[data-bcq] .view.on h1,
+.phone.v13-stage[data-bcq] .view.on h2,
+.phone.v13-stage[data-bcq] .view.on .back-btn{ color:#09131F !important; }
+.phone.v13-stage[data-bcq] .view.on .sub,
+.phone.v13-stage[data-bcq] .view.on .label,
+.phone.v13-stage[data-bcq] .view.on p{ color:rgba(9,19,31,.78) !important; }
+.phone.v13-stage[data-bcq] .tab{ color:rgba(9,19,31,.62) !important; }
+.phone.v13-stage[data-bcq] .tab.on,
+.phone.v13-stage[data-bcq] .tab.on svg{ color:#09131F !important; }
+.phone.v13-stage[data-bcq] #ctaBtn,
+.phone.v13-stage[data-bcq] #ctaBtn.weak,
+.phone.v13-stage[data-bcq] .btn-main{ background:#09131F !important; color:#fff !important; }
+.phone.v13-stage[data-bcq] .view.on .meter-card,
+.phone.v13-stage[data-bcq] .view.on .tone-card,
+.phone.v13-stage[data-bcq] .view.on .drill-card,
+.phone.v13-stage[data-bcq] .view.on .pose-card{
+  background:rgba(255,255,255,.55) !important; color:#09131F !important;
+  border:1px solid rgba(9,19,31,.10) !important; }
+.phone.v13-stage[data-bcq] .view.on .drill-card h2,
+.phone.v13-stage[data-bcq] .view.on .drill-card h3{ color:#09131F !important; }
+/* 카드·그림 테두리 판정색은 바탕색과 겹치므로 끈다 */
+.phone[data-bcq] .v13r-fig[data-q]{ box-shadow:none !important; }
+.phone[data-bcq] .br-ring.q-good,.phone[data-bcq] .br-ring.q-warn,
+.phone[data-bcq] .br-ring.q-bad{ border-color:rgba(9,19,31,.5) !important; }
+
+/* 움직임 줄이기 */
+@media (prefers-reduced-motion:reduce){
+  .bc-char,.bc-char.bc-talk,.bc-char-spark,
+  .bc-prep-fx .bc-fx-wind,.bc-prep-fx .bc-fx-wave,
+  .bc-prep-fx .bc-fx-rib,.bc-prep-fx .bc-fx-jaw{ animation:none !important; }
+  .bc-prep-fx .bc-fx-wave{ opacity:.55; }
+  .phone[data-bcq],.phone[data-bcq] .cta-bar,.phone[data-bcq] .tabbar,
+  .switch .track,.switch .track::after{ transition:none !important; }
+}
+html[data-reduced="1"] .bc-char,html[data-reduced="1"] .bc-char.bc-talk,
+html[data-reduced="1"] .bc-char-spark,
+html[data-reduced="1"] .bc-prep-fx .bc-fx-wind,
+html[data-reduced="1"] .bc-prep-fx .bc-fx-wave,
+html[data-reduced="1"] .bc-prep-fx .bc-fx-rib,
+html[data-reduced="1"] .bc-prep-fx .bc-fx-jaw{ animation:none !important; }
+html[data-reduced="1"] .bc-prep-fx .bc-fx-wave{ opacity:.55; }
+
+/* ---------- 목록 카드 차례로 떠오르기(0.25초 간격, 각 0.35초) ---------- */
+.bc-stagger .bc-stagger-item{
+  animation:bcStaggerIn .35s ease-out both !important;
+  animation-delay:calc(var(--bc-i,0) * .25s) !important; }
+@keyframes bcStaggerIn{ from{ opacity:0; transform:translateY(12px); }
+  to{ opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce){
+  .bc-stagger .bc-stagger-item{ animation:none !important; } }
+html[data-reduced="1"] .bc-stagger .bc-stagger-item{ animation:none !important; }
+
+/* ---------- 소리 내기 캐릭터 안내(부르는 동안은 겹치지 않게 접힘) ---------- */
+.bc-sound-guide{ display:flex; align-items:flex-end; gap:10px; margin-top:10px;
+  min-height:96px; }
+.bc-sound-guide .bc-char{ height:96px; }
+.bc-sound-guide .bc-bubble{ margin-bottom:18px; font-size:16px; line-height:24px; }
+.bc-sound-guide.bc-hide{ display:none; }
+.phone.v13-stage #view-sound .bc-bubble{ background:#fff; color:#09131F; }

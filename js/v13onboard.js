@@ -88,6 +88,8 @@ function keysHtml(extra){
 function isMale(){ if (S.sex) return S.sex === 'm'; if (S.part && PARTS[S.part]) return !PARTS[S.part].f; return false; }
 function say(t){
   try {
+    /* 12-13: 미리 만든 남/여 목소리 파일 먼저(js/v13tts.js) */
+    if (window.BCTTS && BCTTS.say){ BCTTS.say(t, { sex:isMale() ? 'm' : 'f' }); return; }
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 1.0;
@@ -95,7 +97,7 @@ function say(t){
     speechSynthesis.speak(u);
   } catch(e){}
 }
-function hush(){ try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+function hush(){ try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} try { if (window.BCTTS) BCTTS.stop(); } catch(e2){} }
 function tone(m){ try { if (window.ensureCtx) ensureCtx(); if (typeof window.playPianoTone === 'function') playPianoTone(Math.round(m)); } catch(e){} }
 
 /* ---------- 마이크 ---------- */
@@ -159,7 +161,7 @@ R.part = function(){
   for (var i = 0; i < L.length; i++) h += '<button type="button" class="v13ob-pc" data-act="part" data-v="' + L[i] + '"><b>' + short(L[i]) + '</b><span>' + PARTS[L[i]].d + '</span></button>';
   body.innerHTML =
     '<h1 class="v13ob-h">내 파트는 어디예요?</h1>' +
-    '<p class="v13ob-sub">나중에 ‘나’에서 바꿀 수 있어요</p>' +
+    '<p class="v13ob-sub">나중에 ‘설정’에서 바꿀 수 있어요</p>' +
     '<div class="v13ob-parts' + (L.length > 3 ? ' six' : '') + '">' + h + '</div>' +
     '<button type="button" class="v13ob-pc v13ob-unk" data-act="unknown"><b>모르겠어요</b><span>소리로 테스트해서 찾아 줘요</span></button>';
 };

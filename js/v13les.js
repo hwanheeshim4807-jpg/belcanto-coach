@@ -50,10 +50,10 @@
       { t:'g', f:{ k:'ladder', mode:'smooth' }, x:{ k:'ladder' }, s:'그곳을 끊기지 않게 이어 불러요' }
     ],
     [ /* 2 올바른 발성 */
-      { t:'g', lb:{ p:'folds', n:'성대', l:'부드럽게 닫혀요' }, f:{ k:'an', m:'folds', st:{ o:'vocal_folds_open', c:'vocal_folds_closed', v:'vocal_folds_vibrate' } }, x:{ k:'sus', kind:'good', v:'a', d:2.6 }, s:'성대가 부드럽게 닫혀야 좋은 소리' },
-      { t:'b', lb:{ p:'neck', n:'목 앞·후두 둘레', l:'힘이 들어가요' }, f:{ k:'an', m:'still', crop:'neck', st:{ a:'oral_side_larynx_wrong' } }, x:{ k:'sus', kind:'pressed', v:'a', d:2.6 }, s:'목에 힘을 주면 소리가 조여요' },
-      { t:'b', lb:{ p:'glottis', n:'성대 틈', l:'덜 닫혀 숨이 새요' }, f:{ k:'an', m:'folds', leak:1, st:{ o:'vocal_folds_open', c:'vocal_folds_closed', v:'vocal_folds_vibrate' } }, x:{ k:'sus', kind:'breathy', v:'a', d:2.6 }, s:'힘이 너무 빠지면 숨이 새요' },
-      { t:'g', lb:{ p:'folds', n:'성대', l:'편하게 닫혀요' }, f:{ k:'an', m:'folds', st:{ o:'vocal_folds_open', c:'vocal_folds_closed', v:'vocal_folds_vibrate' } }, x:{ k:'sus', kind:'good', v:'o', d:2.6 }, s:'그 가운데, 편하게 닫힌 소리예요' }
+      { t:'g', lb:{ p:'.fl', n:'성대', l:'부드럽게 닫혀요' }, f:{ k:'folds', w:20, amp:12, hz:1.6 }, x:{ k:'sus', kind:'good', v:'a', d:2.6 }, s:'성대가 부드럽게 닫혀야 좋은 소리' },
+      { t:'b', lb:{ p:'.fl', n:'성대', l:'세게 눌려 꽉 닫혀요' }, f:{ k:'folds', w:22, amp:4, hz:2.6, mode:'pressed' }, x:{ k:'sus', kind:'pressed', v:'a', d:2.6 }, s:'목에 힘을 주면 소리가 조여요' },
+      { t:'b', lb:{ p:'.gl', n:'성대 틈', l:'덜 닫혀 숨이 새요' }, f:{ k:'folds', w:18, amp:10, hz:1.6, mode:'leak' }, x:{ k:'sus', kind:'breathy', v:'a', d:2.6 }, s:'힘이 너무 빠지면 숨이 새요' },
+      { t:'g', lb:{ p:'.fl', n:'성대', l:'편하게 닫혀요' }, f:{ k:'folds', w:20, amp:12, hz:1.4 }, x:{ k:'sus', kind:'good', v:'o', d:2.6 }, s:'그 가운데, 편하게 닫힌 소리예요' }
     ],
     [ /* 3 울림 맞추기 */
       { t:'n', lb:{ p:'oral', n:'입 안', l:'소리가 울려요' }, f:{ k:'an', m:'still', st:{ a:'oral_cavity_section' } }, x:{ k:'sus', kind:'good', v:'a', d:2.6 }, s:'목과 입 안은 소리의 울림통이에요' },
@@ -132,8 +132,10 @@
   box.className = 'v13-les'; box.id = 'v13Les'; box.setAttribute('aria-label','이론 레슨');
   box.innerHTML =
     '<div class="v13-les-top"><div class="v13-les-bar" role="group" aria-label="카드 바로 가기"><i></i></div><span class="v13-les-num"></span></div>' +
-    '<div class="v13-les-fig"><div class="v13-les-spread" aria-hidden="true"></div><div class="v13-les-art"></div></div>' +
-    '<div class="v13-les-say"><span class="v13-les-face" aria-hidden="true"></span><p class="v13-les-line" aria-live="polite"></p>' +
+    '<div class="v13-les-fig"><div class="v13-les-spread" aria-hidden="true"></div><div class="v13-les-art"></div>' +
+      '<svg class="v13-les-leader" aria-hidden="true"><line class="v13-les-leadline" x1="0" y1="0" x2="0" y2="0"></line><circle class="v13-les-leaddot" r="4" cx="0" cy="0"></circle></svg>' +
+      '<span class="v13-les-char" aria-hidden="true"></span></div>' +
+    '<div class="v13-les-say"><p class="v13-les-line" aria-live="polite"></p>' +
       '<button type="button" class="v13-les-snd press" aria-label="다시 듣기"><span aria-hidden="true">🔊</span></button></div>' +
     '<div class="v13-les-acts">' +
       '<button type="button" class="v13-les-go press">연습하러 가기</button>' +
@@ -145,7 +147,7 @@
   if (title && title.parentNode === view) view.insertBefore(box, title.nextSibling); else view.appendChild(box);
   var Q = function(s){ return box.querySelector(s); };
   var barI = Q('.v13-les-bar i'), bar = Q('.v13-les-bar'), num = Q('.v13-les-num'), fig = Q('.v13-les-fig'), spread = Q('.v13-les-spread'), art = Q('.v13-les-art');
-  var face = Q('.v13-les-face'), line = Q('.v13-les-line'), btnNext = Q('.v13-les-next'), btnGo = Q('.v13-les-go'), btnLater = Q('.v13-les-later'), btnSnd = Q('.v13-les-snd'), btnPrev = Q('.v13-les-prev');
+  var charHost = Q('.v13-les-char'), leader = Q('.v13-les-leader'), line = Q('.v13-les-line'), btnNext = Q('.v13-les-next'), btnGo = Q('.v13-les-go'), btnLater = Q('.v13-les-later'), btnSnd = Q('.v13-les-snd'), btnPrev = Q('.v13-les-prev');
 
   var topic = 0, idx = 0, raf = 0, t0 = 0, drawFn = null, curColor = '', spreadT = 0;
   var MOT = { go:false, fb:0 }, LBL = null, PEND = null; /* 그림은 예시 소리(움직임)가 시작될 때 움직이고 이름표도 그때 나타남 */
@@ -169,6 +171,41 @@
     try { if (typeof theoryImgFor === 'function') return theoryImgFor(topic); } catch(e){}
     try { return THEORY[topic].img; } catch(e2){}
     return 'img/v3/7b97b7b5c6.webp';
+  }
+  /* 카드 종류로 자세 고르기: 바른 것=칭찬/설명, 틀린 것=생각/격려, 노래=sing, 숨=breath */
+  function poseFor(card){
+    if (!card) return 'praise';
+    if (card.t === 'b') return idx % 2 ? 'cheer' : 'think';
+    if (topic === 0) return 'breath';
+    if (topic === 1 && card.t === 'g') return 'sing';
+    if (card.t === 'g') return idx % 2 ? 'explain' : 'praise';
+    return 'explain';
+  }
+  function setChar(pose){
+    if (!charHost) return;
+    if (window.BCChar){
+      if (!charHost.querySelector('.bc-char')) BCChar.mount(charHost, { pose:pose });
+      else BCChar.setPose(charHost, pose);
+    } else {
+      charHost.innerHTML = '<img class="v13-les-charimg" alt="" src="' + faceSrc() + '">';
+    }
+    requestAnimationFrame(charLeader);
+  }
+  /* 지휘봉 끝(캐릭터 왼위) → 부위 이름표 점까지 점선 */
+  function charLeader(){
+    if (!leader || !fig || !charHost) return;
+    var dot = art.querySelector('circle.bcpl-lead');
+    var ln = leader.querySelector('.v13-les-leadline'), cd = leader.querySelector('.v13-les-leaddot');
+    if (!dot || !ln || !cd){ leader.style.opacity = '0'; return; }
+    var F = fig.getBoundingClientRect(), C = charHost.getBoundingClientRect(), D = dot.getBoundingClientRect();
+    if (!F.width || !C.width || (!D.width && !D.height)){ leader.style.opacity = '0'; return; }
+    var x1 = C.left - F.left + C.width * 0.16, y1 = C.top - F.top + C.height * 0.34;
+    var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
+    leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
+    ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
+    ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
+    cd.setAttribute('cx', x2); cd.setAttribute('cy', y2);
+    leader.style.opacity = '1';
   }
 
   /* ---------- 그림들 ---------- */
@@ -231,6 +268,12 @@
   function svgEl(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   /* 위에서 본 성대: 두껍게/얇게 닿으며 열리고 닫힘 */
   function figFolds(f){
+    /* 12-13: 성대 그림은 공용 BCFolds(xrayfig.js) 하나로 — 다른 화면의 성대 원과 같은 그림. f.mode: pressed(꽉 닫힘) · leak(뒤쪽 틈) */
+    if (window.BCFolds){
+      var bf = BCFolds.create(art, { w:f.w, amp:f.amp, hz:f.hz, mode:f.mode || 'good' });
+      bf.svg.setAttribute('class', 'bc-folds v13-les-svg');
+      return function(t, s){ bf.draw(t, s >= 0 ? sndOn(s) : true); };
+    }
     var svg = svgEl('svg', { viewBox:'0 0 200 200', 'class':'v13-les-svg', 'aria-hidden':'true' });
     svgEl('circle', { cx:100, cy:100, r:92, fill:'#09131F' }, svg);
     svgEl('ellipse', { cx:100, cy:100, rx:70, ry:78, fill:'#1E2A38' }, svg);
@@ -241,7 +284,8 @@
     return function(t, s){
       /* 소리가 날 때만 떨림, 조용할 때는 살짝 열린 채 숨 쉼 */
       var on = s >= 0 ? sndOn(s) : true;
-      var a = on ? 1 + amp * Math.abs(Math.sin(t * Math.PI * hz * (s >= 0 ? 6 : 1))) : 8 + 3 * Math.sin(t * 1.4);
+      /* 고침 12-13: 매 프레임 좌우가 뒤집히던 빠른 떨림 → 느리고 작은 물결(초당 1.7~2.3번). 움직임 줄이기면 멈춤 */
+      var a = on ? 1.5 + amp * 0.32 * (reduced() ? 0.5 : 0.5 - 0.5 * Math.cos(t * Math.PI * 2 * (1.2 + hz * 0.5))) : 8 + (reduced() ? 0 : 3 * Math.sin(t * 1.4));
       L.setAttribute('d', 'M100,34 Q' + (99 - a * 0.6) + ',100 ' + (100 - a) + ',166 L' + (100 - a - w) + ',166 Q' + (100 - a - w - 6) + ',100 ' + (100 - w * 0.35) + ',34 Z');
       R.setAttribute('d', 'M100,34 Q' + (101 + a * 0.6) + ',100 ' + (100 + a) + ',166 L' + (100 + a + w) + ',166 Q' + (100 + a + w + 6) + ',100 ' + (100 + w * 0.35) + ',34 Z');
       gl.setAttribute('d', 'M100,34 L' + (100 - a) + ',166 L' + (100 + a) + ',166 Z');
@@ -266,7 +310,7 @@
         /* 예시 소리의 몇째 음인지에 맞춰 점이 그 계단에 */
         var ix = e ? e.i : (ss < 0.1 ? 0 : 8), k = e ? Math.min(1, (ss - e.a) / 0.12) : 1, pv = rung(Math.max(0, ix - 1)), nx = rung(ix);
         var px = e && ix > 0 ? pv[0] + (nx[0] - pv[0]) * k : nx[0], py = e && ix > 0 ? pv[1] + (nx[1] - pv[1]) * k : nx[1];
-        if (brk && e && ix === 5 && ss - e.a < 0.35){ py += Math.sin(t * 60) * 7; }
+        if (brk && e && ix === 5 && ss - e.a < 0.35){ py += Math.sin(t * 16) * 5; }
         var rr = 12 - 6 * Math.max(0, Math.min(1, (px - 128) / 60));
         dot.setAttribute('cx', px.toFixed(1)); dot.setAttribute('cy', py.toFixed(1)); dot.setAttribute('r', rr.toFixed(1));
         dot.setAttribute('fill', brk && ix >= 5 ? '#E5484D' : '#09131F');
@@ -279,7 +323,7 @@
       var s = (t % 4.6) / 4, s1 = Math.min(1, s);
       var x = 27 + s1 * 248, y = 168 - s1 * 144;
       var inBand = x > 128 && x < 188;
-      if (brk && inBand){ y += Math.sin(t * 40) * 6; }
+      if (brk && inBand){ y += Math.sin(t * 16) * 5; }
       dot.setAttribute('fill', brk && x > 160 ? '#E5484D' : '#09131F');
       band.setAttribute('fill', brk ? '#E5484D' : '#09131F');
       var r = 12 - 6 * Math.max(0, Math.min(1, (x - 128) / 60));
@@ -506,6 +550,12 @@
     var fin = false, tok = AU.tok, t0 = performance.now();
     function end(why){ if (fin) return; fin = true; logEv('sayEnd', { why:why }); if (tok === AU.tok) done(); }
     logEv('say', { s:text, male:maleTeacher() });
+    /* 12-13 안내 목소리: 미리 만든 남/여 목소리 파일 먼저(js/v13tts.js), 없으면 그 안에서 기기 음성 합성 */
+    if (text && window.BCTTS && BCTTS.say){
+      var r13 = BCTTS.say(text, { sex:maleTeacher() ? 'm' : 'f', onend:function(why){ if (why === 'err:not-allowed' || why === 'blocked'){ AU.blocked = true; needTap(true); } end(why); } });
+      LOG.voice = r13 && r13.via === 'file' ? r13.file : (r13 && r13.voice) || '(기기 음성)';
+      return;
+    }
     if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){ AU.timers.push(setTimeout(function(){ end('none'); }, 200)); return; }
     try {
       var u = new SpeechSynthesisUtterance(text), male = maleTeacher();
@@ -589,10 +639,12 @@
   function stopAudio(){
     AU.tok++; clearTimers();
     try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch(e){}
+    try { if (window.BCTTS) BCTTS.stop(); } catch(e13){}
     if (AU.playing){ try { if (window.BCSound && BCSound.stop) BCSound.stop(); } catch(e2){} }
     try { if (AU.lp){ AU.lp.disconnect(); AU.lp = null; } } catch(e3){}
     AU.playing = false; SND.on = false; SND.tl = null; SND.x = null;
     box.classList.remove('talk'); btnSnd.classList.remove('on');
+    if (window.BCChar) BCChar.talk(false, box);
   }
   function endText(){ var q = box.querySelector('.v13-les-endq'); var t = q ? (q.innerText || q.textContent || '') : ''; return t.replace(/\s+/g, ' ').trim() || '이걸 실전에서 연습해 볼까요?'; }
   function needTap(on){ btnSnd.classList.toggle('need', !!on); }
@@ -603,9 +655,11 @@
     var c = actx();
     try { if (c && c.state === 'suspended') c.resume(); } catch(e){}
     box.classList.add('talk'); btnSnd.classList.add('on');
+    if (window.BCChar) BCChar.talk(true, box);
     speak(textOnly || card.s, function(){
       if (tok !== AU.tok) return;
       box.classList.remove('talk');
+      if (window.BCChar) BCChar.talk(false, box);
       if (textOnly || !card.x || !window.BCSound || !BCSound.voice){ btnSnd.classList.remove('on'); goMotion(); return; }
       var cc = actx(); if (!cc){ btnSnd.classList.remove('on'); goMotion(); return; }
       try { if (cc.state === 'suspended') cc.resume(); } catch(e){}
@@ -638,6 +692,7 @@
     /* 한 줄을 읽는 동안은 첫 자세로 멈춤 → 예시 소리와 같이 움직이기 시작 */
     if (MOT.go) drawFn((now - t0) / 1000, sndT()); else drawFn(0, -1);
     if (LBL) LBL.update();
+    charLeader();
     raf = requestAnimationFrame(loop);
   }
   function goMotion(){
@@ -655,14 +710,14 @@
       /* 새 해부도 그림: 부위 좌표표(BCPartLabel.MAP)로 그림 위 층에 */
       var pid = card.lb.p, dfn = drawFn;
       try {
-        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56 });
+        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
       } catch(e0){ LBL = null; if (window.console) console.warn(e0); }
       return;
     }
     var svg = drawFn && drawFn.hf ? drawFn.hf.svg : art.querySelector('svg');
     if (!svg) return;
     try {
-      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56 });
+      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
     } catch(e){ LBL = null; if (window.console) console.warn(e); }
   }
   /* 진행 막대 = 카드 칸들. 칸을 누르면 그 카드로 */
@@ -712,7 +767,8 @@
       setColor(C.sand);
       box.removeAttribute('data-tone'); fig.removeAttribute('data-tone');
       var T = (typeof THEORY !== 'undefined' && THEORY[topic]) ? THEORY[topic] : null;
-      art.innerHTML = '<div class="v13-les-end"><span class="v13-les-bigface" style="background-image:url(\'' + faceSrc() + '\')" aria-hidden="true"></span>' +
+      setChar('praise');
+      art.innerHTML = '<div class="v13-les-end">' +
         '<p class="v13-les-endq">이걸 실전에서<br>연습해 볼까요?</p>' +
         (T && T.goLabel ? '<p class="v13-les-endsub">' + T.goLabel + '</p>' : '') + '</div>';
       line.textContent = '';
@@ -729,7 +785,7 @@
     line.textContent = card.s;
     /* 소리 없을 때 그림이 조용히 되풀이할 시간표 */
     DRY = card.x ? buildEx(card.x, 0, true) : { tl:null, end:0 };
-    face.style.backgroundImage = 'url(\'' + faceSrc() + '\')';
+    setChar(poseFor(card));
     var f = card.f;
     if (f.k === 'xr') drawFn = figXR(f);
     else if (f.k === 'folds') drawFn = figFolds(f);
@@ -883,9 +939,15 @@
     '@keyframes v13LesLong{0%{clip-path:inset(0 100% 0 0 round 9999px)}60%,100%{clip-path:inset(0 0 0 0 round 9999px)}}' +
     /* 말풍선 + 작은 얼굴 */
     '.v13-les-say{display:flex;align-items:center;gap:12px;min-height:64px}' +
-    '.v13-les-face{flex:none;width:52px;height:52px;border-radius:50%;background:#F5F7F8 no-repeat 52% 16%/240%;box-shadow:inset 0 0 0 1.5px #E5E8EB}' +
-    '.v13-les-line{position:relative;flex:1;margin:0;padding:12px 16px;border-radius:16px;background:#F5F7F8;font-size:20px;line-height:28px;font-weight:700;color:#09131F;word-break:keep-all}' +
-    '.v13-les-line::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#F5F7F8}' +
+    '.v13-les-char{position:absolute;right:6px;bottom:0;z-index:4;height:min(64%,300px);pointer-events:none;line-height:0}' +
+    '.v13-les-char .bc-char{height:100%}' +
+    '.v13-les-charimg{height:100%;width:auto;display:block}' +
+    '.v13-les-leader{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s ease}' +
+    '.v13-les-leadline{stroke:#09131F;stroke-width:2;stroke-dasharray:5 6;stroke-linecap:round}' +
+    '.v13-les-leaddot{fill:#fff;stroke:#09131F;stroke-width:2}' +
+    '.v13-les-face{display:none}' +
+    '.v13-les-line{position:relative;flex:1;margin:0;padding:14px 16px;border-radius:18px;background:#fff;font-size:18px;line-height:26px;font-weight:700;color:#09131F;word-break:keep-all;box-shadow:0 2px 10px rgba(9,19,31,.10)}' +
+    '.v13-les-line::before{content:"";position:absolute;right:64px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}' +
     '.v13-les.talk .v13-les-line{box-shadow:inset 0 0 0 2px #09131F}' +
     /* 🔊 다시 듣기 */
     '.v13-les-snd{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
@@ -911,7 +973,7 @@
     '.v13-les.is-last .v13-les-go,.v13-les.is-last .v13-les-later{display:block}' +
     /* 마지막 카드 */
     '.v13-les-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}' +
-    '.v13-les-bigface{width:96px;height:96px;border-radius:50%;background:#fff no-repeat 52% 16%/240%}' +
+    '.v13-les-bigface{display:none}' +
     '.v13-les-endq{margin:0;font-size:32px;line-height:40px;font-weight:800;color:#09131F;letter-spacing:-0.02em;word-break:keep-all}' +
     '.v13-les-endsub{margin:0;font-size:17px;line-height:24px;font-weight:600;color:#09131F}' +
     /* 완료 표시: 네이비 원 + 흰 체크 */

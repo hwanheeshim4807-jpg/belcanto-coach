@@ -18,7 +18,8 @@ btn.setAttribute('aria-label','바로 나가기');
 btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
 document.body.appendChild(btn);
 
-function want(){if(krOpen())return 'kr';var v=cur();return ON[v]?v:'';}
+var neckTab=false;document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('.tab');if(t)neckTab=t.getAttribute('data-tab')==='neck';},true);
+function want(){if(krOpen())return 'kr';var v=cur();if(v!=='neck')neckTab=false;if(v==='neck'&&neckTab)return '';/* bc-57: 준비는 이제 탭 화면 — 아래 탭으로 들어오면 ✕ 없음, 노래 탭 흐름으로 들어오면 ✕ */return ON[v]?v:'';}
 var last='';
 function sync(){var w=want(),on=!!w;if(btn.hidden===on)btn.hidden=!on;
   if(w!==last){last=w;document.documentElement.setAttribute('data-v13x',w);}}
@@ -35,6 +36,7 @@ function stopEverything(){
   try{if(typeof window.stopAll==='function')window.stopAll();}catch(e){}
   try{if(window.BCDrills&&BCDrills.stopMine)BCDrills.stopMine();if(window.BCDrills&&BCDrills.exStop)BCDrills.exStop();}catch(e){}
   try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+  try{if(window.BCTTS)BCTTS.stop();}catch(e){}
   try{if(window.BCSound&&BCSound.stop)BCSound.stop();}catch(e){}
   try{var M=window.BCMic;if(M&&(M.on||M.pending)&&M.stop)M.stop();}catch(e){}
   try{[].forEach.call(document.querySelectorAll('audio,video'),function(a){try{a.pause();}catch(e){}});}catch(e){}

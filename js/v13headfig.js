@@ -58,7 +58,7 @@
     return d;
   }
 
-  function create(host, opts){
+  function createPlain(host, opts){
     opts = opts || {};
     var id = 'hf' + (++ID);
     var svg = el('svg', { viewBox:CROPS[opts.crop] || CROPS.head, 'class':'bc-headfig', 'aria-hidden':'true', preserveAspectRatio:'xMidYMid meet' });
@@ -161,7 +161,7 @@
       A(E.trach, { d:'M190,' + f1(Ly + 24) + ' L186,300' });
       A(E.eso, { d:'M177,' + f1(Ly - 12) + ' L176,' + f1(Ly + 24) + ' Q173,280 172,300' });
       var t = P.t || 0, amp = P.amp || 0;
-      var vib = amp > 0 ? Math.sin(t * 60) * 0.8 * amp : 0;
+      var vib = amp > 0 && !still() ? Math.sin(t * 8) * 0.5 * amp : 0; /* 고침 12-13: 느리고 작은 물결(매 프레임 뒤집힘 없음) */
       A(E.vf, { y1:f1(213 + vib), y2:f1(213 - vib), stroke:amp > 0.05 ? (P.ten > 0.5 ? '#ff5a4f' : '#f1e6da') : 'rgba(241,230,218,.45)' });
       A(E.scm, { stroke:P.ten > 0 ? 'rgba(229,72,77,' + (0.4 + 0.55 * P.ten).toFixed(2) + ')' : 'rgba(184,84,77,.35)' });
       /* 입 밖 소리 물결 */
@@ -199,5 +199,116 @@
     };
   }
 
-  window.BCHeadFig = { create:create, vowel:vowel, mix:mix, base:function(){ return copy(); }, AN:AN, crops:CROPS };
+  /* ---------- 고침 12-13(사용자): 예전 배포판 해부도(xrayfig.js BCFig.XRay) 그대로 쓰기 ----------
+     "예전에 배포했던 앱의 해부학 이미지가 깔끔했다" → 머리·목 단면도 새로 그리지 않고 XRay 그림을 그 자리에 잘라 보여 줌.
+     후두 높이·목 안 넓이·목 힘·성대(작은 원)·소리 물결은 XRay.update(예전 방식) 그대로.
+     XRay에 없던 움직임(아래턱·혀·입술)만 XRay의 같은 요소 위에 덧씀. 부르는 쪽(set·vowel·mix·mark)은 그대로. */
+  var RMQ = null;
+  function still(){ try { if (RMQ === null) RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : false; return !!((RMQ && RMQ.matches) || document.documentElement.getAttribute('data-reduced') === '1'); } catch(e){ return false; } }
+  var XCROPS = { head:'14 10 262 236', mouth:'150 74 124 112', neck:'96 84 190 190', full:'18 8 272 506' };
+  function xCss(){
+    if (document.getElementById('bcHfxCss')) return;
+    var st = document.createElement('style'); st.id = 'bcHfxCss';
+    st.textContent = '.bc-hfx{width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}' +
+      '.bc-hfx > svg{display:block;width:100%;height:100%}' +
+      '.bc-hfx svg .labels,.bc-hfx svg [class^="l-"],.bc-hfx svg [class^="ld-"],.bc-hfx svg [class^="ldd-"],.bc-hfx svg .tags,.bc-hfx svg .cmp,.bc-hfx svg .xr-tiny{display:none}' +
+      '.bc-hfx.xr-light .body{fill:rgba(226,181,150,.18);stroke:#D4B49A}.bc-hfx.xr-light .organs{stroke:rgba(160,70,60,.35)}' +
+      '.bc-hfx.no-inset svg .inset{display:none}';
+    document.head.appendChild(st);
+  }
+  function createX(host, opts){
+    opts = opts || {};
+    var F = window.BCFig, id = 'hx' + (++ID);
+    xCss();
+    var box = document.createElement('div'); box.className = 'bc-hfx xr-light' + (opts.inset === false ? ' no-inset' : '');
+    var xr = new F.XRay(box); /* 아직 화면에 붙기 전에 만듦 → 그림 밖 안내 글(누르면 이름…)은 생기지 않음 */
+    var svg = box.querySelector('svg');
+    var bgs = box.querySelectorAll('svg > rect'); for (var b = 0; b < 2 && b < bgs.length; b++) bgs[b].parentNode.removeChild(bgs[b]);
+    box.removeAttribute('role'); box.removeAttribute('tabindex'); box.removeAttribute('aria-pressed'); box.removeAttribute('aria-label');
+    svg.setAttribute('viewBox', XCROPS[opts.crop] || XCROPS.head); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('aria-hidden', 'true'); svg.removeAttribute('role'); svg.removeAttribute('aria-label'); svg.classList.add('bc-headfig');
+    var X = xr.el, jawP = svg.querySelector('path[d^="M170,112 L176,150"]'), lowT = [].slice.call(svg.querySelectorAll('rect[y="137"]'));
+    /* 이름표(BCPartLabel)가 찾는 이름 */
+    X.tongue.classList.add('hf-tongue'); X.lar.classList.add('hf-lar'); X.vf.classList.add('hf-vf'); X.oral.classList.add('hf-oral'); X.phar.classList.add('hf-phar'); X.body.classList.add('hf-body'); X.scm.classList.add('hf-scm');
+    if (jawP) jawP.classList.add('hf-jaw');
+    var defs = svg.querySelector('defs');
+    var gb = el('radialGradient', { id:id + 'gb' }, defs); el('stop', { offset:0, 'stop-color':BAD, 'stop-opacity':0.75 }, gb); el('stop', { offset:1, 'stop-color':BAD, 'stop-opacity':0 }, gb);
+    var gg = el('radialGradient', { id:id + 'gg' }, defs); el('stop', { offset:0, 'stop-color':GOOD, 'stop-opacity':0.6 }, gg); el('stop', { offset:1, 'stop-color':GOOD, 'stop-opacity':0 }, gg);
+    var lipU = el('path', { 'class':'hf-lipU', fill:AN.muc, 'fill-opacity':0.6, stroke:AN.muscL, 'stroke-width':0.8 }), lipL = el('path', { 'class':'hf-lipL', fill:AN.muc, 'fill-opacity':0.6, stroke:AN.muscL, 'stroke-width':0.8 });
+    X.scm.parentNode.insertBefore(lipU, X.scm); X.scm.parentNode.insertBefore(lipL, X.scm);
+    var mk = el('g', { 'class':'hf-mark', 'pointer-events':'none' }, svg);
+    var E = { glow:el('ellipse', { 'class':'hf-glow', rx:22, ry:22, opacity:0 }, mk) };
+    E.arrow = el('g', { 'class':'hf-arrow', fill:'none', 'stroke-width':4, 'stroke-linecap':'round', 'stroke-linejoin':'round', opacity:0 }, mk);
+    E.ar = el('path', { 'class':'hf-ar' }, E.arrow);
+    E.ring = el('path', { 'class':'hf-ring', fill:'none', 'stroke-width':2.5, 'stroke-dasharray':'4 3', opacity:0 }, mk);
+    host.appendChild(box);
+    var cur = copy();
+    function set(o){
+      var P = copy(), k;
+      for (k in cur) P[k] = cur[k];
+      if (o) for (k in o) P[k] = o[k];
+      cur = P;
+      var t = P.t || 0, amp = P.amp || 0, Q = F.bodyParams(F.GOOD_ST, 'rest', 1);
+      Q.lo = P.lo; Q.pw = Math.max(5, Math.min(24, 2 * (P.rx - 181))); Q.ten = P.ten > 0 ? P.ten : 0;
+      if (amp > 0.02){ Q.gap = P.leak ? 5 : 0; Q.amp = (P.ten > 0.5 ? 0.8 : P.leak ? 3 : 2.6) * amp; Q.th = P.ten > 0.5 ? 4 : 0; Q.leak = P.leak ? 1 : 0; Q.wave = amp * (P.leak ? 0.55 : 1); Q.ring = (P.ten > 0.5 || P.leak) ? 0.12 : amp; Q.air = amp; }
+      if (P.fx) Q.fx = P.fx;
+      try { xr.update(Q, t); } catch(e){}
+      var th = JMAX * P.jaw, Ly = 192 + P.lo, tr = Ly - 30;
+      var J = function(x, y, u){ return rot(x, y, th * (u == null ? 1 : u)); };
+      var jr = 'rotate(' + f1(th * 180 / Math.PI) + ' ' + PIV[0] + ' ' + PIV[1] + ')';
+      if (jawP) jawP.setAttribute('transform', jr);
+      for (var i = 0; i < lowT.length; i++) lowT[i].setAttribute('transform', jr);
+      var pr = P.lip > 0 ? P.lip * 6 : P.lip * 2.5, thick = P.lip > 0 ? 1 + P.lip * 0.35 : 1 + P.lip * 0.3;
+      var gap = Math.max(0, th * 180 / Math.PI * 0.75 - (P.lip > 0 ? P.lip * 2.2 : 0));
+      var uTop = [256, 119.5], uFront = [258 + pr, 124.5], uLow = [256.5 + pr * 0.9, 129 - 0.5 * thick + 0.3], uIn = [250.5, 127.5];
+      var lLowJ = J(257.5 + pr * 0.85, 135.5 + 0.8 * thick, 1), lTop = J(256.5 + pr * 0.9, 130 + 0.2, 1);
+      lTop[1] = Math.max(lTop[1], uLow[1] + 0.6 + gap * 0.05);
+      var lIn = J(250, 133, 1), fold = J(251, 141, 1), chin = J(253, 152, 1), ch2 = J(251, 163, 1), ch3 = J(240, 168, 1), jw = J(228, 170, 0.6);
+      A(lipU, { d:'M249,121 L' + pt(uTop) + ' Q' + pt([uFront[0] + 1, uFront[1] - 2]) + ' ' + pt(uFront) + ' Q' + pt([uFront[0], uLow[1]]) + ' ' + pt(uLow) + ' L' + pt(uIn) + ' Z' });
+      A(lipL, { d:'M' + pt(lIn) + ' L' + pt(lTop) + ' Q' + pt([lLowJ[0] + 1.5, lTop[1] + 1]) + ' ' + pt(lLowJ) + ' Q' + pt([lLowJ[0] - 2, fold[1] - 2]) + ' ' + pt(fold) + ' L' + pt(J(244, 141, 1)) + ' Z' });
+      /* 피부 윤곽: XRay 몸 경로에서 코 아래 ~ 턱 밑만 움직이는 아래 얼굴로 바꿈(몸통은 XRay 그대로) */
+      var bd = X.body.getAttribute('d') || '', i0 = bd.indexOf('L266,114'), i1 = bd.indexOf(' C212,186');
+      if (i0 > 0 && i1 > i0){
+        X.body.setAttribute('d', bd.slice(0, i0) + 'L266,114 L' + pt(uTop) + ' Q' + pt([uFront[0] + 1, uFront[1] - 2]) + ' ' + pt(uFront) + ' Q' + pt([uFront[0], uLow[1]]) + ' ' + pt(uLow) +
+          ' L' + pt(lTop) + ' Q' + pt([lLowJ[0] + 1.5, lTop[1] + 1]) + ' ' + pt(lLowJ) + ' Q' + pt([lLowJ[0] - 2, fold[1] - 2]) + ' ' + pt(fold) + ' Q' + pt([fold[0] + 2, chin[1] - 6]) + ' ' + pt(chin) +
+          ' C' + pt(ch2) + ' ' + pt(ch3) + ' ' + pt(jw) + ' L214,176' + bd.slice(i1));
+      }
+      A(X.oral, { d:'M190,118 L248,117 L' + pt(uIn) + ' L' + pt([uLow[0] - 1.5, uLow[1]]) + ' L' + pt([lTop[0] - 1.5, lTop[1]]) + ' L' + pt(lIn) + ' L' + pt(J(236, 150, 1)) + ' Q' + pt(J(212, 158, 0.8)) + ' ' + pt([196, tr + 2]) + ' L190,150 Z' });
+      var tip = J(240.5, 133.5, 1), bl = J(231, P.by, 0.85), D = J(P.dx, P.dy, 0.5), bk = J(Math.min(P.dx - 8, 197), Math.max(P.dy + 6, 132), 0.2),
+        rt = [P.rx, tr - 6], rb = [P.rx + 4, tr + 5], fl1 = J(212, 158, 0.8), fl2 = J(234, 150, 1);
+      var td = 'M' + pt(tip) + spline([tip, bl, D, bk, rt, rb]) + ' Q' + pt([P.rx + 12, tr + 4]) + ' ' + pt(fl1) + ' Q' + pt([fl2[0] - 6, fl2[1] + 3]) + ' ' + pt(fl2) + ' Q' + pt([tip[0] + 1, tip[1] + 8]) + ' ' + pt(tip) + ' Z';
+      A(X.tongue, { d:td }); A(X.tongueF, { d:td });
+      var mx = Math.max(uFront[0], lLowJ[0]) + 4, my = (uLow[1] + lTop[1]) / 2;
+      var M = P.mark, col = M && M.tone === 'bad' ? BAD : GOOD, pulse = still() ? 0.9 : 0.75 + 0.25 * Math.sin(t * 5);
+      if (M && M.lar){
+        var ax = 222, ay = Ly - 2, up = M.lar === 'up';
+        A(E.ar, { d:up ? 'M' + ax + ',' + (ay + 12) + ' L' + ax + ',' + (ay - 12) + ' M' + (ax - 6) + ',' + (ay - 6) + ' L' + ax + ',' + (ay - 12) + ' L' + (ax + 6) + ',' + (ay - 6)
+                        : 'M' + ax + ',' + (ay - 12) + ' L' + ax + ',' + (ay + 12) + ' M' + (ax - 6) + ',' + (ay + 6) + ' L' + ax + ',' + (ay + 12) + ' L' + (ax + 6) + ',' + (ay + 6) });
+        A(E.arrow, { stroke:col, opacity:1 });
+      } else A(E.arrow, { opacity:0 });
+      var G = M && M.glow, gx = 0, gy = 0, gr = 22;
+      if (G === 'neck'){ gx = 194; gy = Ly - 4; gr = 26; }
+      else if (G === 'tongue'){ gx = P.rx + 6; gy = tr - 4; gr = 18; }
+      else if (G === 'tonguetop'){ gx = D[0]; gy = D[1] + 2; gr = 16; }
+      else if (G === 'lip'){ gx = mx - 4; gy = my; gr = 13; }
+      else if (G === 'jaw'){ gx = chin[0] - 6; gy = chin[1] - 4; gr = 16; }
+      if (G){
+        A(E.glow, { cx:f1(gx), cy:f1(gy), rx:gr, ry:gr, fill:'url(#' + id + (M.tone === 'bad' ? 'gb' : 'gg') + ')', opacity:pulse.toFixed(2) });
+        A(E.ring, { d:'M' + f1(gx - gr * 0.7) + ',' + f1(gy) + ' a' + f1(gr * 0.7) + ',' + f1(gr * 0.7) + ' 0 1,0 ' + f1(gr * 1.4) + ',0 a' + f1(gr * 0.7) + ',' + f1(gr * 0.7) + ' 0 1,0 ' + f1(-gr * 1.4) + ',0', stroke:col, opacity:0.95 });
+      } else { A(E.glow, { opacity:0 }); A(E.ring, { opacity:0 }); }
+      return P;
+    }
+    set();
+    return {
+      svg:svg, set:set, get:function(){ return copy(cur); }, xr:xr, box:box,
+      crop:function(c){ svg.setAttribute('viewBox', XCROPS[c] || c); },
+      destroy:function(){ if (box.parentNode) box.parentNode.removeChild(box); }
+    };
+  }
+  function create(host, opts){
+    if (window.BCFig && BCFig.XRay && opts && opts.xray){ /* 예전 배포판 해부도 위에 그리기는 opts.xray일 때만(아직 눈으로 확인 전) */ try { return createX(host, opts); } catch(e){ if (window.console) console.warn(e); } }
+    return createPlain(host, opts);
+  }
+
+  window.BCHeadFig = { create:create, createPlain:createPlain, vowel:vowel, mix:mix, base:function(){ return copy(); }, AN:AN, crops:CROPS, xcrops:XCROPS };
 })();

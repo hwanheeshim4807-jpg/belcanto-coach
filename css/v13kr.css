@@ -153,6 +153,12 @@
 /* 위 막대가 듣기를 맡으니 예시 카드의 '▶ 예시 듣기' 줄은 숨김(카드의 가수·출처 글은 그대로) */
 .kr-scr[data-lsn="rec"] .kr-check .kr-exrow,.kr-scr[data-lsn="choir"] .kr-check .kr-exrow{display:none !important}
 @media (prefers-reduced-motion: reduce){.kr-scr .kr-lsnb.kr-blink{animation:none;outline:3px solid #fff;outline-offset:3px}}
+/* fb13c(12-13): 듣기 칸 — 성악가 · 반주만 · 합창 · 내 파트 (▶ 줄 위 한 줄) */
+.kr-scr .kr-lsn{flex-wrap:wrap}
+.kr-scr .kr-lsncs{flex:1 1 100%;display:flex;gap:6px;min-width:0}
+.kr-scr .kr-lsncs[hidden]{display:none}
+.kr-scr .kr-lsnc{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
+.kr-scr .kr-lsnc[aria-pressed="true"]{background:#fff;color:#09131F;border-color:#fff}
 /* 가로 휴대폰: 듣기 막대는 제목 줄 오른쪽(✕ 왼쪽)에 — 악보 확인 화면이 길어도 바로 보이게 */
 @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   .kr-scr .kr-check{position:relative}
@@ -161,4 +167,6 @@
   .kr-scr .kr-lsnb svg{width:20px;height:20px}
   .kr-scr .kr-lsnt{margin:0 0 4px;font-size:14px;line-height:18px}
   .kr-scr .kr-lsnm{margin:2px 0 0}
+  .kr-scr .kr-lsncs{gap:4px}
+  .kr-scr .kr-lsnc{font-size:14px;padding:0 4px}
 }

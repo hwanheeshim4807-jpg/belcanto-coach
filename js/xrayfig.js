@@ -38,6 +38,7 @@ function bodyParams(st,ph,u){const chest=st.breath==='chest';
   else{const E=bodyParams(st,'phon',1),k=ease(u);['dd','r','b','sh'].forEach(key=>P[key]=E[key]*(1-k));P.lo=E.lo*(1-k)+4*k;P.gap=14*k;}
   return P;}
 let XR_ID=0;
+var XR_RM=null;function xrStill(){try{if(XR_RM===null)XR_RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):false;return !!((XR_RM&&XR_RM.matches)||document.documentElement.getAttribute('data-reduced')==='1');}catch(e){return false;}}
 /* 해부도 색: 뼈(상아) · 연골(청회) · 근육(적갈) · 점막(분홍) · 폐(연분홍) */
 const AN={bone:'#e6d8bd',boneE:'#b9a888',cart:'#a9c6d6',cartE:'#6f93a8',musc:'#b8544d',muscL:'#d0786c',muc:'#e59aa1',lung:'#e8a9ae',lungE:'#f3c9cb',skin:'#e2b596',lumen:'#1c0d12',txt:'#dfe7ee',lead:'rgba(223,231,238,.42)',red:'#d93a30'};
 const XR_LABELS=[ // [글, 글 x, 글 y, 가리키는 x, 가리키는 y, 정렬]
@@ -215,10 +216,10 @@ class XRay{
       const s=((t*spd+i/18)%1),[x,y]=at(s),j=Math.sin(i*12.9)*4;A(c,{cx:x+j*(1-Math.abs(s-0.5)),cy:y,fill:P.air<0?'#9fe3ff':'#cfeaff',opacity:Math.sin(Math.PI*s)*0.9});});
     // 소리 물결
     const col=P.th?'#ff6b5e':P.leak?'#8fb8ff':'#ffd36b';
-    this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*58,h=8+s*14,jit=P.th?Math.sin(t*40+i)*4:0;
+    this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*58,h=8+s*14,jit=P.th&&!xrStill()?Math.sin(t*7+i)*3:0;
       A(p,{d:`M${x},${128-h} Q${x+10+s*6+jit},${128-jit} ${x},${128+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
     // 성대 (후두경 시야): 앞쪽이 위
-    const a=P.gap+(P.amp>0?P.amp*Math.abs(Math.sin(t*2*Math.PI*7)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
+    /* 고침 12-13: 성대 떨림 = 느리고 부드러운 물결(초당 1.6번, 매 프레임 깜빡임 없음). 움직임 줄이기면 멈춤 */const a=P.gap+(P.amp>0?P.amp*(xrStill()?0.5:0.5-0.5*Math.cos(t*2*Math.PI*1.6)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
     A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
     A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
     /* 문제 효과 */
@@ -286,3 +287,42 @@ function anatLab14(id){var svg=document.getElementById(id);if(!svg||svg._lab14)r
   fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(svg);else window.addEventListener('resize',fit);}
 try{anatLab14('fb');anatLab14('fb2');}catch(e){}
 window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,ease};})();
+/* ---------- 더함 12-13(사용자): 성대 그림 하나로 통일 — 이론 '성구와 파사지오'의 위에서 본 성대(회색 원 안 크림색 성대 두 개) ----------
+   window.BCFolds.create(host, {w, amp, hz, mode}) → {svg, set(o), draw(t, on), destroy()}
+   mode: good(부드럽게 닫힘) · pressed(세게 꽉 닫힘 — 두껍고 붉게, 작은 떨림) · leak(뒤쪽에 세모난 틈이 남음) · open(숨 쉴 때 열림)
+   떨림은 느리고 작은 사인 물결(보이는 속도 1~3Hz, 실제 떨림수 흉내 아님). 움직임 줄이기면 멈춤. 어디에도 스스로 붙지 않음. */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+  function still(){try{return !!((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.documentElement.getAttribute('data-reduced')==='1');}catch(e){return false;}}
+  function create(host,opts){
+    var O={w:20,amp:12,hz:1.6,mode:'good'},k;for(k in (opts||{}))O[k]=opts[k];
+    var svg=mk('svg',{viewBox:'0 0 200 200','class':'bc-folds','aria-hidden':'true'});
+    mk('circle',{cx:100,cy:100,r:92,fill:'#09131F'},svg);
+    mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#1E2A38'},svg);
+    var halo=mk('ellipse',{cx:100,cy:100,rx:58,ry:74,fill:'#E5484D','class':'bc-folds-halo',opacity:0},svg);
+    var gl=mk('path',{fill:'#05080C','class':'gl'},svg);
+    var L=mk('path',{fill:'#F2E3D5','class':'fl'},svg),R=mk('path',{fill:'#F2E3D5','class':'fl'},svg);
+    if(host)host.appendChild(svg);
+    var cur=-1;/* 틈이 갑자기 튀지 않게 조금씩 따라감 */
+    function draw(t,on){
+      var m=O.mode,w=O.w,amp=O.amp,st=still(),f=Math.max(1,Math.min(3,1.2+O.hz*0.5)),osc=st?0.5:0.5-0.5*Math.cos(t*Math.PI*2*f),a,top=0;
+      if(on===false||m==='open')a=8+(st?0:3*Math.sin(t*1.4));
+      else if(m==='pressed'){a=0.4+(st?0:0.5*(0.5-0.5*Math.cos(t*Math.PI*2*3)));w=w+9;}
+      else if(m==='leak'){a=12+2*osc;top=1.2;}
+      else a=1.5+amp*0.32*osc;
+      if(cur<0||st)cur=a;else cur+=(a-cur)*0.25;a=cur;
+      var red=m==='pressed'&&on!==false,col=red?'#F4B5AE':'#F2E3D5';
+      if(L.getAttribute('fill')!==col){L.setAttribute('fill',col);R.setAttribute('fill',col);}
+      halo.setAttribute('opacity',red?(st?0.4:(0.32+0.14*Math.sin(t*3)).toFixed(2)):0);
+      /* 앞(위)은 붙어 있고 뒤(아래)가 열림. leak은 가운데까지 붙고 뒤쪽에만 세모 틈 */
+      var mid=m==='leak'&&on!==false?a*0.18:a*0.6;
+      L.setAttribute('d','M'+(100-top)+',34 Q'+(100-top-mid).toFixed(1)+',100 '+(100-a).toFixed(1)+',166 L'+(100-a-w).toFixed(1)+',166 Q'+(100-a-w-6).toFixed(1)+',100 '+(100-w*0.35).toFixed(1)+',34 Z');
+      R.setAttribute('d','M'+(100+top)+',34 Q'+(100+top+mid).toFixed(1)+',100 '+(100+a).toFixed(1)+',166 L'+(100+a+w).toFixed(1)+',166 Q'+(100+a+w+6).toFixed(1)+',100 '+(100+w*0.35).toFixed(1)+',34 Z');
+      gl.setAttribute('d','M'+(100-top)+',34 Q'+(100-top-mid).toFixed(1)+',100 '+(100-a).toFixed(1)+',166 L'+(100+a).toFixed(1)+',166 Q'+(100+top+mid).toFixed(1)+',100 '+(100+top)+',34 Z');
+    }
+    draw(0,false);
+    return {svg:svg,L:L,R:R,gl:gl,opts:O,draw:draw,set:function(o){for(var q in (o||{}))O[q]=o[q];},destroy:function(){if(svg.parentNode)svg.parentNode.removeChild(svg);}};
+  }
+  window.BCFolds={create:create,still:still};
+})();

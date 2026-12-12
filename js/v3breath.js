@@ -43,7 +43,7 @@ function beep(kind){var c=ctx();if(!c)return;var o=c.createOscillator(),g=c.crea
   o.connect(g);g.connect(dest(c));o.start(t);o.stop(t+0.2);BR.nodes.push(o);fbBusy(350);o.onended=function(){var i=BR.nodes.indexOf(o);if(i>=0)BR.nodes.splice(i,1);};}
 function later(fn,ms){BR.timers.push(setTimeout(fn,ms));}
 function stopNoise(){BR.nodes.slice().forEach(function(n){try{n.stop();}catch(e){}});BR.nodes=[];}
-function hush(){try{if(BR.say)BR.say.stop();}catch(e){}BR.say=null;if(BR.tts){BR.tts=null;try{speechSynthesis.cancel();}catch(e){}}}
+function hush(){try{if(BR.say)BR.say.stop();}catch(e){}BR.say=null;if(BR.tts){BR.tts=null;try{speechSynthesis.cancel();}catch(e){}}try{if(window.BCTTS)BCTTS.stop();}catch(e){}}
 function stopSounds(){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();hush();}
 
 /* 녹음 안내 목소리: 옛 앱 TR_CLIP과 같은 문장 → 이 레슨에 맞는 4개만 씀(br_r1~3은 "n초, 화면을 눌러요"라 이 흐름과 안 맞음) */
@@ -72,7 +72,10 @@ function sayTts(key){var t=SAYTXT[key];if(!t||!window.speechSynthesis||!window.S
     u.onend=u.onerror=function(){if(BR.tts===u)BR.tts=null;};return true;}catch(e){return false;}}
 try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}/* 목소리 목록을 미리 깨움(크롬은 처음 부를 때 빈 목록) */
 window.BCBreathVoice={male:maleTeacher,pick:pickMale,last:function(){return BR.ttsName||'';},text:SAYTXT};
-function say(key){fbBusy(400);if(maleTeacher()&&sayTts(key))return true;
+function say(key){fbBusy(400);
+  /* 12-13: 미리 만든 남/여 목소리 파일(js/v13tts.js) 먼저 — 남자 파트면 남자, 여자 파트면 여자 */
+  if(window.BCTTS&&SAYTXT[key]&&BCTTS.has(SAYTXT[key])){hush();var r=BCTTS.say(SAYTXT[key],{sex:maleTeacher()?'m':'f'});BR.ttsName=r&&r.file||'';return true;}
+  if(maleTeacher()&&sayTts(key))return true;
   var c=ctx(),b=BR.buf[CLIP[key]];if(!c||!b||typeof b==='string')return false;hush();
   var s=c.createBufferSource(),g=c.createGain();g.gain.value=1;s.buffer=b;s.connect(g);g.connect(dest(c));s.start();BR.say=s;s.onended=function(){if(BR.say===s)BR.say=null;};return true;}
 

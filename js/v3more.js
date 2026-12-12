@@ -30,8 +30,11 @@ var MG_UA=navigator.userAgent||'',MG_DEV=/iPhone|iPad|iPod/i.test(MG_UA)?'ios':/
 /* 고침 재리뷰 D30: 맥 사파리(아이패드 데스크톱 모드는 터치로 가림) */var MG_MACSAF=MG_DEV==='other'&&/Macintosh/.test(MG_UA)&&/Safari/.test(MG_UA)&&!/Chrome|Chromium|Edg|Firefox/.test(MG_UA);if(MG_MACSAF&&navigator.maxTouchPoints>1){MG_DEV='ios';MG_MACSAF=false;}
 var BCMicGate={
   state:async function(){if(!window.isSecureContext)return 'insecure';if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return 'nodevice';
-    try{var q=await navigator.permissions.query({name:'microphone'});return q.state;}catch(e){return 'prompt';}},
-  ask:async function(){try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});return{ok:true};}
+    /* 12-13 마이크 고정: 한 번 허용했으면(브라우저 권한 또는 앱이 저장한 표시·쓰던 스트림) 다시 묻는 단계를 건너뜀 */
+    var rem=!!(window.BCMic&&((BCMic.on)||(BCMic.remembered&&BCMic.remembered())));
+    try{var q=await navigator.permissions.query({name:'microphone'});return q.state==='prompt'&&rem?'granted':q.state;}catch(e){return rem?'granted':'prompt';}},
+  ask:async function(){if(window.BCMic&&BCMic.granted){try{if(BCMic.on||(BCMic.warm&&BCMic.warm.stream&&BCMic.warm.stream.active))return{ok:true};}catch(e){}}
+    try{var s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(function(t){t.stop();});try{localStorage.setItem('bc3_mic_ok','true');}catch(e2){}return{ok:true};}
     catch(e){return{ok:false,why:e&&e.name==='NotAllowedError'?'denied':e&&e.name==='NotFoundError'?'nodevice':'error'};}},
   MSG:{denied:{t:'마이크가 꺼져 있어요',d:MG_DEV==='ios'?'주소창 왼쪽 "ㅁ" 모양 → 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':MG_DEV==='android'?'주소창 옆 자물쇠 → 사이트 설정 → 마이크에서 "허용"을 눌러 주세요. 소리는 휴대폰 안에서만 분석하고 밖으로 보내지 않아요.':(MG_MACSAF?'Safari 메뉴 → 이 웹사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.':'주소창 왼쪽 자물쇠(조절) 모양 → 사이트 설정 → 마이크를 "허용"으로 바꿔 주세요.')+' 소리는 이 기기 안에서만 분석하고 밖으로 보내지 않아요.'},/* 고침 재리뷰 D30: 컴퓨터는 컴퓨터 설명만 *//* 더함(디자인 11차 D30): 기기에 맞는 설명 하나만 */
     nodevice:{t:'마이크를 찾지 못했어요',d:'이어폰 마이크나 휴대폰 마이크가 연결돼 있는지 확인해 주세요.'},
