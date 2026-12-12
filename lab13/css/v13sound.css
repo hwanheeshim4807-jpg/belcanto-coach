@@ -63,7 +63,7 @@
 .phone.v13-stage #view-sound #pianoWrap{ display:block !important; margin-top:12px; padding:8px 8px 10px !important; background:#16222F !important; border:1px solid rgba(255,255,255,.1) !important; border-radius:16px !important;
   overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; overscroll-behavior-x:contain; }
 #view-sound #pianoWrap::-webkit-scrollbar{ display:none; }
-#view-sound #pianoKeys{ width:100% !important; min-width:calc(var(--wk, 16) * 46px); height:clamp(190px, 30dvh, 270px) !important; margin:0 !important; display:flex; position:relative; }
+#view-sound #pianoKeys{ width:100% !important; min-width:calc(var(--wk, 16) * 46px); height:clamp(190px, 28dvh, 260px) !important; margin:0 !important; display:flex; position:relative; }
 #view-sound[data-pat="long"] #pianoKeys{ height:clamp(220px, 40dvh, 340px) !important; }
 #view-sound #pianoKeys .pkey{ touch-action:pan-x !important; flex:1 1 0; min-width:0; height:100%; margin:0; padding:0; position:relative; cursor:pointer;
   background:#fff !important; border:0 !important; border-right:1px solid #B9C2CC !important; border-radius:0 0 8px 8px !important; box-shadow:none !important; color:#4E5968 !important; transition:background-color .12s ease; }

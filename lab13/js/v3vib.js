@@ -239,5 +239,127 @@ if(window.BCVib){BCVib.compare=playExample;BCVib.example=playExample;}
 document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function(b){b.addEventListener('click',function(){
   if(S.on){S.shown=null;S.cand=null;}else if(!S.ex){setCard('');drawIdle();setT(E('vibRead'),'—');}});});
 drawIdle();
-window.BCVib3={state:S,measure:measure,judge:judge,CR:CR};
+
+/* =====================================================================
+   13차(12-12) 사용자 피드백: "글 설명 없이, 해부도 입에서 물결이 아아아앙 나가며 올바르게 떨리는 걸로"
+   - 글·측정값 판·곧은/비브라토 단추·단계 목록은 숨김(위 코드·데이터는 그대로 돌아감, 판정은 늘 '비브라토' 기준)
+   - 가운데: 13차 해부도(BCFig.XRay) 옆모습(머리·입) + 입에서 오른쪽으로 나가는 소리 물결(덧그림은 이 파일 안에서)
+     물결 = 실제 음높이 떨림: 위아래 폭 = 반음 폭(1반음=100¢), 간격 = 떨림 빠르기(최근 2초를 입→오른쪽으로 펼침)
+     연한 초록 띠(통로) = 바른 폭(±CR.ext[1]=110¢ 안). 띠 안 = 판정색(좋음 초록·조금 어긋남 노랑·빠름/워블 빨강), 띠 밖으로 삐져나온 조각만 빨강, 곧은 소리 = 평평한 회색
+   - '예시': 성악가 녹음에서 고른 비브라토 2.4초(여자 파트 García 64.2초·초당 6.1번 ±78¢ / 남자 파트 Fanning 37.6초·초당 5.8번 ±78¢) + 초록 물결
+   - 한 번 부르고 소리가 끝나면: 큰 색 한 면 + 아주 짧은 한 줄
+   ===================================================================== */
+var VB={stage:null,host:null,xr:null,svg:null,g:null,P:{},mouth:null,band:null,res:null,resT:null,exBtn:null,ex:null,buf:{},cnt:{},sound:false,open:0,lastRed:0,vb:null};
+var MOUTH={x:255,y:137},KY=0.4,VIEWT=1.6,YMAX=92;
+var EXC={f:{src:'audio/singers/wandrers_nachtlied_garcia.mp3',at:64.2,dur:2.4,rate:6.1,ext:78},m:{src:'audio/singers/widmung_fanning.mp3',at:37.6,dur:2.4,rate:5.8,ext:78}};
+var RES={good:['good','고르게 떨렸어요'],straight:['warn','떨림이 없어요'],narrow:['warn','떨림이 작아요'],slow:['warn','조금 느려요'],fast:['warn','조금 빨라요'],
+  wide:['warn','조금 크게 흔들려요'],uneven2:['warn','조금 고르지 않아요'],bleat:['bad','떨림이 너무 빨라요'],wobble:['bad','너무 크게 흔들려요'],drift:['bad','음이 출렁여요'],uneven:['bad','흔들림이 불규칙해요']};
+var WCOL={good:'#16B364',warn:'#F5A400',bad:'#E5484D',gray:'#8B95A1',live:'#DDE3EA'};
+function vbReduced(){try{return !!((window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.documentElement.getAttribute('data-reduced')==='1');}catch(e){return false;}}
+function vbLand(){try{return matchMedia('(orientation:landscape) and (max-height:560px)').matches;}catch(e){return false;}}
+var css8=document.createElement('style');
+css8.textContent=
+  '#view-vibrato > .sub,#view-vibrato #vibCard,#view-vibrato .m-tip{display:none!important}'+
+  '.vb8-fig .xr-host > svg{overflow:hidden!important}'+
+  '.vb8{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}'+
+  '.vb8-fig{position:relative;width:100%;max-width:560px}.vb8-fig .xr-host{width:100%!important;max-width:none!important;margin:0;pointer-events:none}.vb8-fig .xr-host svg{width:100%;height:auto;display:block;border-radius:16px}'+
+  '.vb8-fig svg text,.vb8-fig .labels,.vb8-fig .tags,.vb8-fig .inset,.vb8-fig .cmp,.vb8-fig [class^="ld-"],.vb8-fig [class^="ldd-"],.vb8 .xr-hint,.vb8 .xr-inset-cap,.vb8 .xr-cap{display:none!important}'+
+  '.vb8-ex{min-height:48px;padding:0 26px;border-radius:9999px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:700 17px Pretendard Variable,Pretendard,sans-serif;display:inline-flex;align-items:center;gap:10px;cursor:pointer}'+
+  '.vb8-ex svg{width:20px;height:20px}.vb8-ex[aria-pressed="true"]{background:#16B364;border-color:#16B364;color:#09131F}.vb8-ex:active{transform:scale(.97)}.vb8-ex:focus-visible{outline:3px solid #fff;outline-offset:2px}'+
+  '.vb8-res{width:100%;max-width:560px;box-sizing:border-box;border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:14px;color:#09131F;font:800 22px/1.3 Pretendard Variable,Pretendard,sans-serif;letter-spacing:-0.02em}'+
+  '.vb8-res[hidden]{display:none}.vb8-res.good{background:#16B364}.vb8-res.warn{background:#F5A400}.vb8-res.bad{background:#E5484D}.vb8-res.none{background:rgba(255,255,255,.12);color:#fff}'+
+  '.vb8-res svg{flex:0 0 40px;width:40px;height:40px}'+
+  '.vb8 .bcmic-hint{width:100%;max-width:560px}'+
+  '@media (orientation:landscape) and (max-height:560px){#view-vibrato.on > h1{display:none}.vb8{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 16px;margin-top:4px}'+
+  '.vb8-fig{grid-column:1/-1;max-width:none}.vb8-ex{grid-column:2;grid-row:2}.vb8-res{grid-column:1;grid-row:2;padding:10px 16px;font-size:19px}.vb8-res svg{width:30px;height:30px;flex-basis:30px}}';
+document.head.appendChild(css8);
+var RIC={good:'<svg viewBox="0 0 40 40" fill="none" stroke="#09131F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-width="3"/><path d="M12 20.5l5.5 5.5L28 15"/></svg>',
+  warn:'<svg viewBox="0 0 40 40" fill="none" stroke="#09131F" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-width="3"/><path d="M20 11v11"/><circle cx="20" cy="28.5" r="1" fill="#09131F"/></svg>',
+  bad:'<svg viewBox="0 0 40 40" fill="none" stroke="#09131F" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-width="3"/><path d="M14 14l12 12M26 14L14 26"/></svg>',none:''};
+function svgE(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function vbBox(){/* 세로: 머리 크게 · 가로: 물결을 길게 */var land=vbLand(),vb=land?[110,30,520,205]:[110,30,360,205];
+  if(VB.svg&&VB.vb!==vb.join(' ')){VB.vb=vb.join(' ');VB.svg.setAttribute('viewBox',VB.vb);VB.x0=MOUTH.x+8;VB.x1=vb[0]+vb[2]-6;
+    if(VB.band){VB.band.setAttribute('x',VB.x0);VB.band.setAttribute('width',VB.x1-VB.x0);VB.mid.setAttribute('x1',VB.x0);VB.mid.setAttribute('x2',VB.x1);}}}
+function vb8Init(){var view=E('view-vibrato');if(!view||VB.stage||!window.BCFig||!BCFig.XRay)return;
+  var h1=view.querySelector('h1'),st=document.createElement('div');st.className='vb8';st.id='vb8';
+  var fig=document.createElement('div');fig.className='vb8-fig';var host=document.createElement('div');host.className='xr-host';fig.appendChild(host);st.appendChild(fig);
+  var res=document.createElement('div');res.className='vb8-res';res.hidden=true;res.setAttribute('role','status');res.setAttribute('aria-live','polite');st.appendChild(res);
+  var ex=document.createElement('button');ex.type='button';ex.className='vb8-ex';ex.setAttribute('aria-pressed','false');ex.setAttribute('aria-label','성악가 비브라토 예시 듣기');
+  ex.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5v13l11-6.5z" fill="currentColor"/></svg><span>예시</span>';st.appendChild(ex);
+  if(h1&&h1.nextSibling)view.insertBefore(st,h1.nextSibling);else view.appendChild(st);
+  VB.stage=st;VB.host=host;VB.res=res;VB.exBtn=ex;
+  try{VB.xr=new BCFig.XRay(host);}catch(e){console.warn(e);return;}
+  var svg=host.querySelector('svg');VB.svg=svg;var bgs=svg.querySelectorAll('svg > rect');for(var b=0;b<2&&b<bgs.length;b++)bgs[b].parentNode.removeChild(bgs[b]);
+  svg.setAttribute('aria-hidden','true');svg.setAttribute('preserveAspectRatio','xMidYMid meet');host.setAttribute('role','img');host.removeAttribute('tabindex');host.removeAttribute('aria-pressed');
+  host.setAttribute('aria-label','입에서 소리 물결이 나가는 머리 옆모습');
+  var g=svgE('g',{'class':'vb8-g','pointer-events':'none'},svg);VB.g=g;
+  VB.band=svgE('rect',{y:MOUTH.y-CR.ext[1]*KY,height:2*CR.ext[1]*KY,rx:10,fill:'#16B364','fill-opacity':.16},g);
+  VB.mid=svgE('line',{y1:MOUTH.y,y2:MOUTH.y,stroke:'rgba(255,255,255,.18)','stroke-width':1.2,'stroke-dasharray':'3 5'},g);
+  ['gray','live','good','warn','bad'].forEach(function(k){VB.P[k]=svgE('path',{fill:'none',stroke:WCOL[k],'stroke-width':k==='bad'?4:3.4,'stroke-linecap':'round','stroke-linejoin':'round'},g);});
+  /* 입: '아' 모양으로 열리는 구멍(입술 사이) */
+  VB.mouth=svgE('ellipse',{cx:MOUTH.x-3,cy:MOUTH.y,rx:6.5,ry:0.6,fill:'#2a1216',stroke:'#e59aa1','stroke-width':1.6},g);
+  vbBox();vbPose(0,0);vbIdle();
+  ex.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}if(VB.ex){vb8ExStop();return;}vb8Example();});
+  try{window.addEventListener('resize',function(){vbBox();if(!S.on&&!VB.ex)vbIdle();});}catch(e){}}
+/* 몸 그림 자세: 소리 나는 동안 성대가 떨고 입이 열림 */
+function vbPose(open,t){if(!VB.xr)return;var P=BCFig.bodyParams(BCFig.GOOD_ST,open>0.05?'phon':'rest',open>0.05?0.25:1);P.wave=0;P.air=0;P.sh=0;if(open<=0.05){P.amp=0;}
+  try{VB.xr.update(P,t);}catch(e){}
+  if(VB.mouth){VB.mouth.setAttribute('ry',(0.6+8.4*open).toFixed(2));VB.mouth.setAttribute('rx',(6.5+1.5*open).toFixed(2));}}
+function vbPaths(segs){var d={gray:'',live:'',good:'',warn:'',bad:''},prev=null,i,s;
+  for(i=0;i<segs.length;i++){s=segs[i];if(!s){prev=null;continue;}
+    if(prev){var k=s.k;if(prev.k!==k&&k!=='bad'&&prev.k==='bad')k='bad';d[k]+='M'+prev.x.toFixed(1)+' '+prev.y.toFixed(1)+' L'+s.x.toFixed(1)+' '+s.y.toFixed(1)+' ';}
+    prev=s;}
+  for(var k in VB.P)VB.P[k].setAttribute('d',d[k]);}
+function yOf(dev){return MOUTH.y-Math.max(-YMAX/KY,Math.min(YMAX/KY,dev))*KY;}
+function vbIdle(){if(!VB.P.gray)return;vbPaths([]);VB.P.gray.setAttribute('d','');vbPose(0,performance.now()/1000);}
+/* 내 소리: S.pts(10 ms 음높이)·S.ref(평균 음)·S.shown(판정)으로 그림. 새 소리가 입 쪽, 오래된 소리가 오른쪽 */
+function baseKey(){var sh=S.shown;if(!sh)return 'live';var k=sh.k;
+  if(k==='straight'||k==='narrow')return 'gray';if(k==='good'||k==='wide'||k==='wobble')return 'good';/* 너무 크게 흔들림: 통로 안은 초록, 삐져나온 조각만 빨강 */return sh.q==='bad'?'bad':sh.q==='warn'?'warn':'live';}
+function vb8Live(tn,M){if(!VB.g||VB.ex)return;var now=performance.now(),red=vbReduced();
+  var sounding=!M.silent;VB.open+=((sounding?1:0)-VB.open)*0.25;
+  /* 판정 모으기: 소리가 이어지는 동안 판정 종류별 시간 */
+  if(M.ok&&S.shown){VB.cnt[S.shown.k]=(VB.cnt[S.shown.k]||0)+1;VB.silT=0;if(!VB.res.hidden)vbRes(null);}
+  else if(M.collect){if(!VB.res.hidden)vbRes(null);VB.silT=0;}
+  else if(M.silent){if(!VB.silT)VB.silT=now;if(now-VB.silT>600&&vbHasCnt())vbFinal();}
+  if(red&&now-(VB.lastDraw||0)<700){vbPose(VB.open,now/1000);return;}VB.lastDraw=now;
+  var P=S.pts,ref=S.ref,segs=[],bk=baseKey(),x0=VB.x0,x1=VB.x1;
+  if(ref!=null)for(var i=0;i<P.length;i++){var p=P[i],age=tn-p.t;if(age>VIEWT||age<0)continue;
+    if(p.c==null||Math.abs(p.c-ref)>400){segs.push(null);continue;}
+    var a=P[i-1]&&P[i-1].c!=null?P[i-1].c:p.c,b=P[i+1]&&P[i+1].c!=null?P[i+1].c:p.c,c=Math.max(Math.min(a,b),Math.min(Math.max(a,b),p.c)),dev=c-ref;
+    var out=Math.abs(dev)>CR.ext[1];segs.push({x:x0+age/VIEWT*(x1-x0),y:yOf(bk==='gray'&&!out?dev*0.5:dev),k:out?'bad':bk});}
+  vbPaths(segs);vbPose(VB.open,now/1000);}
+function vbHasCnt(){for(var k in VB.cnt)return true;return false;}
+function vbFinal(){var best=null,n=0;for(var k in VB.cnt){n+=VB.cnt[k];if(!best||VB.cnt[k]>VB.cnt[best])best=k;}VB.cnt={};VB.silT=0;if(!best||n<10)return;
+  var r=RES[best]||['warn','다시 해 봐요'];vbRes(r[0],r[1]);VB.last={k:best,q:r[0],t:Date.now()};}
+function vbRes(q,txt){if(!VB.res)return;if(!q){VB.res.hidden=true;return;}VB.res.className='vb8-res '+q;VB.res.innerHTML=(RIC[q]||'')+'<span>'+txt+'</span>';VB.res.hidden=false;}
+function vb8Msg(q,txt){vbRes(q==='bad'?'none':q,txt);}
+function vb8End(){if(vbHasCnt())vbFinal();VB.open=0;vbPose(0,performance.now()/1000);}
+/* ---------- 예시: 성악가 녹음 2.4초 + 초록 물결 ---------- */
+function exPick(){var v=voiceId(),V=window.VOICES&&VOICES[v];var fem=V?!!V.female:!/tenor|baritone|bass/.test(v);return fem?EXC.f:EXC.m;}
+function exLoad(E2,c){if(VB.buf[E2.src])return VB.buf[E2.src];VB.buf[E2.src]=fetch(E2.src).then(function(r){if(!r.ok)throw new Error('no');return r.arrayBuffer();}).then(function(a){return c.decodeAudioData(a);});
+  VB.buf[E2.src].catch(function(){VB.buf[E2.src]=null;});return VB.buf[E2.src];}
+function vb8ExStop(){var X=VB.ex;if(!X)return;VB.ex=null;cancelAnimationFrame(X.raf);clearTimeout(X.to);try{if(X.src)X.src.stop();}catch(e){}if(X.synth&&window.BCSound)try{BCSound.stop();}catch(e){}
+  if(VB.exBtn)VB.exBtn.setAttribute('aria-pressed','false');VB.open=0;vbIdle();}
+function vb8Example(){if(drillState.vibrato.running)window.stopDrill('vibrato');stopExample();vbRes(null);
+  var c=window.ensureCtx?ensureCtx():null;if(!c)return;var E2=exPick(),X={E:E2,raf:0,t0:0,dur:E2.dur,rate:E2.rate,ext:E2.ext};VB.ex=X;VB.exBtn.setAttribute('aria-pressed','true');
+  function go(t0){X.t0=t0;X.raf=requestAnimationFrame(exFrame);X.to=setTimeout(function(){if(VB.ex===X)vb8ExStop();},X.dur*1000+250);}
+  exLoad(E2,c).then(function(buf){if(VB.ex!==X)return;var s=c.createBufferSource(),g=c.createGain(),t=c.currentTime+0.05;s.buffer=buf;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+0.06);g.gain.setValueAtTime(1,t+X.dur-0.18);g.gain.linearRampToValueAtTime(0,t+X.dur);
+    s.connect(g);g.connect((window.S&&S.master)||c.destination);s.start(t,E2.at,X.dur+0.05);X.src=s;X.kind='singer';go(performance.now()/1000+0.05);
+  }).catch(function(){if(VB.ex!==X)return;/* 녹음을 못 열면 앱 합성 목소리(좋은 비브라토 5.5번 ±50¢) */
+    X.synth=true;X.kind='synth';X.rate=5.5;X.ext=50;X.dur=2.6;var v=voiceId(),V=window.VOICES&&VOICES[v];
+    try{if(window.BCSound&&BCSound.voice)BCSound.voice.example(v,{midi:(V&&V.def)||57,dur:2.6,vowel:'a',kind:'good',pmod:{vibR:5.5,vibE:50}});}catch(e){}go(performance.now()/1000);});}
+function exFrame(){var X=VB.ex;if(!X)return;var now=performance.now()/1000,el=now-X.t0,red=vbReduced();
+  VB.open+=((el>=0&&el<X.dur?1:0)-VB.open)*0.25;
+  var segs=[],x0=VB.x0,x1=VB.x1,N=180;
+  for(var i=0;i<=N;i++){var age=i/N*VIEWT,ts=red?(X.dur-age):(el-age);/* 움직임 줄이기: 물결 전체를 한 번에 정지 그림으로 */
+    if(ts<0||ts>X.dur){segs.push(null);continue;}var dev=X.ext*Math.sin(2*Math.PI*X.rate*ts);segs.push({x:x0+age/VIEWT*(x1-x0),y:yOf(dev),k:'good'});}
+  vbPaths(segs);vbPose(red?1:VB.open,now);X.raf=requestAnimationFrame(exFrame);}
+
+/* 판정은 늘 '비브라토' 기준(곧은 소리 단추는 숨김) */
+function vbMode(){var st=drillState.vibrato;if(st.mode!=='vib'){st.mode='vib';document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function(b){var on=b.getAttribute('data-drill')==='vibrato:vib';b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on?'true':'false');});}}
+var _sh8=window.show;
+window.show=function(v){if(v==='vibrato'){vbMode();try{vb8Init();vbBox();vbRes(null);if(!S.on)vbIdle();}catch(e){console.warn(e);}}return _sh8.apply(this,arguments);};
+try{vbMode();vb8Init();}catch(e){console.warn(e);}
+window.BCVib3={state:S,measure:measure,judge:judge,CR:CR,vb8:VB,example:function(){vb8Example();},stopExample:vb8ExStop};
 })();
