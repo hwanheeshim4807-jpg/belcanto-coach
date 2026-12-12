@@ -170,7 +170,7 @@
       var f = fr[i], ft = now - (pn - BCMic.t0 - f.t);
       if (now - ft > 0.35) break;
       if (!f.voiced || !f.f0 || f.weak || f.f0 < 70) continue;
-      f0.push(f.f0); if (f.F1 != null && f.F2 != null && f.F2 < r[1]*1.7 && f.F2 > r[1]*0.5){ F1.push(f.F1); F2.push(f.F2); }
+      f0.push(f.f0); if (f.F1 != null) F1.push(f.F1); if (f.F2 != null && f.F2 < 3200 && f.F2 > 400) F2.push(f.F2);
       /* 결과용 기록(한 프레임 한 번) */
       if (f._v13r !== Dd.tok){ f._v13r = Dd.tok; var sg = segAt(Dd, ft);
         if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > Dd.root0 + 1, nd = needF1(v, f.f0, hi);
@@ -201,7 +201,7 @@
     var q, t;
     if (n < 15){ q = 'none'; t = '소리를 거의 못 쟀어요'; }
     else if (bad/n >= 0.4){ q = 'bad'; t = '높은 음에서 입이 덜 열렸어요'; }
-    else if (thr >= 2){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
+    else if (thr >= 3){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
     else if (bad/n >= 0.2){ q = 'warn'; t = '높은 음에서 조금 덜 열렸어요'; }
     else { q = 'good'; t = '높은 음에서도 잘 열렸어요'; }
     resP.textContent = t; resBox.hidden = false; fig.setAttribute('data-res', q); setQ('');
@@ -230,7 +230,7 @@
         var voiced = L.f0 != null; if (voiced) LIVE.lastV = performance.now()/1000;
         cueT = liveCue(L.seg, voiced);
         if (L.seg && L.seg.kind === 'open' && voiced && L.F1 != null){
-          var op = clamp((L.F1/r[0] - 0.55)/(1.3 - 0.55), 0, 1), sp = clamp((L.F2/r[1] - 0.9)/0.45, 0, 1);
+          var op = clamp((L.F1/r[0] - 0.55)/(1.3 - 0.55), 0, 1), sp = L.F2 != null ? clamp((L.F2/r[1] - 0.9)/0.45, 0, 1) : S.spread;
           var hi = L.seg.midi > Dd.root0 + 1, nd = needF1(v, L.f0, hi);
           q = nd > 0 && L.F1 < nd*0.88 ? 'bad' : (nd > 0 && L.F1 < nd*0.97 ? 'warn' : 'good');
           tgt = { open:op, spread:sp, tense:0 };

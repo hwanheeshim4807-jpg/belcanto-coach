@@ -352,8 +352,10 @@ function drawLar(D,m,sh){var pd=E('larPitchDot'),ld=E('larDot');if(!pd||!ld)retu
   var cy=57,col='#09131F';
   if(sh&&sh.r1&&sh.r2&&sh.q!=='none'){cy=57-((Math.log(sh.r1)+Math.log(sh.r2))/2)/Math.log(1.12)*TH.lar.dotK;cy=clamp(cy,10,86);}
   if(sh&&COLV[sh.q])col=COLV[sh.q];else if(sh&&(sh.q==='none'))col='#B0B8C1';
-  ld.setAttribute('cy',cy.toFixed(1));ld.style.fill=col;}
-function idleLar(){var pd=E('larPitchDot'),ld=E('larDot');if(pd){pd.setAttribute('cx','20');pd.setAttribute('cy','76');}if(ld){ld.setAttribute('cx','20');ld.setAttribute('cy','57');ld.style.fill='';}}
+  ld.setAttribute('cy',cy.toFixed(1));ld.style.fill=col;LH('live',D,m,sh);}
+/* 더함(fb10 12-12): 새 후두 그림(js/v13larynx.js)에 알림 — 없으면 아무 일 없음 */
+function LH(n,a,b,c){var h=window.BCLar13;if(h&&h[n])try{return h[n](a,b,c);}catch(e){}}
+function idleLar(){LH('idle');var pd=E('larPitchDot'),ld=E('larDot');if(pd){pd.setAttribute('cx','20');pd.setAttribute('cy','76');}if(ld){ld.setAttribute('cx','20');ld.setAttribute('cy','57');ld.style.fill='';}}
 /* --- 세로 소리: 봉우리(F1)·점선(f0)·막대(턱 열림) --- */
 function xHz(f){return 14+clamp(Math.log(f/80)/Math.log(1300/80),0,1)*272;}
 function drawRes(D,m,sh,vw){var cv=E('resCurve'),f0l=E('resF0'),f0t=E('resF0Txt'),mt=E('resMeter');if(!cv)return;
@@ -722,9 +724,10 @@ var EX={tok:0,timers:[],on:null,nodes:[]};
 function exButtons(){['larynx','resonance','vowel'].forEach(function(k){var u=UI[k];if(!u)return;var run=DS[k].run;
   u.exGood.disabled=run;u.exBad.disabled=run;
   var onG=EX.on&&EX.on.key===k&&!EX.on.wrong,onB=EX.on&&EX.on.key===k&&EX.on.wrong;
-  setT(u.exGood,onG?'■ 멈추기':'▶ 올바른 예 듣기');setT(u.exBad,onB?'■ 멈추기':'▶ 틀린 예 듣기');
+  var LB=k==='larynx'&&window.BCLar13&&BCLar13.labels;/* 더함(fb10 12-12): 후두는 '예시 / 틀린 예'만 */
+  setT(u.exGood,onG?'■ 멈추기':(LB?LB[0]:'▶ 올바른 예 듣기'));setT(u.exBad,onB?'■ 멈추기':(LB?LB[1]:'▶ 틀린 예 듣기'));
   u.exGood.classList.toggle('dx-on',!!onG);u.exBad.classList.toggle('dx-on',!!onB);});}
-function exStop(){EX.tok++;EX.timers.forEach(clearTimeout);EX.timers=[];var was=EX.on;EX.on=null;
+function exStop(){EX.tok++;EX.timers.forEach(clearTimeout);EX.timers=[];var was=EX.on;EX.on=null;LH('exStop');
   EX.nodes.forEach(function(n){try{n.disconnect();}catch(e){}});EX.nodes=[];
   if(was){if(window.BCSound)BCSound.stop();if(!DS[was.key].run&&UI[was.key].res.style.display==='none')idle(was.key);}exButtons();}
 function exSay(key,t,s,at){var tok=EX.tok,c=actx(),ms=c?Math.max(0,(at-c.currentTime)*1000):0;
@@ -738,16 +741,16 @@ function exPlay(key,wrong){if(DS[key].run||!window.BCSound||!BCSound.voice)retur
   if(EX.on&&EX.on.key===key&&EX.on.wrong===wrong){exStop();return;}
   exStop();BCSound.stop();var c=actx();if(!c)return;EX.on={key:key,wrong:wrong};exButtons();
   var t=c.currentTime+0.15,v=modeOf(key),end;
-  if(key==='larynx'){var R=rootOf(key);pChord(R,t);exSay(key,wrong?'틀린 예':'올바른 예','',t);t+=1.1;
+  if(key==='larynx'){var R=rootOf(key),TL={wrong:wrong,hum:null,notes:[],press:null};pChord(R,t);exSay(key,wrong?'틀린 예':'올바른 예','',t);t+=1.1;
     vex({kind:'good',vowel:'u',midi:R,dur:1.0,at:t,gain:0.3,dest:humDest(c)});/* 허밍 흉내: '우'를 작게 + 900 Hz 저역 통과(합성기에 콧소리가 없음) */
-    exSay(key,'허밍 “음—”','',t);t+=1.0;
+    exSay(key,'허밍 “음—”','',t);TL.hum={t:t,d:1.0};t+=1.0;
     exSay(key,wrong?'후두가 올라가요':'위로 가도 같은 음색','',t);
     for(var i=0;i<STEPS.length;i++){var d=i===STEPS.length-1?1.2:0.55,up=i<=4?i/4:(8-i)/4;
       var o={kind:'good',vowel:'a',midi:R+STEPS[i],dur:d,at:t};if(wrong)o.pmod={lar:+(1+0.2*up).toFixed(3)};/* 설계 4절: pmod lar 1.2 = 포먼트 전체 20% 올림 */
-      vex(o);pNote(R+STEPS[i],t,d*0.9,0.22);t+=d;}
-    if(wrong){t+=0.6;exSay(key,'눌러서 먹힌 소리','',t);
+      vex(o);pNote(R+STEPS[i],t,d*0.9,0.22);TL.notes.push({t:t,d:d,i:i,up:wrong?up:0});t+=d;}
+    if(wrong){t+=0.6;exSay(key,'눌러서 먹힌 소리','',t);TL.press={t:t,d:1.6};
       t=vex({kind:'good',vowel:'a',midi:R+4,dur:1.6,at:t,pmod:{lar:0.82,tilt:2600}});}else t+=0.4;
-    end=t;}
+    end=t;TL.end=t;LH('ex',TL);}
   else if(key==='resonance'){var R2=rootOf(key),vw=v||'a';pChord(R2,t);exSay(key,wrong?'틀린 예':'올바른 예','',t);t+=1.1;
     if(!wrong){exSay(key,'세로로 연 “'+VKO[vw]+'”','',t);
       for(var j=0;j<STEPS.length;j++){var d2=j===STEPS.length-1?1.2:0.55;vex({kind:'good',vowel:vw,midi:R2+STEPS[j],dur:d2,at:t});pNote(R2+STEPS[j],t,d2*0.9,0.22);t+=d2;}}

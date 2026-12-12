@@ -260,7 +260,9 @@ function vbLand(){try{return matchMedia('(orientation:landscape) and (max-height
 var css8=document.createElement('style');
 css8.textContent=
   '#view-vibrato > .sub,#view-vibrato #vibCard,#view-vibrato .m-tip{display:none!important}'+
-  '.vb8-fig .xr-host > svg{overflow:hidden!important}'+
+  '.vb8-fig .xr-host > svg{overflow:hidden!important;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}'+
+  'body.vb8-on .m-tip{display:none!important}'+
+  '@media (orientation:portrait){.vb8-fig{width:calc(100% + 24px);margin:0 -12px}}'+
   '.vb8{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}'+
   '.vb8-fig{position:relative;width:100%;max-width:560px}.vb8-fig .xr-host{width:100%!important;max-width:none!important;margin:0;pointer-events:none}.vb8-fig .xr-host svg{width:100%;height:auto;display:block;border-radius:16px}'+
   '.vb8-fig svg text,.vb8-fig .labels,.vb8-fig .tags,.vb8-fig .inset,.vb8-fig .cmp,.vb8-fig [class^="ld-"],.vb8-fig [class^="ldd-"],.vb8 .xr-hint,.vb8 .xr-inset-cap,.vb8 .xr-cap{display:none!important}'+
@@ -359,7 +361,7 @@ function exFrame(){var X=VB.ex;if(!X)return;var now=performance.now()/1000,el=no
 /* 판정은 늘 '비브라토' 기준(곧은 소리 단추는 숨김) */
 function vbMode(){var st=drillState.vibrato;if(st.mode!=='vib'){st.mode='vib';document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function(b){var on=b.getAttribute('data-drill')==='vibrato:vib';b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on?'true':'false');});}}
 var _sh8=window.show;
-window.show=function(v){if(v==='vibrato'){vbMode();try{vb8Init();vbBox();vbRes(null);if(!S.on)vbIdle();}catch(e){console.warn(e);}}return _sh8.apply(this,arguments);};
+window.show=function(v){try{document.body.classList.toggle('vb8-on',v==='vibrato');}catch(e){}if(v==='vibrato'){vbMode();try{vb8Init();vbBox();vbRes(null);if(!S.on)vbIdle();}catch(e){console.warn(e);}}return _sh8.apply(this,arguments);};
 try{vbMode();vb8Init();}catch(e){console.warn(e);}
 window.BCVib3={state:S,measure:measure,judge:judge,CR:CR,vb8:VB,example:function(){vb8Example();},stopExample:vb8ExStop};
 })();

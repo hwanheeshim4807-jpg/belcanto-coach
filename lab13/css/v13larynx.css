@@ -1,0 +1,96 @@
+/* fb10 12-12: 후두 안정 연습(#view-larynx) — 움직이는 해부 그림 하나 + 예시/틀린 예 + 작은 칩 + 음 막대 + 끝나고 한 번 판정
+   js/v13larynx.js가 .lx13을 붙임. 다른 화면은 건드리지 않음 */
+
+/* ---- 숨김: 옛 그림 둘, 겹치는 설명 글 ---- */
+#view-larynx.lx13 .dx6-figs,
+#view-larynx.lx13 > p.sub,
+#view-larynx.lx13 .dx-exnote,
+#view-larynx.lx13 .dx-plan,
+#view-larynx.lx13 .drill-read,
+#view-larynx.lx13 .drill-panel .drill-svg,
+#view-larynx.lx13 #larCard > .dx-result,
+#view-larynx.lx13 #larSub{ display:none !important; }
+/* 시작 전엔 아래 판(안내 한 줄)도 숨김, 부르는 동안만 경고 한 줄 */
+#view-larynx.lx13:not(.dx6-run) .drill-panel{ display:none !important; }
+/* 음마다 판정 글은 말하지 않음(그림 점 색으로만) */
+#view-larynx.lx13.dx6-run #larCard.dx-good #larStatus,
+#view-larynx.lx13.dx6-run #larCard.dx-warn #larStatus,
+#view-larynx.lx13.dx6-run #larCard.dx-bad #larStatus{ visibility:hidden; }
+#view-larynx.lx13 #larCard,#view-larynx.lx13 #larCard.dx-good,#view-larynx.lx13 #larCard.dx-warn,#view-larynx.lx13 #larCard.dx-bad,#view-larynx.lx13 #larCard.dx-wait,#view-larynx.lx13 #larCard.dx-base{
+  background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin-top:10px !important;
+  display:flex !important; flex-direction:column; gap:10px; }
+/* 부르는 동안에도 그림은 그대로(옛 화면은 그림을 접었음) */
+#view-larynx.lx13 .lx-fig{ display:block !important; }
+
+/* ---- 그림 ---- */
+#view-larynx.lx13 h1{ margin-bottom:10px !important; }
+.lx-fig{ margin:0; background:#13202E; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:6px 10px 10px; }
+.lx-svg{ display:block; width:100%; height:auto; max-height:min(46vh,380px); }
+.lx-skin{ fill:rgba(255,255,255,.08); stroke:rgba(255,255,255,.72); stroke-width:2; stroke-linejoin:round; }
+.lx-line{ fill:none; stroke:rgba(255,255,255,.72); stroke-width:2; stroke-linecap:round; }
+.lx-home{ fill:#16B364; fill-opacity:.2; }
+.lx-homeln{ stroke:#16B364; stroke-width:1.6; stroke-dasharray:5 4; }
+.lx-bone{ fill:#E6D8BD; stroke:#B9A888; stroke-width:.8; }
+.lx-thy{ fill:#A9C6D6; stroke:#FFFFFF; stroke-width:2; stroke-linejoin:round; transition:fill .25s; }
+.lx-thy.lx-hot{ fill:#E5484D; }
+.lx-cri{ fill:#A9C6D6; fill-opacity:.8; stroke:#FFFFFF; stroke-width:1.4; }
+.lx-dot{ stroke:#09131F; stroke-width:2.4; transition:fill .2s; }
+.lx-up,.lx-dn{ fill:none; stroke:#E5484D; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .2s; }
+.lx-wave path{ fill:none; stroke:#FFFFFF; stroke-width:2.4; stroke-linecap:round; opacity:0; }
+.lx-voice .lx-wave path{ animation:lxWave 1s ease-out infinite; }
+.lx-voice .lx-wave path:nth-child(2){ animation-delay:.18s; }
+.lx-voice .lx-wave path:nth-child(3){ animation-delay:.36s; }
+@keyframes lxWave{ 0%{opacity:0} 30%{opacity:.85} 100%{opacity:0} }
+/* 9음 막대: 높이 = 음 높이, 지금 음만 굵게 */
+.lx-bars{ display:flex; align-items:flex-end; justify-content:center; gap:6px; height:30px; margin-top:4px; }
+.lx-bars span{ display:block; width:14px; border-radius:4px; background:rgba(255,255,255,.22); transition:background .15s, transform .15s; transform-origin:bottom; }
+.lx-bars span.done{ background:rgba(255,255,255,.55); }
+.lx-bars span.now{ background:#FFFFFF; width:20px; transform:scaleY(1.15); }
+.lx-round{ margin:4px 0 0 !important; min-height:20px; text-align:center; font-size:14px !important; line-height:20px; font-weight:700; color:rgba(255,255,255,.78) !important; }
+.lx-round:empty{ display:none; }
+
+/* ---- 단추: 예시 / 틀린 예(큰 둘) + 허밍/스케일(작은 칩) ---- */
+#view-larynx.lx13 .dx-guide{ order:1; margin:0 !important; }
+#view-larynx.lx13 .dx-ex{ display:grid !important; grid-template-columns:1fr 1fr; gap:10px; margin:0 !important; }
+#view-larynx.lx13 .dx-exbtn{ min-height:48px; font-size:16px !important; font-weight:700 !important; border-radius:999px !important; }
+#view-larynx.lx13 .dx-exbtn.dx-on{ background:#FFFFFF !important; color:#09131F !important; }
+#view-larynx.lx13 .drill-row{ order:2; display:flex !important; justify-content:center; gap:8px; margin:0 !important; }
+#view-larynx.lx13 .drill-row .drill-btn{ flex:none !important; width:auto !important; min-height:36px !important; height:36px; padding:0 16px !important; font-size:14px !important; border-radius:999px !important; }
+#view-larynx.lx13 #larStatus{ order:3; margin:0 !important; text-align:center; font-size:17px !important; line-height:24px; font-weight:700; min-height:24px; }
+#view-larynx.lx13 #larStatus:empty{ display:none; }
+#view-larynx.lx13 .lx-res{ order:4; }
+#view-larynx.lx13 .drill-panel{ order:5; background:transparent !important; padding:0 !important; margin:0 !important; }
+#view-larynx.lx13 #larNote{ margin:0 !important; text-align:center; font-size:14px !important; color:rgba(255,255,255,.78) !important; }
+#view-larynx.lx13 .pose-stop{ order:6; margin:0 !important; text-align:center; font-size:14px !important; }
+/* 끝난 뒤엔 칩·안전 글 숨기고 판정 판을 크게 */
+#view-larynx.lx13.lx-done .drill-row,#view-larynx.lx13.lx-done .pose-stop,#view-larynx.lx13.lx-done #larStatus{ display:none !important; }
+
+/* ---- 끝나고 한 번: 큰 색 판 + 한 줄 ---- */
+.lx-res{ border-radius:16px; padding:14px 16px; text-align:center; background:#8B95A1; }
+.lx-res[data-q="good"]{ background:#16B364; }
+.lx-res[data-q="warn"]{ background:#F5A400; }
+.lx-res[data-q="bad"]{ background:#E5484D; }
+.lx-res p{ margin:0 !important; color:#FFFFFF !important; }
+.lx-res[data-q="warn"] p{ color:#09131F !important; }
+.lx-res .lx-res-w{ font-size:24px !important; line-height:32px; font-weight:800; }
+.lx-res .lx-res-l{ font-size:16px !important; line-height:22px; font-weight:600; margin-top:2px !important; }
+
+/* 모션 줄이기: 물결·전환 멈춤(그림은 정지) */
+@media (prefers-reduced-motion: reduce){
+  .lx-voice .lx-wave path{ animation:none; opacity:0; }
+  .lx-thy,.lx-dot,.lx-up,.lx-dn,.lx-bars span{ transition:none; }
+}
+
+/* ---- 가로(844x390 등): 왼쪽 그림, 오른쪽 단추·판정 ---- */
+@media (orientation:landscape) and (max-height:560px){
+  /* 다른 화면(소리 내기)의 가로 규칙이 꺼진 화면까지 보이게 해서, 후두 화면이 켜졌을 땐 감춤 */
+  .phone.v13-stage:has(#view-larynx.on) #view-sound.has-cta:not(.on),.phone:has(#view-larynx.on) #view-sound.has-cta:not(.on){ display:none !important; }
+  #view-larynx.lx13.on{ display:grid !important; grid-template-columns:auto minmax(0,1.05fr) minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); column-gap:16px; align-items:start; padding:8px 14px 8px 14px !important; }
+  #view-larynx.lx13 > .back-btn{ grid-column:1; grid-row:1; margin:0 !important; }
+  #view-larynx.lx13 > h1{ grid-column:2; grid-row:1; margin:0 !important; font-size:22px !important; line-height:30px !important; white-space:nowrap; }
+  #view-larynx.lx13 > .lx-fig{ grid-column:1 / 3; grid-row:2; margin-top:6px; padding:4px 8px 6px; }
+  #view-larynx.lx13 .lx-svg{ max-height:calc(100dvh - 120px); }
+  #view-larynx.lx13 .lx-bars{ height:24px; margin-top:2px; }
+  #view-larynx.lx13 .lx-round{ position:absolute; display:none; }
+  #view-larynx.lx13 #larCard{ grid-column:3; grid-row:1 / 3; margin-top:0 !important; max-height:calc(100dvh - 92px); }
+}
