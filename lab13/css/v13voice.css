@@ -9,7 +9,9 @@
 .phone.fb6v{ --vf:#C4CBD3; background:var(--vf) !important; transition:background-color .45s ease; color:#09131F; }
 body:has(.phone.fb6v){ background:var(--vf, #C4CBD3) !important; }
 body:has(.phone.fb6v) .v13-glow{ display:none !important; }
-.phone.fb6v .cta-bar,.phone.fb6v .tabbar{ background:transparent !important; border-color:rgba(9,19,31,.14) !important; }
+.phone.fb6v .cta-bar,.phone.fb6v .tabbar{ background:var(--vf) !important; transition:background-color .45s ease; border-color:rgba(9,19,31,.14) !important; }
+/* 마이크 알림 줄(위쪽 고정)이 ← 뒤로 단추를 가리지 않게 */
+.phone.fb6v #voiceCard .bcmic-hint.on{ left:84px !important; }
 .phone.fb6v .tabbar *{ color:#09131F !important; }
 .phone.fb6v #ctaBtn,.phone.fb6v #ctaBtn.weak{ background:#09131F !important; color:#fff !important; min-height:56px; }
 .phone.fb6v #view-voice{ background:transparent !important; color:#09131F !important; }
@@ -28,7 +30,10 @@ body:has(.phone.fb6v) .v13-glow{ display:none !important; }
 .phone.fb6v #voiceCard .xr-cap,.phone.fb6v #voiceCard .xr-inset-cap,.phone.fb6v #voiceCard .xr-hint,.phone.fb6v #voiceCard .anat-wrap > svg#fb2{ display:none !important; }
 /* 말풍선(선생님)은 안내가 필요할 때(회색)만 */
 .phone.fb6v #view-voice .bella-row{ display:none !important; margin-top:8px !important; }
-.phone.fb6v[data-vf="none"] #view-voice .bella-row{ display:flex !important; }
+.phone.fb6v[data-vf="none"]:not(.v13-singing) #view-voice .bella-row{ display:flex !important; }
+/* 회색(판정 없음)일 때는 음 막대도 숨김, 다시 듣기 중에는 구간 시각 줄(판에 이미 있음) 숨김 */
+.phone.fb6v[data-vf="none"] #voiceCard .pitch-panel{ display:none !important; }
+.phone.fb6v #view-voice.reviewing #voiceCard .qchip{ display:none !important; }
 .phone.fb6v #view-voice .bella-row .bella-photo{ width:44px !important; height:44px !important; }
 .phone.fb6v #view-voice .bubble,.phone.fb6v #view-voice .bubble::before{ background:rgba(255,255,255,.7) !important; color:#09131F !important; }
 .phone.fb6v #view-voice .bubble{ font-size:15px !important; line-height:22px !important; }
@@ -49,8 +54,12 @@ body:has(.phone.fb6v) .v13-glow{ display:none !important; }
 .phone.fb6v #view-voice .xr-host{ width:auto !important; height:clamp(200px,36dvh,330px); aspect-ratio:340 / 430; max-width:100%; margin:0 auto; }
 .phone.fb6v #view-voice #voiceBody .anat-wrap .xr-host svg{ width:100% !important; height:100% !important; max-width:none !important; overflow:hidden; }
 .phone.fb6v #voiceCard .anat-wrap{ overflow:hidden; }
-/* 문제 이름표(빨간 받침)의 흰 글씨가 밝은 그림 규칙(.xr-light text 회색)에 덮이지 않게 */
-.phone.fb6v #view-voice .xr-light text[fill="#fff"]{ fill:#fff !important; font-weight:800; }
+/* 문제 부위 이름표: 빨간 글씨(밝은 그림 규칙 .xr-light text 회색보다 앞) + 지시선·점 빨강 */
+.phone.fb6v #view-voice .xr-light text[fill="#E5484D"]{ fill:#E5484D !important; font-weight:900 !important; font-size:calc(15px * var(--xr-k,1)) !important; }
+.phone.fb6v #view-voice .xr-light g:has(> text.l-lar[fill="#E5484D"]) > .ld-lar,
+.phone.fb6v #view-voice .xr-light g:has(> text.l-dia[fill="#E5484D"]) > .ld-dia{ stroke:#E5484D !important; stroke-width:2 !important; opacity:1 !important; }
+.phone.fb6v #view-voice .xr-light g:has(> text.l-lar[fill="#E5484D"]) > .ldd-lar,
+.phone.fb6v #view-voice .xr-light g:has(> text.l-dia[fill="#E5484D"]) > .ldd-dia{ fill:#E5484D !important; r:3.2px; opacity:1 !important; }
 /* 부르기 전(대기)에는 음 막대 숨김 — 부를 때·다시 들을 때만 */
 .phone.fb6v:not(.v13-singing) #view-voice:not(.reviewing) #voiceCard .pitch-panel{ display:none !important; }
 .phone.fb6v #view-voice.reviewing .xr-host{ height:clamp(150px,24dvh,240px); }

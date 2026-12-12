@@ -247,7 +247,7 @@ function reducedM(){try{return !!((window.matchMedia&&matchMedia('(prefers-reduc
 var st2=document.createElement('style');st2.id='brStage';
 st2.textContent=
   /* (1) 글 숨기기 */
-  '#view-lesson .xr-cap,#view-lesson .xr-inset-cap,#view-lesson .xr-hint,#view-lesson .phase-hint,#view-lesson .bella-row,#view-lesson .prog-txt,#view-lesson .seg-wrap{display:none!important}'+
+  '#view-lesson .xr-cap,#view-lesson .xr-inset-cap,#view-lesson .xr-hint,#view-lesson .phase-hint,#view-lesson .bella-row,#view-lesson .prog-txt,#view-lesson .m-tip,#view-lesson .seg-wrap{display:none!important}'+
   '#view-lesson .xr-host svg text,#view-lesson .xr-host .labels,#view-lesson .xr-host .tags,#view-lesson .xr-host [class^="ld-"],#view-lesson .xr-host [class^="ldd-"],#view-lesson .brx rect{display:none!important}'+
   '#view-lesson .xr-host{pointer-events:none;cursor:default}'+
   /* (3) 화면 전체 단계 색 */
@@ -281,11 +281,11 @@ st2.textContent=
   'body.br-lesson #view-lesson .prog{grid-column:1!important;grid-row:1!important;margin:4px 0 6px!important}'+
   'body.br-lesson #view-lesson .body-card{grid-column:1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:0 8px!important}'+
   'body.br-lesson #view-lesson .body-card .anat-wrap{grid-column:1;grid-row:1/span 3}body.br-lesson #view-lesson .body-card .phase{grid-column:2;grid-row:1}body.br-lesson #view-lesson .body-card .count-num{grid-column:2;grid-row:2}'+
-  'body.br-lesson #view-lesson .body-card .xr-host{width:min(100%,calc((100dvh - 92px) * 0.63))!important}}'+
+  'body.br-lesson #view-lesson .body-card .xr-host{width:min(100%,calc((100dvh - 80px) * 0.63))!important}body.br-lesson #view-lesson .br-mic{left:auto;right:10px;top:64px}}'+
   /* 판정 화면(질문 → 결과) */
   '.brf{position:fixed;inset:0;z-index:10050;background:#F2E3D5;color:'+NAVY+';font-family:Pretendard Variable,Pretendard,sans-serif;display:flex;justify-content:center;overflow:auto;-webkit-overflow-scrolling:touch}'+
   '.brf-in{width:100%;max-width:430px;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;flex-direction:column;gap:18px;min-height:100%}'+
-  '.brf h2{margin:8px 0 0;font-size:26px;line-height:34px;font-weight:800;text-align:center;letter-spacing:-0.02em}'+
+  '.brf-in.q{justify-content:center;padding-bottom:12vh}.brf h2{margin:8px 0 0;font-size:26px;line-height:34px;font-weight:800;text-align:center;letter-spacing:-0.02em}'+
   '.brf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}'+
   '.brf-opt{border:2px solid rgba(9,19,31,.18);background:#fff;border-radius:20px;padding:14px 8px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 20px/1.2 Pretendard Variable,sans-serif;color:'+NAVY+';cursor:pointer;min-height:170px;justify-content:center}'+
   '.brf-opt svg{width:96px;height:96px}.brf-opt:active{transform:scale(.97)}.brf-opt:focus-visible,.brf-btn:focus-visible,.brf-skip:focus-visible{outline:3px solid '+NAVY+';outline-offset:2px}'+
@@ -301,7 +301,7 @@ st2.textContent=
   '.brf-res{display:flex;flex-direction:column;gap:18px;flex:1 1 auto}.brf-res > div:last-child{flex:1 1 auto}'+
   '.brf-btn{margin-top:auto;height:56px;border-radius:16px;border:0;background:'+NAVY+';color:#fff;font:700 17px Pretendard Variable,sans-serif;cursor:pointer;width:100%}'+
   '@media (orientation:landscape) and (max-height:560px){.brf-in{max-width:760px;padding-top:16px;gap:12px}.brf h2{font-size:22px;line-height:30px;margin:0}.brf-opt{min-height:120px;flex-direction:row;gap:14px}.brf-opt svg{width:72px;height:72px}'+
-  '.brf-res{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.brf-face{padding:16px}.brf-face svg{width:56px;height:56px}.brf-big{font-size:24px;line-height:30px}}';
+  '.brf-res{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.brf-face{padding:16px;justify-content:center}.brf-face svg{width:56px;height:56px}.brf-big{font-size:24px;line-height:30px}}';
 document.head.appendChild(st2);
 
 /* ---------- (2)(3) 무대: 바탕색·고리·속보기 고정 ---------- */
@@ -428,14 +428,14 @@ var IC={/* 질문 그림: 네이비 선, 단계 색 칠 */
   none:'<svg viewBox="0 0 84 84" fill="none" stroke="'+NAVY+'" stroke-width="6" stroke-linecap="round"><circle cx="42" cy="42" r="36" stroke-width="5"/><path d="M33 33a9 9 0 1 1 13 8c-3 2-4 4-4 7"/><circle cx="42" cy="60" r="2" fill="'+NAVY+'"/></svg>',
   next:'<svg viewBox="0 0 26 26" fill="none" stroke="'+NAVY+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13h15m-6-6l6 6-6 6"/></svg>'};
 var QS=[
-  {id:'shoulder',q:'어깨가 올라갔나요?',a:[{t:'예',ic:'shUp',lv:'warn',k:'shoulder',why:'어깨가 올라갔어요',next:'다음엔 어깨는 그대로, 옆구리로'},{t:'아니요',ic:'shDown',lv:'good',k:'ok'}]},
-  {id:'wide',q:'배와 갈비뼈 옆이 넓어졌나요?',a:[{t:'예',ic:'wide',lv:'good',k:'ok'},{t:'아니요',ic:'narrow',lv:'warn',k:'narrow',why:'배와 옆이 안 넓어졌어요',next:'다음엔 손을 옆구리에 얹고 들이쉬어요'}]},
-  {id:'left',q:'끝에 숨이 남았나요?',a:[{t:'남았어요',ic:'left',lv:'good',k:'ok'},{t:'모자랐어요',ic:'empty',lv:'warn',k:'short',why:'끝에 숨이 모자랐어요',next:'다음엔 처음을 더 약하게'}]}];
+  {id:'shoulder',q:'어깨가 올라갔나요?',a:[{t:'예',ic:'shUp',lv:'warn',k:'shoulder',why:'어깨가 올라갔어요',next:'다음엔 어깨는 그대로, 옆구리로'},{t:'아니요',ic:'shDown',lv:'good',k:'ok',good:'어깨가 그대로였어요'}]},
+  {id:'wide',q:'배와 갈비뼈 옆이 넓어졌나요?',a:[{t:'예',ic:'wide',lv:'good',k:'ok',good:'배와 옆이 넓어졌어요'},{t:'아니요',ic:'narrow',lv:'warn',k:'narrow',why:'배와 옆이 안 넓어졌어요',next:'다음엔 손을 옆구리에 얹고 들이쉬어요'}]},
+  {id:'left',q:'끝에 숨이 남았나요?',a:[{t:'남았어요',ic:'left',lv:'good',k:'ok',good:'끝까지 숨이 남았어요'},{t:'모자랐어요',ic:'empty',lv:'warn',k:'short',why:'끝에 숨이 모자랐어요',next:'다음엔 처음을 더 약하게'}]}];
 var OV=null;
 function fbClose(){if(OV&&OV.parentNode)OV.parentNode.removeChild(OV);OV=null;}
 function fbAsk(res){fbClose();var qi=(+LS.get('bc3_br_qi',0)||0)%QS.length,Q=QS[qi];LS.set('bc3_br_qi',(qi+1)%QS.length);
   OV=document.createElement('div');OV.className='brf';OV.setAttribute('role','dialog');OV.setAttribute('aria-modal','true');OV.setAttribute('aria-label','숨 쉬기 판정');
-  var h='<div class="brf-in"><h2 id="brfQ">'+Q.q+'</h2><div class="brf-two">';
+  var h='<div class="brf-in q"><h2 id="brfQ">'+Q.q+'</h2><div class="brf-two">';
   Q.a.forEach(function(a,i){h+='<button type="button" class="brf-opt" data-a="'+i+'">'+IC[a.ic]+'<span>'+a.t+'</span></button>';});
   h+='</div><button type="button" class="brf-skip" data-a="-1">모르겠어요</button></div>';OV.innerHTML=h;document.body.appendChild(OV);
   OV.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;if(window.buzz)try{buzz();}catch(x){}
@@ -448,7 +448,7 @@ function fbMerge(res,Q,A){var items=[res.out,res['in'],res.hold].filter(function
     if(agree){ans.lv='bad';}items.push(ans);}
   if(!items.length)return{v:'none',big:'모름',why:'이번엔 판정할 수 없었어요',next:'마이크를 켜고 다시 해 봐요'};
   var top=items[0];items.forEach(function(j){if(LV[j.lv]>LV[top.lv])top=j;});
-  if(top.lv==='good'){var w=res.out.lv==='good'?'끝까지 고르게 내쉬었어요':'잘 쉬었어요';return{v:'good',big:'잘 쉬었어요',why:w,next:'다음에도 이렇게 해요'};}
+  if(top.lv==='good'){var w=res.out.lv==='good'?'끝까지 고르게 내쉬었어요':A&&A.good?A.good:'세 번 다 했어요';return{v:'good',big:'잘 쉬었어요',why:w,next:'다음에도 이렇게 해요'};}
   return{v:top.lv,big:top.lv==='bad'?'다시 해 봐요':'조금만 고쳐요',why:top.why,sub:top.sub||'',next:top.next};}
 function fbShow(res,Q,A){var M=fbMerge(res,Q,A),rec={t:Date.now(),v:M.v,why:M.why,next:M.next,mic:res.mic,lost:!!res.lost,ear:earOn(),
     rounds:res.rounds,out:res.out.k,outLv:res.out.lv,'in':res['in'].k,hold:res.hold.k,q:Q.id,a:A?A.k:null,target:PHASES[2]?PHASES[2].sec:8,

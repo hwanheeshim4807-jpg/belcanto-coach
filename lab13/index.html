@@ -2047,42 +2047,19 @@
       <!-- ===== 소리 내기 ===== -->
       <main class="view has-cta" id="view-sound">
         <button type="button" class="back-btn" data-back="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>연습</button>
-        <h1>소리 내기</h1>
-        <p class="sub voice-step" id="soundSay">불러야 하는 음을 하나씩 들려줄게요. 건반이 켜지는 음을 따라 불러요.</p>
+        <!-- 고침 fb7 12-12: '소리 내기' 제목 대신 지금 연습 이름(한 음 길게·도레미파솔·도미솔)을 제목으로. 한 화면에서 게이지 → 큰 피아노 → 한 줄 결과 → 반음·이어 부르기 -->
+        <h1 id="soundTitle">도레미파솔</h1>
+        <p class="sub voice-step" id="soundSay"></p>
 
         <div class="pattern-row" role="group" aria-label="연습 고르기">
-          <button type="button" class="pattern-btn press press-dark" data-pattern="long" aria-pressed="false" aria-label="롱톤, 건반을 꾹 누르고 있으면 소리가 쭉 이어져요"><span class="pt">롱톤</span><span class="pd">건반 꾹 누르고<br>길게 유지하기</span></button>
-          <button type="button" class="pattern-btn press press-dark sel" data-pattern="scale" aria-pressed="true" aria-label="5도 스케일, 누르면 도레미파솔파미레도 불러야 하는 음을 들려줘요"><span class="pt">5도 스케일</span><span class="pd">도레미파솔<br>파미레도</span></button>
-          <button type="button" class="pattern-btn press press-dark" data-pattern="arp" aria-pressed="false" aria-label="아르페지오, 도미솔미도"><span class="pt">아르페지오</span><span class="pd">도미솔미도<br>건너뛰며 부르기</span><!-- 고침 재리뷰 D2 --></button>
-          <button type="button" class="pattern-btn press press-dark" data-pattern="range" aria-pressed="false" aria-label="음역대 이어 부르기, 내 파트 음역대 안에서 스케일을 부르고 2초 쉰 뒤 반음 올려서 음역대 끝까지 반복해요"><span class="pt">음역대</span><span class="pd">반음씩 올려<br>이어 부르기</span></button>
+          <button type="button" class="pattern-btn press press-dark" data-pattern="long" aria-pressed="false" aria-label="한 음 길게. 건반을 누르면 그 음이 연습할 음이 되고, 꾹 누르면 소리가 이어져요"><span class="pt">한 음 길게</span><span class="pd">건반 꾹 누르고<br>길게 유지하기</span></button>
+          <button type="button" class="pattern-btn press press-dark sel" data-pattern="scale" aria-pressed="true" aria-label="도레미파솔. 도레미파솔파미레도를 끝까지 이어 불러요"><span class="pt">도레미파솔</span><span class="pd">도레미파솔<br>파미레도</span></button>
+          <button type="button" class="pattern-btn press press-dark" data-pattern="arp" aria-pressed="false" aria-label="도미솔. 도미솔미도를 끝까지 이어 불러요"><span class="pt">도미솔</span><span class="pd">도미솔미도<br>건너뛰며 부르기</span><!-- 고침 재리뷰 D2 --></button>
+          <button type="button" class="pattern-btn press press-dark" data-pattern="range" aria-pressed="false" aria-label="음역대 이어 부르기, 내 파트 음역대 안에서 스케일을 부르고 2초 쉰 뒤 반음 올려서 음역대 끝까지 반복해요"><span class="pt">음역대</span><span class="pd">반음씩 올려<br>이어 부르기</span></button><!-- 고침 fb7: 따로 메뉴로 두지 않음(css/v13sound.css가 숨김) — 도레미파솔·도미솔 안 '이어 부르기' 단추로 -->
         </div>
 
         <div class="tone-card q-none" id="toneCard">
-          <div class="sound-main">
-            <div class="piano-wrap">
-              <div class="piano-keys" id="pianoKeys" role="group" aria-label="건반, 눌러서 음을 듣고 시작음을 골라요. 롱톤에서는 꾹 누르고 있으면 소리가 쭉 이어져요"></div>
-            </div>
-            <div class="transpose-row">
-              <button type="button" class="transpose-btn press press-dark" id="transposeDown" aria-label="반음 내리기"><span class="sign" aria-hidden="true">−</span>반음 내리기</button>
-              <div class="key-readout">
-                <span class="kr-main" id="keyName">시작음 도 C4</span>
-                <button type="button" class="key-reset" id="transposeReset" aria-label="기준음으로 돌아가기"><span id="keyOffset">기준음이에요</span></button>
-              </div>
-              <button type="button" class="transpose-btn press press-dark" id="transposeUp" aria-label="반음 올리기">반음 올리기<span class="sign" aria-hidden="true">+</span></button>
-            </div>
-            <div class="range-info" id="soundRangeInfo" aria-live="polite"></div>
-          </div>
-          <div class="sound-side">
-            <div class="note-row">
-              <div class="note-big" id="noteBig">도</div>
-              <span class="sound-pos" id="soundPos">준비</span>
-            </div>
-            <!-- 더함(총괄 12-11): 불러야 할 음 다시 듣기 -->
-            <button type="button" class="sound-replay press" id="soundReplay" aria-label="불러야 할 음 다시 듣기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>불러야 할 음 듣기</button>
-            <div class="tone-status" id="toneStatus">시작하면 불러야 하는 음을 하나씩 들려줘요</div>
-            <div class="tone-fix" id="toneFix"></div>
-            <div class="scale-row" id="scaleRow"></div>
-            <div class="pitch-panel" aria-label="피치 게이지">
+          <div class="pitch-panel" aria-label="피치 게이지">
               <div class="hz-top"><span class="hz-label">피치 게이지</span><span class="hz-live" id="soundHzLive"><i></i>대기 중</span></div>
               <div class="pp-head">
                 <div class="pp-hz"><span class="hz-num" id="soundHzNum">—</span><span class="hz-unit">Hz</span></div>
@@ -2096,7 +2073,35 @@
               <div class="pp-vib"><button type="button" class="vib-row" data-go="vibrato" aria-label="비브라토 연습으로 가기"><span id="soundVib1">비브라토 —</span><span id="soundTarget">목표 도 261.6 Hz</span><span class="vib-go">연습하기 ›</span></button></div>
               <svg class="hz-svg" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path id="soundHzPath" d="M0 17 L300 17"/></svg>
               <div class="hz-foot"><span>0.1초마다 측정</span><span id="soundHzNote">목표에 가까울수록 파형이 고르게 이어져요</span></div>
+          </div>
+          <div class="sound-main">
+            <div class="piano-wrap" id="pianoWrap">
+              <div class="piano-keys" id="pianoKeys" role="group" aria-label="피아노 건반. 누르면 그 음이 연습할 음이 되고, 꾹 누르면 소리가 이어져요"></div>
             </div>
+          </div>
+          <div class="tone-status" id="toneStatus" aria-live="polite"></div>
+          <div class="tone-fix" id="toneFix"></div>
+          <div class="sound-ctl" id="soundCtl">
+            <div class="transpose-row">
+              <button type="button" class="transpose-btn press press-dark" id="transposeDown" aria-label="반음 내리기"><span class="sign" aria-hidden="true">−</span>반음</button>
+              <div class="key-readout">
+                <span class="kr-main" id="keyName">시작음 도 C4</span>
+                <button type="button" class="key-reset" id="transposeReset" aria-label="기준음으로 돌아가기"><span id="keyOffset">기준음이에요</span></button>
+              </div>
+              <button type="button" class="transpose-btn press press-dark" id="transposeUp" aria-label="반음 올리기"><span class="sign" aria-hidden="true">+</span>반음</button>
+            </div>
+            <button type="button" class="chain-btn press" id="soundChain" aria-pressed="false" aria-label="이어 부르기. 켜면 한 번 끝날 때마다 반음씩 올라가며 계속 불러요"><span class="chain-sw" aria-hidden="true"></span>이어 부르기</button>
+          </div>
+          <div class="range-info" id="soundRangeInfo"></div>
+          <!-- 고침 fb7: 뺀 것(큰 '도' 글자·준비 칩·불러야 할 음 듣기·안내 글·음 칩). 다른 코드가 id로 글을 쓰므로 지우지 않고 숨김 -->
+          <div class="sound-side sound-old" aria-hidden="true">
+            <div class="note-row">
+              <div class="note-big" id="noteBig">도</div>
+              <span class="sound-pos" id="soundPos">준비</span>
+            </div>
+            <!-- 더함(총괄 12-11): 불러야 할 음 다시 듣기 -->
+            <button type="button" class="sound-replay press" id="soundReplay" tabindex="-1" aria-label="불러야 할 음 다시 듣기"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>불러야 할 음 듣기</button>
+            <div class="scale-row" id="scaleRow"></div>
             <p class="sub sound-help">건반을 눌러 시작음을 고를 수 있어요. 롱톤에서는 건반을 꾹 누르고 있으면 그 음이 쭉 이어져요.</p>
           </div>
         </div>
@@ -2660,7 +2665,7 @@
           </button>
           <button type="button" class="prow press press-dark" data-go="sound">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4"/><path d="M8.5 7v10"/><path d="M13 4.5v15"/><path d="M17.5 8v8"/><path d="M21 10.5v3"/></svg></span>
-            <span class="txt"><span class="t">소리 내기</span><span class="d" style="display:block">한 음 길게(롱톤)·음계(스케일)를 건반 소리 따라 불러요.</span><!-- 고침 재리뷰 D2 --></span>
+            <span class="txt"><span class="t">한 음 길게 · 도레미파솔 · 도미솔</span><span class="d" style="display:block">피아노 건반 소리를 따라 불러요.</span><!-- 고침 fb7 12-12: '소리 내기' 대신 연습 이름 --></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="vibrato">
@@ -2928,7 +2933,7 @@
         lesson: { label:'숨 쉬기 시작하기', weak:false, act:lessonCta },
         done:   { label:'오늘로 돌아가기', weak:false, act:function(){ show('today'); } },
         voice:  { label:'부르기 시작하기', weak:false, act:voiceCta },
-        sound:  { label:'소리 내기 시작하기', weak:false, act:soundCta },
+        sound:  { label:'부르기 시작', weak:false, act:soundCta }, /* 고침 fb7 */
         song:   { label:'반주 시작하기', weak:false, act:songCta },
         neck:   { label:'연습으로 돌아가기', weak:false, act:function(){ show('practice'); } },
         vibrato:  { label:'비브라토 연습 시작하기', weak:false, act:function(){ drillCta('vibrato'); } },
@@ -4151,11 +4156,18 @@
       var soundPointers = {};
       function buildPianoKeys(){
         var wrap = $('pianoKeys');
-        var r = rangeForPart(), lo = r.lo - 2, hi = r.hi + 2;
+        /* 고침 fb7 12-12: 파트 음역(앱 PART_RANGES, 파트를 모르면 rangeForPart) 위아래로 3도(반음 3개)씩 더 보여 주고, 양 끝은 흰 건반에서 끝나게 */
+        var r = rangeForPart(), pr = (typeof profilePart !== 'undefined' && PART_RANGES[profilePart] && profilePart !== '모르겠어요') ? PART_RANGES[profilePart] : r;
+        var lo = Math.min(pr.lo, r.lo) - 3, hi = Math.max(pr.hi, r.hi) + 3;
+        function isW(x){ var q = ((x % 12) + 12) % 12; return q === 0 || q === 2 || q === 4 || q === 5 || q === 7 || q === 9 || q === 11; }
+        while (!isW(lo)) lo--;
+        while (!isW(hi)) hi++;
         wrap.innerHTML = '';
         pianoKeysByMidi = {};
         var whites = 0, m, pc;
         for (m = lo; m <= hi; m++){ pc = ((m % 12) + 12) % 12; if (pc === 0 || pc === 2 || pc === 4 || pc === 5 || pc === 7 || pc === 9 || pc === 11) whites++; }
+        wrap.style.setProperty('--wk', whites);
+        wrap.setAttribute('data-lo', lo); wrap.setAttribute('data-hi', hi);
         var seenWhites = 0;
         for (m = lo; m <= hi; m++){
           pc = ((m % 12) + 12) % 12;
@@ -4163,16 +4175,21 @@
           var key = document.createElement('button');
           key.type = 'button';
           key.setAttribute('data-midi', m);
-          key.setAttribute('aria-label', absName(m) + ' 건반. 누르면 음을 들려줘요. 롱톤에서는 꾹 누르고 있으면 소리가 쭉 이어져요');
+          key.setAttribute('aria-label', absName(m) + ' 건반. 누르면 그 음이 연습할 음이 되고, 꾹 누르면 소리가 이어져요');
+          var mark = document.createElement('span');
+          mark.className = 'kmark'; mark.setAttribute('aria-hidden', 'true');
           if (isWhite){
             key.className = 'pkey';
             var lab = document.createElement('span');
-            lab.className = 'klabel'; lab.textContent = ABS_SOL[pc];
+            lab.className = 'klabel'; lab.textContent = ABS_SOL[pc] + (pc === 0 ? (Math.floor(m / 12) - 1) : '');
+            key.appendChild(mark);
             key.appendChild(lab);
             seenWhites++;
           } else {
             key.className = 'pkey black';
-            key.style.left = (seenWhites / whites * 100) + '%';
+            key.appendChild(mark);
+            key.style.left = 'calc(' + (seenWhites / whites * 100) + '% - ' + (31 / whites) + '%)';
+            key.style.width = (62 / whites) + '%';
           }
           (function(midi, el){
             el.addEventListener('pointerdown', function(e){
@@ -4232,6 +4249,11 @@
           info += ' · ' + (steps + 1) + '번 이어 불러요';
         }
         $('soundRangeInfo').innerHTML = info;
+        /* 고침 fb7 12-12: 제목 = 지금 연습 이름. 화면 모양(반음·이어 부르기 줄은 도레미파솔·도미솔에만)은 data-pat으로 */
+        var SOUND_TITLE = { long:'한 음 길게', scale:'도레미파솔', arp:'도미솔', range:'도레미파솔' };
+        if ($('soundTitle')) $('soundTitle').textContent = SOUND_TITLE[soundPattern] || '도레미파솔';
+        $('view-sound').setAttribute('data-pat', soundPattern === 'range' ? 'scale' : soundPattern);
+        $('keyName').textContent = (soundPattern === 'long' ? '연습할 음 ' : '시작음 ') + absName(startMidi());
         if (!soundPlaying && !soundGuideTimer){
           $('noteBig').textContent = pat.sol[0];
           $('soundPos').textContent = '준비 · ' + pat.sol.length + '음';
@@ -4379,58 +4401,59 @@
         soundRangeDone = false;
         buzz();
         stopGuidePreview();
+        /* 고침 fb7 12-12: 반음을 바꾸면 '불러야 할 음 듣기'를 누르지 않아도 새 음들을 피아노로 바로 들려줌(건반이 차례로 초록) */
+        if (typeof srClearKeys === 'function') srClearKeys();
         if (soundPlaying){ renderSoundSetup(); startSound(); }
-        else { renderSoundSetup(); playPianoTone(startMidi()); }
+        else { renderSoundSetup(); playGuidePreview(); }
       }
+      /* 고침 fb7 12-12: 건반을 누르면 그 음이 연습할 음(도레미파솔·도미솔은 시작음)이 되고, 녹음 그랜드 피아노로 누르는 동안 이어짐.
+         도레미파솔·도미솔은 손을 뗄 때 시작음을 정함(세로 화면에서 건반을 밀어 옮길 때 잘못 바뀌지 않게). 부르는 중에는 한 음 길게만 건반으로 음을 바꿈 */
+      var soundKeyPending = null;
       function keyPress(midi){
         var r = rangeForPart();
+        if (soundPlaying && soundPattern !== 'long') return;
         buzz();
+        stopGuidePreview();
+        if (typeof srClearKeys === 'function') srClearKeys();
+        soundKeyPending = null;
+        soundHeldMidi = midi;
         if (soundPattern === 'long'){
-          if (soundPlaying) stopSound();
-          stopGuidePreview();
-          if (midi >= r.lo && midi <= r.hi){
-            soundStartMidi = midi;
-            transposeSemi = midi - soundBaseMidi;
-            soundRangeDone = false;
-          }
-          soundHeldMidi = midi;
+          soundStartMidi = midi;
+          transposeSemi = midi - soundBaseMidi;
+          soundRangeDone = false;
           startSustainTone(midi);
           renderSoundSetup();
           markPiano(midi);
           var f = midiFreq(midi);
-          $('noteBig').textContent = ABS_SOL[((midi % 12) + 12) % 12];
-          $('soundPos').textContent = '누르는 중';
-          $('toneStatus').textContent = absName(midi) + ' 음이 쭉 이어져요';
-          $('toneFix').textContent = '떼면 소리가 멈춰요. 따라 길게 불러요.';
-          soundGauge.set(f, f, absName(midi), true);
-          var live = $('soundHzLive');
-          if (live){ live.classList.add('on'); live.innerHTML = '<i></i>듣는 중'; }
+          $('soundNoteName').textContent = '목표 ' + absName(midi) + ' · ' + f.toFixed(1) + ' Hz';
+          $('toneStatus').textContent = absName(midi) + (soundPlaying ? ' · 손을 떼면 들을게요' : ' 음이에요');
+          $('toneFix').textContent = soundPlaying ? '' : '같은 음을 길게 불러요.';
+          if (soundPlaying && typeof srRetarget === 'function') srRetarget();
           return;
         }
-        stopGuidePreview();
         var selectable = midi >= r.lo && midi <= maxStartMidi();
-        if (selectable && midi !== soundStartMidi){
-          soundStartMidi = midi;
-          transposeSemi = midi - soundBaseMidi;
-          soundRangeDone = false;
-          if (soundPlaying){ renderSoundSetup(); startSound(); return; }
-          renderSoundSetup();
-        }
-        playPianoTone(midi);
+        if (selectable) soundKeyPending = midi;
+        startSustainTone(midi);
         markPiano(midi);
-        $('noteBig').textContent = ABS_SOL[((midi % 12) + 12) % 12];
-        $('toneStatus').textContent = absName(midi) + ' 음이에요' + (selectable ? '. 이 음부터 시작해요.' : '');
-        $('toneFix').textContent = '';
+        $('toneStatus').textContent = absName(midi) + ' 음이에요';
+        $('toneFix').textContent = selectable ? '' : '시작음은 ' + absName(r.lo) + '부터 ' + absName(maxStartMidi()) + '까지 골라요.';
       }
-      function keyRelease(midi){
+      function keyRelease(midi, cancel){
         if (soundHeldMidi !== midi) return;
         soundHeldMidi = null;
         stopSustainTone();
+        if (soundPattern !== 'long' && soundKeyPending === midi && !cancel && !soundPlaying){
+          soundStartMidi = midi;
+          transposeSemi = midi - soundBaseMidi;
+          soundRangeDone = false;
+          renderSoundSetup();
+          $('toneStatus').textContent = '시작음 ' + absName(midi);
+          $('toneFix').textContent = '';
+        }
+        soundKeyPending = null;
         markPiano(null);
         if (soundPattern === 'long' && !soundPlaying){
           renderSoundSetup();
-          $('toneStatus').textContent = '건반을 꾹 누르고 있으면 그 음이 쭉 이어져요';
-          $('toneFix').textContent = '';
         }
       }
       window.addEventListener('pointerup', function(e){
@@ -4443,7 +4466,7 @@
         var midi = soundPointers[e.pointerId];
         if (midi === undefined) return;
         delete soundPointers[e.pointerId];
-        keyRelease(midi);
+        keyRelease(midi, true); /* 고침 fb7: 건반을 밀어 옮기다 취소되면 시작음을 바꾸지 않음 */
       });
       $('transposeDown').addEventListener('click', function(){ setTranspose(transposeSemi - 1); });
       $('transposeUp').addEventListener('click', function(){ setTranspose(transposeSemi + 1); });
@@ -4453,6 +4476,7 @@
         patternBtns[pb].addEventListener('click', function(){
           var p = this.getAttribute('data-pattern');
           buzz();
+          if (typeof srClearKeys === 'function') srClearKeys(); /* 고침 fb7: 연습을 바꾸면 건반 위 결과 색을 지움 */
           if (p !== soundPattern){
             soundPattern = p;
             soundRangeDone = false;
@@ -4607,7 +4631,7 @@
         $('soundHzNote').textContent = '목표에 가까울수록 파형이 고르게 이어져요';
         renderSoundSetup();
         if (current === 'sound'){
-          ctaBtn.textContent = '소리 내기 시작하기';
+          ctaBtn.textContent = '부르기 시작'; /* 고침 fb7 */
           ctaBtn.classList.remove('weak');
         }
       }
@@ -5864,32 +5888,32 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=L1212-2203"></script>
-    <script src="js/parts.js?v=L1212-2203"></script>
-    <script src="js/voice.js?v=L1212-2203"></script>
-    <script src="js/choir-sound.js?v=L1212-2203"></script>
-    <script src="js/soundkit.js?v=L1212-2203"></script>
-    <script src="js/ear.js?v=L1212-2203"></script>
-    <script src="js/xrayfig.js?v=L1212-2203"></script>
-    <script src="js/v3wire.js?v=L1212-2203"></script>
-    <script src="js/v3more.js?v=L1212-2203"></script>
-    <script src="js/v3prep.js?v=L1212-2203"></script>
-    <script src="js/v3final.js?v=L1212-2203"></script>
-    <script src="js/v3vib.js?v=L1212-2203"></script>
-    <script src="js/v3drills.js?v=L1212-2203"></script>
-    <script src="js/v3breath.js?v=L1212-2203"></script>
-    <script src="js/v3score.js?v=L1212-2203"></script>
-    <script src="js/v3karaoke.js?v=L1212-2203"></script>
-    <script src="js/feature-keys.js?v=L1212-2203"></script>
-    <script src="js/feature-streak.js?v=L1212-2203"></script>
-    <script src="js/feature-share.js?v=L1212-2203"></script>
-    <script src="js/v3singsync.js?v=L1212-2203"></script>
-    <script src="js/v3singers.js?v=L1212-2203"></script>
-    <script src="js/v3install.js?v=L1212-2203"></script>
-    <script src="js/v3guard.js?v=L1212-2203"></script>
-    <script src="js/v13.js?v=L1212-2203"></script>
-    <script src="js/v13les.js?v=L1212-2203"></script>
-    <script src="js/v13today.js?v=L1212-2203"></script>
+      <script src="js/engine.js?v=L1212-2209"></script>
+    <script src="js/parts.js?v=L1212-2209"></script>
+    <script src="js/voice.js?v=L1212-2209"></script>
+    <script src="js/choir-sound.js?v=L1212-2209"></script>
+    <script src="js/soundkit.js?v=L1212-2209"></script>
+    <script src="js/ear.js?v=L1212-2209"></script>
+    <script src="js/xrayfig.js?v=L1212-2209"></script>
+    <script src="js/v3wire.js?v=L1212-2209"></script>
+    <script src="js/v3more.js?v=L1212-2209"></script>
+    <script src="js/v3prep.js?v=L1212-2209"></script>
+    <script src="js/v3final.js?v=L1212-2209"></script>
+    <script src="js/v3vib.js?v=L1212-2209"></script>
+    <script src="js/v3drills.js?v=L1212-2209"></script>
+    <script src="js/v3breath.js?v=L1212-2209"></script>
+    <script src="js/v3score.js?v=L1212-2209"></script>
+    <script src="js/v3karaoke.js?v=L1212-2209"></script>
+    <script src="js/feature-keys.js?v=L1212-2209"></script>
+    <script src="js/feature-streak.js?v=L1212-2209"></script>
+    <script src="js/feature-share.js?v=L1212-2209"></script>
+    <script src="js/v3singsync.js?v=L1212-2209"></script>
+    <script src="js/v3singers.js?v=L1212-2209"></script>
+    <script src="js/v3install.js?v=L1212-2209"></script>
+    <script src="js/v3guard.js?v=L1212-2209"></script>
+    <script src="js/v13.js?v=L1212-2209"></script>
+    <script src="js/v13les.js?v=L1212-2209"></script>
+    <script src="js/v13today.js?v=L1212-2209"></script>
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 <style id="kr-motion">
 /* 뮤즈 10차 모션(kr-final-motion.css를 옮김, 순수 CSS). 실시간 음정 점·선·가사 차오름에는 모션을 주지 않음.
@@ -5930,9 +5954,10 @@
   .kr-sing.kr-mic .kr-scard::after{display:none}
 }
 </style>
-<link rel="stylesheet" href="css/v13.css?v=L1212-2203" />
-<link rel="stylesheet" href="css/v13today.css?v=L1212-2203" />
-<link rel="stylesheet" href="css/v13kr.css?v=L1212-2203" />
-<link rel="stylesheet" href="css/v13voice.css?v=L1212-2203" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
-<div id="labBadge">시험판 1212-2203</div></body>
+<link rel="stylesheet" href="css/v13.css?v=L1212-2209" />
+<link rel="stylesheet" href="css/v13today.css?v=L1212-2209" />
+<link rel="stylesheet" href="css/v13kr.css?v=L1212-2209" />
+<link rel="stylesheet" href="css/v13voice.css?v=L1212-2209" /><!-- 총괄 fb6 12-12: 부르면서 확인하기 = 예전 '그냥 부르기' 모양 -->
+<link rel="stylesheet" href="css/v13sound.css?v=L1212-2209" /><!-- fb7 12-12: 소리 내기 = 한 화면 큰 피아노(한 음 길게·도레미파솔·도미솔) -->
+<div id="labBadge">시험판 1212-2209</div></body>
 </html>

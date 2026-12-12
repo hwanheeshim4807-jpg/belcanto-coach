@@ -350,7 +350,11 @@ function vfPaint(){var ph=vfPhone();if(!ph||!VF.on)return;var q=vfQ(),t=q==='goo
   ph.style.setProperty('--vf',vfMix(VF.s));if(ph.getAttribute('data-vf')!==q)ph.setAttribute('data-vf',q);}
 function vfFx(){if(!VOICE_ST||!window.BCFig)return null;var q=vfQ();if(q!=='bad'&&q!=='warn')return null;var X=BCFig.XPRESETS;
   if(VOICE_ST===X.pressed.st)return{neck:1};if(VOICE_ST===X.breathy.st)return{breathy:1};if(VOICE_ST.support==='weak')return{dia:1};return null;}
-function vfFxPaint(F,fx){var E=F.x&&F.x.el;if(E&&fx.breathy&&E['tg-lar'])E['tg-lar'].setAttribute('fill','#E5484D');}
+/* 그림 속 문제 이름표: 작은 빨간 받침(11 단위 글씨, 화면에서 8px쯤)은 숨기고, 그 자리 이름표(성대·횡격막, 화면 14px)를 빨간 한 낱말로 바꿈(예전 '목이 눌려요' 빨간 이름표처럼).
+   문제가 사라지면 그림(tag)이 원래 이름·색으로 되돌림. 지시선 빨강은 css(:has) */
+var VF_TAG={neck:['lar','목 조임'],breathy:['lar','숨 섞임'],dia:['dia','숨 받침']};
+function vfFxPaint(F,fx){var E=F.x&&F.x.el;if(!E)return;for(var k in fx){var m=VF_TAG[k];if(!m||!fx[k])continue;var T=E['l-'+m[0]],R=E['tg-'+m[0]];
+  if(R)R.setAttribute('opacity','0');if(T){if(T.textContent!==m[1])T.textContent=m[1];T.setAttribute('fill','#E5484D');}}}
 function vfInitFig(){var F=FIG.voice;if(!F||F.vfInit)return;F.vfInit=1;
   /* 숨 섞임 안개를 이 그림에서만 빨갛게(예전 파랑 → 문제 부위 빨강) */
   var g=F.host.querySelector('radialGradient[id$="mistg"]');if(g)[].forEach.call(g.querySelectorAll('stop'),function(s){s.setAttribute('stop-color','#ff4b3e');});
