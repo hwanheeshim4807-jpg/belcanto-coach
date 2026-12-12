@@ -156,3 +156,8 @@ body.v13t-on #v13tMoreBtn{ display:flex; align-items:center; justify-content:cen
   .v13t-sheet .sess-row,.v13t-sheet .focus-row{ min-height:52px; padding:4px 2px !important; }
 }
 .v13t-sheet .v13t-cap{ display:none !important; }
+
+/* fb11: '모음 연습과 딕션' 드릴 들어가는 길 숨김(코드·데이터는 그대로) */
+#view-practice .prow[data-go="vowel"],.focus-row[data-go="vowel"],.sess-row[data-go="vowel"],#thGo.v13-novow-hide{ display:none !important; }
+.v13-les.v13-novow.is-last .v13-les-go{ display:none !important; }
+.v13-les.v13-novow.is-last .v13-les-later{ min-height:56px; background:#09131F; color:#fff; }

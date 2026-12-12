@@ -252,3 +252,37 @@
   render();
   window.BCTodayV13 = { render:render, state:state, plan:plan, openMore:function(){ openSheetV(moreSheet); }, openNeck:function(){ openSheetV(neckSheet); }, close:function(){ closeSheets(); } };
 })();
+
+/* =====================================================================
+   fb11(12-12 사용자): '모음 연습과 딕션' 드릴은 화면에서 뺌 — 코드·데이터는 그대로, 들어가는 길만 숨김
+   - 연습 탭 줄 · 고민 맞춤 줄(data-go="vowel")은 css/v13today.css에서 숨김
+   - 이론 '모음과 딕션': 상세의 #thGo 숨김, 카드 레슨 마지막 장은 '연습하러 가기' 없이 '다 했어요' 한 단추
+   ===================================================================== */
+(function(){
+  'use strict';
+  var VOW_T = '모음과 딕션';
+  function el(id){ return document.getElementById(id); }
+  function isVow(){ var t = el('thTitle'); return !!t && t.textContent.trim() === VOW_T; }
+  var later0 = null, q0 = null;
+  function sync(){
+    var on = isVow();
+    var go = el('thGo'); if (go) go.classList.toggle('v13-novow-hide', on);
+    var box = el('v13Les'); if (!box) return;
+    box.classList.toggle('v13-novow', on);
+    var later = box.querySelector('.v13-les-later');
+    if (later){ if (later0 == null) later0 = later.textContent; var want = on ? '다 했어요' : later0; if (later.textContent !== want) later.textContent = want; }
+    if (on && box.classList.contains('is-last')){
+      var q = box.querySelector('.v13-les-endq'); if (q && q.textContent !== '잘 봤어요!') q.textContent = '잘 봤어요!';
+      var sub = box.querySelector('.v13-les-endsub'); if (sub) sub.style.display = 'none';
+    }
+  }
+  function hook(){
+    var box = el('v13Les'), t = el('thTitle');
+    if (window.MutationObserver){
+      if (box) new MutationObserver(sync).observe(box, { attributes:true, attributeFilter:['class'], childList:true, subtree:true });
+      if (t) new MutationObserver(sync).observe(t, { childList:true, characterData:true, subtree:true });
+    }
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();

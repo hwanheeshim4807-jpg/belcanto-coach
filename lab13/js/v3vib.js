@@ -180,10 +180,11 @@ function frame(){if(!S.on)return;
     else if(now-S.candT>350){S.shown=J;S.shownT=now;S.cand=null;}
     var sh=S.shown,n=null;if(now-S.numT>200){S.numT=now;n=nums(mode,M);}
     draw(tn,COL[sh.q]);render({q:sh.q,t:sh.t,s:sh.w+'\n'+sh.f,n:n});}
+  try{vb8Live(tn,M);}catch(e){}
   S.raf=requestAnimationFrame(frame);}
 
 /* ---------- 켜고 끄기 ---------- */
-function stopExample(){if(S.ex){clearTimeout(S.ex);S.ex=null;if(window.BCSound)BCSound.stop();}}
+function stopExample(){try{vb8ExStop();}catch(e){}if(S.ex){clearTimeout(S.ex);S.ex=null;if(window.BCSound)BCSound.stop();}}
 function micStart(){var st=drillState.vibrato;stopExample();if(window.BCSound)BCSound.stop();
   S.lastRead=null;S.want=true;S.shown=null;S.cand=null;S.ref=null;S.pts=[];S.lastD='';S.lastTxt=null;
   setCard('wait');setT(E('vibRead'),'마이크 켜는 중');setT(E('vibStatus'),'마이크 켜는 중');setT(E('vibSub'),'편한 음으로 길게 내 주세요');
@@ -192,12 +193,12 @@ function micStart(){var st=drillState.vibrato;stopExample();if(window.BCSound)BC
     if(tok!==S.tok)return;/* 빠르게 멈춤·다시 시작: 앞 요청 결과는 버림 */
     if(!S.want||!st.running){if(ok&&!S.on&&(BCMic.on||BCMic.pending))BCMic.stop();return;}
     S.want=false;
-    if(!ok||!BCMic.src){window.stopDrill('vibrato');setT(E('vibRead'),'마이크를 쓸 수 없어요');setT(E('vibStatus'),'마이크를 쓸 수 없어요');setT(E('vibSub'),BCMic.err||'마이크를 확인해 주세요');setCard('bad');return;}
+    if(!ok||!BCMic.src){window.stopDrill('vibrato');try{vb8Msg('bad',BCMic.errShort||'마이크를 쓸 수 없어요');}catch(e){}setT(E('vibRead'),'마이크를 쓸 수 없어요');setT(E('vibStatus'),'마이크를 쓸 수 없어요');setT(E('vibSub'),BCMic.err||'마이크를 확인해 주세요');setCard('bad');return;}
     var c=ensureCtx();S.ctx=c;S.sr=c.sampleRate;S.an=c.createAnalyser();S.an.fftSize=S.sr>60000?8192:4096;S.an.smoothingTimeConstant=0;
     BCMic.src.connect(S.an);S.src=BCMic.src;S.buf=new Float32Array(S.an.fftSize);S.hop=Math.round(S.sr*0.01);S.last0=0;S.stall0=0;S.on=true;S.raf=requestAnimationFrame(frame);
     vibWatch(true);});}
 /* 고침 12-11 마이크: 공용 회색 안내 줄(다시 켜기) · 다시 켜면 새 마이크에 분석기를 다시 이음 · 트랙이 끊기면 멈추고 이유를 씀 */
-function vibWatch(on){if(S.watch){S.watch.stop();S.watch=null;}if(!on||!BCMic.watch)return;S.watch=BCMic.watch({after:E('vibSub')});}
+function vibWatch(on){if(S.watch){S.watch.stop();S.watch=null;}if(!on||!BCMic.watch)return;S.watch=BCMic.watch(VB&&VB.stage?{host:VB.stage}:{after:E('vibSub')});}
 if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(!S.on)return;
   if(e.type==='restarted'&&S.an&&BCMic.src&&S.src!==BCMic.src){try{BCMic.src.connect(S.an);S.src=BCMic.src;S.last0=0;}catch(x){console.warn(x);}}
   else if(e.type==='dead'){window.stopDrill('vibrato');setCard('bad');setT(E('vibStatus'),'마이크가 끊겼어요');setT(E('vibSub'),BCMic.err||'다시 켜 주세요');setT(E('vibRead'),'—');}});
@@ -205,7 +206,7 @@ function micStop(){var was=S.on||S.want;S.on=false;S.want=false;cancelAnimationF
   if(S.an){try{S.src&&S.src.disconnect(S.an);}catch(e){}try{BCMic.src&&BCMic.src!==S.src&&BCMic.src.disconnect(S.an);}catch(e){}try{S.an.disconnect();}catch(e){}S.an=null;}
   if(was&&(BCMic.on||BCMic.pending))BCMic.stop();return was;}
 /* 멈춘 뒤: 마지막 파형·판정을 그대로 남겨 둠(없으면 대기 그림) */
-function afterStop(){if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});}
+function afterStop(){try{vb8End();}catch(e){}if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});}
   else{setCard('');drawIdle();setT(E('vibRead'),'—');}}
 
 var _dc=window.drillCta;
