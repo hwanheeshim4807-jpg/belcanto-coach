@@ -43,7 +43,7 @@ function beep(kind){var c=ctx();if(!c)return;var o=c.createOscillator(),g=c.crea
   o.connect(g);g.connect(dest(c));o.start(t);o.stop(t+0.2);BR.nodes.push(o);o.onended=function(){var i=BR.nodes.indexOf(o);if(i>=0)BR.nodes.splice(i,1);};}
 function later(fn,ms){BR.timers.push(setTimeout(fn,ms));}
 function stopNoise(){BR.nodes.slice().forEach(function(n){try{n.stop();}catch(e){}});BR.nodes=[];}
-function hush(){try{if(BR.say)BR.say.stop();}catch(e){}BR.say=null;}
+function hush(){try{if(BR.say)BR.say.stop();}catch(e){}BR.say=null;if(BR.tts){BR.tts=null;try{speechSynthesis.cancel();}catch(e){}}}
 function stopSounds(){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();hush();}
 
 /* 녹음 안내 목소리: 옛 앱 TR_CLIP과 같은 문장 → 이 레슨에 맞는 4개만 씀(br_r1~3은 "n초, 화면을 눌러요"라 이 흐름과 안 맞음) */
@@ -51,7 +51,29 @@ var CLIP={count:'br_count'/* 셋 세고 들이쉬어요 */,'in':'br_in'/* 코로
 function prefetch(){for(var k in CLIP){(function(n){if(BR.raw[n])return;BR.raw[n]=fetch('audio/guide/'+n+'.mp3').then(function(r){return r.ok?r.arrayBuffer():null;}).catch(function(){return null;});})(CLIP[k]);}}
 function decodeAll(){var c=ctx();if(!c)return;prefetch();for(var k in CLIP){(function(n){if(BR.buf[n])return;BR.buf[n]='loading';
   BR.raw[n].then(function(a){if(!a){BR.buf[n]='fail';return;}return c.decodeAudioData(a.slice(0)).then(function(b){BR.buf[n]=b;});}).catch(function(){BR.buf[n]='fail';});})(CLIP[k]);}}
-function say(key){var c=ctx(),b=BR.buf[CLIP[key]];if(!c||!b||typeof b==='string')return false;hush();
+/* 13차(12-12) 사용자: "테너 선생님도 목소리가 여자. 남자/여자 파트에 맞게 구분해 줘."
+   녹음(Sohee)은 여자 목소리뿐이고 남자 녹음은 없음 → 남자 파트(테너·바리톤·베이스)일 때만 같은 문장을
+   기기 한국어 음성 합성으로 읽음. 이름으로 남자 목소리를 찾고, 없으면 아무 한국어 목소리를 pitch 낮춰 대신.
+   여자 파트·'모르겠어요'(partVal 기본 = 알토 → 여자 선생님 그림)는 녹음 그대로. */
+var SAYTXT={count:'셋 세고 들이쉬어요.','in':'코로 들이쉬세요.',hold:'멈추고, 삑 하면 내쉬어요.',end:'끝났어요. 수고했어요.'};
+var MALE_PART={'테너':1,'바리톤':1,'베이스':1};
+var MALE_RE=/injoon|hyunsu|minsu|jinho|gookmin|bongjin|seonghun|\bmale\b|인준|현수|민수|남성|남자|ko-kr-x-ko[bcd]/i,FEMALE_RE=/female|heami|sunhi|yuna|sora|seoyeon|jimin|yujin|해미|선히|유나|소라|서연|여성|여자|ko-kr-x-ism|ko-kr-x-koa/i;
+function curPart(){try{if(typeof partVal!=='undefined'&&partVal)return partVal;}catch(e){}return LS.get('bc3_part','');}
+function maleTeacher(){return !!MALE_PART[curPart()];}
+function koVoices(){try{return window.speechSynthesis?speechSynthesis.getVoices().filter(function(v){return /^ko/i.test(v.lang||'');}):[];}catch(e){return [];}}
+/* 남자 목소리 고르기: 이름에 남자 표시 → (온라인/Natural 먼저). 없으면 여자 표시 없는 것 → 그래도 없으면 첫 한국어 목소리 + pitch 낮춤 */
+function pickMale(){var vs=koVoices(),m=vs.filter(function(v){return MALE_RE.test(v.name+' '+v.voiceURI);});
+  if(m.length){m.sort(function(a,b){return (/natural|online/i.test(b.name)?1:0)-(/natural|online/i.test(a.name)?1:0);});return {v:m[0],male:true};}
+  var u=vs.filter(function(v){return !FEMALE_RE.test(v.name+' '+v.voiceURI);});
+  return {v:u[0]||vs[0]||null,male:false};}
+function sayTts(key){var t=SAYTXT[key];if(!t||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return false;hush();
+  try{var p=pickMale(),u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(p.v)u.voice=p.v;u.rate=1.0;u.pitch=p.male?1.0:0.55;
+    BR.ttsName=(p.v?p.v.name:'(기본 한국어)')+(p.male?'':' · pitch 0.55');BR.tts=u;speechSynthesis.cancel();speechSynthesis.speak(u);
+    u.onend=u.onerror=function(){if(BR.tts===u)BR.tts=null;};return true;}catch(e){return false;}}
+try{if(window.speechSynthesis)speechSynthesis.getVoices();}catch(e){}/* 목소리 목록을 미리 깨움(크롬은 처음 부를 때 빈 목록) */
+window.BCBreathVoice={male:maleTeacher,pick:pickMale,last:function(){return BR.ttsName||'';},text:SAYTXT};
+function say(key){if(maleTeacher()&&sayTts(key))return true;
+  var c=ctx(),b=BR.buf[CLIP[key]];if(!c||!b||typeof b==='string')return false;hush();
   var s=c.createBufferSource(),g=c.createGain();g.gain.value=1;s.buffer=b;s.connect(g);g.connect(dest(c));s.start();BR.say=s;s.onended=function(){if(BR.say===s)BR.say=null;};return true;}
 
 /* =========================================================
