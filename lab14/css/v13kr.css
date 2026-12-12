@@ -1,0 +1,139 @@
+/* 벨칸토 v13 — 노래방 부르기 화면 피드백 4차(12-12, fb4). js/v3karaoke.js의 fb4 블록과 짝.
+   네이비 무대 #09131F · 무대 주 단추(▶/⏸)는 흰 채움 · 보조는 유리(테두리 1.5px) · 켜진 것은 흰 채움 · 14px 미만 금지.
+   판정 바탕색은 예전 배포본(bc-46, css/final.css --leaf/--honey/--coral) 값 그대로 진하게. */
+
+/* ---------- 머리: ← 제목 ⋯ / 듣기 방식(악보 위) ---------- */
+.kr-sing .kr-hd{flex:none;min-width:0}
+.kr-sing .kr-tbar{display:flex;align-items:center;gap:4px;min-width:0}
+.kr-sing .kr-tbar>.kr-top{flex:1 1 auto;min-width:0}
+.kr-ib{flex:none;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;font:inherit;
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);color:#fff;transition:transform .08s ease,background-color .15s ease;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.kr-ib svg{width:22px;height:22px;display:block}
+.kr-ib:active,.kr-pp:active,.kr-endb:active,.kr-mrow:active{transform:scale(.97)}
+.kr-ib:focus-visible,.kr-pp:focus-visible,.kr-endb:focus-visible,.kr-mrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kr-tbar .kr-ib{background:none;border-color:transparent}
+.kr-tbar .kr-ibk svg{width:26px;height:26px}
+.kr-scr .kr-sing .kr-mode{display:flex;flex-wrap:nowrap;gap:8px;margin-top:8px}
+.kr-scr .kr-sing .kr-mode .kr-chip{flex:1 1 0;min-width:0;padding:0 8px}
+.kr-scr .kr-sing .kr-mode .kr-chip[hidden]{display:none}
+
+/* ---------- 지금 화면에서 되풀이하던 글 숨김(코드는 남김) ---------- */
+.kr-scr .kr-sing .kr-view,
+.kr-scr .kr-sing .kr-legend,
+.kr-scr .kr-sing .kr-safe,
+.kr-scr .kr-res .kr-safe,
+.kr-scr #krPartLab,
+.kr-scr .kr-lpg .kr-lpg2,
+.kr-scr #krChipNote,
+.kr-scr #krCkSub2,
+.kr-scr .kr-res .kr-gcard>.kr-sm:first-child,
+.kr-scr .kr-sing .kr-bot>.kr-ctl:not(.kr-mode){display:none !important}
+.kr-scr .kr-sing .kr-shead{justify-content:flex-end}
+/* 가사: 지금 부르는 한 줄만 악보 바로 아래 크게(채움 효과 그대로). 상자 바탕·테두리·이름표·다음 줄은 숨김 */
+.kr-scr .kr-sing .kr-lyr{background:transparent !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;padding:0 4px !important;margin-top:10px !important}
+.kr-scr .kr-sing .kr-lyr .kr-lab,.kr-scr .kr-sing .kr-lyr .kr-l2,.kr-scr .kr-sing .kr-qw{display:none !important}
+.kr-scr .kr-sing .kr-l1{font-size:20px !important;line-height:28px !important;font-weight:700 !important;margin:0 !important;min-height:28px}
+.kr-scr .kr-sing .kr-pron{color:rgba(255,255,255,.85) !important;font-size:15px !important;margin:2px 0 0}
+.kr-scr .kr-sing .kr-pron .kr-pc{color:rgba(255,255,255,.75) !important}
+@media (orientation:landscape) and (max-height:639px){.kr-scr .kr-sing .kr-lyr{margin-top:4px !important}.kr-scr .kr-sing .kr-l1{font-size:18px !important;line-height:24px !important;min-height:24px}}
+
+/* 경고 한 줄(이어폰 권함·다른 소리 섞임 등)만 위에 잠깐. 마디 팁은 안 보임 */
+.kr-scr .kr-sing .kr-tip{display:none !important}
+.kr-scr .kr-sing .kr-tip.kr-on{display:block !important;position:fixed;z-index:6;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  max-width:min(92vw,560px);box-sizing:border-box;margin:0;padding:10px 16px;border-radius:9999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:14px !important;line-height:20px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);-webkit-line-clamp:unset}
+.kr-scr .kr-sing .kr-tip.kr-fade{opacity:1}
+.kr-scr .kr-sing .kr-tip>b{display:none}
+
+/* ---------- 판정: 점 + 악보 바탕색 늘 같이 ---------- */
+.kr-scr[data-view="color"] .kr-sys .kr-tr{display:inline}
+.kr-sys .kr-tr circle{stroke:#09131F;stroke-width:1.3px}
+.kr-scr[data-q="g"]:has(.kr-sing) .kr-scard{background:#5FC892 !important}
+.kr-scr[data-q="w"]:has(.kr-sing) .kr-scard{background:#F6BE3F !important}
+.kr-scr[data-q="b"]:has(.kr-sing) .kr-scard{background:#FF8368 !important}
+.kr-scr[data-q]:has(.kr-sing) .kr-scard{transition:none !important}
+.kr-scr[data-q]:has(.kr-sing) .kr-scard .kr-sm{color:#09131F !important}
+.kr-scr[data-view="color"][data-q] .kr-sys .kr-cur .kr-h{fill:#09131F !important;stroke:#09131F !important}
+.kr-scr[data-view="color"][data-q] .kr-sys .kr-cur .kr-ho{fill:#09131F !important}
+.kr-scr[data-view="color"][data-q] .kr-sys .kr-cur .kr-st{stroke:#09131F !important}
+.kr-scr[data-view="color"][data-q] .kr-sys .kr-ly.kr-cur{fill:#09131F}
+/* 박자 표시 */
+.kr-sys .kr-tm rect{fill:#09131F}
+.kr-sys .kr-tm text{fill:#fff;font-size:14px;font-weight:800;text-anchor:middle;font-family:inherit}
+.kr-res .kr-tmres{margin-top:6px;font-weight:700;color:#191F28}
+
+/* ---------- 아래 재생 막대: 🔁 ⟲ (▶) 1× 끝내기 ---------- */
+.kr-scr .kr-sing .kr-tp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px;margin-top:auto;padding-top:12px}
+.kr-scr .kr-sing .kr-tps{display:flex;align-items:center;gap:10px;min-width:0}
+.kr-scr .kr-sing .kr-tps:first-child{justify-content:flex-end}
+.kr-ibt{width:48px;height:48px}
+.kr-ibt[aria-pressed="true"]{background:#fff;border-color:#fff;color:#09131F}
+.kr-ibt[hidden]{display:none}
+.kr-rate{font-size:16px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.kr-scr .kr-sing .kr-pp{box-sizing:border-box;width:68px;height:68px;min-width:68px;border-radius:50%;border:0;background:#fff;color:#09131F;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);transition:transform .08s ease;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.kr-pp svg{width:32px;height:32px}
+.kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{flex:none;box-sizing:border-box;width:auto;height:48px;min-height:48px;padding:0 16px;border-radius:9999px !important;background:rgba(255,255,255,.12) !important;
+  color:#fff !important;border:1.5px solid rgba(255,255,255,.55) !important;font:inherit;font-size:15px !important;font-weight:700 !important;cursor:pointer;white-space:nowrap;-webkit-touch-callout:none;user-select:none}
+.kr-scr .kr-sing .kr-foot:not(:has(>:not([hidden]))){display:none}
+/* 예시 녹음을 듣는 동안 구간 반복은 못 씀(박을 모름) */
+.kr-scr[data-ex="1"]:not([data-exapp]) #krLoop{visibility:hidden}
+
+/* ---------- 이름표 · 첫 말풍선 ---------- */
+.kr-tag{position:fixed;z-index:120;pointer-events:none;background:#fff;color:#09131F;font-size:14px;line-height:20px;font-weight:700;padding:4px 10px;border-radius:9999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.kr-hint{position:absolute;z-index:3;left:8px;right:8px;top:8px;margin:0;background:rgba(9,19,31,.94);color:#fff;font-size:14px;line-height:21px;font-weight:600;border-radius:14px;padding:8px 12px;text-align:center;pointer-events:none;word-break:keep-all}
+.kr-hint[hidden]{display:none}
+.kr-hint i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 1px 6px;vertical-align:middle}
+.kr-hint i:first-child{margin-left:0}
+.kr-hint i.g{background:#5FC892}.kr-hint i.b{background:#FF8368}
+
+/* ---------- 더보기 시트 ---------- */
+.kr-more{position:fixed;inset:0;z-index:110}
+.kr-more[hidden]{display:none}
+.kr-mdim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.kr-msheet{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;box-sizing:border-box;background:#fff;color:#191F28;border-radius:24px 24px 0 0;padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto}
+.kr-mhd{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.kr-mhd b{font-size:18px;line-height:25px;font-weight:700}
+.kr-msheet .kr-ib{background:#F2F4F6;border:0;color:#191F28}
+.kr-mlist{display:flex;flex-direction:column;margin-top:4px}
+.kr-mrow{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;box-sizing:border-box;border:0;border-bottom:1px solid #F2F4F6;background:none;padding:0 2px;font:inherit;font-size:16px;font-weight:600;color:#191F28;text-align:left;cursor:pointer;transition:transform .08s ease}
+.kr-mrow:last-child{border-bottom:0}
+.kr-mrow[hidden]{display:none}
+.kr-mrow svg{width:24px;height:24px;flex:none}
+.kr-mrow .kr-mt{flex:1;min-width:0}
+.kr-mrow:focus-visible{outline:2px solid #09131F}
+.kr-sw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:#D1D6DB;transition:background-color .15s ease}
+.kr-sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s ease}
+.kr-mrow[aria-pressed="true"] .kr-sw{background:#09131F}
+.kr-mrow[aria-pressed="true"] .kr-sw::after{transform:translateX(18px)}
+
+/* ---------- 휴대폰 가로: 제목 줄 오른쪽에 듣기 방식, 아래 재생 막대 한 줄 ---------- */
+@media (orientation:landscape) and (max-height:639px){
+  .kr-scr .kr-sing .kr-hd{display:flex;align-items:center;gap:8px}
+  .kr-scr .kr-sing .kr-hd>.kr-tbar{flex:1 1 auto;min-width:0}
+  .kr-scr .kr-sing .kr-mode{margin-top:0;flex:0 0 auto}
+  .kr-scr .kr-sing .kr-mode .kr-chip{flex:none;padding:0 14px}
+  .kr-scr .kr-sing .kr-bot{flex-direction:column !important;align-items:stretch !important;flex:1 !important;margin-top:0 !important}
+  .kr-scr .kr-sing .kr-tp{padding-top:6px}
+  .kr-scr .kr-sing .kr-pp{width:56px;height:56px;min-width:56px}
+  .kr-pp svg{width:28px;height:28px}
+  .kr-ibt{width:44px;height:44px}
+  .kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{height:44px;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-sw,.kr-sw::after{transition:none !important}.kr-ib:active,.kr-pp:active,.kr-endb:active,.kr-mrow:active{transform:none}}
+
+/* 결과 화면: 회색 평가 카드 안 글은 진한 글자(무대 흰 글이 물려 안 보이던 것 고침) */
+.kr-scr .kr-res .kr-gcard,.kr-scr .kr-res .kr-gcard .kr-eval{color:#191F28 !important}
+.kr-scr .kr-res .kr-gcard .kr-sub{color:#4E5968 !important}
+/* 구간 반복: 범위는 악보 위 칠한 마디가 보여 줌 → '○마디부터 ○마디까지' 글은 숨김('끝 마디를 눌러 주세요'는 남김) */
+.kr-scr .kr-lpg:has(.kr-lpg1){display:none !important}
+
+/* ---------- 곡 화면(노래 연습): 노래방이 맡아 쓰이지 않거나 되풀이하던 칸 숨김 ---------- */
+#view-song .label:has(+ .acc-card),#view-song .acc-card,#view-song .tip-card{display:none !important}
+#view-song #songFeedback:not(.done){display:none !important}
+
+/* ---------- 악보 확인 화면: 흰·회색 카드 안 글은 진한 글자(무대 흰 글이 물려 안 보이던 것 고침) ---------- */
+.kr-scr .kr-check .kr-card,.kr-scr .kr-check .kr-gcard,.kr-scr .kr-check .kr-card .kr-st,.kr-scr .kr-check .kr-gcard p,.kr-scr .kr-check .kr-exn,.kr-scr .kr-check .kr-exkey{color:#191F28 !important}
+.kr-scr .kr-check .kr-card .kr-sm,.kr-scr .kr-check .kr-gcard .kr-sm,.kr-scr .kr-check .kr-i3,.kr-scr .kr-check .kr-lic summary,.kr-scr .kr-check .kr-lic p{color:#4E5968 !important}
+/* 결과 화면 '고칠 마디가 없어요' 등 빈 칸 글: 무대 위에서 읽히게 */
+.kr-scr .kr-res .kr-none{color:rgba(255,255,255,.8) !important}
