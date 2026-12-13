@@ -142,13 +142,16 @@
     if (x.id === 'breath'){
       var open = kind === 'in' ? e : kind === 's' ? 1 - 0.35 * p : 0, a = (kind === 'rest' || kind === 'prep') ? 0.12 : 1;
       if (R) open = kind === 'rest' ? 0 : 1;
-      setTr('.bc-fx2-outl', 'translateX(' + lerp(18, -8, open).toFixed(1) + 'px)', a);
-      setTr('.bc-fx2-outr', 'translateX(' + lerp(-18, 8, open).toFixed(1) + 'px)', a);
+      /* 3차 리뷰 E4: 내쉴 때('스—')는 화살표가 안쪽으로 */
+      var fl = kind === 's' ? ' rotate(180deg)' : '';
+      each('.bc-fx2-outl,.bc-fx2-outr', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-outl', 'translateX(' + lerp(18, -8, open).toFixed(1) + 'px)' + fl, a);
+      setTr('.bc-fx2-outr', 'translateX(' + lerp(-18, 8, open).toFixed(1) + 'px)' + fl, a);
       var on = kind === 's';
       each('.bc-fx2-dash', function(g){ g.style.opacity = on ? 1 : 0; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
       each('.bc-fx2-txt', function(g){ g.style.opacity = on ? 1 : 0; });
     } else if (x.id === 'straw'){
-      var pos = kind === 'up' ? e : kind === 'down' ? 1 - e : 0, a2 = (kind === 'rest' || kind === 'bite') ? 0.1 : 1;
+      var pos = kind === 'up' ? e : kind === 'down' ? 1 - e : 0, a2 = kind === 'bite' ? 0 : kind === 'rest' ? 0.1 : 1; /* 3차 리뷰 E4: '빨대를 물어요'에는 화살표 없음 */
       if (R) pos = kind === 'up' ? 1 : 0;
       /* 뮤즈 2차 D7: '다시 아래로 내려와요'에서는 화살표도 아래로 */
       each('.bc-fx2-up', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
@@ -156,7 +159,7 @@
       each('.bc-fx2-dash', function(g){ g.style.opacity = (kind === 'rest' || kind === 'bite') ? 0 : 1; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
     } else if (x.id === 'hum'){
       var hon = kind === 'hum';
-      each('.bc-fx2-arc', function(g, i){ g.style.opacity = !hon ? 0.08 : R ? 1 : (0.15 + 0.85 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.1 - i * 0.17)))).toFixed(2); });
+      each('.bc-fx2-arc', function(g, i){ g.style.opacity = !hon ? 0 /* 3차 리뷰 E4: 물결은 소리 낼 때만 */ : R ? 1 : (0.15 + 0.85 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.1 - i * 0.17)))).toFixed(2); });
       each('.bc-fx2-txt', function(g){ g.style.opacity = hon ? 1 : 0; });
     } else if (x.id === 'trill'){
       var ton = kind === 'trill';
@@ -167,7 +170,7 @@
       if (R) dn = (kind === 'down' || kind === 'hold') ? 1 : 0;
       /* 뮤즈 2차 D7: '다시 올려요'에서는 화살표도 위로 */
       each('.bc-fx2-down', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
-      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)' + (kind === 'back' ? ' rotate(180deg)' : ''), (kind === 'rest' || kind === 'hand') ? 0.12 : 1);
+      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)' + (kind === 'back' ? ' rotate(180deg)' : ''), kind === 'hand' ? 0 /* 3차 리뷰 E4: '손을 턱에 대요'에는 화살표 없음 */ : kind === 'rest' ? 0.12 : 1);
     }
   }
   /* bc-59(사용자): 구분 동작 — 장면이 바뀔 때 번호·짧은 말을 크게, 그림은 살짝 커지거나 옮겨 가며 넘어감. 첫 바퀴에는 장면 말도 읽어 줌 */
@@ -236,7 +239,7 @@
   function nSc(x){ return x.ph.length; }
   function bar(){ var x = EX[ST.ex], n = x ? nSc(x) : 3, h = ''; for (var i = 0; i < n; i++) h += '<span class="v13-les-seg' + (i <= ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i></i></span>';
     $('bcpBar').innerHTML = h; $('bcpNum').textContent = ST.step < n ? (ST.step + 1) + '/' + n : '끝'; }
-  function markWarm(){ try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
+  function markWarm(){ try { if (window.BCToday && BCToday.setWarm){ BCToday.setWarm(); return; } } catch(e0){} try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
   /* 장면 하나의 소리·동작을 한 번만 재생하고 마지막 모습으로 멈춤 */
   function playScene(x, i){
     stopRun();

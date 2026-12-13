@@ -1294,6 +1294,9 @@ function setPron(on){LS.set('bc3_kr_pron',!!on);var c=$('krPron');if(c)c.setAttr
   var L=K.lines[K.card],e=$('krPron1');pronLine(L);if(e&&!e.hidden){e.classList.remove('kr-pin');void e.offsetWidth;e.classList.add('kr-pin');}
   if(K.mode==='sing'&&(landPhone()||tablet()))layoutSing(K.st==='play'?null:K.pauseB);}
 function sing(b,count){if(!K.M)return;
+  var _den=!!(window.BCMic&&BCMic.denied);if(K.noMicAuto&&!_den){K.noMicAuto=false;K.noMic=false;}
+  if(!K.noMic&&!K.mic&&_den&&!window.BC_KR_DENY_SHEET){K.noMic=true;K.noMicAuto=true;}/* 3차 리뷰 E5 */
+  if(K.noMicAuto){try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(true);}catch(e){}}
   if(!K.noMic&&LS.get('bc3_kr_earph',null)===null){askEar(function(){sing(b,count);});return;}/* 12-11 마이크 점검: 이어폰 여부를 처음 한 번 묻고 기억(칩으로 바꿈) */
   if(!sing._gateOk&&!K.mic&&!K.noMic&&window.BCMicGate&&typeof BCMicGate.state==='function'){/* 10차 A05: 한 번 허락받으면 다시 안 물음 */
     BCMicGate.state().then(function(st){

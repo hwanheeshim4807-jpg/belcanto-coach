@@ -258,6 +258,11 @@
     else { q = 'good'; t = '높은 음에서도 잘 열렸어요'; }
     resP.textContent = t; resBox.hidden = false; fig.setAttribute('data-res', q); setQ('');
     try { noteRow(Dd); } catch(eN){}
+    /* 3차 리뷰 E16: 음 칩이 빨강·노랑인데 제목·판만 초록이 되지 않게(턱은 열렸어도 음이 틀리면 그대로 말함) */
+    var NS = LIVE.nrSum; if (NS && n >= 15 && !window.BC_RES_TITLE_OLD){ var q2 = NS.bad ? 'bad' : (NS.warn ? 'warn' : 'good');
+      if (q === 'good' && q2 !== 'good'){ q = q2; t = NS.pit ? ('턱은 잘 열렸는데 음이 ' + (NS.lo >= NS.hi ? '낮았어요' : '높았어요')) : t; }
+      else if (q === 'warn' && q2 === 'bad') q = 'bad';
+      resP.textContent = t; fig.setAttribute('data-res', q); }
     setCue(''); setNote(null);
     LIVE.result = { q:q, t:t, n:n, bad:bad, thr:thr };
   }
@@ -270,12 +275,15 @@
         if (a === 're'){ clearResult(); try { window.ctaBtn.click(); } catch(e1){} } else { clearResult(); try { stopAll(); } catch(e2){} try { show('practice'); } catch(e3){} } }); }
     var root = (Dd && Dd.root0 != null) ? Dd.root0 : 57, S = [], i, k, h, html = '<div class="v13r-nrow">', prob = [];
     var TL = { good:15, big:40 }; try { if (typeof window.srTol === 'function') TL = window.srTol(); } catch(eT){} /* 1차 리뷰 A8: 음높이 기준은 소리 내기와 같은 srTol(초보 15/40, 전문가 10/30) */
+    var NS = { bad:0, warn:0, pit:0, lo:0, hi:0 }; LIVE.nrSum = NS;
     for (i = 0; i < 9; i++) S.push({ n:0, bad:0, c:[] });
     for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; S[h.i].n++; if (h.hi && h.bad) S[h.i].bad++;
       if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
     for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSOL[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.n ? s.bad / s.n : 0;
       if (s.n >= 3){ q = 'good'; if (open >= 0.2 || (cm != null && Math.abs(cm) > TL.good)) q = 'warn'; if (open >= 0.4 || (cm != null && Math.abs(cm) > TL.big)) q = 'bad';
         if (open >= 0.2) prob.push({ w:open + 1, t:nm + '에서 턱이 덜 열렸어요' }); else if (cm != null && Math.abs(cm) > TL.good) prob.push({ w:Math.abs(cm) / 100, t:nm + '에서 음이 ' + (cm < 0 ? '낮았어요' : '높았어요') }); }
+      if (q === 'bad') NS.bad++; else if (q === 'warn') NS.warn++;
+      if (s.n >= 3 && cm != null && Math.abs(cm) > TL.good){ NS.pit++; if (cm < 0) NS.lo++; else NS.hi++; }
       html += '<i data-q="' + q + '">' + nm + '</i>'; }
     prob.sort(function(a, b){ return b.w - a.w; });
     html += '</div><div class="v13r-np">' + prob.slice(0, 2).map(function(p){ return '<span>' + p.t + '</span>'; }).join('') + '</div>' +

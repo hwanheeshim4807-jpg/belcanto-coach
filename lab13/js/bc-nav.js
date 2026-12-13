@@ -100,12 +100,12 @@
      BCMic.start()로 받고 바로 BCMic.stop() → v3wire가 스트림을 살려 둠(MIC.warm). 화면마다 다시 묻지 않음.
      브라우저가 터치를 요구하면 첫 터치 때 다시 시도. 거부되면 한 줄 띠만('마이크가 꺼져 있어요 · 다시 켜기') */
   var MF = { tried:0, ok:false, busy:false, gesture:false, band:null };
-  function mfBand(on){
+  function mfBand(on, keep){
     if (!on){ if (MF.band) MF.band.classList.remove('on'); return; }
     if (!MF.band){ var b = document.createElement('button'); b.type = 'button'; b.className = 'bcmic-toast bcmic-off'; b.textContent = '마이크가 꺼져 있어요 · 다시 켜기';
       b.addEventListener('click', function(){ mfBand(false); mfAsk(true); }); document.body.appendChild(b); MF.band = b; }
     MF.band.classList.add('on');
-    clearTimeout(MF.bandT); MF.bandT = setTimeout(function(){ mfBand(false); }, 8000);
+    clearTimeout(MF.bandT); if (keep) return; /* 3차 리뷰 E9: 마이크 없이 부르는 동안은 띠를 계속 둠 */ MF.bandT = setTimeout(function(){ mfBand(false); }, 8000);
   }
   function mfAsk(byUser){
     var M = window.BCMic;
@@ -114,7 +114,7 @@
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
     MF.busy = true; MF.tried++; MF.quiet = true;
     try { var G = window.BCMicGate; if (G && G.autoSheet && !G._bcq){ var _as = G.autoSheet; G._bcq = 1; G.autoSheet = function(){ if (MF.quiet) return; return _as.apply(this, arguments); }; } } catch(e0){}
-    var p; try { p = M.start(); } catch(e){ MF.busy = false; return; }
+    var p; try { if (byUser) M.userAsk = true; p = M.start(); M.userAsk = false; } catch(e){ M.userAsk = false; MF.busy = false; return; } /* 3차 리뷰 E5 */
     Promise.resolve(p).then(function(ok){
       MF.busy = false; setTimeout(function(){ MF.quiet = false; }, 400);
       if (ok){ MF.ok = true; mfBand(false);
@@ -145,7 +145,7 @@
   /* 2차 리뷰 C2: 건반 — 끌기는 넘기기만(소리 없음), 8px보다 적게 움직인 누름만 음. 놓으면 가까운 옥타브(도)에 멈춤.
      원래 건반 누름(pointerdown)은 먼저 붙잡아 두었다가, 누름으로 확인되면 그대로 다시 보냄 */
   var PD = null, PNO = 0, PL = null;
-  function pkFire(el, type, P){ try { var ev = new PointerEvent(type, { bubbles:true, cancelable:true, pointerId:P.id, pointerType:P.pt, button:0, buttons:type === 'pointerdown' ? 1 : 0, clientX:P.x, clientY:P.y, isPrimary:true }); ev._bcPass = 1; el.dispatchEvent(ev); } catch(e){} }
+  function pkFire(el, type, P){ try { var ev = new PointerEvent(type, { bubbles:true, cancelable:true, pointerId:P.id, pointerType:P.pt, button:0, buttons:type === 'pointerdown' ? 1 : 0, clientX:P.x, clientY:P.y, isPrimary:true }); ev._bcPass = 1; if (type === 'pointerdown') window._bcKeyTapT = Date.now(); /* 3차 리뷰 E11: 건반을 눌러 음을 고를 때는 건반을 옮기지 않음 */ el.dispatchEvent(ev); } catch(e){} }
   function pkOctSnap(w, from, dir){ try { if (!w || w.scrollWidth <= w.clientWidth + 2) return; var ks = w.querySelectorAll('.pkey.bc-oct'), best = null, bd = 1e9, i, d, max = w.scrollWidth - w.clientWidth, pts = dir ? [0, max] : [];
       for (i = 0; i < ks.length; i++) pts.push(Math.min(max, ks[i].offsetLeft));
       for (i = 0; i < pts.length; i++){ var l = pts[i]; if (dir && ((dir > 0 && l <= from + 2) || (dir < 0 && l >= from - 2))) continue; /* 끈 방향의 다음 옥타브 */ d = Math.abs(l - w.scrollLeft); if (d < bd){ bd = d; best = l; } }
@@ -158,13 +158,13 @@
   document.addEventListener('pointermove', function(e){ try { var P = PD; if (!P || e.pointerId !== P.id) return; var dx = e.clientX - P.x;
       if (P.st !== 'drag' && Math.abs(dx) >= 8){ clearTimeout(P.tm); if (P.st === 'hold') pkFire(P.k, 'pointerup', P); P.st = 'drag'; if (P.pt === 'mouse') P.w.style.scrollSnapType = 'none'; }
       if (P.st === 'drag' && P.pt === 'mouse') P.w.scrollLeft = P.l - dx; } catch(er){} }, true);
-  function pkUp(e){ try { var P = PD; if (!P || (e && e.pointerId !== P.id)) return; PD = null; clearTimeout(P.tm); if (P.pt !== 'mouse') PL = { l:P.l, t:Date.now() };
+  function pkUp(e){ try { var P = PD; if (!P || (e && e.pointerId !== P.id)) return; PD = null; clearTimeout(P.tm); if (P.pt !== 'mouse' && (P.st === 'drag' || (e && e.type === 'pointercancel'))) PL = { l:P.l, t:Date.now() }; /* 3차 리뷰 E11: 손가락으로 끈 때만 기억(탭은 아님) */
       if (P.st === 'wait' && e && e.type === 'pointerup'){ pkFire(P.k, 'pointerdown', P); setTimeout(function(){ pkFire(P.k, 'pointerup', P); }, 180); }
       else if (P.st === 'drag'){ if (P.pt === 'mouse'){ var w0 = P.w; setTimeout(function(){ if (!PD) w0.style.scrollSnapType = ''; }, 1700); var mv = P.w.scrollLeft - P.l; pkOctSnap(P.w, P.l, Math.abs(mv) > 40 ? (mv > 0 ? 1 : -1) : 0); } } } catch(er){} }
   document.addEventListener('pointerup', pkUp, true); document.addEventListener('pointercancel', pkUp, true);
   /* 손가락으로 넘긴 뒤에도 멈추면 가까운 옥타브에 */
   (function(){ var tm = 0; document.addEventListener('scroll', function(e){ try { var w = e.target; if (!w || w.id !== 'pianoWrap') return; clearTimeout(tm); if (Date.now() < PNO || (PD && PD.st === 'drag' && PD.pt === 'mouse')) return;
-      tm = setTimeout(function(){ if (PD) return; if (Date.now() < PNO) return; var mv = (PL && Date.now() - PL.t < 4000) ? w.scrollLeft - PL.l : 0; if (Math.abs(mv) > 40) pkOctSnap(w, PL.l, mv > 0 ? 1 : -1); else pkOctSnap(w); PL = null; }, 160); } catch(er){} }, true); })();
+      tm = setTimeout(function(){ if (PD) return; if (Date.now() < PNO) return; if (!PL || Date.now() - PL.t >= 4000) return; /* 3차 리뷰 E11: 손가락으로 끈 뒤에만 옥타브에 멈춤 — 탭·자동 이동에는 안 함 */ var mv = w.scrollLeft - PL.l; if (Math.abs(mv) > 40) pkOctSnap(w, PL.l, mv > 0 ? 1 : -1); else pkOctSnap(w); PL = null; }, 160); } catch(er){} }, true); })();
   /* 1차 리뷰 A17: 옥타브(도)에서 멈추게 표시 + 부르는 동안 지금 음 건반이 보이는 칸 밖이면 가운데로 따라감 */
   function pianoOct(){ try { var ks = document.querySelectorAll('#pianoKeys .pkey:not(.black)'); if (!ks.length || ks[0]._bco) return; ks[0]._bco = 1;
       for (var i = 0; i < ks.length; i++){ var l = ks[i].querySelector('.klabel'); if (l && /^도/.test(l.textContent || '')) ks[i].classList.add('bc-oct'); } } catch(e){} }
