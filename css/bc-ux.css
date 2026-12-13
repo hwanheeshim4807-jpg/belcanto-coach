@@ -42,7 +42,7 @@
 #view-today .bc-song-greet{ display:flex; align-items:flex-end; gap:10px; margin:2px 0 14px; }
 #view-today .bc-song-greet .bc-char{ height:150px; }
 #view-today .bc-song-greet .bc-bubble{ margin-bottom:26px; }
-#view-today .v13t-char{ display:none !important; }
+/* 1차 리뷰 A21: 오늘 오른쪽 위 선생님 얼굴은 bc-56처럼 보이게(숨김 풂) */
 .bc-song-row{ display:flex; align-items:center; gap:14px; width:100%;
   min-height:64px; margin-top:12px; padding:14px 18px; border:0;
   border-radius:20px; background:#09131F; color:#fff; text-align:left; cursor:pointer; }
@@ -284,7 +284,7 @@ html[data-reduced="1"] .bc-stagger .bc-stagger-item{ animation:none !important; 
 .bsx-note.bsx-chk #bsxPrecise{ flex:none; width:24px; height:24px; margin:0; }
 @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   /* 가로 폰 소리 내기: '부르기 시작'을 건반 위(안내 말풍선 오른쪽)로 올려 건반을 덮지 않게 */
-  html[data-v13x="sound"] .phone .cta-bar:not(#_){ top:calc(60px + env(safe-area-inset-top,0px)) !important;
+  html.bc-sound-cta-top[data-v13x="sound"] .phone .cta-bar:not(#_){ top:calc(60px + env(safe-area-inset-top,0px)) !important;
     bottom:auto !important; width:min(300px, calc(100vw - 400px)) !important; padding-top:8px !important; padding-bottom:8px !important; }
   html[data-v13x="sound"] #view-sound #bcSoundGuide{ max-width:calc(100vw - 440px); }
   /* 가로 폰 준비 카드: 갈비뼈 화살표가 '30초'에 닿지 않게 그림 칸과 글 칸 사이를 넓힘 */
@@ -350,9 +350,9 @@ html[data-reduced="1"] .bc-stagger .bc-stagger-item{ animation:none !important; 
 .vb8-vfc.vb8-bf img{ display:none !important; }
 .vb8-vfc.vb8-bf svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
 /* 숨 쉬기 레슨 바탕: 어제판처럼 단계 색(들숨 파랑·머물기 보라·날숨 산호) */
-body.br-lesson[data-brph="in"]{ --brc:#9CBFE9; }
-body.br-lesson[data-brph="hold"]{ --brc:#C3BDE9; }
-body.br-lesson[data-brph="out"]{ --brc:#FF8369; }
+/* bc-59: 바탕색은 bc-57 그대로(단계 색 안 씀) */
+/* bc-59: 바탕색은 bc-57 그대로(단계 색 안 씀) */
+/* bc-59: 바탕색은 bc-57 그대로(단계 색 안 씀) */
 /* 첫 화면 소리 진단: 코드 해부도 */
 .v13ob-side.v13ob-code,.v13ob-fig.m .v13ob-side.v13ob-code{ position:absolute; inset:0; left:0; top:0; width:100%; height:100%; margin:0; }
 .v13ob-side.v13ob-code svg{ width:100%; height:100%; display:block; }
@@ -362,7 +362,8 @@ body.br-lesson[data-brph="out"]{ --brc:#FF8369; }
 .phone.fb6v #view-voice .xr-host{ height:min(50dvh, calc((100vw - 40px) * 1.265)); }
 body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.16); transform-origin:50% 42%; }
 /* 한 화면에 들어오면 스크롤 잠금(js BCFit) */
-html.bc-fit, html.bc-fit body{ overflow:hidden !important; height:100%; overscroll-behavior:none; }
+/* bc-59: html·body의 overflow·height는 바꾸지 않음(아이폰에서 아래 탭이 들썩이던 원인). 밀림은 js(BCFit)가 손가락 끌기만 막음 */
+html.bc-fit, html.bc-fit body{ overscroll-behavior:none; }
 @media (orientation:portrait){ body.br-lesson #view-lesson .body-card .xr-host{ width:min(100%,calc((100dvh - 365px) * 0.66)) !important; } }
 body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.28); }
 /* 노래 탭 첫 화면: 한 화면에(달력 줄 낮춤, 인사·노래 연습 줄 낮춤) */
@@ -404,7 +405,7 @@ body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.2); tra
 #view-me.bcme .me-block{ margin-top:14px; }
 #view-me.bcme > #bcgCopy{ display:none; }
 #bcmeBack{ display:none; }
-.bcme-list{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.bcme-list{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
 .bcme-row{ display:flex; align-items:center; justify-content:space-between; width:100%; min-height:52px; padding:10px 16px 10px 18px; border:0; border-radius:16px; background:#EEF1F4; color:#09131F; font:700 17px/24px "Pretendard Variable",Pretendard,sans-serif; text-align:left; cursor:pointer; }
 .bcme-row svg{ flex:none; color:#8B95A1; }
 #view-me.bcme.bcme-open > *:not(.bcme-cur):not(#bcmeBack){ display:none !important; }
@@ -417,3 +418,475 @@ body.br-lesson #view-lesson .body-card .xr-host > svg{ transform:scale(1.2); tra
 @media (prefers-reduced-motion:reduce){ .v13-les-char{ transition:none; } }
 /* 좁은 가로 폰(700px 아래): 소리 내기 제목이 종류 칩과 겹치지 않게 제목 숨김 */
 @media (orientation:landscape) and (max-height:560px) and (max-width:700px){ #view-sound > h1{ display:none; } }
+
+/* ---------- bc-59: 모음 연습 — 가로 폰·아이패드에서도 한 화면 ---------- */
+#view-vowel .drill-panel svg{ max-height:clamp(110px, calc(100dvh - 650px), 240px); width:auto; max-width:100%; display:block; margin:0 auto; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-vowel.view{ display:none; }
+  #view-vowel.view.on{ display:grid !important; grid-template-columns:minmax(170px,26%) minmax(0,1fr); grid-template-rows:44px auto 1fr; column-gap:14px; row-gap:4px; align-content:start; padding-top:6px !important; padding-bottom:8px !important; height:100dvh; box-sizing:border-box; }
+  #view-vowel > .back-btn{ grid-column:1; grid-row:1; }
+  #view-vowel > h1{ display:none; }
+  #view-vowel > p.sub{ display:none; }
+  #view-vowel > .dx6-figs{ grid-column:1; grid-row:2; margin:0 !important; max-height:120px; }
+  #view-vowel .dx6-fig{ max-height:120px; margin:0; }
+  #view-vowel .dx6-fig img,#view-vowel .dx6-fig svg{ max-height:108px; width:auto; max-width:100%; margin:0 auto; display:block; }
+  #view-vowel > #vowCard{ grid-column:2; grid-row:1 / span 3; margin:0 !important; padding:10px 12px !important; align-self:start; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); column-gap:12px; row-gap:8px; margin-right:56px !important; }
+  #view-vowel #vowCard > *{ margin:0 !important; min-width:0; }
+  #view-vowel #vowCard > .dx-guide{ grid-column:1; grid-row:1; }
+  #view-vowel #vowCard > .dx-vrow{ grid-column:1; grid-row:2; }
+  #view-vowel #vowCard > .dx-plan{ grid-column:1; grid-row:3; }
+  #view-vowel #vowCard > .drill-panel{ grid-column:2; grid-row:1 / span 3; padding:8px 10px !important; }
+  #view-vowel .drill-panel svg{ max-height:calc(100dvh - 190px); }
+  #view-vowel .dx-exnote{ display:none; }
+  html[data-v13x="vowel"] .phone .cta-bar:not(#_){ left:calc(64px + env(safe-area-inset-left,0px)) !important; right:auto !important; bottom:0 !important; top:auto !important; width:calc(26vw + 20px) !important; min-width:200px; padding:8px 12px 10px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #view-vowel #vowCard > .dx-plan{ display:none; }
+  #view-vowel #vowCard{ grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+}
+@media (min-height:561px) and (max-height:900px) and (min-width:700px), (min-height:561px) and (max-height:800px){
+  #view-vowel .dx6-figs,#view-vowel .dx6-fig{ max-height:96px; }
+  #view-vowel .dx6-fig svg,#view-vowel .dx6-fig img{ max-height:86px; }
+  #view-vowel .dx-exnote,#view-vowel #vowCard > .dx-plan{ display:none; }
+  #view-vowel .drill-panel svg{ max-height:120px; }
+}
+/* 좁은 가로 폰: 소리 내기 안내 캐릭터 줄을 접어 건반이 다 보이게 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #view-sound #bcSoundGuide{ display:none !important; }
+  html.bc-sound-cta-top[data-v13x="sound"] .phone .cta-bar:not(#_){ top:calc(48px + env(safe-area-inset-top,0px)) !important; }
+}
+
+/* ---------- bc-59: 준비 = 구분 동작(1→2→3) ---------- */
+#bcPrep .bcp-stage{ overflow:hidden; border-radius:16px 16px 0 0; }
+#bcPrep .bcp-stage.bcp-sync .bc-char,#bcPrep .bcp-stage.bcp-sync .bc-char *{ animation:none !important; }
+#bcPrep .bcp-stage.bcp-sync .bc-char{ transition:transform .55s cubic-bezier(.3,1.25,.5,1); will-change:transform; }
+#bcPrep .bcp-cap.bcp-scene{ display:flex; align-items:center; justify-content:center; gap:10px; bottom:8px; padding:0 10px; font-size:22px; line-height:28px; }
+#bcPrep .bcp-ns{ display:inline-flex; gap:4px; flex:none; font-style:normal; }
+#bcPrep .bcp-ns b{ width:26px; height:26px; border-radius:50%; background:#D1D6DB; color:#fff; font-size:15px; line-height:26px; font-weight:800; text-align:center; }
+#bcPrep .bcp-ns b.on{ width:38px; height:38px; margin-top:-6px; background:#09131F; font-size:22px; line-height:38px; }
+#bcPrep .bcp-ct{ font-weight:800; color:#09131F; word-break:keep-all; text-align:left; }
+#bcPrep .bcp-cap.bcp-pop .bcp-ct,#bcPrep .bcp-cap.bcp-pop .bcp-ns b.on{ animation:bcpPop .4s cubic-bezier(.3,1.4,.5,1) both; }
+@keyframes bcpPop{ from{ transform:scale(.6); opacity:.2; } to{ transform:scale(1); opacity:1; } }
+@media (prefers-reduced-motion:reduce){ #bcPrep .bcp-stage.bcp-sync .bc-char{ transition:none; } #bcPrep .bcp-cap.bcp-pop .bcp-ct,#bcPrep .bcp-cap.bcp-pop .bcp-ns b.on{ animation:none; } }
+html[data-reduced="1"] #bcPrep .bcp-stage.bcp-sync .bc-char{ transition:none; }
+/* bc-59: 마이크 거부 때만 뜨는 한 줄 */
+.bcmic-off:not(.on){ display:none !important; }
+.bcmic-off.on{ position:fixed; left:16px; right:16px; top:calc(12px + env(safe-area-inset-top,0px)); z-index:10060; display:flex; align-items:center; gap:8px; min-height:44px; padding:10px 14px; border:0; border-radius:14px; background:#FFF3D6; color:#7A5200; font:700 15px/22px "Pretendard Variable",Pretendard,sans-serif; text-align:left; box-shadow:0 4px 16px rgba(9,19,31,.18); cursor:pointer; }
+/* ---------- bc-59: 피드백 보내기(강조색 = 파랑보라, 다른 단추와 구분) ---------- */
+.bcfb-big{ display:flex; align-items:center; gap:12px; width:100%; min-height:64px; margin-top:12px; padding:10px 14px 10px 12px; border:0; border-radius:18px; background:linear-gradient(135deg,#4C5FE8,#6B4FD8); color:#fff; text-align:left; cursor:pointer; box-shadow:0 6px 18px rgba(76,95,232,.32); animation:bcfbIn .5s ease-out both; }
+.bcfb-big .ic{ flex:none; width:44px; height:44px; border-radius:14px; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; }
+.bcfb-big .tx{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.bcfb-big .tx b{ font:800 18px/24px "Pretendard Variable",Pretendard,sans-serif; }
+.bcfb-big .tx i{ font:600 14px/20px "Pretendard Variable",Pretendard,sans-serif; font-style:normal; opacity:.92; word-break:keep-all; }
+.bcfb-big .go{ flex:none; opacity:.9; }
+@keyframes bcfbIn{ from{ transform:scale(.96); opacity:0; } to{ transform:scale(1); opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .bcfb-big{ animation:none; } }
+#view-me #bcFeedbackRow{ display:none !important; }
+#view-today .v13t-head{ position:relative; }
+.bcfb-mini{ position:absolute; right:0; top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 12px 0 10px; border:0; border-radius:9999px; background:#ECEEFF; color:#4C5FE8; font:700 14px/20px "Pretendard Variable",Pretendard,sans-serif; cursor:pointer; }
+.bcfb-mini svg{ width:18px; height:18px; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ .bcfb-big{ min-height:52px; margin-top:6px; } .bcfb-big .ic{ width:36px; height:36px; } }
+/* ---------- bc-59(사용자): 수준 단추 — 두 단추 같은 크기·같은 구조, 가운데 정렬, 고른 쪽은 채움 + 체크 ---------- */
+.lv-row{ display:grid !important; grid-template-columns:1fr 1fr; gap:10px; }
+.lv-row .lv-chip.lv-chip{ box-sizing:border-box; width:100%; height:84px; min-height:84px; padding:0 12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center;
+  border:2px solid #D1D6DB; border-radius:18px; background:#fff; color:#09131F; position:relative; overflow:hidden; }
+.lv-row .lv-chip .lv-t{ font-size:20px; line-height:26px; font-weight:800; white-space:nowrap; }
+.lv-row .lv-chip .lv-d{ font-size:14px; line-height:20px; font-weight:600; opacity:1; color:#6B7684; white-space:nowrap; }
+.lv-row .lv-chip.lv-chip.sel{ border-color:#09131F; background:#09131F; color:#fff; }
+.lv-row .lv-chip.sel .lv-d{ color:rgba(255,255,255,.82); }
+.lv-row .lv-chip.sel::after{ content:""; position:absolute; right:10px; top:10px; width:22px; height:22px; border-radius:50%;
+  background:#16B364 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+/* bc-59: 낮은 아이패드(높이 800 아래)에서도 한 화면 */
+@media (min-height:561px) and (max-height:800px){
+  #view-today .v13t-week{ --cal-h:84px; padding-top:6px; }
+  #view-today .v13t-card{ padding-top:10px; padding-bottom:10px; }
+  #view-today .bc-song-greet .bc-char{ height:42px; }
+  #view-today .bc-song-row{ min-height:48px; padding:5px 18px; }
+  #view-today .bc-song-row .d{ display:none; }
+  #view-larynx.lx13 .lx-svg{ max-height:38vh; }
+  #view-me.bcme .me-block{ margin-top:10px; }
+}
+/* bc-59: 준비 상세 — '다음' 단추 자리 고정(말풍선 높이를 두 줄로 고정), 엄지 크기 */
+#bcPrep .v13-les-say{ min-height:84px; align-items:center; }
+#bcPrep .v13-les-line{ min-height:60px; display:flex; align-items:center; }
+#bcPrep .v13-les-nav .v13-les-next,#bcPrep .v13-les-nav .v13-les-prev{ min-height:56px; }
+#bcPrep .v13-les-acts{ animation:none !important; transform:none !important; }
+/* ---------- bc-59(사용자): 부르면서 확인하기 색 = 쨍한 초록·노랑·빨강(bc-57 색). 옅은 민트 빛 대신 또렷한 테 ---------- */
+.phone.fb6v #view-voice .fb6-pl-glow{ background:radial-gradient(closest-side,color-mix(in srgb,var(--pc) 55%,transparent),color-mix(in srgb,var(--pc) 30%,transparent) 70%,transparent) !important; box-shadow:0 0 0 3.5px var(--pc), 0 0 12px 2px var(--pc) !important; }
+.phone.fb6v[data-q="good"] #view-voice .xr-host svg .inset{ filter:drop-shadow(0 0 2px #16B364) drop-shadow(0 0 2px #16B364) drop-shadow(0 0 1px #16B364); }
+.phone.fb6v[data-q="warn"] #view-voice .xr-host svg .inset{ filter:drop-shadow(0 0 2px #F5A400) drop-shadow(0 0 2px #F5A400) drop-shadow(0 0 1px #F5A400); }
+.phone.fb6v[data-q="bad"] #view-voice .xr-host svg .inset{ filter:drop-shadow(0 0 2px #E5484D) drop-shadow(0 0 2px #E5484D) drop-shadow(0 0 1px #E5484D); }
+html{ scrollbar-gutter:stable; } /* bc-59: 스크롤 막대가 생겼다 없어져도 아래 탭·단추가 옆으로 안 밀리게(컴퓨터) */
+/* ---------- bc-59: 홈 막대·노치가 있는 폰(safe-area)에서도 한 화면 — 그림·줄 높이에서 그만큼 뺌 ---------- */
+:root{ --bcsa:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)); }
+@media (orientation:portrait) and (max-width:699px){
+  .phone.fb6v #view-voice .xr-host{ height:min(calc(50dvh - var(--bcsa) * 0.45), calc((100vw - 40px) * 1.265)); }
+  #view-resonance .v13r-fig{ height:clamp(200px,calc(100dvh - 470px - var(--bcsa) * 0.8),400px); }
+  #view-vowel .drill-panel svg{ max-height:clamp(96px, calc(100dvh - 650px - var(--bcsa)), 240px); }
+  #view-practice .prow{ min-height:0; padding-top:calc(14px - var(--bcsa) * 0.09); padding-bottom:calc(14px - var(--bcsa) * 0.09); }
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:900px){
+  #view-practice .plist .prow{ padding-top:12px !important; padding-bottom:12px !important; min-height:0 !important; }
+  #view-vowel .dx6-figs,#view-vowel .dx6-fig{ max-height:96px; }
+  #view-vowel .dx6-fig svg,#view-vowel .dx6-fig img{ max-height:90px; width:auto; }
+  #view-vowel .dx-exnote{ display:none; }
+  #view-vowel #vowCard{ padding-top:10px !important; padding-bottom:10px !important; }
+}
+/* ---------- bc-59(사용자): 소리 내기 세로 건반 — 건반 넓게(한 화면 6개), 좌우로 쓸어 넘김(건반 칸 안에서만) ---------- */
+@media (orientation:portrait) and (max-width:699px){
+  #view-sound #pianoKeys.piano-keys{ --kw:calc(100cqw / 6) !important; }
+  .phone.v13-stage #view-sound #pianoWrap{ scroll-snap-type:x proximity; touch-action:pan-x; overscroll-behavior:contain; }
+  #view-sound #pianoKeys, #view-sound[data-pat="long"] #pianoKeys{ height:clamp(170px, calc(28dvh - 8px - var(--bcsa) * 0.5), 260px) !important; }
+}
+/* ---------- bc-59(사용자): 가로 폰 소리 내기 — 단추를 줄 맞춰 다시 놓음
+   1줄: 뒤로 · 연습 고르기 3개 · (✕)   2줄: −반음 · 시작음 · +반음 · 이어 부르기 | 부르기 시작   3줄: 음높이 띠   4줄: 건반 ---------- */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-sound #soundTitle{ display:none !important; }
+  #view-sound #bcSoundGuide{ display:none !important; }
+  .phone.v13-stage #view-sound.has-cta.on,#view-sound.has-cta.on{ grid-template-columns:auto minmax(0,1fr) !important; }
+  #view-sound #soundPatterns{ grid-column:2 !important; justify-self:start !important; width:min(100%,400px) !important; display:grid !important; grid-template-columns:repeat(3,1fr); gap:8px; margin-right:var(--sr-pr,64px) !important; }
+  #view-sound #soundPatterns .pattern-btn{ height:44px !important; min-height:44px !important; width:100%; }
+  #view-sound #toneCard{ --bccw:clamp(150px, 24vw, 220px); column-gap:8px !important; row-gap:6px; }
+  #view-sound #toneCard #soundCtl{ order:1 !important; flex:1 1 100% !important; display:grid !important; grid-template-columns:72px minmax(84px,auto) 72px minmax(128px,auto); gap:8px; align-items:stretch; justify-content:start; margin-right:calc(var(--bccw) + 12px) !important; height:44px; }
+  #view-sound #soundCtl .transpose-row{ display:contents !important; }
+  #view-sound #soundCtl .transpose-btn,#view-sound #soundCtl .key-readout,#view-sound #soundCtl .chain-btn{ height:44px !important; min-height:44px !important; min-width:0 !important; width:100%; margin:0 !important; box-sizing:border-box; display:flex; align-items:center; justify-content:center; white-space:nowrap; }
+  #view-sound #toneCard .pitch-panel{ order:2 !important; flex:0 0 100% !important; }
+  #view-sound #toneCard .sound-main{ order:3 !important; }
+  #view-sound #pianoWrap{ margin-top:0 !important; }
+  #view-sound #pianoKeys,#view-sound[data-pat="long"] #pianoKeys{ height:clamp(104px, calc(100dvh - 204px - env(safe-area-inset-bottom,0px)), 200px) !important; }
+  html.bc-sound-cta-top[data-v13x="sound"] .phone .cta-bar:not(#_){ top:calc(60px + env(safe-area-inset-top,0px)) !important; bottom:auto !important; left:auto !important; transform:none !important;
+    right:calc(14px + env(safe-area-inset-right,0px)) !important; width:calc(clamp(150px, 24vw, 220px) + 16px) !important; padding:8px !important; }
+  html.bc-sound-cta-top[data-v13x="sound"] .phone .cta-bar:not(#_) #ctaBtn{ height:44px !important; min-height:44px !important; width:100%; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-sound #toneCard #soundCtl{ margin-right:calc(var(--bccw) + 14px + env(safe-area-inset-right,0px)) !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #view-sound #toneCard{ --bccw:124px; }
+  #view-sound #toneCard #soundCtl{ grid-template-columns:46px 76px 46px minmax(0,1fr); gap:6px; }
+  #view-sound #soundCtl .chain-btn{ padding:0 6px !important; font-size:13px !important; gap:4px; }
+  #view-sound #soundCtl .transpose-btn{ padding:0 !important; font-size:13px !important; }
+  html.bc-sound-cta-top[data-v13x="sound"] .phone .cta-bar:not(#_){ width:140px !important; }
+}
+/* ---------- bc-59: 가로 폰에서 목록 화면도 한 화면(두 줄로 나눔) ---------- */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-theory .sess-list{ display:grid !important; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  #view-theory .sess-list .th-card{ margin:0 !important; min-width:0; }
+  #view-practice .plist{ display:grid !important; grid-template-columns:1fr 1fr; column-gap:16px; }
+  #view-practice .plist .prow{ padding-top:8px !important; padding-bottom:8px !important; min-height:0 !important; min-width:0; }
+  #view-practice .plist .prow .d{ display:-webkit-box !important; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+  #view-practice .plist .prow .ic{ width:40px; height:40px; }
+  #view-me.on:not(.bcme-open){ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:16px; row-gap:10px; align-content:start; align-items:start; }
+  #view-me.on:not(.bcme-open) > *{ grid-column:2; margin-top:0 !important; margin-bottom:0 !important; min-width:0; }
+  #view-me.on:not(.bcme-open) > h1{ grid-column:1 / -1; }
+  #view-me.on:not(.bcme-open) > #bcFbBig{ grid-column:1; grid-row:2; }
+  #view-me.on:not(.bcme-open) > #bcmeList{ grid-column:1; grid-row:3 / span 2; }
+  #view-me.on:not(.bcme-open) > #bciMe{ grid-column:1; grid-row:5 / span 2; }
+  #view-me.on:not(.bcme-open) > .me-block .label{ margin:0 0 2px !important; }
+  #view-song.on{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); column-gap:16px; row-gap:8px; align-content:start; align-items:start; }
+  #view-song.on > *{ grid-column:1 / -1; margin-top:0 !important; margin-bottom:0 !important; min-width:0; }
+  #view-song.on > .back-btn{ grid-column:1; grid-row:1; }
+  #view-song.on > h1{ grid-column:2; grid-row:1; align-self:center; }
+  #view-song.on > .bella-row{ grid-column:1; grid-row:2; }
+  #view-song.on > #mTip{ grid-column:1; grid-row:3; }
+  #view-song.on > .bella-row .bc-char,#view-song.on > .bella-row .bc-char-img{ height:100px !important; width:auto !important; }
+  #view-song.on > p.label{ grid-column:2; grid-row:2; }
+  #view-song.on > #scoreBtn{ grid-column:2; grid-row:2; margin-top:28px !important; padding-top:12px !important; padding-bottom:12px !important; }
+  #view-song.on > #scoreBtn ~ p.label{ grid-row:3; }
+  #view-song.on > .part-row{ grid-column:2; grid-row:3; margin-top:28px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html body .phone #view-theory .sess-list{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:10px 12px !important; }
+  #view-song.on > .part-row .part-btn{ min-height:40px !important; height:40px !important; }
+  #view-song.on > .part-row{ gap:6px !important; margin-top:26px !important; }
+  #view-song.on > #scoreBtn{ padding-top:8px !important; padding-bottom:8px !important; min-height:0 !important; margin-top:26px !important; }
+  #view-song.on > .bella-row .bc-char,#view-song.on > .bella-row .bc-char-img{ height:84px !important; }
+  #view-song.on > .bella-row{ min-height:0 !important; }
+  #view-song.on{ row-gap:4px; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #view-practice .plist .prow{ padding-top:4px !important; padding-bottom:4px !important; gap:10px; }
+  #view-practice .plist .prow .t{ font-size:17px !important; line-height:22px !important; }
+  #view-practice .plist .prow .d{ font-size:13px !important; line-height:18px !important; }
+  #view-practice .plist .prow .ic{ width:34px; height:34px; }
+  #view-me.on:not(.bcme-open){ row-gap:6px; }
+  #view-me.on:not(.bcme-open) > #bcFbBig{ padding-top:8px; padding-bottom:8px; min-height:0; }
+  #view-me.on:not(.bcme-open) > #bciMe{ padding-top:8px !important; padding-bottom:8px !important; min-height:0 !important; }
+  #view-song.on > .part-row .part-btn{ min-height:36px !important; height:36px !important; }
+  #view-song.on > #scoreBtn .sc-d{ display:none; }
+}
+/* bc-59: 부르기 전 카운트다운(크게 3·2·1 → 부르세요). 누르는 것은 막지 않음 */
+.bc-count{ position:fixed; inset:0; z-index:9500; display:none; align-items:center; justify-content:center; pointer-events:none; background:rgba(9,19,31,.28); }
+.bc-count.on{ display:flex; }
+.bc-count b{ display:flex; align-items:center; justify-content:center; min-width:180px; height:180px; padding:0 28px; border-radius:90px; background:#09131F; color:#fff; font-size:112px; line-height:1; font-weight:900; font-variant-numeric:tabular-nums; box-shadow:0 12px 40px rgba(9,19,31,.35); }
+.bc-count b.go{ font-size:44px; background:#16B364; }
+.bc-count b.tick{ animation:bcCountIn .18s ease-out; }
+@keyframes bcCountIn{ from{ opacity:.4; transform:scale(.86); } to{ opacity:1; transform:scale(1); } }
+@media (prefers-reduced-motion:reduce){ .bc-count b.tick{ animation:none; } }
+/* ---------- bc-59(사용자): 턱 열기 설명 — 캐릭터 확대 5장면(다음을 눌러야 넘어감). 움직임은 확대·이동·테두리만 ---------- */
+#view-resonance .v13r-ex .bcj-open{ background:#fff; color:#09131F; border-color:#fff; }
+.bcj{ position:fixed; inset:0; z-index:9200; background:#F7F8FA; display:flex; flex-direction:column; box-sizing:border-box;
+  padding:calc(10px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px)); }
+.bcj[hidden]{ display:none; }
+.bcj-top{ display:flex; align-items:center; justify-content:space-between; height:44px; flex:none; }
+.bcj-close{ display:inline-flex; align-items:center; gap:4px; height:44px; padding:0 10px 0 2px; border:0; background:none; font-size:17px; font-weight:700; color:#09131F; }
+.bcj-num{ font-size:16px; font-weight:800; color:#09131F; font-variant-numeric:tabular-nums; padding:6px 12px; border-radius:999px; background:#E9ECEF; }
+.bcj-stage{ flex:1 1 0; min-height:0; margin-top:8px; border-radius:24px; background:#fff; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; }
+.bcj-char{ height:92%; aspect-ratio:1 / 2; transform-origin:50% 22%; transition:transform .9s cubic-bezier(.3,.1,.2,1); }
+.bcj-char img{ width:100%; height:100%; object-fit:contain; display:block; }
+.bcj-char.zoom{ transform:scale(2.7) translateY(3%); }
+.bcj-one,.bcj-two{ display:flex; gap:12px; align-items:center; justify-content:center; width:100%; height:100%; padding:14px; box-sizing:border-box; }
+.bcj-pic{ position:relative; margin:0; flex:1 1 0; min-width:0; max-width:min(100%, 62vh); aspect-ratio:1 / 1; border-radius:22px; overflow:visible; box-sizing:border-box; border:5px solid #16B364; background:#fff; animation:bcjIn .35s ease-out; }
+.bcj-one .bcj-pic{ max-width:min(92%, 58vh); }
+.bcj-pic[data-m="bad"]{ border-color:#E5484D; }
+.bcj-pic img,.bcj-pic svg{ width:100%; height:100%; display:block; border-radius:17px; object-fit:cover; }
+.bcj-mark{ position:absolute; right:-10px; top:-10px; width:40px; height:40px; border-radius:50%; background:#16B364; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #fff; }
+.bcj-pic[data-m="bad"] .bcj-mark{ background:#E5484D; }
+.bcj-mark svg{ width:24px; height:24px; }
+.bcj-pic figcaption{ position:absolute; left:0; right:0; bottom:-30px; text-align:center; font-size:16px; line-height:22px; font-weight:800; color:#09131F; }
+.bcj-two{ padding-bottom:40px; }
+.bcj-cap{ flex:none; margin:12px 0 0; min-height:60px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:22px; line-height:30px; font-weight:800; color:#09131F; word-break:keep-all; }
+.bcj-nav{ flex:none; display:grid; grid-template-columns:96px 56px minmax(0,1fr); gap:8px; margin-top:8px; }
+.bcj-nav button{ height:56px; border-radius:18px; border:0; font-size:17px; font-weight:800; font-family:inherit; display:flex; align-items:center; justify-content:center; }
+.bcj-prev,.bcj-snd{ background:#E9ECEF; color:#09131F; }
+.bcj-prev:disabled{ opacity:.4; }
+.bcj-next{ background:#09131F; color:#fff; }
+@keyframes bcjIn{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:scale(1); } }
+@media (orientation:landscape) and (max-height:560px){
+  .bcj{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); grid-template-rows:44px 1fr auto; column-gap:16px; }
+  .bcj[hidden]{ display:none; }
+  .bcj-top{ grid-column:1 / -1; }
+  .bcj-stage{ grid-column:1; grid-row:2 / span 2; margin-top:4px; }
+  .bcj-cap{ grid-column:2; grid-row:2; }
+  .bcj-nav{ grid-column:2; grid-row:3; }
+}
+@media (prefers-reduced-motion:reduce){ .bcj-char{ transition:none; } .bcj-pic{ animation:none; } }
+.bcj-top{ padding-right:52px; }
+@media (orientation:portrait) and (max-width:699px) and (max-height:900px){
+  html body .phone #view-practice .plist .prow{ padding-top:8px !important; padding-bottom:8px !important; min-height:0 !important; }
+}
+/* ---------- 1차 리뷰 A12: 화면 전환 움직임 모두 없앰(미끄러짐·차례로 떠오름·바탕색 번쩍임) ---------- */
+.view.on, .ob-step.on{ animation:none !important; }
+.bc-stagger .bc-stagger-item{ animation:none !important; opacity:1 !important; transform:none !important; }
+.phone, .cta-bar, .tabbar, body{ transition:none !important; }
+/* ---------- 1차 리뷰 A9: 준비 상세 — 숨긴 큰 단추 자리 여백을 없애고 한 화면에 ---------- */
+html body .phone #view-neck.bcp-detail-on, html body .phone #view-neck.bcp-know{ padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important; }
+@media (orientation:portrait){ #bcPrep .bcp-fig{ height:clamp(180px, calc(100dvh - 418px - var(--bcsa)), 620px); } }
+@media (orientation:landscape) and (max-height:560px){ html body .phone #view-neck.bcp-detail-on, html body .phone #view-neck.bcp-know{ padding-bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important; } }
+html.bc-fit .phone .view.on{ padding-bottom:0 !important; } /* 1차 리뷰: 한 화면에 들어오면 문서 높이도 화면과 같게(docY 0) */
+/* ---------- 1차 리뷰 A10·A14·A15 ---------- */
+:root{ --bcsa:calc(env(safe-area-inset-top,0px) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+.v13-les .v13-les-say{ min-height:84px; align-items:center; }
+.v13-les .v13-les-line{ min-height:60px; display:flex; align-items:center; }
+#view-voice .bella-row{ display:none !important; } /* A15: 부르면서 확인하기에는 캐릭터·말풍선 없음 */
+.phone.fb6v .tabbar .tab.on, .phone.fb6v .tabbar .tab.on *{ color:#09131F !important; font-weight:800 !important; opacity:1 !important; }
+.phone.fb6v .tabbar .tab:not(.on), .phone.fb6v .tabbar .tab:not(.on) *{ color:#4E5968 !important; }
+/* 1차 리뷰 B13: 아이패드에서도 이론 캐릭터 높이 34% */
+@media (min-width:700px) and (min-height:561px){ .v13-les .v13-les-char,.v13-les-char{ height:34% !important; } }
+/* 1차 리뷰 B7: 누르는 자리 44px 이상 */
+.v13-les-bar{ position:relative; }
+/* 뮤즈 2차 D9: 줄 전체를 덮던 누름 영역이 칸 누름을 가로막아 칸마다로 옮김 */
+.v13-les-seg{ position:relative; }
+.v13-les-seg::after{ content:""; position:absolute; left:0; right:0; top:-8px; bottom:-8px; }
+#view-song .part-row .part-btn{ min-height:44px !important; height:auto !important; }
+.v13-les-nav .v13-les-prev, .v13-les-snd, #bcPrep .v13-les-snd{ min-height:44px; min-width:44px; }
+/* 1차 리뷰 A17: 건반은 옥타브(도) 단위로 멈춤 */
+#view-sound #pianoKeys .pkey:not(.black){ scroll-snap-align:none !important; }
+#view-sound #pianoKeys .pkey.bc-oct{ scroll-snap-align:start !important; }
+html body .phone #view-voice .bella-row{ display:none !important; }
+html body .phone:not(#_):not(#__) #view-voice .bella-row{ display:none !important; }
+/* 1차 리뷰 A16: 후두 그림의 성대 원 */
+#view-larynx .lx-fig{ position:relative; }
+#view-larynx .lx-bf{ position:absolute; left:10px; top:10px; width:72px; height:72px; border-radius:50%; overflow:hidden; pointer-events:none; }
+#view-larynx .lx-bf svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* 1차 리뷰 A11: 오늘 화면 '시작' 단추를 다른 화면의 큰 단추와 같은 높이에('연습 더 보기'는 그 위) */
+@media (orientation:portrait){ body.v13t-on .cta-bar.on{ flex-direction:column-reverse; padding-bottom:16px; } }
+/* 1차 리뷰 A13: 가로 폰 준비 목록 — 아래 여백 줄여 한 화면에, 좁은 폰은 꺾쇠를 빼 글자와 안 겹치게 */
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on:not(.bcp-detail-on):not(.bcp-know){ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; }
+  #bcPrep .bcp-list .th-card{ min-height:0 !important; padding-top:5px !important; padding-bottom:5px !important; }
+  #bcPrep .bcp-list{ gap:8px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #bcPrep .bcp-list .th-card .chev{ display:none !important; }
+  #bcPrep .bcp-list .th-card .v13-thic{ width:36px !important; height:36px !important; flex:none; }
+}
+/* 1차 리뷰 A13: 가로 폰 모음 — 시작 띠가 왼쪽 탭을 덮지 않게, 좁은 폰은 입 모양 그림을 빼고 모음 단추를 넓게 */
+@media (orientation:landscape) and (max-height:560px){
+  html[data-v13x="vowel"] .phone .cta-bar:not(#_){ left:calc(78px + env(safe-area-inset-left,0px)) !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  html body .phone #view-vowel .dx6-figs{ display:none !important; }
+  html body .phone #view-vowel.view.on{ padding-right:calc(64px + env(safe-area-inset-right,0px)) !important; }
+  html body .phone #view-vowel #vowCard{ grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) !important; grid-column:1 / -1 !important; margin-top:40px !important; }
+  #view-vowel #vowCard > .dx-vrow{ display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px !important; }
+  #view-vowel #vowCard > .dx-vrow .drill-btn{ min-width:0 !important; padding-left:0 !important; padding-right:0 !important; }
+  #view-vowel .drill-panel .drill-read{ flex-wrap:wrap; }
+}
+/* 1차 리뷰 A13: 가로 폰 준비 상세 — 오른쪽 여백(목록용 큰 단추 자리)을 없애고, 진행 막대가 '‹ 준비'와 안 겹치게 */
+@media (orientation:landscape) and (max-height:560px){
+  html[data-v13x] body .phone #view-neck.view.on.bcp-detail-on:not(#_), html[data-v13x] body .phone #view-neck.view.on.bcp-know:not(#_){ padding-right:calc(64px + env(safe-area-inset-right,0px)) !important; }
+  #bcPrep .v13-les-top{ padding-left:112px !important; }
+  #bcPrep .bcp-know .bcp-knowlist, #bcpKnow .v13w-know, #view-neck.bcp-know .v13w-know{ columns:2; column-gap:16px; }
+  #view-neck.bcp-know .v13w-know > *{ break-inside:avoid; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on.bcp-know{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:14px; align-content:start; grid-auto-flow:column; grid-template-rows:auto auto auto auto; }
+  #view-neck.bcp-know > h1, #view-neck.bcp-know > #bcPrep{ grid-column:1 / -1; }
+  #view-neck.bcp-know > h1{ grid-row:1; } #view-neck.bcp-know > #bcPrep{ grid-row:2; }
+  #view-neck.bcp-know > p.v13w-know{ grid-row:3; margin:6px 0 4px !important; }
+  #view-neck.bcp-know > div.v13w-know{ grid-row:4; }
+  #view-neck.bcp-know .v13w-know .step-row{ min-height:0 !important; padding-top:8px !important; padding-bottom:8px !important; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on.bcp-know{ grid-auto-flow:row; grid-template-rows:none; }
+  #view-neck.bcp-know > p.v13w-know{ grid-column:1 / -1; grid-row:5; margin:4px 0 0 !important; }
+  #view-neck.bcp-know > p.label.v13w-know{ grid-column:1; grid-row:3; }
+  #view-neck.bcp-know > p.label.v13w-know ~ p.label.v13w-know{ grid-column:2; }
+  #view-neck.bcp-know > div.v13w-know{ grid-column:1; grid-row:4; }
+  #view-neck.bcp-know > div.v13w-know ~ div.v13w-know{ grid-column:2; }
+  #view-neck.bcp-know .v13w-know .step-row{ padding-top:5px !important; padding-bottom:5px !important; }
+  #view-neck.bcp-know .v13w-know .step-t{ font-size:15px !important; line-height:20px !important; }
+}
+/* 1차 리뷰 A14: safe-area가 있는 폰에서 이론 카드가 한 화면에 들어오게(그림 높이에서 그만큼 뺌) */
+@media (orientation:portrait) and (max-width:699px){
+  .v13-les .v13-les-fig{ height:clamp(200px, calc(100dvh - 430px - max(0px, var(--bcsa) - 20px)), 600px); }
+  .v13-les.is-last .v13-les-fig{ height:clamp(180px, calc(100dvh - 500px - max(0px, var(--bcsa) - 20px)), 520px); }
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:900px){ #view-neck.bcp-know .v13w-know .step-row{ min-height:0 !important; padding-top:14px !important; padding-bottom:14px !important; } }
+/* 1차 리뷰 B6: 턱 열기 음 이름표가 잘리지 않게 */
+.v13r-fig .v13r-note{ width:auto !important; min-width:44px; overflow:visible !important; }
+.v13r-fig .v13r-note b{ overflow:visible !important; text-overflow:clip !important; max-width:none !important; }
+/* 1차 리뷰 A14: 처음 한 번 뜨는 안내 칸(m-tip)이 있을 때는 캐릭터 말풍선 줄을 잠깐 접어 한 화면에 */
+#view-song:has(#mTip.on) .bella-row, #view-sound:has(#mTip.on) .bella-row{ display:none !important; }
+/* 1차 리뷰 A11: 오늘 화면의 '연습 더 보기'는 큰 단추 띠 밖(위)에 띄워, 띠 자리와 '시작' 단추 높이가 다른 화면과 같게 */
+@media (orientation:portrait), (min-height:561px){
+  body.v13t-on .cta-bar.on{ flex-direction:column !important; align-items:stretch !important; padding-bottom:16px; }
+  body.v13t-on .cta-bar.on #ctaBtn{ flex:none; }
+  body.v13t-on .cta-bar.on #v13tMoreBtn{ position:absolute; left:20px; right:20px; bottom:100%; width:auto; }
+}
+html.bc-fit body .phone .view.on:not(#_):not(#__):not(#___){ padding-bottom:0 !important; }
+/* 1차 리뷰 A14: 가로 태블릿(높이 768)에서 아래 안전 여백이 있을 때 건반·턱 그림을 그만큼 줄여 한 화면에 */
+:root{ --bcsb:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){
+  #view-sound #pianoKeys{ max-height:calc(100dvh - 553px - var(--bcsb)) !important; }
+  #view-resonance .v13r-fig{ max-height:calc(100dvh - 470px - var(--bcsb)) !important; }
+}
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){
+  #bcPrep .bcp-list{ gap:8px !important; }
+  #bcPrep .bcp-list .th-card{ min-height:calc(76px - var(--bcsb) * 0.4) !important; padding-top:8px !important; padding-bottom:8px !important; }
+}
+@media (orientation:portrait) and (min-width:700px){ .v13-les .v13-les-fig{ max-height:calc(100dvh - 416px - var(--bcsb)); } }
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){ .v13-les .v13-les-fig{ max-height:calc(100dvh - 414px - var(--bcsb)); } }
+/* ---------- 2차 리뷰 C1: 턱 열기 — 판정 색으로 바탕이 밝아질 때 흰 글자·단추가 보이게(바탕 색은 그대로, 글자만 어둡게) ---------- */
+html body .phone[data-bcq] #view-resonance .v13r-cue{ color:#09131F !important; }
+html body .phone[data-bcq] #view-resonance .v13r-ex button:not(.on),
+html body .phone[data-bcq] #view-resonance .drill-row .drill-btn:not(.on):not(.sel):not([aria-pressed="true"]){ color:#09131F !important; border-color:rgba(9,19,31,.55) !important; background:rgba(255,255,255,.55) !important; }
+html body .phone[data-bcq] #view-resonance .sub, html body .phone[data-bcq] #view-resonance .label, html body .phone[data-bcq] #view-resonance p:not(.v13r-cue){ color:#09131F !important; }
+html body .phone[data-bcq] #view-resonance .dx-prog i, html body .phone[data-bcq] #view-resonance .dx-prog span{ background-color:rgba(9,19,31,.22); }
+html body .phone[data-bcq] #view-resonance .back-btn{ color:#09131F !important; }
+/* ---------- 2차 리뷰 C3: 이론 마지막 카드에서도 이전·다음이 다른 카드와 같은 자리 ----------
+   마지막 카드는 말풍선(84px)이 없고 '연습하러 가기'·'나중에 할게요'가 생김 → 이전·다음 줄을 맨 아래로 두고, 그림 높이를 다른 카드보다 18px만 줄여 맞춤 */
+.v13-les.is-last .v13-les-acts > .v13-les-go{ order:1; }
+.v13-les.is-last .v13-les-acts > .v13-les-later{ order:2; }
+.v13-les.is-last .v13-les-acts > .v13-les-nav{ order:3; }
+html body .v13-les.is-last .v13-les-fig{ height:clamp(222px, calc(100dvh - 448px), 582px) !important; }
+@media (orientation:portrait) and (max-width:699px){
+  html body .v13-les.is-last .v13-les-fig{ height:clamp(182px, calc(100dvh - 448px - max(0px, var(--bcsa) - 20px)), 582px) !important; }
+}
+@media (orientation:portrait) and (min-width:700px){ html body .v13-les.is-last .v13-les-fig{ max-height:calc(100dvh - 434px - var(--bcsb)); } }
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){ html body .v13-les.is-last .v13-les-fig{ max-height:calc(100dvh - 432px - var(--bcsb)); } }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .v13-les.is-last .v13-les-fig{ height:calc(100dvh - 112px) !important; max-height:none; } }
+/* ---------- 2차 리뷰 C4: 가로 폰 소리 내기의 큰 단추도 다른 연습 화면과 같은 자리(오른쪽 아래) ----------
+   위쪽에 따로 두던 자리 규칙은 끊고(html.bc-sound-cta-top일 때만), 조절 줄의 오른쪽 비움도 없앰 */
+@media (orientation:landscape) and (max-height:560px){
+  #view-sound #toneCard #soundCtl{ margin-right:0 !important; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-sound #pianoKeys, html body .phone #view-sound[data-pat="long"] #pianoKeys{ height:clamp(64px, calc(100dvh - 280px - env(safe-area-inset-bottom,0px)), 200px) !important; }
+  html body .phone #view-sound #toneCard #toneFix{ display:none !important; } /* 3차 리뷰 E15: 가로 폰에서는 안내 한 줄만 — 카드가 큰 단추 쪽으로 늘어나지 않게 */
+}
+/* 2차 리뷰 C4: 가로 폰 모음 연습의 큰 단추도 같은 자리(오른쪽 아래) — 왼쪽 아래에 두던 규칙을 덮음 */
+@media (orientation:landscape) and (max-height:560px){
+  html[data-v13x="vowel"] body .phone .cta-bar:not(#_):not(#__){ left:auto !important; right:env(safe-area-inset-right,0px) !important; bottom:0 !important; top:auto !important; width:300px !important; min-width:0 !important; padding:8px 20px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) !important; } /* 3차 리뷰 E7: 아래 여백 계산을 다른 연습 화면(v13.css 408행)과 똑같이 */
+}
+/* ---------- 2차 리뷰 C6: 가로 폰 '끝' 화면을 한 화면에 — 세 줄 요약을 오른쪽 칸(큰 단추 위)으로 ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-done.on:not(#_){ display:grid !important; grid-template-columns:minmax(0,1fr) 260px; column-gap:20px; row-gap:6px; align-content:start; align-items:start; padding-bottom:12px !important; padding-right:calc(20px + env(safe-area-inset-right,0px)) !important; min-height:0 !important; }
+  html body .phone #view-done.on > *{ grid-column:1; min-width:0; }
+  html body .phone #view-done.on > .trophy{ width:64px; height:64px; margin:0; }
+  html body .phone #view-done.on > .done-lines{ grid-column:2; grid-row:1 / span 4; margin:0 !important; align-self:start; }
+  html body .phone #view-done.on > .done-lines .row{ padding-top:12px; padding-bottom:12px; }
+}
+/* ---------- 2차 리뷰 C12: 누르는 곳 44px 이상·글자 넘침(모양 그대로, 크기·여백만) ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-song .part-btn:not(#_){ min-height:44px !important; height:44px !important; }
+  html body .phone #view-song #scoreBtn{ min-height:44px !important; }
+}
+@media (max-width:720px){
+  html body .phone #view-song .part-btn, html body .phone #view-me .part-btn, html body .phone .bcme-pane .part-btn{ padding-left:2px !important; padding-right:2px !important; white-space:nowrap; letter-spacing:-0.04em; }
+}
+@media (orientation:landscape) and (max-width:720px){
+  html body .phone #view-song .part-btn, html body .phone #view-me .part-btn{ font-size:12.5px !important; }
+  html body .phone #view-voice #issueRow button{ white-space:nowrap !important; padding-left:4px !important; padding-right:4px !important; letter-spacing:-0.04em; font-size:14px !important; }
+}
+/* 뮤즈 2차 D6: 화면 전환 때 어두운 막(.v13-fade) 없앰 */
+html:not(.bc-v13-fade) .v13-fade{ display:none !important; animation:none !important; }
+/* 뮤즈 2차 D8: 숨 쉬기 — 남은 초 글자와 그림 머리가 겹치지 않게 그림만 조금 내림(크기 그대로) */
+@media (min-height:561px){ html body .phone #view-lesson .xr-host{ transform:translateY(28px); } }
+/* 뮤즈 2차 D9: 준비 목록 "알아 두기" 줄 — 원래 있던 테두리(카드 모양)가 덮여 안 보이던 것 되살림 */
+html body .phone #bcPrep .bcp-knowrow:not(#_){ box-shadow:inset 0 0 0 1.5px #E5E8EB !important; }
+/* 3차 리뷰 E2: 숨 쉬기 3·2·1 숫자가 그림 뒤로 깔리지 않게(그림을 내리면서 생긴 겹침 순서 바로잡음) */
+html body .phone #view-lesson .count-num{ z-index:5 !important; }
+/* 3차 리뷰 E6: 부르면서 확인하기·소리 내기에서 무음 안내는 본문 한 줄만(위 띠 숨김) */
+body:has(#view-voice.on) .bcmic-hint:is([data-st="silent"],[data-st="noise"]):not(#_), body:has(#view-sound.on) .bcmic-hint:is([data-st="silent"],[data-st="noise"]):not(#_){ display:none !important; } /* 끊김·멈춤 띠(다시 켜기)는 그대로 */
+/* 3차 리뷰 E13: 숨 쉬기 그림이 가로 폰 화면 밖으로 넘치지 않게 */
+@media (orientation:landscape) and (max-height:560px){ html body .phone #view-lesson .xr-host{ position:relative; top:-4px; } }
+/* 3차 리뷰 E3: 가로 폰 노래 화면 — 줄 사이를 줄여 파트 칩이 큰 단추 띠에 가리지 않게(순서·모양 그대로) */
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-song.on:not(#_){ row-gap:4px !important; }
+  html body .phone #view-song.on > .bella-row{ grid-row:2 / span 2 !important; align-self:start; }
+  html body .phone #view-song .part-row{ gap:4px !important; row-gap:4px !important; }
+}
+/* ---------- 3차 리뷰 E1: 노래 연습 — 곡을 고른 뒤에도 한 화면(스크롤 0, 큰 단추에 가림 0). 순서·모양 그대로, 크기·간격만 ---------- */
+@media (orientation:portrait),(min-height:561px){
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row{ margin-top:8px !important; margin-bottom:8px !important; height:72px !important; min-height:0 !important; align-items:center; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child{ height:72px !important; width:auto !important; flex:none; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child img, html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child .bc-char{ height:72px !important; width:auto !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > #scoreBtn{ padding-top:10px !important; padding-bottom:10px !important; min-height:64px; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .label{ margin-top:12px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > #krPv{ margin-top:12px !important; }
+  html body .phone #view-song #krPvScore .kr-sys{ height:68px !important; width:auto !important; max-width:100%; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-song.on:has(#krPv:not([hidden])) > .bella-row{ grid-row:2 !important; height:66px !important; min-height:0 !important; overflow:hidden; align-items:center; }
+  html body .phone #view-song.on:has(#krPv:not([hidden])) > .bella-row > span:first-child, html body .phone #view-song.on:has(#krPv:not([hidden])) > .bella-row > span:first-child img{ height:66px !important; width:auto !important; }
+  html body .phone #view-song.on:has(#krPv:not([hidden])) > #krPv{ grid-column:1 !important; grid-row:3 / span 2 !important; margin-top:0 !important; align-self:start; padding:8px 10px 8px !important; }
+  html body .phone #view-song #krPvScore .kr-sys{ height:68px !important; width:auto !important; max-width:100%; }
+}
+@media (min-width:700px) and (min-height:561px) and (max-height:800px){
+  html body .phone #view-song #krPvScore .kr-sys{ height:50px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row, html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child, html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child img{ height:52px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > #krPv{ padding:6px 10px !important; margin-top:8px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .label{ margin-top:8px !important; }
+}
+/* ---------- 3차 리뷰 E10: 판정 바탕색을 칠하는 연습 화면 모두에서 글자가 보이게(턱 열기 C1과 같은 규칙) ---------- */
+html body .phone[data-bcq] :is(#view-larynx,#view-vibrato,#view-vowel) .back-btn{ color:#09131F !important; }
+html body .phone[data-bcq] :is(#view-larynx,#view-vibrato,#view-vowel) button:not(.on):not(.sel):not(.back-btn):not(#_){ color:#09131F !important; border-color:rgba(9,19,31,.55) !important; background:rgba(255,255,255,.55) !important; }
+html body .phone[data-bcq] :is(#view-larynx,#view-vibrato,#view-vowel) button:not(.on):not(.sel) svg{ color:#09131F !important; }
+html body .phone[data-bcq] #view-larynx #larNote, html body .phone[data-bcq] #view-vibrato #vibSub{ color:#09131F !important; }
+html body .phone[data-bcq] :is(#view-vowel,#view-larynx) .dx-plan .scale-row > span{ color:#09131F !important; }
+/* 3차 리뷰 E12: 모음 연습 '오늘 순서 · …' 글자를 어두운 카드 위에서도 보이게(같은 회색 계열, 밝기만) */
+html body .phone:not([data-bcq]) :is(#view-vowel,#view-larynx) .dx-planhd span{ color:#B0B8C1 !important; }
+/* 3차 리뷰 E8: 소리 내기 음 바늘 — 소리가 안 들어올 때는 회색(부르기 전에 '맞음'처럼 보이지 않게) */
+html body .phone #view-sound #soundBarDot:not(.bc-live):not(#_){ background:#B0B8C1 !important; box-shadow:none !important; opacity:.5 !important; }
+/* 3차 리뷰 E4: 준비 장면의 3·2·1은 작게, 그림 오른쪽 위에(몸을 덮지 않게) */
+body:has(#view-neck.on) .bc-count{ align-items:flex-start; justify-content:flex-end; padding:172px 32px 0 0; background:transparent; }
+body:has(#view-neck.on) .bc-count b{ min-width:72px; height:72px; padding:0 14px; border-radius:36px; font-size:44px; }
+body:has(#view-neck.on) .bc-count b.go{ font-size:18px; }
+@media (orientation:landscape) and (max-height:560px){ body:has(#view-neck.on) .bc-count{ padding:16px 16px 0 0; justify-content:flex-start; padding-left:calc(96px + env(safe-area-inset-left,0px)); } }
+/* 3차 리뷰 E4(보고만): 그림 안 자막은 bc-59 사용자 요청('번호·짧은 말을 크게')이라 그대로 둠 — html.bc-prep-nocap을 붙이면 말풍선만 남음 */
+html.bc-prep-nocap #bcPrep .bcp-ct{ display:none; }
+/* 3차 리뷰 E10: 후두 그림(어두운 카드) 안의 '1 / 5'는 밝은 글자 그대로 */
+html body .phone[data-bcq] #view-larynx .lx-round:not(#_):not(#__){ color:rgba(255,255,255,.9) !important; }

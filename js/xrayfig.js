@@ -101,12 +101,12 @@ class XRay{
     <radialGradient id="${id}mistg"><stop offset="0" stop-color="#8fc4ff" stop-opacity=".75"/><stop offset="1" stop-color="#8fc4ff" stop-opacity="0"/></radialGradient>
     <g class="fx" pointer-events="none">
       <ellipse class="fx-neck" cx="196" rx="34" ry="46" fill="url(#${id}neckg)" opacity="0"/>
-      <path class="fx-neckline" fill="none" stroke="#ff5a4f" stroke-width="3" stroke-dasharray="5 4" opacity="0"/>
+      <path class="fx-neckline" fill="none" stroke="#E5484D" stroke-width="3" stroke-dasharray="5 4" opacity="0"/>
       <ellipse class="fx-mist" cx="196" rx="26" ry="18" fill="url(#${id}mistg)" opacity="0"/>
-      <path class="fx-dia" fill="none" stroke="#ff5a4f" stroke-width="16" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
+      <path class="fx-dia" fill="none" stroke="#E5484D" stroke-width="16" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
       <g class="fx-arrows" fill="none" stroke="#ff7a6e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0">
         <path class="fa0"/><path class="fa1"/><path class="fa2"/></g>
-      <path class="fx-sh" fill="none" stroke="#ff5a4f" stroke-width="10" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
+      <path class="fx-sh" fill="none" stroke="#E5484D" stroke-width="10" stroke-linecap="round" opacity="0" filter="url(#${id}glow)"/>
       <g class="fx-sharr" fill="none" stroke="#ff7a6e" stroke-width="2.6" stroke-linecap="round" opacity="0"><path d="M150,226 l0,-14 m-5,5 l5,-5 l5,5"/><path d="M220,226 l0,-14 m-5,5 l5,-5 l5,5"/></g>
     </g>
     <g class="labels" font-size="10.5" fill="${AN.txt}" font-family="Pretendard Variable, sans-serif"></g>
@@ -133,7 +133,7 @@ class XRay{
     <!-- 음정 나침반: 머리 위 반원. 가운데(맨 위)가 정확한 음, 왼쪽은 낮음, 오른쪽은 높음 -->
     <g class="cmp" opacity="0" font-family="Pretendard Variable, sans-serif" pointer-events="none">
       <path class="cmp-arc" fill="none" stroke="rgba(223,231,238,.16)" stroke-width="7" stroke-linecap="round"/>
-      <path class="cmp-ok" fill="none" stroke="rgba(61,213,152,.55)" stroke-width="7"/>
+      <path class="cmp-ok" fill="none" stroke="rgba(22,179,100,.8)" stroke-width="7"/>
       <g class="cmp-ticks" stroke="rgba(223,231,238,.45)" stroke-width="1.2"></g>
       <text class="cmp-lo" font-size="9" fill="rgba(223,231,238,.6)" text-anchor="middle">낮음</text>
       <text class="cmp-hi" font-size="9" fill="rgba(223,231,238,.6)" text-anchor="middle">높음</text>
@@ -166,11 +166,11 @@ class XRay{
   cmpPt(c,r){const a=(270+c*1.3)*Math.PI/180;return[190+r*Math.cos(a),96+r*Math.sin(a)];}
   cmpInit(){const E=this.el,arc=(c0,c1,r)=>{const[a,b]=this.cmpPt(c0,r),[x,y]=this.cmpPt(c1,r);return`M${a.toFixed(1)},${b.toFixed(1)} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;};
     E['cmp-arc'].setAttribute('d',arc(-50,50,92));E['cmp-ok'].setAttribute('d',arc(-10,10,92));
-    let h='';for(let c=-50;c<=50;c+=10){const[a,b]=this.cmpPt(c,c===0?80:85),[x,y]=this.cmpPt(c,99);h+=`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"${c===0?' stroke="#3DD598" stroke-width="2.4"':''}/>`;}
+    let h='';for(let c=-50;c<=50;c+=10){const[a,b]=this.cmpPt(c,c===0?80:85),[x,y]=this.cmpPt(c,99);h+=`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"${c===0?' stroke="#16B364" stroke-width="2.4"':''}/>`;}
     E['cmp-ticks'].innerHTML=h;const[lx,ly]=this.cmpPt(-50,108),[hx,hy]=this.cmpPt(50,108);
     this.el['cmp-lo'].setAttribute('x',lx);this.el['cmp-lo'].setAttribute('y',ly+3);this.el['cmp-hi'].setAttribute('x',hx);this.el['cmp-hi'].setAttribute('y',hy+3);this.cmpC=0;}
   cmpDraw(p){const E=this.el;if(!p){E.cmp.setAttribute('opacity',0);return;}E.cmp.setAttribute('opacity',1);
-    this.cmpC+=(Math.max(-50,Math.min(50,p.cents))-this.cmpC)*0.35;const c=this.cmpC,ac=Math.abs(p.cents),col=ac<=20?'#3DD598':ac<=30?'#F6B94B':'#F2705F';
+    this.cmpC+=(Math.max(-50,Math.min(50,p.cents))-this.cmpC)*0.35;const c=this.cmpC,ac=Math.abs(p.cents),col=ac<=20?'#16B364':ac<=30?'#F5A400':'#E5484D';
     const[x0,y0]=this.cmpPt(c,70),[x1,y1]=this.cmpPt(c,92);
     E['cmp-needle'].setAttribute('x1',x0);E['cmp-needle'].setAttribute('y1',y0);E['cmp-needle'].setAttribute('x2',x1);E['cmp-needle'].setAttribute('y2',y1);E['cmp-needle'].setAttribute('stroke',col);
     E['cmp-dot'].setAttribute('cx',x1);E['cmp-dot'].setAttribute('cy',y1);E['cmp-dot'].setAttribute('fill',col);
@@ -197,7 +197,7 @@ class XRay{
     const tb=P.lo<0?-4:0,tr=Ly-30;A(E.tongue,{d:`M246,139 C240,${129+tb} 222,${123+tb} 206,${125+tb} C194,${127+tb} 189,${138+tb} 189,151 C189,${tr-10} 190,${tr-2} 194,${tr+4} C200,${tr+2} 204,${tr-8} 210,158 C220,155 232,152 240,146 Z`});
     E.tongueF.setAttribute('d',E.tongue.getAttribute('d'));
     A(E.lar,{transform:`translate(0,${Ly-212})`});E.lar.querySelector('rect').setAttribute('y',212-10);
-    const fc=P.th?'#ff5a4f':'#f1e6da';A(E.vf,{y1:213,y2:213,stroke:P.amp>0?fc:'rgba(241,230,218,.45)'});
+    const fc=P.th?'#E5484D':'#f1e6da';A(E.vf,{y1:213,y2:213,stroke:P.amp>0?fc:'rgba(241,230,218,.45)'});
     const lead=(n,tx,ty,px,py)=>{A(E['l-'+n],{y:ty});A(E['ld-'+n],{x1:tx<100?tx+(this._leftW&&this._leftW[n]||40):tx-3,y1:ty-3.5,x2:px,y2:py});A(E['ldd-'+n],{cx:px,cy:py});};
     lead('dia',276,Math.min(Fy+18,398),Fx-2,Fy);lead('lar',276,Math.max(188,Ly+6),205,Ly+1);lead('hy',276,Math.max(170,Ly-20),210,Ly-21);lead('epi',8,Math.max(174,Ly-24),186,Ly-24);
     if(this.lab['목 안']){const L=this.lab['목 안'];const px=182-P.pw/2+1,py=Math.min(172,Ly-26);A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}
@@ -215,11 +215,11 @@ class XRay{
       if(!P.air){c.setAttribute('opacity',0);return;}
       const s=((t*spd+i/18)%1),[x,y]=at(s),j=Math.sin(i*12.9)*4;A(c,{cx:x+j*(1-Math.abs(s-0.5)),cy:y,fill:P.air<0?'#9fe3ff':'#cfeaff',opacity:Math.sin(Math.PI*s)*0.9});});
     // 소리 물결
-    const col=P.th?'#ff6b5e':P.leak?'#8fb8ff':'#ffd36b';
+    const col=P.th?'#E5484D':P.leak?'#F5A400':'#16B364';/* bc-59(사용자): 소리 색 = 쨍한 초록·노랑·빨강(bc-57 색) */
     this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*58,h=8+s*14,jit=P.th&&!xrStill()?Math.sin(t*7+i)*3:0;
       A(p,{d:`M${x},${128-h} Q${x+10+s*6+jit},${128-jit} ${x},${128+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
     // 성대 (후두경 시야): 앞쪽이 위
-    /* 고침 12-13: 성대 떨림 = 느리고 부드러운 물결(초당 1.6번, 매 프레임 깜빡임 없음). 움직임 줄이기면 멈춤 */const a=P.gap+(P.amp>0?P.amp*(xrStill()?0.5:0.5-0.5*Math.cos(t*2*Math.PI*1.6)):0),th=P.th||0,ff=P.th?'#ff5a4f':'#efe5d9';
+    /* 고침 12-13: 성대 떨림 = 느리고 부드러운 물결(초당 1.6번, 매 프레임 깜빡임 없음). 움직임 줄이기면 멈춤 */const a=P.gap+(P.amp>0?P.amp*(xrStill()?0.5:0.5-0.5*Math.cos(t*2*Math.PI*1.6)):0),th=P.th||0,ff=P.th?'#E5484D':'#efe5d9';
     A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
     A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
     /* 문제 효과 */
@@ -298,8 +298,8 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
   function create(host,opts){
     var O={w:20,amp:12,hz:1.6,mode:'good'},k;for(k in (opts||{}))O[k]=opts[k];
     var svg=mk('svg',{viewBox:'0 0 200 200','class':'bc-folds','aria-hidden':'true'});
-    mk('circle',{cx:100,cy:100,r:92,fill:'#09131F'},svg);
-    mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#1E2A38'},svg);
+    mk('circle',{cx:100,cy:100,r:92,fill:'#8B95A1'},svg);/* 1차 리뷰 A15: 성대 원은 검정 대신 회색 */
+    mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#5B6672'},svg);
     var halo=mk('ellipse',{cx:100,cy:100,rx:58,ry:74,fill:'#E5484D','class':'bc-folds-halo',opacity:0},svg);
     var gl=mk('path',{fill:'#05080C','class':'gl'},svg);
     var L=mk('path',{fill:'#F2E3D5','class':'fl'},svg),R=mk('path',{fill:'#F2E3D5','class':'fl'},svg);

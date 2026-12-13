@@ -75,7 +75,7 @@ window.BCBreathVoice={male:maleTeacher,pick:pickMale,last:function(){return BR.t
 function say(key){fbBusy(400);
   /* 12-13: 미리 만든 남/여 목소리 파일(js/v13tts.js) 먼저 — 남자 파트면 남자, 여자 파트면 여자 */
   if(window.BCTTS&&SAYTXT[key]&&BCTTS.has(SAYTXT[key])){hush();var r=BCTTS.say(SAYTXT[key],{sex:maleTeacher()?'m':'f'});BR.ttsName=r&&r.file||'';return true;}
-  if(maleTeacher()&&sayTts(key))return true;
+  if(window.BC_TTS_DEVICE&&maleTeacher()&&sayTts(key))return true;/* 2차 리뷰 C17: 기기 목소리로 대신 읽지 않음 */
   var c=ctx(),b=BR.buf[CLIP[key]];if(!c||!b||typeof b==='string')return false;hush();
   var s=c.createBufferSource(),g=c.createGain();g.gain.value=1;s.buffer=b;s.connect(g);g.connect(dest(c));s.start();BR.say=s;s.onended=function(){if(BR.say===s)BR.say=null;};return true;}
 

@@ -331,7 +331,7 @@ var _da=dayApply;dayApply=function(){var r=_da.apply(this,arguments);lightIntro(
   ['keyName','soundNoteName','soundTarget','soundBarMin','soundBarMid','soundBarMax','soundRangeInfo','soundHzNote','voiceNoteName','voiceBarMin','voiceBarMid','voiceBarMax','voiceHzNote'].forEach(function(id){var el=$(id);if(!el)return;fix(el);
     if(window.MutationObserver)new MutationObserver(function(){fix(el);}).observe(el,{childList:true,characterData:true,subtree:true});});})();
 dayApply();neckApply();todayLabel();
-window.BCToday={warmDone:warmDone,goWarm:goWarm,dayApply:dayApply,rfStart:rfStart,passLine:passLine,rf:RF,next:function(){return nextStep(false);},nextLine:nextLine,syncTop:syncTop};/* 고침 재리뷰 design1: next·nextLine(나 탭·알림이 씀) */
+window.BCToday={setWarm:setWarm,/* 3차 리뷰: 준비를 끝까지 하면 오늘 1단계 완료로(bc-prep이 씀) */warmDone:warmDone,goWarm:goWarm,dayApply:dayApply,rfStart:rfStart,passLine:passLine,rf:RF,next:function(){return nextStep(false);},nextLine:nextLine,syncTop:syncTop};/* 고침 재리뷰 design1: next·nextLine(나 탭·알림이 씀) */
 try{if(window.BCWire&&BCWire.renderMe)BCWire.renderMe();}catch(e){}
 })();
 })();

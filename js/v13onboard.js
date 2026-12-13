@@ -90,6 +90,7 @@ function say(t){
   try {
     /* 12-13: 미리 만든 남/여 목소리 파일 먼저(js/v13tts.js) */
     if (window.BCTTS && BCTTS.say){ BCTTS.say(t, { sex:isMale() ? 'm' : 'f' }); return; }
+    if (!window.BC_TTS_DEVICE) return; /* 2차 리뷰 C17: 기기 목소리로 대신 읽지 않음 */
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 1.0;
@@ -121,6 +122,9 @@ function micOn(cb){
     S.mic = true;
     if (MC.cb){ var i = M.cbs.indexOf(MC.cb); if (i >= 0) M.cbs.splice(i, 1); }
     MC.cb = function(f){ if (tok !== MC.tok) return; try { cb(f); } catch(e){ if (window.console) console.warn(e); } };
+    /* 1차 리뷰 A3: 마이크는 먼저 켜 두고, 3·2·1이 끝난 뒤부터 소리를 봄 */
+    /* 2차 리뷰 C5: 안내 음성이 시작된 뒤에 세기 시작(BCCount가 음성이 끝날 때까지 기다림) — 음성과 3·2·1이 겹치지 않게 */
+    if (window.BCCount && BCCount.run){ setTimeout(function(){ if (tok !== MC.tok) return; BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); }, 1900); return true; }
     M.cbs.push(MC.cb);
     return true;
   }, function(){ return false; });
@@ -303,7 +307,7 @@ R.diagIntro = function(){
     '<div class="v13ob-diag">' + figHtml() +
     '<div class="v13ob-dtx"><h1 class="v13ob-h">부르면 몸속이 보여요</h1>' +
     '<p class="v13ob-sub">“아—”를 5초 부르면 성대와 목 상태를 바로 봐요</p>' +
-    '<div class="v13ob-acts"><button type="button" class="v13ob-main" data-act="diagGo">마이크 켜고 해 보기</button>' +
+    '<div class="v13ob-acts"><button type="button" class="v13ob-main" data-act="diagGo">해 보기</button>' +
     '<button type="button" class="v13ob-link" data-act="toPart">나중에 해도 돼요</button></div></div></div>';
 };
 var D = { voiced:0, last:0, start:0, busy:false, lastJ:0 };
@@ -340,11 +344,13 @@ R.diagRun = function(){
     }
   }).then(function(ok){
     if (ok) return;
-    var h3 = $('v13obDHint'); if (h3) h3.textContent = (window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요';
+    /* 2차 리뷰 C11: 거부 안내는 한 줄만(제목) — 띠·아래 줄은 겹치지 않게 */
+    var den = !!(window.BCMic && BCMic.denied); if (den){ try { if (window.BCNav && BCNav.micBand) BCNav.micBand(false); } catch(e){} }
+    var h3 = $('v13obDHint'); if (h3) h3.textContent = den ? '' : ((window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요');
     var lb = $('v13obLater'); if (lb) lb.classList.add('strong');
     var hh = body.querySelector('.v13ob-h'); if (hh) hh.innerHTML = '마이크를 못 켰어요';
     var rg = body.querySelector('.v13ob-ring'); if (rg) rg.style.display = 'none';
-    var dn = $('v13obDNote'); if (dn) dn.textContent = '설정에서 켤 수 있어요. 지금은 넘어가도 돼요';
+    var dn = $('v13obDNote'); if (dn) dn.textContent = ''; /* 1차 리뷰 A7: 마이크 안내 문구 없앰 */
   });
 };
 function setQ(q){ var fig = $('v13obFig'); if (!fig) return; fig.classList.remove('q-good', 'q-warn', 'q-bad'); if (q) fig.classList.add('q-' + q); S.q = q; }
@@ -459,12 +465,12 @@ function sumText(){ var p = arr('profilePlaces'), c = arr('profileConcerns'), a 
 var sec = document.createElement('section'); sec.className = 'me-block v13me-set'; sec.id = 'v13meSet';
 sec.innerHTML = '<p class="label">내 설정</p>' +
   '<button type="button" class="v13me-row press press-dark" id="v13meSetRow" aria-haspopup="dialog">' +
-  '<span class="v13me-tx"><b>부르는 곳 · 고민</b><span id="v13meSetSum"></span></span>' +
+  '<span class="v13me-tx"><b>내 연습 정보</b><span id="v13meSetSum"></span></span>' +
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 if (lvSec && lvSec.parentNode) lvSec.parentNode.insertBefore(sec, lvSec.nextSibling); else me.appendChild(sec);
 
 var dim = document.createElement('div'); dim.className = 'v13me-dim'; dim.setAttribute('aria-hidden', 'true');
-var sh = document.createElement('div'); sh.className = 'v13me-sheet'; sh.id = 'v13meSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '부르는 곳과 고민');
+var sh = document.createElement('div'); sh.className = 'v13me-sheet'; sh.id = 'v13meSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '내 연습 정보');
 sh.innerHTML = '<div class="v13me-grab" aria-hidden="true"></div><h2 class="v13me-h">주로 어디서 불러요?</h2><div class="v13me-g1"></div>' +
   '<h2 class="v13me-h">신경 쓰이는 건 뭐예요?</h2><p class="v13me-sub">고르면 오늘 화면에 맞춤 레슨이 생겨요</p><div class="v13me-g2"></div>' +
   '<button type="button" class="v13me-done">다 골랐어요</button>';

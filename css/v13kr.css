@@ -48,7 +48,7 @@
 /* ---------- 판정: 점 + 악보 바탕색 늘 같이 ---------- */
 .kr-scr[data-view="color"] .kr-sys .kr-tr{display:inline}
 .kr-sys .kr-tr circle{stroke:#09131F;stroke-width:1.3px}
-.kr-scr[data-q="g"]:has(.kr-sing) .kr-scard{background:#5FC892 !important}
+.kr-scr[data-q="g"]:has(.kr-sing) .kr-scard{background:#16B364 !important}
 .kr-scr[data-q="w"]:has(.kr-sing) .kr-scard{background:#F6BE3F !important}
 .kr-scr[data-q="b"]:has(.kr-sing) .kr-scard{background:#FF8368 !important}
 .kr-scr[data-q]:has(.kr-sing) .kr-scard{transition:none !important}
@@ -85,7 +85,7 @@
 .kr-hint[hidden]{display:none}
 .kr-hint i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 1px 6px;vertical-align:middle}
 .kr-hint i:first-child{margin-left:0}
-.kr-hint i.g{background:#5FC892}.kr-hint i.b{background:#FF8368}
+.kr-hint i.g{background:#16B364}.kr-hint i.b{background:#FF8368}
 
 /* ---------- 더보기 시트 ---------- */
 .kr-more{position:fixed;inset:0;z-index:110}

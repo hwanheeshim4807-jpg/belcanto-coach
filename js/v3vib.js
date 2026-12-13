@@ -193,7 +193,7 @@ function micStart(){var st=drillState.vibrato;stopExample();if(window.BCSound)BC
     if(tok!==S.tok)return;/* 빠르게 멈춤·다시 시작: 앞 요청 결과는 버림 */
     if(!S.want||!st.running){if(ok&&!S.on&&(BCMic.on||BCMic.pending))BCMic.stop();return;}
     S.want=false;
-    if(!ok||!BCMic.src){window.stopDrill('vibrato');try{vb8Msg('bad',BCMic.errShort||'마이크를 쓸 수 없어요');}catch(e){}setT(E('vibRead'),'마이크를 쓸 수 없어요');setT(E('vibStatus'),'마이크를 쓸 수 없어요');setT(E('vibSub'),BCMic.err||'마이크를 확인해 주세요');setCard('bad');return;}
+    if(!ok||!BCMic.src){window.stopDrill('vibrato');if(BCMic.denied){/* 2차 리뷰 C11: 거부는 다른 화면과 같은 한 줄 띠('마이크가 꺼져 있어요 · 다시 켜기')만 */setCard('wait');try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(true);}catch(e){}return;}try{vb8Msg('bad',BCMic.errShort||'마이크를 쓸 수 없어요');}catch(e){}setT(E('vibRead'),'마이크를 쓸 수 없어요');setT(E('vibStatus'),'마이크를 쓸 수 없어요');setT(E('vibSub'),BCMic.err||'마이크를 확인해 주세요');setCard('bad');return;}
     var c=ensureCtx();S.ctx=c;S.sr=c.sampleRate;S.an=c.createAnalyser();S.an.fftSize=S.sr>60000?8192:4096;S.an.smoothingTimeConstant=0;
     BCMic.src.connect(S.an);S.src=BCMic.src;S.buf=new Float32Array(S.an.fftSize);S.hop=Math.round(S.sr*0.01);S.last0=0;S.stall0=0;S.on=true;S.raf=requestAnimationFrame(frame);
     vibWatch(true);});}

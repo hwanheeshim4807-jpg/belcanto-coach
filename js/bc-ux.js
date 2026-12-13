@@ -9,7 +9,7 @@
    ===================================================================== */
 var BC_FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdHl-RgaHQiD6zcQ4PUwgnjln4OitYTsa6UyPLSQGKDLhjivw/viewform'; /* 12-13 사용자 구글 폼 */
 var BC_FEEDBACK_PREFILL = {
-  version: 'bc-57',
+  version: 'bc-59',
   entry: { info: 'entry.275268658' } /* 폼의 '앱 정보' 칸 하나에 판·파트·기기를 함께 */
 };
 function bcFeedbackUrl(){
@@ -17,8 +17,13 @@ function bcFeedbackUrl(){
   var part = '';
   try { part = (typeof partVal !== 'undefined' && partVal) ? partVal : ''; } catch(e){}
   var ua = navigator.userAgent || '', dev = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? '아이패드' : /iPhone/.test(ua) ? '아이폰' : /Android/.test(ua) ? (/Mobile/.test(ua) ? '안드로이드 폰' : '안드로이드 태블릿') : '컴퓨터';
-  var info = BC_FEEDBACK_PREFILL.version + ' · ' + (part || '파트 모름') + ' · ' + dev + ' · ' + (window.innerWidth > window.innerHeight ? '가로' : '세로');
-  return BC_FEEDBACK_URL + '?usp=pp_url&' + BC_FEEDBACK_PREFILL.entry.info + '=' + encodeURIComponent(info);
+  /* 뮤즈 2차 D5: 시험판에서는 배지에 적힌 판(예: '시험판 12-13 …')을 그대로 넣음 */
+  var ver = BC_FEEDBACK_PREFILL.version; try { var lb = document.getElementById('labBadge'); if (lb && lb.textContent.trim()) ver = lb.textContent.trim(); } catch(e){}
+  var info = ver + ' · ' + (part || '파트 모름') + ' · ' + dev + ' · ' + (window.innerWidth > window.innerHeight ? '가로' : '세로');
+  /* 2차 리뷰 C13: 폼의 '내 파트'·'쓴 기기' 선택지에도 같은 글자로 미리 체크 */
+  var PARTS = { '소프라노':1, '메조소프라노':1, '알토':1, '테너':1, '바리톤':1, '베이스':1 }, fp = PARTS[part] ? part : '잘 모름';
+  var fd = dev === '아이폰' ? '아이폰' : dev === '안드로이드 폰' ? '안드로이드 폰' : (dev === '아이패드' || dev === '안드로이드 태블릿') ? '아이패드·태블릿' : '컴퓨터';
+  return BC_FEEDBACK_URL + '?usp=pp_url&' + BC_FEEDBACK_PREFILL.entry.info + '=' + encodeURIComponent(info) + '&entry.856839933=' + encodeURIComponent(fp) + '&entry.1522366814=' + encodeURIComponent(fd);
 }
 
 (function(){
@@ -32,7 +37,7 @@ function bcFeedbackUrl(){
   /* ---------- 1) 이름 맞추기: 다른 파일이 옛 이름으로 되돌려도 새 이름 유지 ---------- */
   function rename(){
     var h1 = qs('#view-today .v13t-head h1') || qs('#view-today h1');
-    if (h1 && h1.textContent !== '노래') h1.textContent = '노래';
+    if (h1 && h1.textContent !== '오늘') h1.textContent = '오늘'; /* bc-59(사용자): 탭 이름 bc-56대로 '오늘' */
     var nh = qs('#view-neck h1');
     if (nh && nh.textContent !== '노래 전 준비') nh.textContent = '노래 전 준비';
     var mh = qs('#view-me h1');
@@ -42,6 +47,8 @@ function bcFeedbackUrl(){
       var t = warmRow.querySelector('.t');
       if (t && t.textContent === '노래 전 풀기') t.textContent = '노래 전 준비';
     }
+    /* 1차 리뷰 B10: 설정의 '다음 연습' 문구도 같은 이름으로 */
+    var mls = qsa('#view-me .me-line'); for (var mi = 0; mi < mls.length; mi++){ if (mls[mi].textContent.indexOf('노래 전 풀기') >= 0) mls[mi].textContent = mls[mi].textContent.replace('노래 전 풀기', '노래 전 준비'); }
     var cardT = qs('#view-today .v13t-t');
     if (cardT && cardT.textContent === '노래 전 풀기') cardT.textContent = '노래 전 준비';
     var cta = el('ctaBtn');
@@ -52,6 +59,7 @@ function bcFeedbackUrl(){
   /* ---------- 4a) 노래 탭 맨 위: 오늘 인사 + 캐릭터, 아래 오늘 할 일 ---------- */
   function songGreet(){
     var view = el('view-today');
+    if (!window.BC_SONG_GREET) return; /* bc-59(사용자): 오늘 화면 구성 bc-56대로(인사 캐릭터·노래 연습 줄 호출 끊음) */
     if (!view || qs('.bc-song-greet', view) || !window.BCChar) return;
     var wrap = el('v13t') || view;
     var greet = document.createElement('div');
@@ -105,7 +113,7 @@ function bcFeedbackUrl(){
       img.classList.add('bc-full');
     }
     var body = el('v13obBody');
-    if (body && !qs('.bc-ob-bubble', body)){
+    if (window.BC_OB_BUBBLE && body && !qs('.bc-ob-bubble', body)){ /* 1차 리뷰 A22: 첫 안내 말풍선 없앰 */
       var bub = document.createElement('p');
       bub.className = 'bc-ob-bubble';
       bub.textContent = '안녕하세요! 어느 쪽이세요?';
@@ -312,10 +320,11 @@ function bcFeedbackUrl(){
     /* 다른 파일이 넣은 긴 설명도 짧게 */
     var sds = qsa('.sd', group);
     for (var i = 0; i < sds.length; i++){
+      if (!window.BC_SD_SHORT) break; /* 1차 리뷰 A20: 설명 문구는 bc-56 그대로 */
       if (sds[i].textContent.indexOf('이 기기에만') >= 0) sds[i].textContent = '이 기기에만 저장';
       if (sds[i].textContent.indexOf('눌러서 자세히') >= 0) sds[i].textContent = '눌러서 자세히';
     }
-    if (!el('bcSetReduced')){
+    if (window.BC_SET_REDUCED && !el('bcSetReduced')){ /* 1차 리뷰 A20: '움직임 줄이기' 줄은 만들지 않음 */
       var r = document.createElement('div');
       r.className = 'set-row';
       r.innerHTML = '<div><div class="st">움직임 줄이기</div>' +
@@ -563,7 +572,9 @@ function bcFeedbackUrl(){
       if (typeof current === 'undefined') return;
       var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return;
       var H = window.innerHeight, sy = window.scrollY || 0, r = v.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) || 0;
-      var bottom = r.bottom + sy - pb, lim = H, b = document.getElementById('ctaBtn'), t = document.querySelector('.tabbar'), q;
+      /* 1차 리뷰: 내용 끝은 자식들의 실제 아래 끝으로 잼(아래 여백을 0으로 바꿔도 값이 같게) */
+      var kb = 0, ch = v.children, ci, cr, cs2; for (ci = 0; ci < ch.length; ci++){ cr = ch[ci].getBoundingClientRect(); if (cr.height < 1 || cr.width < 1) continue; cs2 = getComputedStyle(ch[ci]); if (cs2.position === 'fixed' || cs2.position === 'absolute' || cs2.display === 'none') continue; if (cr.bottom > kb) kb = cr.bottom; }
+      var bottom = (kb > 0 ? kb : r.bottom - pb) + sy, lim = H, b = document.getElementById('ctaBtn'), t = document.querySelector('.tabbar'), q;
       var bar = b && b.closest ? b.closest('.cta-bar') : null;
       if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
       if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
@@ -572,6 +583,13 @@ function bcFeedbackUrl(){
       else if (fit && sy > 0) window.scrollTo(0, 0);
     } catch(e){}
   }
+  /* bc-59: 잠금 = 문서 높이·overflow는 그대로 두고, 손가락 끌기·휠만 막음(안에서 따로 밀리는 칸은 그대로) */
+  function inScroller(e){ for (; e && e !== document.body && e.nodeType === 1; e = e.parentNode){ if (e.scrollHeight > e.clientHeight + 4){ var o = getComputedStyle(e).overflowY; if (o === 'auto' || o === 'scroll') return true; }
+      /* 2차 리뷰 C2: 옆으로 밀리는 칸(건반 등)도 손가락 끌기를 막지 않음 */
+      if (e.scrollWidth > e.clientWidth + 4){ var ox = getComputedStyle(e).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; }
+  function hold(e){ if (!last) return; if (e.touches && e.touches.length > 1) return; if (inScroller(e.target)) return; if (e.target && e.target.closest && e.target.closest('input,select,textarea')) return; if (e.cancelable) e.preventDefault(); }
+  try { document.addEventListener('touchmove', hold, { passive:false }); document.addEventListener('wheel', hold, { passive:false }); } catch(e){}
+  window.addEventListener('scroll', function(){ if (last && (window.scrollY || 0) > 0) window.scrollTo(0, 0); }, { passive:true });
   window.BCFit = { check: check, on: function(){ return !!last; } };
   window.addEventListener('resize', function(){ setTimeout(check, 60); });
   setInterval(check, 700);

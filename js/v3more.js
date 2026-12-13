@@ -47,11 +47,11 @@ var BCMicGate={
     pc:['주소창 왼쪽 자물쇠(조절) 모양을 눌러요.','‘사이트 설정’을 눌러요.','‘마이크’를 ‘허용’으로 바꿔요.'],
     macsafari:['맨 위 ‘Safari’ 메뉴를 눌러요.','‘이 웹사이트 설정’을 눌러요.','‘마이크’를 ‘허용’으로 바꿔요.']},/* 고침 재리뷰 D30 */
   dev:MG_DEV,
-  sheetHTML:function(){var L=this.STEPS[MG_DEV==='ios'?'ios':MG_DEV==='android'?'android':(MG_MACSAF?'macsafari':'pc')],h;/* 고침 재리뷰 D30: 기기에 맞는 것 하나만 */
+  sheetHTML:function(){return '';/* bc-59(사용자): 기기별 '허용' 안내 줄은 없앰 — 한 줄 제목 + 다시 켜기만 */var L=this.STEPS[MG_DEV==='ios'?'ios':MG_DEV==='android'?'android':(MG_MACSAF?'macsafari':'pc')],h;/* 고침 재리뷰 D30: 기기에 맞는 것 하나만 */
     h='<ol class="mg-steps">'+L.map(function(t,i){return '<li><span class="mg-n">'+(i+1)+'</span><span>'+t+'</span></li>';}).join('')+'</ol>';
     return '<div class="mg-box">'+h+'<p class="mg-safe">소리는 '+(MG_DEV==='other'?'이 기기':'휴대폰')+' 안에서만 분석하고 밖으로 보내지 않아요.</p></div>';},
   sheet:function(onOk,alt){var self=this;if(typeof openSheet!=='function')return false;mgCss();
-    openSheet('마이크가 꺼져 있어요','설정에서 마이크를 허락한 뒤 다시 켜요.',this.sheetHTML(),'허락했어요, 다시 켜기',function(){
+    openSheet('마이크가 꺼져 있어요','',this.sheetHTML(),'다시 켜기',function(){
       self.ask().then(function(r){if(r&&r.ok){if(onOk)onOk();}else self.sheet(onOk,alt);});},alt||{label:'닫기',action:function(){}});
     return true;}
 };

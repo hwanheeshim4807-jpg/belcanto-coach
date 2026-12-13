@@ -24,23 +24,24 @@
     { id:'breath', t:'숨 쉬기', d:'갈비뼈를 넓히고 “스—”', pose:'breath', fx:'rib', reps:3,
       icon:'<path d="M9 12H3M5.5 9.5 3 12l2.5 2.5M15 12h6M18.5 9.5 21 12l-2.5 2.5"/><path d="M12 5v14"/>',
       say:'손을 옆구리에 얹어요. 숨을 들이쉬어 갈비뼈를 옆으로 넓혀요.', doSay:'같이 해요. 들이쉬고, “스—” 길게 내쉬어요.',
-      ph:[['in',3,'들이쉬어요'],['s',5,'“스—”'],['rest',1,'쉬어요']] },
+      /* 1차 리뷰 B1: 움츠림 → 입 열기 → 들이마시며 커짐 → 내쉬기, 장면마다 자세 그림(p)도 바뀜 */
+      ph:[['prep',2,'어깨 힘을 빼요',{s:0.86,y:5,p:'base'}],['open',1.6,'입을 살짝 열어요',{s:0.94,y:4,p:'sing'}],['in',3,'옆구리를 넓혀 들이쉬어요',{s:1.16,y:1}],['s',5,'“스—” 길게 내쉬어요',{s:1,y:0}]] },
     { id:'straw', t:'빨대 사이렌', d:'낮은 음에서 높은 음으로', pose:'straw', fx:'wind', reps:3,
       icon:'<path d="M5 19 16 6"/><path d="M19 15V5M15.5 8.5 19 5l3 3.5" transform="translate(-1 0)"/>',
       say:'빨대를 물고 “우—” 해요. 낮은 음에서 높은 음으로 미끄러지듯 올라가요.', doSay:'같이 해요. 소리를 따라 위로, 다시 아래로.',
-      ph:[['up',3,'위로 올라가요'],['down',3,'아래로 내려와요'],['rest',1,'쉬어요']] },
+      ph:[['bite',2,'빨대를 물어요',{s:1.55,y:14}],['up',3,'낮은 음에서 위로 올라가요',{s:1.05,y:-7}],['down',3,'다시 아래로 내려와요',{s:1.05,y:7}]] },
     { id:'hum', t:'허밍', d:'입 다물고 “음—”', pose:'hum', fx:'wave', reps:3,
       icon:'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>',
       say:'입술을 가볍게 닫고 “음—” 해요. 입술과 코 둘레가 울리면 돼요.', doSay:'같이 해요. 들이쉬고, “음—”.',
-      ph:[['in',1.5,'들이쉬어요'],['hum',5,'“음—”'],['rest',1,'쉬어요']] },
+      ph:[['in',2,'숨을 들이쉬어요',{s:1.12,y:1,p:'breath'}],['close',2,'입술을 가볍게 닫아요',{s:1.6,y:15}],['hum',5,'“음—” 하고 울려요',{s:1.3,y:8}]] },
     { id:'trill', t:'입술 떨기', d:'입술을 붙이고 “브르르”', pose:'trill', fx:'wave', reps:3,
       icon:'<path d="M3 12l2.5-4 3 8 3-8 3 8 3-8 2.5 4"/>',
       say:'입술을 가볍게 붙이고 바람을 불어 “브르르” 떨어요. 볼을 손가락으로 받치면 쉬워요.', doSay:'같이 해요. 들이쉬고, “브르르”.',
-      ph:[['in',1.5,'들이쉬어요'],['trill',4.5,'“브르르”'],['rest',1,'쉬어요']] },
+      ph:[['in',2,'숨을 들이쉬어요',{s:1.12,y:1,p:'breath'}],['close',2,'입술을 가볍게 붙여요',{s:1.6,y:15}],['trill',4.5,'“브르르” 불어요',{s:1.3,y:8}]] },
     { id:'jaw', t:'턱 내리기', d:'턱 힘을 빼고 아래로', pose:'jaw', fx:'jaw', reps:4,
       icon:'<path d="M6 6c0 5 2.5 8 6 8s6-3 6-8"/><path d="M12 14v6M9 17.5l3 3 3-3"/>',
       say:'손을 턱에 대요. 하품하듯 턱을 천천히 아래로 내려요.', doSay:'같이 해요. 내리고, 다시 올려요.',
-      ph:[['down',2,'턱을 내려요'],['hold',1,'그대로'],['back',2,'올려요'],['rest',0.6,'쉬어요']] }
+      ph:[['hand',2,'손을 턱에 대요',{s:1.5,y:13}],['down',2,'턱을 아래로 내려요',{s:1.62,y:9}],['back',2,'천천히 다시 올려요',{s:1.5,y:13}]] }
   ];
   function cycOf(x){ var s = 0; for (var i = 0; i < x.ph.length; i++) s += x.ph[i][1]; return s; }
 
@@ -110,7 +111,7 @@
     else if (kind === 's') sNoise(c, t, dur, 6500, 1.2, 0.18);
     else if (kind === 'up') sGlide(c, t, dur, R[0], R[1], 0.16);
     else if (kind === 'down' && x.id === 'straw') sGlide(c, t, dur, R[1], R[0], 0.16);
-    else if (kind === 'hum') sTone(c, t, dur, f0, 420, 0.2, 0);
+    else if (kind === 'hum') sTone(c, t, dur, f0 * (male() ? 1.5 : 1), 1100, 0.34, 0); /* 1차 리뷰 B1: 허밍 시범이 휴대폰 스피커에서도 들리게 */
     else if (kind === 'trill'){ sTone(c, t, dur, f0, 900, 0.2, 24); sNoise(c, t, dur, 900, 0.8, 0.03); }
     else if (kind === 'down') sGlide(c, t, Math.min(dur, 0.9), 330, 196, 0.07);
     else if (kind === 'back') sGlide(c, t, Math.min(dur, 0.9), 196, 330, 0.07);
@@ -139,21 +140,26 @@
     var st = $('bcpStage'), R = reduced(), e = ease(p);
     st.setAttribute('data-ph', kind);
     if (x.id === 'breath'){
-      var open = kind === 'in' ? e : kind === 's' ? 1 - 0.35 * p : 0.65 * (1 - e), a = kind === 'rest' ? 0.25 : 1;
+      var open = kind === 'in' ? e : kind === 's' ? 1 - 0.35 * p : 0, a = (kind === 'rest' || kind === 'prep') ? 0.12 : 1;
       if (R) open = kind === 'rest' ? 0 : 1;
-      setTr('.bc-fx2-outl', 'translateX(' + lerp(18, -8, open).toFixed(1) + 'px)', a);
-      setTr('.bc-fx2-outr', 'translateX(' + lerp(-18, 8, open).toFixed(1) + 'px)', a);
+      /* 3차 리뷰 E4: 내쉴 때('스—')는 화살표가 안쪽으로 */
+      var fl = kind === 's' ? ' rotate(180deg)' : '';
+      each('.bc-fx2-outl,.bc-fx2-outr', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-outl', 'translateX(' + lerp(18, -8, open).toFixed(1) + 'px)' + fl, a);
+      setTr('.bc-fx2-outr', 'translateX(' + lerp(-18, 8, open).toFixed(1) + 'px)' + fl, a);
       var on = kind === 's';
       each('.bc-fx2-dash', function(g){ g.style.opacity = on ? 1 : 0; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
       each('.bc-fx2-txt', function(g){ g.style.opacity = on ? 1 : 0; });
     } else if (x.id === 'straw'){
-      var pos = kind === 'up' ? e : kind === 'down' ? 1 - e : 0, a2 = kind === 'rest' ? 0.2 : 1;
+      var pos = kind === 'up' ? e : kind === 'down' ? 1 - e : 0, a2 = kind === 'bite' ? 0 : kind === 'rest' ? 0.1 : 1; /* 3차 리뷰 E4: '빨대를 물어요'에는 화살표 없음 */
       if (R) pos = kind === 'up' ? 1 : 0;
-      setTr('.bc-fx2-up', 'translateY(' + lerp(30, -12, pos).toFixed(1) + 'px)', a2);
-      each('.bc-fx2-dash', function(g){ g.style.opacity = kind === 'rest' ? 0 : 1; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
+      /* 뮤즈 2차 D7: '다시 아래로 내려와요'에서는 화살표도 아래로 */
+      each('.bc-fx2-up', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-up', 'translateY(' + lerp(30, -12, pos).toFixed(1) + 'px)' + (kind === 'down' ? ' rotate(180deg)' : ''), a2);
+      each('.bc-fx2-dash', function(g){ g.style.opacity = (kind === 'rest' || kind === 'bite') ? 0 : 1; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
     } else if (x.id === 'hum'){
       var hon = kind === 'hum';
-      each('.bc-fx2-arc', function(g, i){ g.style.opacity = !hon ? 0.08 : R ? 1 : (0.15 + 0.85 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.1 - i * 0.17)))).toFixed(2); });
+      each('.bc-fx2-arc', function(g, i){ g.style.opacity = !hon ? 0 /* 3차 리뷰 E4: 물결은 소리 낼 때만 */ : R ? 1 : (0.15 + 0.85 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.1 - i * 0.17)))).toFixed(2); });
       each('.bc-fx2-txt', function(g){ g.style.opacity = hon ? 1 : 0; });
     } else if (x.id === 'trill'){
       var ton = kind === 'trill';
@@ -162,10 +168,23 @@
     } else if (x.id === 'jaw'){
       var dn = kind === 'down' ? e : kind === 'hold' ? 1 : kind === 'back' ? 1 - e : 0;
       if (R) dn = (kind === 'down' || kind === 'hold') ? 1 : 0;
-      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)', kind === 'rest' ? 0.25 : 1);
+      /* 뮤즈 2차 D7: '다시 올려요'에서는 화살표도 위로 */
+      each('.bc-fx2-down', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)' + (kind === 'back' ? ' rotate(180deg)' : ''), kind === 'hand' ? 0 /* 3차 리뷰 E4: '손을 턱에 대요'에는 화살표 없음 */ : kind === 'rest' ? 0.12 : 1);
     }
   }
-  function clearFx(){ var st = $('bcpStage'); st.removeAttribute('data-ph'); st.classList.remove('bcp-sync');
+  /* bc-59(사용자): 구분 동작 — 장면이 바뀔 때 번호·짧은 말을 크게, 그림은 살짝 커지거나 옮겨 가며 넘어감. 첫 바퀴에는 장면 말도 읽어 줌 */
+  function sceneShow(x, i, first){
+    var ph = x.ph[i], tr = ph[3] || {}, st = $('bcpStage'), ch = st.querySelector('.bc-char'), cap = $('bcpCap'), h = '<i class="bcp-ns">', k;
+    for (k = 0; k < x.ph.length; k++) h += '<b' + (k === i ? ' class="on"' : '') + '>' + (k + 1) + '</b>';
+    cap.innerHTML = h + '</i><span class="bcp-ct"></span>'; cap.lastChild.textContent = ph[2]; cap.classList.add('bcp-scene');
+    cap.classList.remove('bcp-pop'); void cap.offsetWidth; cap.classList.add('bcp-pop');
+    if (ch){ ch.style.transformOrigin = '50% 34%'; ch.style.transform = 'translate(' + (tr.x || 0) + '%,' + (tr.y || 0) + '%) scale(' + (tr.s || 1) + ')'; }
+    st.setAttribute('data-scene', i + 1);
+    if (first){ try { if (window.BCTTS && BCTTS.say && BCTTS.has && BCTTS.has(ph[2])) BCTTS.say(ph[2], {}); } catch(e){} }
+  }
+  function sceneClear(){ try { var st = $('bcpStage'), ch = st.querySelector('.bc-char'), cap = $('bcpCap'); if (ch){ ch.style.transform = ''; } st.removeAttribute('data-scene'); cap.classList.remove('bcp-scene', 'bcp-pop'); } catch(e){} }
+  function clearFx(){ var st = $('bcpStage'); st.removeAttribute('data-ph'); st.classList.remove('bcp-sync'); sceneClear();
     each('.bc-fx2 g, .bc-fx2 text, .bc-fx2 path', function(e){ e.style.transform = ''; e.style.opacity = ''; e.style.strokeDashoffset = ''; }); }
 
   /* ---------- 같이 해 보기: 소리 + 그림 한 시간표 ---------- */
@@ -197,7 +216,7 @@
       var ct = t % cyc, acc = 0, kind = x.ph[0][0], p = 0, cap = x.ph[0][2];
       for (var i = 0; i < x.ph.length; i++){ if (ct < acc + x.ph[i][1] || i === x.ph.length - 1){ kind = x.ph[i][0]; cap = x.ph[i][2]; p = (ct - acc) / x.ph[i][1]; break; } acc += x.ph[i][1]; }
       drawFx(x, kind, p, t);
-      var capEl = $('bcpCap'); if (capEl.textContent !== cap) capEl.textContent = cap;
+      var scKey = Math.floor(t / cyc) + ':' + i; if (r.sc !== scKey){ r.sc = scKey; sceneShow(x, i, t < cyc); }
       var left = Math.max(0, Math.ceil(total - t)) + '초', se = $('bcpSec'); if (se.textContent !== left) se.textContent = left;
       if (document.hidden) r.tm = setTimeout(frame, 250); else r.raf = requestAnimationFrame(frame);
     }
@@ -215,30 +234,55 @@
   }
 
   /* ---------- 단계 ---------- */
-  function bar(){ var h = ''; for (var i = 0; i < 3; i++) h += '<span class="v13-les-seg' + (i <= ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i></i></span>';
-    $('bcpBar').innerHTML = h; $('bcpNum').textContent = (ST.step + 1) + '/3'; }
-  function markWarm(){ try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
+  /* bc-59(사용자, 가장 중요): 장면은 사용자가 '다음'을 눌러야만 넘어감. 스스로 넘어가는 것 없음.
+     한 장면 = 안내 한 문장 + 그 장면의 동작(소리) 한 번 → 마지막 자세로 멈춤. 단계 = 장면 1..N, 그 다음 '잘했어요' */
+  function nSc(x){ return x.ph.length; }
+  function bar(){ var x = EX[ST.ex], n = x ? nSc(x) : 3, h = ''; for (var i = 0; i < n; i++) h += '<span class="v13-les-seg' + (i <= ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i></i></span>';
+    $('bcpBar').innerHTML = h; $('bcpNum').textContent = ST.step < n ? (ST.step + 1) + '/' + n : '끝'; }
+  function markWarm(){ try { if (window.BCToday && BCToday.setWarm){ BCToday.setWarm(); return; } } catch(e0){} try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
+  /* 장면 하나의 소리·동작을 한 번만 재생하고 마지막 모습으로 멈춤 */
+  function playScene(x, i){
+    stopRun();
+    var ph = x.ph[i], kind = ph[0], dur = ph[1], c = actx(), r = { raf:0, tm:0 }, T0 = 0, wall0 = performance.now() + 120, useCtx = !!c;
+    ST.run = r; LOG.starts++;
+    $('bcpStage').classList.add('bcp-sync'); $('bcpFig').classList.add('running');
+    sceneShow(x, i, false);
+    if (c){ try { if (c.state !== 'running' && c.resume) c.resume(); } catch(e){} T0 = c.currentTime + 0.12; try { schedule(c, x, kind, T0, dur); } catch(e2){} }
+    function now(){ if (useCtx && c.state === 'running') return c.currentTime - T0; return (performance.now() - wall0) / 1000; }
+    function frame(){
+      if (ST.run !== r) return;
+      var t = now(); LOG.lastT = t; LOG.frames++;
+      if (t >= dur){ drawFx(x, kind, 1, dur); ST.run = null; stopNodes(); $('bcpFig').classList.remove('running'); return; }/* 멈춤: 다음으로 넘어가지 않음 */
+      if (t < 0) t = 0;
+      drawFx(x, kind, t / dur, t);
+      if (document.hidden) r.tm = setTimeout(frame, 250); else r.raf = requestAnimationFrame(frame);
+    }
+    frame();
+  }
   function render(){
     var x = EX[ST.ex]; if (!x) return;
     stopRun(); hush(); ST.tok++;
+    var n = nSc(x);
     $('bcpTitle').textContent = x.t + (ST.all ? ' · ' + (ST.ex + 1) + '/' + EX.length : '');
-    bar(); $('bcpCap').textContent = '';
+    bar(); $('bcpCap').textContent = ''; $('bcpSec').textContent = '';
     var prev = $('bcpPrev'), next = $('bcpNext');
     prev.disabled = ST.step === 0 && (!ST.all || ST.ex === 0);
-    if (ST.step === 0){
-      mountStage(x); next.textContent = '같이 해 보기 ›';
-      say(x.say, function(){ if (ST.all) go(1); });
-    } else if (ST.step === 1){
-      mountStage(x); next.textContent = '다음 ›'; $('bcpCap').textContent = '준비';
-      var ex = ST.ex;
-      say(x.doSay, function(){ if (ST.ex !== ex || ST.step !== 1) return;
-        startRun(x, function(){ markWarm(); go(2); }); });
+    if (ST.step < n){
+      var st0 = $('bcpStage'), wp = (x.ph[ST.step][3] || {}).p || x.pose; if (st0.getAttribute('data-ex') !== x.id || st0.getAttribute('data-pose') !== wp){ mountStage(x, wp === x.pose ? undefined : wp); st0.setAttribute('data-ex', x.id); }
+      next.textContent = '다음 ›';
+      var ex = ST.ex, step = ST.step;
+      st0.classList.add('bcp-sync'); sceneShow(x, step, false);
+      say(x.ph[step][2], function(){ if (ST.ex !== ex || ST.step !== step) return;
+        /* 1차 리뷰 A3: 소리 내는 장면은 3·2·1 뒤에 시작 */
+        var k = x.ph[step][0], snd = (k === 's' || k === 'up' || k === 'hum' || k === 'trill');
+        if (snd && window.BCCount && BCCount.run){ BCCount.run({ beat:0.7, alive:function(){ return ST.ex === ex && ST.step === step; } }, function(){ playScene(x, step); }); }
+        else playScene(x, step); });
     } else {
-      mountStage(x, 'praise'); var last = ST.ex === EX.length - 1;
+      mountStage(x, 'praise'); $('bcpStage').removeAttribute('data-ex'); markWarm();
+      var last = ST.ex === EX.length - 1;
       next.textContent = ST.all ? (last ? '끝내기' : '다음: ' + EX[ST.ex + 1].t + ' ›') : '목록으로';
       $('bcpCap').textContent = '잘했어요!';
-      var ex2 = ST.ex;
-      say(ST.all && last ? '준비 끝! 잘했어요.' : '잘했어요!', function(){ if (ST.all && !last && ST.ex === ex2 && ST.step === 2) nextEx(); });
+      say(ST.all && last ? '준비 끝! 잘했어요.' : '잘했어요!', null);
     }
   }
   function go(step){ ST.step = step; render(); }
@@ -266,11 +310,11 @@
     if (t.closest('#bcpBack') || t.closest('#bcpKnowBack')){ buzzIt(); close(false); return; }
     if (t.closest('#bcpSnd')){ buzzIt(); render(); return; }
     if (t.closest('#bcpPrev')){ buzzIt(); if (ST.step > 0) go(ST.step - 1); else if (ST.all && ST.ex > 0){ ST.ex--; ST.step = 0; render(); } return; }
-    if (t.closest('#bcpNext')){ buzzIt(); if (ST.step < 2) go(ST.step + 1); else if (ST.all) nextEx(); else close(true); return; }
+    if (t.closest('#bcpNext')){ buzzIt(); if (ST.step < nSc(EX[ST.ex])) go(ST.step + 1); else if (ST.all) nextEx(); else close(true); return; }
   });
 
   /* ---------- 큰 단추: 전부 이어서 하기 ---------- */
-  var ALL_T = '전부 이어서 하기';
+  var ALL_T = '준비 시작하기'; /* 1차 리뷰 B2: 큰 단추 이름은 bc-57 그대로 */
   function ctaLabel(){ try { var b = $('ctaBtn'); if (!b || typeof current === 'undefined' || current !== 'neck') return;
     var tx = b.textContent; if (tx === '준비 시작하기' || tx === '풀기 시작하기' || tx === '연습으로 돌아가기') b.textContent = ALL_T; } catch(e){} }
   setInterval(ctaLabel, 400);

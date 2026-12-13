@@ -79,7 +79,59 @@
     var ay0 = cy - ry - 14, ay1 = cy + ry + 14;
     ar.setAttribute('d', 'M272 ' + (ay0).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' M265 ' + (ay1-8).toFixed(1) + ' L272 ' + (ay1).toFixed(1) + ' L279 ' + (ay1-8).toFixed(1));
     ar.parentNode.setAttribute('opacity', arw.toFixed(2));
+    sidePaint(o, te, arw);
   }
+  /* ---------- 고침 12-13 anat: 뮤즈 새 해부도 그림 — 옆 단면을 크게, 앞모습 입은 왼쪽 위 작은 판으로 ----------
+     바른 예(턱 세로로 열림) = oral_side_ma, 틀린 예·덜 열림 = oral_side_basic. 같은 구도라 0.4초 교차 페이드.
+     빛·화살표·이름표 칩은 그림 위 층(그림 좌표 = 원본 1440×960 픽셀: 입 (695,478) · 턱 끝 (660,560)) */
+  var NSs = 'http://www.w3.org/2000/svg', side = document.createElementNS(NSs, 'svg'), SK = { k:'', q:'-' };
+  side.setAttribute('class', 'v13r-side'); side.setAttribute('viewBox', '390 250 400 470'); side.setAttribute('preserveAspectRatio', 'xMidYMid slice'); side.setAttribute('aria-hidden', 'true');
+  side.innerHTML = '<defs><filter id="v13rBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter></defs>' +
+    '<rect x="0" y="0" width="1440" height="960" fill="#fff"/>' +
+    '<g class="v13r-sim" data-k="ma"><rect x="0" y="0" width="1440" height="960" fill="#fff"/></g>' +
+    '<ellipse class="v13r-sglow" cx="712" cy="492" rx="30" ry="52" filter="url(#v13rBlur)"/>' +
+    '<path class="v13r-sar" d="M752 430 L752 560 M738 546 L752 562 L766 546"/>';
+  fig.insertBefore(side, svg);
+  var sCss = document.createElement('style');
+  sCss.textContent =
+    '.v13r-side,.v13r-chip,.v13r-lead{display:none !important}' +/* bc-58(사용자): 연습 화면은 코드로 그린 그림만 — 수채화 옆 단면 끔 */
+    '.v13r-sim{opacity:0;transition:opacity .4s ease}.v13r-sim.on{opacity:1}' +
+    '.v13r-sglow{opacity:0;transition:opacity .25s}.v13r-sglow.on{opacity:.5}' +
+    '.v13r-sar{fill:none;stroke:#09131F;stroke-opacity:.7;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}' +
+    '.v13r-chip{position:absolute;z-index:2;display:flex;flex-direction:column;gap:1px;padding:6px 11px 7px 13px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(9,19,31,.22);opacity:0;transition:opacity .3s;pointer-events:none}' +
+    '.v13r-chip.on{opacity:1}.v13r-chip i{position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:9999px}' +
+    '.v13r-chip b{font-size:15px;line-height:20px;font-weight:700;color:#09131F}.v13r-chip span{font-size:14px;line-height:19px;font-weight:600;color:#09131F;white-space:nowrap}' +
+    '.v13r-lead{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;opacity:0;transition:opacity .3s}' +
+    '.v13r-chip.on + .v13r-lead{opacity:1}.v13r-lead line{stroke:#09131F;stroke-width:1.5}.v13r-lead circle{fill:#09131F;stroke:#fff;stroke-width:1.5}' +
+    '.v13r-fig[data-res] .v13r-side,.v13r-fig[data-res] .v13r-chip,.v13r-fig[data-res] .v13r-lead{visibility:hidden}' +
+    '@media (prefers-reduced-motion:reduce){.v13r-sim,.v13r-sglow,.v13r-chip,.v13r-lead{transition:none}}';
+  document.head.appendChild(sCss);
+  var sChip = document.createElement('div'); sChip.className = 'v13r-chip'; sChip.setAttribute('aria-hidden', 'true'); sChip.innerHTML = '<i></i><b>턱</b><span></span>'; fig.appendChild(sChip);
+  var sLead = document.createElementNS(NSs, 'svg'); sLead.setAttribute('class', 'v13r-lead'); sLead.setAttribute('aria-hidden', 'true'); sLead.innerHTML = '<line/><circle r="4"/>'; fig.appendChild(sLead);
+  function sidePaint(o, te, arw){
+    SK.last = [o, te, arw];/* 12-13 화면 배치: 화면을 돌리거나 크기를 바꾸면 이름표 자리를 다시 놓음(아래 resize) */
+    var k = (o >= 0.5 && te < 0.5) ? 'ma' : 'basic', q = fig.getAttribute('data-q') || '', gl = side.querySelector('.v13r-sglow');
+    if (SK.k !== k){ SK.k = k; side.querySelector('.v13r-sim').classList.toggle('on', k === 'ma'); }
+    side.querySelector('.v13r-sar').style.opacity = arw > 0.5 ? 1 : 0;
+    var col = q === 'good' ? COL.good : (q === 'bad' ? COL.bad : (q === 'warn' ? COL.warn : ''));
+    gl.style.fill = col || 'transparent'; gl.classList.toggle('on', !!col);
+    if (SK.q !== q){ SK.q = q; sChip.classList.toggle('on', !!col);
+      sChip.querySelector('i').style.background = col || '#8B95A1';
+      sChip.querySelector('span').textContent = q === 'good' ? '세로로 열려요' : (q === 'bad' ? '덜 열렸어요' : (q === 'warn' ? '조금 더 열어요' : '')); }
+    if (!col) return;
+    try {
+      var c = side.getScreenCTM(), F = fig.getBoundingClientRect(); if (!c || !F.width) return;
+      var p = side.createSVGPoint(); p.x = 690; p.y = 520; p = p.matrixTransform(c);
+      var px = p.x - F.left, py = p.y - F.top, ch = sChip.offsetHeight, cx = 12, cy = F.height - ch - 12;
+      sChip.style.left = cx + 'px'; sChip.style.top = cy + 'px';
+      var ln = sLead.firstChild, dt = sLead.lastChild, ex = cx + sChip.offsetWidth;
+      ln.setAttribute('x1', px.toFixed(1)); ln.setAttribute('y1', py.toFixed(1)); ln.setAttribute('x2', ex.toFixed(1)); ln.setAttribute('y2', (cy + ch/2).toFixed(1));
+      dt.setAttribute('cx', px.toFixed(1)); dt.setAttribute('cy', py.toFixed(1));
+    } catch(e){}
+  }
+  var rzT13 = 0;
+  function rePlace13(){ clearTimeout(rzT13); rzT13 = setTimeout(function(){ try { if (SK.last) sidePaint(SK.last[0], SK.last[1], SK.last[2]); } catch(e){} }, 120); }
+  window.addEventListener('resize', rePlace13); window.addEventListener('orientationchange', function(){ rePlace13(); setTimeout(rePlace13, 400); });
   function setQ(q){ if (fig.getAttribute('data-q') !== q) fig.setAttribute('data-q', q); }
   function setNote(m, lo, hi){
     if (m == null){ noteB.textContent = ''; noteBox.classList.remove('on'); return; }
@@ -174,7 +226,7 @@
       /* 결과용 기록(한 프레임 한 번) */
       if (f._v13r !== Dd.tok){ f._v13r = Dd.tok; var sg = segAt(Dd, ft);
         if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > Dd.root0 + 1, nd = needF1(v, f.f0, hi);
-          LIVE.hist.push({ hi:hi, ok:f.F1 >= nd*0.97, bad:nd > 0 && f.F1 < nd*0.88, midi:sg.midi }); } }
+          LIVE.hist.push({ hi:hi, ok:f.F1 >= nd*0.97, bad:nd > 0 && f.F1 < nd*0.88, midi:sg.midi, i:sg.i, f0:f.f0 }); } }
     }
     var o = { seg:seg, f0:med(f0), F1:F1.length >= 2 ? med(F1) : null, F2:F2.length >= 2 ? med(F2) : null };
     return o;
@@ -201,12 +253,42 @@
     var q, t;
     if (n < 15){ q = 'none'; t = '소리를 거의 못 쟀어요'; }
     else if (bad/n >= 0.4){ q = 'bad'; t = '높은 음에서 입이 덜 열렸어요'; }
-    else if (thr >= 3){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
+    else if (thr >= 5){ q = 'warn'; t = '목에 힘이 들어갔어요'; }
     else if (bad/n >= 0.2){ q = 'warn'; t = '높은 음에서 조금 덜 열렸어요'; }
     else { q = 'good'; t = '높은 음에서도 잘 열렸어요'; }
     resP.textContent = t; resBox.hidden = false; fig.setAttribute('data-res', q); setQ('');
+    try { noteRow(Dd); } catch(eN){}
+    /* 3차 리뷰 E16: 음 칩이 빨강·노랑인데 제목·판만 초록이 되지 않게(턱은 열렸어도 음이 틀리면 그대로 말함) */
+    var NS = LIVE.nrSum; if (NS && n >= 15 && !window.BC_RES_TITLE_OLD){ var q2 = NS.bad ? 'bad' : (NS.warn ? 'warn' : 'good');
+      if (q === 'good' && q2 !== 'good'){ q = q2; t = NS.pit ? ('턱은 잘 열렸는데 음이 ' + (NS.lo >= NS.hi ? '낮았어요' : '높았어요')) : t; }
+      else if (q === 'warn' && q2 === 'bad') q = 'bad';
+      resP.textContent = t; fig.setAttribute('data-res', q); }
     setCue(''); setNote(null);
     LIVE.result = { q:q, t:t, n:n, bad:bad, thr:thr };
+  }
+  /* bc-59(사용자): 끝난 뒤 한 번에 — 음마다 초록·노랑·빨강 한 줄 + 큰 문제 1~2개 + 다시 하기·다음(스스로 안 넘어감)
+     턱 열림은 기존 기록(bad·ok)을 그대로 모음. 음높이 색은 srTol 기준 */
+  var NSOL = ['도','도','레','레','미','파','파','솔','솔','라','라','시'], STEPS9 = [0,2,4,5,7,5,4,2,0];
+  function noteRow(Dd){
+    var box = resBox.querySelector('.v13r-nr'); if (!box){ box = document.createElement('div'); box.className = 'v13r-nr'; resBox.appendChild(box);
+      box.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-a]'); if (!b) return; var a = b.getAttribute('data-a');
+        if (a === 're'){ clearResult(); try { window.ctaBtn.click(); } catch(e1){} } else { clearResult(); try { stopAll(); } catch(e2){} try { show('practice'); } catch(e3){} } }); }
+    var root = (Dd && Dd.root0 != null) ? Dd.root0 : 57, S = [], i, k, h, html = '<div class="v13r-nrow">', prob = [];
+    var TL = { good:15, big:40 }; try { if (typeof window.srTol === 'function') TL = window.srTol(); } catch(eT){} /* 1차 리뷰 A8: 음높이 기준은 소리 내기와 같은 srTol(초보 15/40, 전문가 10/30) */
+    var NS = { bad:0, warn:0, pit:0, lo:0, hi:0 }; LIVE.nrSum = NS;
+    for (i = 0; i < 9; i++) S.push({ n:0, bad:0, c:[] });
+    for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; S[h.i].n++; if (h.hi && h.bad) S[h.i].bad++;
+      if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
+    for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSOL[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.n ? s.bad / s.n : 0;
+      if (s.n >= 3){ q = 'good'; if (open >= 0.2 || (cm != null && Math.abs(cm) > TL.good)) q = 'warn'; if (open >= 0.4 || (cm != null && Math.abs(cm) > TL.big)) q = 'bad';
+        if (open >= 0.2) prob.push({ w:open + 1, t:nm + '에서 턱이 덜 열렸어요' }); else if (cm != null && Math.abs(cm) > TL.good) prob.push({ w:Math.abs(cm) / 100, t:nm + '에서 음이 ' + (cm < 0 ? '낮았어요' : '높았어요') }); }
+      if (q === 'bad') NS.bad++; else if (q === 'warn') NS.warn++;
+      if (s.n >= 3 && cm != null && Math.abs(cm) > TL.good){ NS.pit++; if (cm < 0) NS.lo++; else NS.hi++; }
+      html += '<i data-q="' + q + '">' + nm + '</i>'; }
+    prob.sort(function(a, b){ return b.w - a.w; });
+    html += '</div><div class="v13r-np">' + prob.slice(0, 2).map(function(p){ return '<span>' + p.t + '</span>'; }).join('') + '</div>' +
+      '<div class="v13r-nb"><button type="button" class="press" data-a="re">다시 하기</button><button type="button" class="press" data-a="next">다음</button></div>';
+    box.innerHTML = html;
   }
   function clearResult(){ resBox.hidden = true; fig.removeAttribute('data-res'); }
 
@@ -314,18 +396,23 @@
     '.v13r-pbar i{position:absolute;left:0;right:0;bottom:0;height:10%;border-radius:9999px;background:#09131F;transition:height .15s linear}' +
     '.v13r-res{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}' +
     '.v13r-res[hidden]{display:none}' +
-    '.v13r-res p{margin:0;font-size:26px;line-height:34px;font-weight:800;color:#09131F;word-break:keep-all}' +
+    '.v13r-res{flex-direction:column;gap:12px;z-index:6}' +
+    '.v13r-nrow{display:flex;gap:4px;justify-content:center}.v13r-nrow i{font-style:normal;width:32px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;background:#8B95A1}' +
+    '.v13r-nrow i[data-q="good"]{background:#16B364}.v13r-nrow i[data-q="warn"]{background:#F5A400;color:#09131F}.v13r-nrow i[data-q="bad"]{background:#E5484D}' +
+    '.v13r-nrow i{box-shadow:0 0 0 2px #fff}.v13r-np{display:flex;flex-direction:column;gap:2px;min-height:22px}.v13r-np span{font-size:16px;line-height:22px;font-weight:700;color:#09131F}' +
+    '.v13r-nb{display:flex;gap:8px;justify-content:center}.v13r-nb button{height:48px;min-width:112px;padding:0 16px;border-radius:14px;border:2px solid #09131F;background:#fff;color:#09131F;font-size:16px;font-weight:800}.v13r-nb button[data-a="next"]{background:#09131F;color:#fff}' +
+    '#view-resonance .v13r-res p{margin:0;font-size:26px;line-height:34px;font-weight:800;color:#09131F !important;opacity:1 !important;word-break:keep-all}' +
     '.v13r-fig[data-res="good"]{background:#16B364}.v13r-fig[data-res="warn"]{background:#F5A400}.v13r-fig[data-res="bad"]{background:#E5484D}.v13r-fig[data-res="none"]{background:#8B95A1}' +
     '.v13r-fig[data-res] .v13r-svg,.v13r-fig[data-res] .v13r-note{visibility:hidden}' +
-    '.v13r-fig[data-res="good"] .v13r-res p,.v13r-fig[data-res="bad"] .v13r-res p,.v13r-fig[data-res="none"] .v13r-res p{color:#fff}' +
-    '.v13r-cue{margin:0;min-height:28px;font-size:20px;line-height:28px;font-weight:700;color:#fff;text-align:center}' +
+    
+    '#view-resonance .v13r-cue{margin:0;min-height:28px;font-size:20px;line-height:28px;font-weight:700;color:#fff !important;opacity:1 !important;text-align:center}' +
     '.v13r-ex{display:flex;gap:8px}' +
     '.v13r-ex button{flex:1 1 0;min-height:48px;border-radius:9999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}' +
     '.v13r-ex button.on{background:#fff;color:#09131F;border-color:#fff}' +
     '.v13r-ex button:active{transform:scale(.97)}' +
     '.v13r-ex button[disabled]{opacity:.4;cursor:default}' +
     /* 가로: 왼쪽 그림, 오른쪽 아래 조작 */
-    '@media (orientation:landscape) and (max-height:560px){' +
+    '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){' +
       '#view-resonance.on{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-content:start}' +
       '#view-resonance.on > .back-btn,#view-resonance.on > h1{grid-column:1 / -1}' +
       '#view-resonance.on > h1{display:none}' +
@@ -338,14 +425,14 @@
   document.head.appendChild(css);
 
   /* 가로에서는 예시 단추를 오른쪽 칸(모음 칩 위)으로 옮겨 보이게 */
-  var exRow = Q('.v13r-ex'), mqL = window.matchMedia ? matchMedia('(orientation:landscape) and (max-height:560px)') : null;
+  var exRow = Q('.v13r-ex'), mqL = window.matchMedia ? matchMedia('(orientation:landscape) and (max-height:560px) and (max-width:1023px)') : null;
   function placeEx(){
     var land = mqL && mqL.matches;
     if (land && exRow.parentNode !== card){ card.appendChild(exRow); exRow.classList.add('in-card'); }
     else if (!land && exRow.parentNode !== wrap){ wrap.appendChild(exRow); exRow.classList.remove('in-card'); }
   }
   var css2 = document.createElement('style');
-  css2.textContent = '@media (orientation:landscape) and (max-height:560px){.v13r-ex.in-card{position:static;visibility:visible}}';
+  css2.textContent = '@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){.v13r-ex.in-card{position:static;visibility:visible}}';
   document.head.appendChild(css2);
   placeEx(); if (mqL){ if (mqL.addEventListener) mqL.addEventListener('change', placeEx); else if (mqL.addListener) mqL.addListener(placeEx); }
 

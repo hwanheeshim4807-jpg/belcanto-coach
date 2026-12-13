@@ -191,6 +191,25 @@
     }
     requestAnimationFrame(charLeader);
   }
+  /* bc-59(사용자): 지휘봉으로 가리키는 그림(img/char/{누구}_point_{ul,ur,dl,dr}.webp). 값 = 그림 안 지휘봉 끝 자리(가로·세로 비율) */
+  var PT_TIP = {"ef_ul": [0.008, 0.07], "ef_ur": [0.975, 0.06], "ef_dl": [0.008, 0.717], "ef_dr": [0.998, 0.658], "em_ul": [0.015, 0.028], "em_ur": [0.992, 0.04], "em_dl": [0.013, 0.717], "em_dr": [0.998, 0.835], "bf_ul": [0.003, 0.117], "bf_ur": [0.985, 0.112], "bf_dl": [0.013, 0.801], "bf_dr": [0.998, 0.812], "bm_ul": [0.003, 0.16], "bm_ur": [0.99, 0.095], "bm_dl": [0.0, 0.725], "bm_dr": [0.998, 0.697]};
+  var PT_BAD = false;
+  function pointPose(dir){
+    try {
+      if (PT_BAD) return null;
+      var im = charHost.querySelector('img.bc-char-img'); if (!im) return null;
+      var m = /img\/char\/(ef|em|bf|bm)_/.exec(im.getAttribute('src') || ''); if (!m) return null;
+      var key = m[1] + '_' + dir, tip = PT_TIP[key]; if (!tip) return null;
+      var want = 'img/char/' + m[1] + '_point_' + dir + '.webp';
+      if ((im.getAttribute('src') || '').indexOf(want) < 0){
+        var old = im.getAttribute('src');
+        im.onerror = function(){ PT_BAD = true; im.onerror = null; im.setAttribute('src', old); requestAnimationFrame(charLeader); };
+        im.onload = function(){ im.onload = null; requestAnimationFrame(charLeader); };
+        im.setAttribute('src', want);
+      }
+      return tip;
+    } catch(e){ return null; }
+  }
   /* 지휘봉 끝(캐릭터 왼위) → 부위 이름표 점까지 점선 */
   function charLeader(){
     if (!leader || !fig || !charHost) return;
@@ -220,7 +239,13 @@
       charHost.setAttribute('data-corner', ['ul','ur','dl','dr'][best]);
       C = charHost.getBoundingClientRect();
     } catch(e){}
-    var x1 = C.left - F.left + C.width * (flip ? 0.84 : 0.16), y1 = C.top - F.top + C.height * 0.34;
+    var tipP = null;
+    try {
+      var ccx = C.left - F.left + C.width / 2, ccy = C.top - F.top + C.height / 2, ddx = D.left - F.left + D.width / 2, ddy = D.top - F.top + D.height / 2;
+      tipP = pointPose((ddy < ccy ? 'u' : 'd') + (ddx < ccx ? 'l' : 'r'));
+      if (tipP){ charHost.style.transform = ''; flip = false; C = charHost.getBoundingClientRect(); }
+    } catch(e){}
+    var x1 = C.left - F.left + C.width * (tipP ? tipP[0] : (flip ? 0.84 : 0.16)), y1 = C.top - F.top + C.height * (tipP ? tipP[1] : 0.34);
     var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
     leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
     ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
@@ -433,6 +458,8 @@
         o.img.style.width = (nw * k).toFixed(1) + 'px'; o.img.style.height = (nh * k).toFixed(1) + 'px';
         o.img.style.left = ((W - cw * k) / 2 - c[0] * nw * k).toFixed(1) + 'px';
         o.img.style.top = ((H - ch * k) / 2 - c[1] * nh * k).toFixed(1) + 'px';
+        /* 뮤즈 2차 D9: 넓은 화면에서 옆 칸 그림(다른 얼굴)이 같이 보이지 않게 고른 칸만 보이게 자름 */
+        try { var ci = 'inset(0px ' + ((1 - c[2]) * nw * k).toFixed(1) + 'px 0px ' + (c[0] * nw * k).toFixed(1) + 'px)'; /* 옆만 자름(위아래·폰 세로 모습은 그대로) */ o.img.style.clipPath = ci; o.img.style.webkitClipPath = ci; } catch(eC){}
       });
     }
     S.forEach(function(o){ o.img.addEventListener('load', function(){ lastW = 0; layout(); if (LBL) LBL.update(); }); });
@@ -577,6 +604,7 @@
       LOG.voice = r13 && r13.via === 'file' ? r13.file : (r13 && r13.voice) || '(기기 음성)';
       return;
     }
+    if (!window.BC_TTS_DEVICE){ AU.timers.push(setTimeout(function(){ end('none'); }, Math.min(4000, 600 + String(text || '').length * 90))); return; } /* 1차 리뷰 B8 */
     if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){ AU.timers.push(setTimeout(function(){ end('none'); }, 200)); return; }
     try {
       var u = new SpeechSynthesisUtterance(text), male = maleTeacher();
