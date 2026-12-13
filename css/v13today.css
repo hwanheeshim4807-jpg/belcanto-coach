@@ -246,7 +246,7 @@ button.v13t-c:focus-visible{ outline:2px solid #09131F; outline-offset:-2px; bor
 
 /* bc-60(사용자): 달력을 '연습 더 보기' 위 빈자리까지 크게 — 세로 화면에서 줄 높이를 화면 높이에 맞춤(24~56px), 날짜 글자 크게 */
 @media (orientation:portrait){
-  html body .phone #view-today .v13t-cal-grid{ grid-template-rows:none !important; grid-auto-rows:clamp(24px, calc((100dvh - 624px) / 5), 56px) !important; }
+  html body .phone #view-today .v13t-cal-grid{ grid-template-rows:none !important; grid-auto-rows:clamp(18px, calc((100dvh - 580px) / 5), 66px) !important; /* bc-61: 달력 끝이 연습 더 보기 위 10px */ }
   html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:16px !important; }
 }
 /* bc-60(사용자): 지나지 않은 날도 흐릿하지 않게(투명해 보이던 연한 회색 → 읽히는 회색) */
@@ -255,3 +255,4 @@ html body .phone #view-today .v13t-cal-grid .v13t-c.later{ color:#8B95A1 !import
 html body .phone .v13t-char[src*="_face"]{ height:auto !important; aspect-ratio:1/1; object-position:center !important; }
 /* bc-60(사용자): 연습 탭 목록은 소제목만 — 아래 설명 글은 뺌 */
 html body .phone #view-practice .prow .txt .d{ display:none !important; }
+@media (orientation:portrait) and (max-height:720px){ html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:13px !important; } } /* bc-61: 작은 폰 달력 칸 낮아져 글자 맞춤 */
