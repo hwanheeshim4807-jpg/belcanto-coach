@@ -17,8 +17,13 @@ function bcFeedbackUrl(){
   var part = '';
   try { part = (typeof partVal !== 'undefined' && partVal) ? partVal : ''; } catch(e){}
   var ua = navigator.userAgent || '', dev = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? '아이패드' : /iPhone/.test(ua) ? '아이폰' : /Android/.test(ua) ? (/Mobile/.test(ua) ? '안드로이드 폰' : '안드로이드 태블릿') : '컴퓨터';
-  var info = BC_FEEDBACK_PREFILL.version + ' · ' + (part || '파트 모름') + ' · ' + dev + ' · ' + (window.innerWidth > window.innerHeight ? '가로' : '세로');
-  return BC_FEEDBACK_URL + '?usp=pp_url&' + BC_FEEDBACK_PREFILL.entry.info + '=' + encodeURIComponent(info);
+  /* 뮤즈 2차 D5: 시험판에서는 배지에 적힌 판(예: '시험판 12-13 …')을 그대로 넣음 */
+  var ver = BC_FEEDBACK_PREFILL.version; try { var lb = document.getElementById('labBadge'); if (lb && lb.textContent.trim()) ver = lb.textContent.trim(); } catch(e){}
+  var info = ver + ' · ' + (part || '파트 모름') + ' · ' + dev + ' · ' + (window.innerWidth > window.innerHeight ? '가로' : '세로');
+  /* 2차 리뷰 C13: 폼의 '내 파트'·'쓴 기기' 선택지에도 같은 글자로 미리 체크 */
+  var PARTS = { '소프라노':1, '메조소프라노':1, '알토':1, '테너':1, '바리톤':1, '베이스':1 }, fp = PARTS[part] ? part : '잘 모름';
+  var fd = dev === '아이폰' ? '아이폰' : dev === '안드로이드 폰' ? '안드로이드 폰' : (dev === '아이패드' || dev === '안드로이드 태블릿') ? '아이패드·태블릿' : '컴퓨터';
+  return BC_FEEDBACK_URL + '?usp=pp_url&' + BC_FEEDBACK_PREFILL.entry.info + '=' + encodeURIComponent(info) + '&entry.856839933=' + encodeURIComponent(fp) + '&entry.1522366814=' + encodeURIComponent(fd);
 }
 
 (function(){
@@ -579,7 +584,9 @@ function bcFeedbackUrl(){
     } catch(e){}
   }
   /* bc-59: 잠금 = 문서 높이·overflow는 그대로 두고, 손가락 끌기·휠만 막음(안에서 따로 밀리는 칸은 그대로) */
-  function inScroller(e){ for (; e && e !== document.body && e.nodeType === 1; e = e.parentNode){ if (e.scrollHeight > e.clientHeight + 4){ var o = getComputedStyle(e).overflowY; if (o === 'auto' || o === 'scroll') return true; } } return false; }
+  function inScroller(e){ for (; e && e !== document.body && e.nodeType === 1; e = e.parentNode){ if (e.scrollHeight > e.clientHeight + 4){ var o = getComputedStyle(e).overflowY; if (o === 'auto' || o === 'scroll') return true; }
+      /* 2차 리뷰 C2: 옆으로 밀리는 칸(건반 등)도 손가락 끌기를 막지 않음 */
+      if (e.scrollWidth > e.clientWidth + 4){ var ox = getComputedStyle(e).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; }
   function hold(e){ if (!last) return; if (e.touches && e.touches.length > 1) return; if (inScroller(e.target)) return; if (e.target && e.target.closest && e.target.closest('input,select,textarea')) return; if (e.cancelable) e.preventDefault(); }
   try { document.addEventListener('touchmove', hold, { passive:false }); document.addEventListener('wheel', hold, { passive:false }); } catch(e){}
   window.addEventListener('scroll', function(){ if (last && (window.scrollY || 0) > 0) window.scrollTo(0, 0); }, { passive:true });

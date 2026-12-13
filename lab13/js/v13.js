@@ -21,7 +21,7 @@
   var glow = document.createElement('div'); glow.className = 'v13-glow'; glow.setAttribute('aria-hidden','true');
   document.body.appendChild(fade); document.body.appendChild(glow);
   function doFade(){
-    if (REDUCED) return;
+    if (REDUCED || !window.BC_V13_FADE) return; /* 뮤즈 2차 D6: 화면 바뀔 때 어두운 막 없앰(호출만 끊음) */
     fade.classList.remove('on'); void fade.offsetWidth; fade.classList.add('on');
   }
   var lastDark = false;

@@ -1149,7 +1149,8 @@ function qJudge(k,cents){if(K.view!=='color')return;if(!K.cq||K.cq.k!==k)K.cq={k
   if(cents==null){Q.un++;if(Q.un>=3)qSet('n','소리가 안 들려요');return;}
   Q.un=0;Q.c.push(cents);if(Q.c.length>4)Q.c.shift();if(Q.c.length<2)return;/* 음이 바뀐 뒤 처음 한 점은 미끄러져 들어오는 소리라 기다림 */
   var a=Q.c.slice().sort(function(x,y){return x-y;}),md=a.length%2?a[a.length>>1]:(a[a.length/2-1]+a[a.length/2])/2,ab=Math.abs(md);
-  var q=ab<=50?'g':ab<=150?'w':'b',w=q==='g'?'맞아요':(q==='w'?'조금 ':'많이 ')+(md<0?'낮아요':'높아요');
+  var _tl={good:15,big:40};try{if(typeof window.srTol==='function')_tl=window.srTol();}catch(eT){}/* 2차 리뷰 C8: 음 기준은 srTol 한 곳(초보 15/40, 전문가 10/30) */
+  var q=ab<=_tl.good?'g':ab<=_tl.big?'w':'b',w=q==='g'?'맞아요':(q==='w'?'조금 ':'많이 ')+(md<0?'낮아요':'높아요');
   var J=K.qual;if(q==='g'&&J&&performance.now()-J.t<1600){if(J.q==='bad'){q='b';w='목에 힘이 들어가요';}else if(J.q==='warn'){q='w';w=J.kind==='breath'?'숨이 새요':J.kind==='throat'?'목에 힘이 조금 들어가요':'소리가 흔들려요';}}
   qSet(q,w);qQual();}
 function qQual(){if(!KR_QUAL||K.view!=='color'||K.qBusy||guideOn())return;var now=performance.now();if(K.qLast&&now-K.qLast<1200)return;
@@ -1537,7 +1538,7 @@ function lsnDom(){var b=$('krLsn');if(b)return b;var sec=K.scr&&K.scr.querySelec
   var card=sec.querySelector('.kr-card');sec.insertBefore(b,card?card.nextSibling:null);
   $('krLsnB').onclick=function(){bz();lsnToggle();};$('krLsnC').onclick=function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('.kr-lsnc'):null;if(!t)return;bz();lsnSet(t.getAttribute('data-m'));};return b;}
 function lsnOnCheck(){var b=lsnDom();if(!b||!K.M)return;var k=lsnKind();b.hidden=!k;if(K.scr)K.scr.setAttribute('data-lsn',k||'');if(!k){lsnStop();return;}
-  if(LSN.id!==K.M.id){LSN.id=K.M.id;lsnStop();LSN.sel=lsnDef();lsnChips();lsnTitle();lsnPlay();}else{var ok=lsnOpts().some(function(x){return x[0]===LSN.sel;});if(!ok)LSN.sel=lsnDef();lsnChips();lsnTitle();}
+  if(LSN.id!==K.M.id){LSN.id=K.M.id;lsnStop();LSN.sel=lsnDef();lsnChips();lsnTitle();if(window.BC_LSN_AUTO)lsnPlay();/* 2차 리뷰 C9: 확인 화면에서 스스로 재생하지 않음(누를 때만) */}else{var ok=lsnOpts().some(function(x){return x[0]===LSN.sel;});if(!ok)LSN.sel=lsnDef();lsnChips();lsnTitle();}
   lsnLoop();}
 function lsnPlaying(){if(LSN.kind==='rec'){var a=LSN.a;return !!(a&&!a.paused&&!a.ended);}return !!(K.demo&&(K.st==='play'||K.st==='load'));}
 function lsnPlay(){if(!K.M)return;if(!LSN.sel)LSN.sel=lsnDef();var k=LSN.sel==='rec'?'rec':LSN.sel?'choir':'';LSN.kind=k;LSN.blocked=false;var c=null;try{c=ctx();if(c&&c.state!=='running')c.resume();}catch(er){}

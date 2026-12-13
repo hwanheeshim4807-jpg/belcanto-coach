@@ -150,7 +150,9 @@
     } else if (x.id === 'straw'){
       var pos = kind === 'up' ? e : kind === 'down' ? 1 - e : 0, a2 = (kind === 'rest' || kind === 'bite') ? 0.1 : 1;
       if (R) pos = kind === 'up' ? 1 : 0;
-      setTr('.bc-fx2-up', 'translateY(' + lerp(30, -12, pos).toFixed(1) + 'px)', a2);
+      /* 뮤즈 2차 D7: '다시 아래로 내려와요'에서는 화살표도 아래로 */
+      each('.bc-fx2-up', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-up', 'translateY(' + lerp(30, -12, pos).toFixed(1) + 'px)' + (kind === 'down' ? ' rotate(180deg)' : ''), a2);
       each('.bc-fx2-dash', function(g){ g.style.opacity = (kind === 'rest' || kind === 'bite') ? 0 : 1; var k = g.querySelector('.bc-fx2-ink'); if (k && !R) k.style.strokeDashoffset = (-t * 40).toFixed(1); });
     } else if (x.id === 'hum'){
       var hon = kind === 'hum';
@@ -163,7 +165,9 @@
     } else if (x.id === 'jaw'){
       var dn = kind === 'down' ? e : kind === 'hold' ? 1 : kind === 'back' ? 1 - e : 0;
       if (R) dn = (kind === 'down' || kind === 'hold') ? 1 : 0;
-      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)', (kind === 'rest' || kind === 'hand') ? 0.12 : 1);
+      /* 뮤즈 2차 D7: '다시 올려요'에서는 화살표도 위로 */
+      each('.bc-fx2-down', function(g){ g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      setTr('.bc-fx2-down', 'translateY(' + lerp(-12, 14, dn).toFixed(1) + 'px)' + (kind === 'back' ? ' rotate(180deg)' : ''), (kind === 'rest' || kind === 'hand') ? 0.12 : 1);
     }
   }
   /* bc-59(사용자): 구분 동작 — 장면이 바뀔 때 번호·짧은 말을 크게, 그림은 살짝 커지거나 옮겨 가며 넘어감. 첫 바퀴에는 장면 말도 읽어 줌 */

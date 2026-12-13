@@ -90,6 +90,7 @@ function say(t){
   try {
     /* 12-13: 미리 만든 남/여 목소리 파일 먼저(js/v13tts.js) */
     if (window.BCTTS && BCTTS.say){ BCTTS.say(t, { sex:isMale() ? 'm' : 'f' }); return; }
+    if (!window.BC_TTS_DEVICE) return; /* 2차 리뷰 C17: 기기 목소리로 대신 읽지 않음 */
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 1.0;
@@ -122,7 +123,8 @@ function micOn(cb){
     if (MC.cb){ var i = M.cbs.indexOf(MC.cb); if (i >= 0) M.cbs.splice(i, 1); }
     MC.cb = function(f){ if (tok !== MC.tok) return; try { cb(f); } catch(e){ if (window.console) console.warn(e); } };
     /* 1차 리뷰 A3: 마이크는 먼저 켜 두고, 3·2·1이 끝난 뒤부터 소리를 봄 */
-    if (window.BCCount && BCCount.run){ BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); return true; }
+    /* 2차 리뷰 C5: 안내 음성이 시작된 뒤에 세기 시작(BCCount가 음성이 끝날 때까지 기다림) — 음성과 3·2·1이 겹치지 않게 */
+    if (window.BCCount && BCCount.run){ setTimeout(function(){ if (tok !== MC.tok) return; BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); }, 1900); return true; }
     M.cbs.push(MC.cb);
     return true;
   }, function(){ return false; });
@@ -342,7 +344,9 @@ R.diagRun = function(){
     }
   }).then(function(ok){
     if (ok) return;
-    var h3 = $('v13obDHint'); if (h3) h3.textContent = (window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요';
+    /* 2차 리뷰 C11: 거부 안내는 한 줄만(제목) — 띠·아래 줄은 겹치지 않게 */
+    var den = !!(window.BCMic && BCMic.denied); if (den){ try { if (window.BCNav && BCNav.micBand) BCNav.micBand(false); } catch(e){} }
+    var h3 = $('v13obDHint'); if (h3) h3.textContent = den ? '' : ((window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요');
     var lb = $('v13obLater'); if (lb) lb.classList.add('strong');
     var hh = body.querySelector('.v13ob-h'); if (hh) hh.innerHTML = '마이크를 못 켰어요';
     var rg = body.querySelector('.v13ob-ring'); if (rg) rg.style.display = 'none';

@@ -458,6 +458,8 @@
         o.img.style.width = (nw * k).toFixed(1) + 'px'; o.img.style.height = (nh * k).toFixed(1) + 'px';
         o.img.style.left = ((W - cw * k) / 2 - c[0] * nw * k).toFixed(1) + 'px';
         o.img.style.top = ((H - ch * k) / 2 - c[1] * nh * k).toFixed(1) + 'px';
+        /* 뮤즈 2차 D9: 넓은 화면에서 옆 칸 그림(다른 얼굴)이 같이 보이지 않게 고른 칸만 보이게 자름 */
+        try { var ci = 'inset(0px ' + ((1 - c[2]) * nw * k).toFixed(1) + 'px 0px ' + (c[0] * nw * k).toFixed(1) + 'px)'; /* 옆만 자름(위아래·폰 세로 모습은 그대로) */ o.img.style.clipPath = ci; o.img.style.webkitClipPath = ci; } catch(eC){}
       });
     }
     S.forEach(function(o){ o.img.addEventListener('load', function(){ lastW = 0; layout(); if (LBL) LBL.update(); }); });

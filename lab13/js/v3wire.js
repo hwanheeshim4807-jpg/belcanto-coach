@@ -358,16 +358,21 @@ window.startVoice=function(issue){
     if(!ok){window.stopVoice();voiceMicFail();return;}/* 고침 12-11 마이크: stopVoice가 '아직 안 불렀어요'로 덮으므로, 끈 다음에 이유를 다시 씀 */
     BCTake.start().then(function(){});V3.ready=true;voiceStart=Date.now();wake(true);V3.lastJ=null;V3.gap=0.5;
     voiceSay('듣고 있어요. 편하게 불러 보세요.');MIC.cbs.push(voiceFrame);voiceWatch(true);});};
-function voiceMicFail(){if(MIC.denied){/* 1차 리뷰 A7: 거부 안내는 한 줄 */setQuality('none','마이크가 꺼져 있어요','',false);return;}setQuality('bad','마이크가 안 켜졌어요',MIC.errShort||'마이크를 확인해 주세요',false);voiceSay(MIC.err||'마이크를 쓸 수 없어요.');}
+function voiceMicFail(){if(MIC.denied){try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(false);}catch(e){}/* 1차 리뷰 A7: 거부 안내는 한 줄 */setQuality('none','마이크가 꺼져 있어요','',false);return;}setQuality('bad','마이크가 안 켜졌어요',MIC.errShort||'마이크를 확인해 주세요',false);voiceSay(MIC.err||'마이크를 쓸 수 없어요.');}
 /* 고침 12-11 마이크: 공용 점검(BCMic.watch) — 소리가 아예 안 들어오면 회색 '마이크에 소리가 안 들어와요 · 다시 켜기', 소리는 있는데 목소리가 아니면 '한 음을 길게' */
 function voiceWatch(on){if(V3.watch){V3.watch.stop();V3.watch=null;}if(!on)return;var qc=$('voiceChipTxt');qc=qc&&qc.parentNode;
   V3.watch=MIC.watch({after:qc,onRetry:function(){return MIC.restart().then(function(ok){if(!ok&&V3.real){window.stopVoice();voiceMicFail();}return ok;});},
     onChange:function(L){if(!V3.real||!voicePlaying||V3.analyzing)return;if(L.state==='ok'&&V3.lvlSaid){V3.lvlSaid=false;setQuality('none','듣고 있어요','소리를 듣는 중이에요',false);voiceSay('듣고 있어요. 편하게 불러 보세요.');return;}
-      if(L.state==='silent'||L.state==='noise'||L.state==='stalled'){V3.lvlSaid=true;setQuality('none',L.text,L.sub,false);voiceSay(L.state==='silent'?'마이크에 소리가 안 들어와요. 다시 켜기를 누르거나 휴대폰 마이크를 막지 않았는지 봐 주세요.':L.state==='noise'?'소리는 들려요. 한 음을 길게 “아—” 해 보세요.':'소리가 멈췄어요. 화면을 한 번 눌러 주세요.');}}});}
+      if(L.state==='silent'||L.state==='noise'||L.state==='stalled'){V3.lvlSaid=true;/* 2차 리뷰 C11: 무음 안내는 위 띠 한 줄만(본문에 같은 말을 또 쓰지 않음) */setQuality('none','','',false);if(window.BC_VOICE_LVL_BODY)setQuality('none',L.text,L.sub,false);voiceSay(L.state==='silent'?'마이크에 소리가 안 들어와요. 다시 켜기를 누르거나 휴대폰 마이크를 막지 않았는지 봐 주세요.':L.state==='noise'?'소리는 들려요. 한 음을 길게 “아—” 해 보세요.':'소리가 멈췄어요. 화면을 한 번 눌러 주세요.');}}});}
 MIC.listen(function(e){if(!V3.real||!voicePlaying)return;
   if(e.type==='dead'){if(V3.ready&&!V3.analyzing&&BCTake.recording()){window.finishSinging();}else{window.stopVoice();voiceMicFail();}}});
 /* 디자인 데모 tick 대신: 실시간일 때는 마이크 콜백이 화면을 바꿈 */
-window.voiceTick=function(){if(!V3.real)return _dVoiceTick.apply(this,arguments);};
+/* 2차 리뷰 C10 · 뮤즈 2차 D1: '들어 보기'(예시)에서는 가짜 칭찬(좋은 소리예요 → 문제 → 좋아졌어요)과 가짜 음정 숫자를 보여 주지 않음.
+   고른 문제의 색·글만 보여 줌(해부도와 바탕이 같은 색). 원래 함수는 그대로 두고 호출만 바꿈 */
+var _dVoiceStateAt=window.voiceStateAt;
+if(typeof _dVoiceStateAt==='function')window.voiceStateAt=function(t){if(!V3.real&&typeof voiceIssue!=='undefined'&&voiceIssue&&!window.BC_VOICE_DEMO){if(t<1.2)return _dVoiceStateAt(t);var r=_dVoiceStateAt(6);r.hz='wait';return r;}return _dVoiceStateAt.apply(this,arguments);};
+
+window.voiceTick=function(){if(!V3.real){var r=_dVoiceTick.apply(this,arguments);try{if(typeof voiceIssue!=='undefined'&&voiceIssue&&!window.BC_VOICE_DEMO){var l=$('voiceHzLive');if(l)l.classList.remove('on');}}catch(e){}return r;}};
 function voiceFrame(f){if(!V3.real||!voicePlaying||V3.analyzing)return;var now=performance.now()/1000;
   for(var i=0;i<waveBars.length;i++)waveBars[i].style.height=(8+Math.min(1,f.pk*3*(0.6+0.4*Math.abs(Math.sin(now*3+i*0.8))))*22)+'px';
   var live=$('voiceHzLive');if(live){live.classList.add('on');live.innerHTML='<i></i>듣는 중';}
@@ -592,7 +597,7 @@ window.startSound=function(){srPrevStop();srClearKeys();_dStartSound();srChainRe
   $('soundSay').textContent='마이크를 켜는 중이에요.';$('toneStatus').textContent='마이크를 켜는 중이에요';$('toneFix').textContent='';
   MIC.start(srIsTempo()?{echoCancellation:true}:undefined).then(function(ok){if(!soundPlaying)return;if(!ok){window.stopSound();soundMicFail();return;}/* 고침 12-13: 피아노가 계속 깔리니 메아리 거르기 *//* 고침 12-11 마이크: stopSound가 원래 글로 되돌리므로 끈 다음에 이유를 씀 */
     soundWatch(true);srIntro();});};
-function soundMicFail(msg,short){if(MIC.denied&&!msg){/* 1차 리뷰 A7: 거부 안내는 한 줄 */$('soundSay').textContent='';$('toneCard').className='tone-card q-none';$('toneStatus').textContent='마이크가 꺼져 있어요';$('toneFix').textContent='';return;}$('soundSay').textContent=msg||MIC.err||'마이크를 쓸 수 없어요.';$('toneCard').className='tone-card q-bad';
+function soundMicFail(msg,short){if(MIC.denied&&!msg){try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(false);}catch(e){}/* 1차 리뷰 A7: 거부 안내는 한 줄 */$('soundSay').textContent='';$('toneCard').className='tone-card q-none';$('toneStatus').textContent='마이크가 꺼져 있어요';$('toneFix').textContent='';return;}$('soundSay').textContent=msg||MIC.err||'마이크를 쓸 수 없어요.';$('toneCard').className='tone-card q-bad';
   $('toneStatus').textContent='마이크가 안 켜졌어요';$('toneFix').textContent=short||MIC.errShort||'마이크를 확인해 주세요.';}
 /* 고침 12-11 마이크: 공용 점검 — 소리가 안 들어오면 회색 안내 줄(다시 켜기) */
 function soundWatch(on){if(SR.watch){SR.watch.stop();SR.watch=null;}if(!on)return;
@@ -640,6 +645,7 @@ function srNext(now){var pat=SOUND_PATTERNS[soundPattern];SR.idx++;
    가운데 안정된 부분의 가운데값(중앙값)으로 봄. 끝 0.05초도 뺌. */
 var TP={piano:0.38,cut:0.45,skip:0.12,tail:0.05,minF:4,good:15,big:40};/* 고침 12-13 깐깐하게: 초보도 ±15¢(예전 ±20), 많이 어긋남 40¢. 전문가는 srTol()에서 ±10¢·30¢ */
 function srTol(){return bcExpert()?{good:10,big:30}:{good:TP.good,big:TP.big};}
+window.srTol=srTol;/* 2차 리뷰 C8: 턱 열기·노래방도 같은 기준을 쓰게 전역으로 */
 function srIsTempo(){return typeof soundPattern!=='undefined'&&soundPattern!=='long';}
 /* 끝난 뒤 단추: '다시 부르기'(같은 높이) · '다음 높이로'(반음 올려 다음 판). 칩 색 CSS도 여기서 */
 var SRA=null;

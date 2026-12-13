@@ -105,7 +105,7 @@
     if (!MF.band){ var b = document.createElement('button'); b.type = 'button'; b.className = 'bcmic-toast bcmic-off'; b.textContent = '마이크가 꺼져 있어요 · 다시 켜기';
       b.addEventListener('click', function(){ mfBand(false); mfAsk(true); }); document.body.appendChild(b); MF.band = b; }
     MF.band.classList.add('on');
-    setTimeout(function(){ mfBand(false); }, 8000);
+    clearTimeout(MF.bandT); MF.bandT = setTimeout(function(){ mfBand(false); }, 8000);
   }
   function mfAsk(byUser){
     var M = window.BCMic;
@@ -142,14 +142,29 @@
   function pianoCenter(){ try { if (typeof current !== 'undefined' && current === 'sound' && typeof srScrollPiano === 'function') srScrollPiano(); } catch(e){} }
   document.addEventListener('click', function(e){ var t = e.target; if (t && t.closest && t.closest('#view-sound .pattern-btn, #view-sound .transpose-btn, .tab, .prow, .sess-row, .focus-row')){ setTimeout(pianoCenter, 200); setTimeout(pianoCenter, 700); } }, true);
   setInterval(function(){ var c = (typeof current !== 'undefined') ? current : ''; if (c === 'sound' && pianoCenter._c !== 'sound') setTimeout(pianoCenter, 250); pianoCenter._c = c; }, 400);
-  /* 1차 리뷰 A17: 마우스로 건반을 끌면 누르기가 아니라 옆으로 넘기기(6px 넘게 움직이면 누르던 음을 놓음) */
-  (function(){ var D = null;
-    document.addEventListener('pointerdown', function(e){ try { if (e.pointerType !== 'mouse') return; var w = document.getElementById('pianoWrap'); if (!w || !w.contains(e.target)) return; D = { x:e.clientX, l:w.scrollLeft, w:w, drag:false }; } catch(er){} }, true);
-    document.addEventListener('pointermove', function(e){ try { if (!D || e.pointerType !== 'mouse') return; var dx = e.clientX - D.x;
-        if (!D.drag && Math.abs(dx) > 6){ D.drag = true; D.w.style.scrollSnapType = 'none'; try { if (typeof soundHeldMidi !== 'undefined' && soundHeldMidi != null && typeof keyRelease === 'function') keyRelease(soundHeldMidi); } catch(e2){} }
-        if (D.drag) D.w.scrollLeft = D.l - dx; } catch(er){} }, true);
-    function up(){ if (D && D.drag) D.w.style.scrollSnapType = ''; D = null; }
-    document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true); })();
+  /* 2차 리뷰 C2: 건반 — 끌기는 넘기기만(소리 없음), 8px보다 적게 움직인 누름만 음. 놓으면 가까운 옥타브(도)에 멈춤.
+     원래 건반 누름(pointerdown)은 먼저 붙잡아 두었다가, 누름으로 확인되면 그대로 다시 보냄 */
+  var PD = null, PNO = 0, PL = null;
+  function pkFire(el, type, P){ try { var ev = new PointerEvent(type, { bubbles:true, cancelable:true, pointerId:P.id, pointerType:P.pt, button:0, buttons:type === 'pointerdown' ? 1 : 0, clientX:P.x, clientY:P.y, isPrimary:true }); ev._bcPass = 1; el.dispatchEvent(ev); } catch(e){} }
+  function pkOctSnap(w, from, dir){ try { if (!w || w.scrollWidth <= w.clientWidth + 2) return; var ks = w.querySelectorAll('.pkey.bc-oct'), best = null, bd = 1e9, i, d, max = w.scrollWidth - w.clientWidth, pts = dir ? [0, max] : [];
+      for (i = 0; i < ks.length; i++) pts.push(Math.min(max, ks[i].offsetLeft));
+      for (i = 0; i < pts.length; i++){ var l = pts[i]; if (dir && ((dir > 0 && l <= from + 2) || (dir < 0 && l >= from - 2))) continue; /* 끈 방향의 다음 옥타브 */ d = Math.abs(l - w.scrollLeft); if (d < bd){ bd = d; best = l; } }
+      if (best != null && bd > 1){ PNO = Date.now() + 1600; if (w.scrollTo) w.scrollTo({ left:best, behavior:'smooth' }); else w.scrollLeft = best; } } catch(e){} }
+  document.addEventListener('pointerdown', function(e){ try { if (e._bcPass) return; if (e.button !== undefined && e.button > 0) return;
+      var k = e.target && e.target.closest ? e.target.closest('#pianoKeys .pkey') : null; if (!k) return; var w = document.getElementById('pianoWrap'); if (!w) return;
+      e.stopPropagation(); if (PD && PD.tm) clearTimeout(PD.tm);
+      var P = { id:e.pointerId, pt:e.pointerType || 'mouse', x:e.clientX, y:e.clientY, k:k, w:w, l:w.scrollLeft, st:'wait', tm:0 }; PD = P;
+      P.tm = setTimeout(function(){ if (PD !== P || P.st !== 'wait') return; P.st = 'hold'; pkFire(k, 'pointerdown', P); }, 150); } catch(er){} }, true);
+  document.addEventListener('pointermove', function(e){ try { var P = PD; if (!P || e.pointerId !== P.id) return; var dx = e.clientX - P.x;
+      if (P.st !== 'drag' && Math.abs(dx) >= 8){ clearTimeout(P.tm); if (P.st === 'hold') pkFire(P.k, 'pointerup', P); P.st = 'drag'; if (P.pt === 'mouse') P.w.style.scrollSnapType = 'none'; }
+      if (P.st === 'drag' && P.pt === 'mouse') P.w.scrollLeft = P.l - dx; } catch(er){} }, true);
+  function pkUp(e){ try { var P = PD; if (!P || (e && e.pointerId !== P.id)) return; PD = null; clearTimeout(P.tm); if (P.pt !== 'mouse') PL = { l:P.l, t:Date.now() };
+      if (P.st === 'wait' && e && e.type === 'pointerup'){ pkFire(P.k, 'pointerdown', P); setTimeout(function(){ pkFire(P.k, 'pointerup', P); }, 180); }
+      else if (P.st === 'drag'){ if (P.pt === 'mouse'){ var w0 = P.w; setTimeout(function(){ if (!PD) w0.style.scrollSnapType = ''; }, 1700); var mv = P.w.scrollLeft - P.l; pkOctSnap(P.w, P.l, Math.abs(mv) > 40 ? (mv > 0 ? 1 : -1) : 0); } } } catch(er){} }
+  document.addEventListener('pointerup', pkUp, true); document.addEventListener('pointercancel', pkUp, true);
+  /* 손가락으로 넘긴 뒤에도 멈추면 가까운 옥타브에 */
+  (function(){ var tm = 0; document.addEventListener('scroll', function(e){ try { var w = e.target; if (!w || w.id !== 'pianoWrap') return; clearTimeout(tm); if (Date.now() < PNO || (PD && PD.st === 'drag' && PD.pt === 'mouse')) return;
+      tm = setTimeout(function(){ if (PD) return; if (Date.now() < PNO) return; var mv = (PL && Date.now() - PL.t < 4000) ? w.scrollLeft - PL.l : 0; if (Math.abs(mv) > 40) pkOctSnap(w, PL.l, mv > 0 ? 1 : -1); else pkOctSnap(w); PL = null; }, 160); } catch(er){} }, true); })();
   /* 1차 리뷰 A17: 옥타브(도)에서 멈추게 표시 + 부르는 동안 지금 음 건반이 보이는 칸 밖이면 가운데로 따라감 */
   function pianoOct(){ try { var ks = document.querySelectorAll('#pianoKeys .pkey:not(.black)'); if (!ks.length || ks[0]._bco) return; ks[0]._bco = 1;
       for (var i = 0; i < ks.length; i++){ var l = ks[i].querySelector('.klabel'); if (l && /^도/.test(l.textContent || '')) ks[i].classList.add('bc-oct'); } } catch(e){} }
@@ -157,7 +172,7 @@
       var w = document.getElementById('pianoWrap'), k = w && w.querySelector('.pkey.now'); if (!w || !k || w.scrollWidth <= w.clientWidth + 2) return;
       var a = k.offsetLeft, b = a + k.offsetWidth; if (a >= w.scrollLeft + 4 && b <= w.scrollLeft + w.clientWidth - 4) return;
       var to = Math.max(0, Math.min(w.scrollWidth - w.clientWidth, a + k.offsetWidth / 2 - w.clientWidth / 2));
-      if (w.scrollTo) w.scrollTo({ left:to, behavior:'smooth' }); else w.scrollLeft = to; } catch(e){} }, 300);
+      PNO = Date.now() + 900; if (w.scrollTo) w.scrollTo({ left:to, behavior:'smooth' }); else w.scrollLeft = to; } catch(e){} }, 300);
   /* ---------- bc-59(사용자): 부르기 전 카운트다운 — 크게 3·2·1(연습 박에 맞춤), 첫 음 미리 듣기, 끝나면 '부르세요' → 그때 시작(판정도 그 뒤부터) ---------- */
   var CNT = { on:false, tm:0, el:null, tok:0 };
   function cntEl(){ if (!CNT.el){ var d = document.createElement('div'); d.id = 'bcCount'; d.className = 'bc-count'; d.setAttribute('aria-live', 'assertive'); d.innerHTML = '<b></b>'; document.body.appendChild(d); CNT.el = d; } return CNT.el; }
@@ -200,5 +215,5 @@
     } catch(e){} }
   setTimeout(function(){ var ks = ['voice', 'vibrato', 'resonance', 'larynx', 'vowel']; /* 1차 리뷰 A2: 노래는 곡을 고른 뒤에 시작(여기서 세지 않음) */ for (var i = 0; i < ks.length; i++) cntWrap(ks[i]); }, 1200);
   if (typeof window.stopAll === 'function'){ var _saC = window.stopAll; window.stopAll = function(){ cntHide(); return _saC.apply(this, arguments); }; }
-  window.BCNav = { mic: MF, micAsk: mfAsk, fbOpen: fbOpen, deep: function(){ return !!deep(); }, armed: function(){ return armed; }, meOpen: meOpen, meClose: meClose, me: ME };
+  window.BCNav = { micBand: mfBand, mic: MF, micAsk: mfAsk, fbOpen: fbOpen, deep: function(){ return !!deep(); }, armed: function(){ return armed; }, meOpen: meOpen, meClose: meClose, me: ME };
 })();
