@@ -121,6 +121,8 @@ function micOn(cb){
     S.mic = true;
     if (MC.cb){ var i = M.cbs.indexOf(MC.cb); if (i >= 0) M.cbs.splice(i, 1); }
     MC.cb = function(f){ if (tok !== MC.tok) return; try { cb(f); } catch(e){ if (window.console) console.warn(e); } };
+    /* 1차 리뷰 A3: 마이크는 먼저 켜 두고, 3·2·1이 끝난 뒤부터 소리를 봄 */
+    if (window.BCCount && BCCount.run){ BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); return true; }
     M.cbs.push(MC.cb);
     return true;
   }, function(){ return false; });
@@ -344,7 +346,7 @@ R.diagRun = function(){
     var lb = $('v13obLater'); if (lb) lb.classList.add('strong');
     var hh = body.querySelector('.v13ob-h'); if (hh) hh.innerHTML = '마이크를 못 켰어요';
     var rg = body.querySelector('.v13ob-ring'); if (rg) rg.style.display = 'none';
-    var dn = $('v13obDNote'); if (dn) dn.textContent = '설정에서 켤 수 있어요. 지금은 넘어가도 돼요';
+    var dn = $('v13obDNote'); if (dn) dn.textContent = ''; /* 1차 리뷰 A7: 마이크 안내 문구 없앰 */
   });
 };
 function setQ(q){ var fig = $('v13obFig'); if (!fig) return; fig.classList.remove('q-good', 'q-warn', 'q-bad'); if (q) fig.classList.add('q-' + q); S.q = q; }
@@ -464,7 +466,7 @@ sec.innerHTML = '<p class="label">내 설정</p>' +
 if (lvSec && lvSec.parentNode) lvSec.parentNode.insertBefore(sec, lvSec.nextSibling); else me.appendChild(sec);
 
 var dim = document.createElement('div'); dim.className = 'v13me-dim'; dim.setAttribute('aria-hidden', 'true');
-var sh = document.createElement('div'); sh.className = 'v13me-sheet'; sh.id = 'v13meSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '부르는 곳과 고민');
+var sh = document.createElement('div'); sh.className = 'v13me-sheet'; sh.id = 'v13meSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '내 연습 정보');
 sh.innerHTML = '<div class="v13me-grab" aria-hidden="true"></div><h2 class="v13me-h">주로 어디서 불러요?</h2><div class="v13me-g1"></div>' +
   '<h2 class="v13me-h">신경 쓰이는 건 뭐예요?</h2><p class="v13me-sub">고르면 오늘 화면에 맞춤 레슨이 생겨요</p><div class="v13me-g2"></div>' +
   '<button type="button" class="v13me-done">다 골랐어요</button>';

@@ -298,8 +298,8 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
   function create(host,opts){
     var O={w:20,amp:12,hz:1.6,mode:'good'},k;for(k in (opts||{}))O[k]=opts[k];
     var svg=mk('svg',{viewBox:'0 0 200 200','class':'bc-folds','aria-hidden':'true'});
-    mk('circle',{cx:100,cy:100,r:92,fill:'#09131F'},svg);
-    mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#1E2A38'},svg);
+    mk('circle',{cx:100,cy:100,r:92,fill:'#8B95A1'},svg);/* 1차 리뷰 A15: 성대 원은 검정 대신 회색 */
+    mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#5B6672'},svg);
     var halo=mk('ellipse',{cx:100,cy:100,rx:58,ry:74,fill:'#E5484D','class':'bc-folds-halo',opacity:0},svg);
     var gl=mk('path',{fill:'#05080C','class':'gl'},svg);
     var L=mk('path',{fill:'#F2E3D5','class':'fl'},svg),R=mk('path',{fill:'#F2E3D5','class':'fl'},svg);

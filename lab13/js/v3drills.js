@@ -697,7 +697,7 @@ function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
   BCMic.start().then(function(ok){
     if(tok!==D.tok)return;/* 빠르게 멈춤·다시 시작: 앞 요청 결과는 버림 */
     if(!D.run){if(ok&&!anyRun()&&(BCMic.on||BCMic.pending))BCMic.stop();return;}
-    if(!ok||!BCMic.on){D.run=false;st.running=false;guideShow(key,true);render(key,{q:'bad',t:'마이크를 쓸 수 없어요',s:BCMic.err||'마이크를 확인해 주세요.'});ctaReset(key);exButtons();return;}
+    if(!ok||!BCMic.on){D.run=false;st.running=false;guideShow(key,true);render(key,BCMic.denied?{q:'none',t:'마이크가 꺼져 있어요',s:''}:{q:'bad',t:'마이크를 쓸 수 없어요',s:BCMic.err||'마이크를 확인해 주세요.'});/* 1차 리뷰 A7 */ctaReset(key);exButtons();return;}
     D.micOk=true;var c=actx();D.lastFT=(BCMic.frames&&BCMic.frames.length)?BCMic.frames[BCMic.frames.length-1].t:-1;
     D.tEnd=c?c.currentTime+0.1:0;startRound(D,key==='larynx'?0:1);
     D.iv=setInterval(function(){tick(key);},50);},function(){if(tok!==D.tok)return;D.run=false;st.running=false;guideShow(key,true);ctaReset(key);exButtons();});}

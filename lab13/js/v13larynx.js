@@ -22,7 +22,7 @@ view.classList.add('lx13');
 /* ---------- 그림 ---------- */
 var HOME=160;/* 후두 편안한 자리(그림 좌표) */
 var fig=document.createElement('figure');fig.className='lx-fig';
-fig.innerHTML='<svg class="lx-svg" viewBox="70 58 150 137" role="img" aria-label="목 옆모습: 음이 올라도 후두가 제자리에 있는지 보여 주는 그림">'+
+fig.innerHTML='<svg class="lx-svg" viewBox="60 44 166 151" role="img" aria-label="목 옆모습: 음이 올라도 후두가 제자리에 있는지 보여 주는 그림">'+
  '<defs><pattern id="lxRing" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#A9C6D6" fill-opacity=".35"/><rect width="6" height="3" fill="#A9C6D6" fill-opacity=".9"/></pattern>'+
  '<clipPath id="lxNeck"><path d="M78 196 C78 170 74 150 66 130 C52 104 50 70 70 46 C92 20 140 16 164 36 C178 48 184 62 184 76 L196 96 C199 101 196 104 190 104 L188 104 C190 110 190 114 186 118 C189 122 188 128 182 130 C180 140 172 144 158 142 L150 141 C148 156 150 176 154 196 Z"/></clipPath></defs>'+
  /* 머리·목 */
@@ -45,6 +45,10 @@ fig.innerHTML='<svg class="lx-svg" viewBox="70 58 150 137" role="img" aria-label
  '<g class="lx-wave"><path d="M200 108 q6 7 0 14"/><path d="M208 103 q10 12 0 24"/><path d="M216 98 q14 17 0 34"/></g>'+
  '</svg><div class="lx-bars" aria-hidden="true"></div><p class="lx-round" aria-hidden="true"></p>';
 var figs=view.querySelector('.dx6-figs');view.insertBefore(fig,figs||card);
+/* 1차 리뷰 A16: 후두 그림에도 성대(BCFolds) 원을 왼쪽 위 빈자리에 */
+(function(){try{if(!window.BCFolds)return;var h=document.createElement('div');h.className='lx-bf';h.setAttribute('aria-hidden','true');fig.appendChild(h);
+  var bf=BCFolds.create(h,{w:20,amp:12,hz:1.6,mode:'good'});
+  (function loop(){try{if(typeof current!=='undefined'&&current==='larynx'&&bf.draw)bf.draw(performance.now()/1000);}catch(e){}setTimeout(loop,60);})();}catch(e){}})();
 var svg=fig.querySelector('svg'),G={lar:svg.querySelector('.lx-lar'),hy:svg.querySelector('.lx-hy'),dot:svg.querySelector('.lx-dot'),thy:svg.querySelector('.lx-thy'),
   trach:svg.querySelector('.lx-trach'),up:svg.querySelector('.lx-up'),dn:svg.querySelector('.lx-dn'),wave:svg.querySelector('.lx-wave')};
 /* ---------- 고침 12-13 anat: 뮤즈 새 해부도 그림(수채 옆얼굴 단면) ----------

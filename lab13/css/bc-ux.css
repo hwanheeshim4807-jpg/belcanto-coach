@@ -42,7 +42,7 @@
 #view-today .bc-song-greet{ display:flex; align-items:flex-end; gap:10px; margin:2px 0 14px; }
 #view-today .bc-song-greet .bc-char{ height:150px; }
 #view-today .bc-song-greet .bc-bubble{ margin-bottom:26px; }
-#view-today .v13t-char{ display:none !important; }
+/* 1차 리뷰 A21: 오늘 오른쪽 위 선생님 얼굴은 bc-56처럼 보이게(숨김 풂) */
 .bc-song-row{ display:flex; align-items:center; gap:14px; width:100%;
   min-height:64px; margin-top:12px; padding:14px 18px; border:0;
   border-radius:20px; background:#09131F; color:#fff; text-align:left; cursor:pointer; }
@@ -537,7 +537,7 @@ html{ scrollbar-gutter:stable; } /* bc-59: 스크롤 막대가 생겼다 없어�
 @media (orientation:portrait) and (max-width:699px){
   #view-sound #pianoKeys.piano-keys{ --kw:calc(100cqw / 6) !important; }
   .phone.v13-stage #view-sound #pianoWrap{ scroll-snap-type:x proximity; touch-action:pan-x; overscroll-behavior:contain; }
-  #view-sound #pianoKeys, #view-sound[data-pat="long"] #pianoKeys{ height:clamp(170px, calc(28dvh - var(--bcsa) * 0.5), 260px) !important; }
+  #view-sound #pianoKeys, #view-sound[data-pat="long"] #pianoKeys{ height:clamp(170px, calc(28dvh - 8px - var(--bcsa) * 0.5), 260px) !important; }
 }
 /* ---------- bc-59(사용자): 가로 폰 소리 내기 — 단추를 줄 맞춰 다시 놓음
    1줄: 뒤로 · 연습 고르기 3개 · (✕)   2줄: −반음 · 시작음 · +반음 · 이어 부르기 | 부르기 시작   3줄: 음높이 띠   4줄: 건반 ---------- */
@@ -666,3 +666,114 @@ html{ scrollbar-gutter:stable; } /* bc-59: 스크롤 막대가 생겼다 없어�
 @media (orientation:portrait) and (max-width:699px) and (max-height:900px){
   html body .phone #view-practice .plist .prow{ padding-top:8px !important; padding-bottom:8px !important; min-height:0 !important; }
 }
+/* ---------- 1차 리뷰 A12: 화면 전환 움직임 모두 없앰(미끄러짐·차례로 떠오름·바탕색 번쩍임) ---------- */
+.view.on, .ob-step.on{ animation:none !important; }
+.bc-stagger .bc-stagger-item{ animation:none !important; opacity:1 !important; transform:none !important; }
+.phone, .cta-bar, .tabbar, body{ transition:none !important; }
+/* ---------- 1차 리뷰 A9: 준비 상세 — 숨긴 큰 단추 자리 여백을 없애고 한 화면에 ---------- */
+html body .phone #view-neck.bcp-detail-on, html body .phone #view-neck.bcp-know{ padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) !important; }
+@media (orientation:portrait){ #bcPrep .bcp-fig{ height:clamp(180px, calc(100dvh - 418px - var(--bcsa)), 620px); } }
+@media (orientation:landscape) and (max-height:560px){ html body .phone #view-neck.bcp-detail-on, html body .phone #view-neck.bcp-know{ padding-bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important; } }
+html.bc-fit .phone .view.on{ padding-bottom:0 !important; } /* 1차 리뷰: 한 화면에 들어오면 문서 높이도 화면과 같게(docY 0) */
+/* ---------- 1차 리뷰 A10·A14·A15 ---------- */
+:root{ --bcsa:calc(env(safe-area-inset-top,0px) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+.v13-les .v13-les-say{ min-height:84px; align-items:center; }
+.v13-les .v13-les-line{ min-height:60px; display:flex; align-items:center; }
+#view-voice .bella-row{ display:none !important; } /* A15: 부르면서 확인하기에는 캐릭터·말풍선 없음 */
+.phone.fb6v .tabbar .tab.on, .phone.fb6v .tabbar .tab.on *{ color:#09131F !important; font-weight:800 !important; opacity:1 !important; }
+.phone.fb6v .tabbar .tab:not(.on), .phone.fb6v .tabbar .tab:not(.on) *{ color:#4E5968 !important; }
+/* 1차 리뷰 B13: 아이패드에서도 이론 캐릭터 높이 34% */
+@media (min-width:700px) and (min-height:561px){ .v13-les .v13-les-char,.v13-les-char{ height:34% !important; } }
+/* 1차 리뷰 B7: 누르는 자리 44px 이상 */
+.v13-les-bar{ position:relative; }
+.v13-les-bar::after{ content:""; position:absolute; left:0; right:0; top:-20px; bottom:-20px; }
+#view-song .part-row .part-btn{ min-height:44px !important; height:auto !important; }
+.v13-les-nav .v13-les-prev, .v13-les-snd, #bcPrep .v13-les-snd{ min-height:44px; min-width:44px; }
+/* 1차 리뷰 A17: 건반은 옥타브(도) 단위로 멈춤 */
+#view-sound #pianoKeys .pkey:not(.black){ scroll-snap-align:none !important; }
+#view-sound #pianoKeys .pkey.bc-oct{ scroll-snap-align:start !important; }
+html body .phone #view-voice .bella-row{ display:none !important; }
+html body .phone:not(#_):not(#__) #view-voice .bella-row{ display:none !important; }
+/* 1차 리뷰 A16: 후두 그림의 성대 원 */
+#view-larynx .lx-fig{ position:relative; }
+#view-larynx .lx-bf{ position:absolute; left:10px; top:10px; width:72px; height:72px; border-radius:50%; overflow:hidden; pointer-events:none; }
+#view-larynx .lx-bf svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* 1차 리뷰 A11: 오늘 화면 '시작' 단추를 다른 화면의 큰 단추와 같은 높이에('연습 더 보기'는 그 위) */
+@media (orientation:portrait){ body.v13t-on .cta-bar.on{ flex-direction:column-reverse; padding-bottom:16px; } }
+/* 1차 리뷰 A13: 가로 폰 준비 목록 — 아래 여백 줄여 한 화면에, 좁은 폰은 꺾쇠를 빼 글자와 안 겹치게 */
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on:not(.bcp-detail-on):not(.bcp-know){ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; }
+  #bcPrep .bcp-list .th-card{ min-height:0 !important; padding-top:5px !important; padding-bottom:5px !important; }
+  #bcPrep .bcp-list{ gap:8px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  #bcPrep .bcp-list .th-card .chev{ display:none !important; }
+  #bcPrep .bcp-list .th-card .v13-thic{ width:36px !important; height:36px !important; flex:none; }
+}
+/* 1차 리뷰 A13: 가로 폰 모음 — 시작 띠가 왼쪽 탭을 덮지 않게, 좁은 폰은 입 모양 그림을 빼고 모음 단추를 넓게 */
+@media (orientation:landscape) and (max-height:560px){
+  html[data-v13x="vowel"] .phone .cta-bar:not(#_){ left:calc(78px + env(safe-area-inset-left,0px)) !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:700px){
+  html body .phone #view-vowel .dx6-figs{ display:none !important; }
+  html body .phone #view-vowel.view.on{ padding-right:calc(64px + env(safe-area-inset-right,0px)) !important; }
+  html body .phone #view-vowel #vowCard{ grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) !important; grid-column:1 / -1 !important; margin-top:40px !important; }
+  #view-vowel #vowCard > .dx-vrow{ display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px !important; }
+  #view-vowel #vowCard > .dx-vrow .drill-btn{ min-width:0 !important; padding-left:0 !important; padding-right:0 !important; }
+  #view-vowel .drill-panel .drill-read{ flex-wrap:wrap; }
+}
+/* 1차 리뷰 A13: 가로 폰 준비 상세 — 오른쪽 여백(목록용 큰 단추 자리)을 없애고, 진행 막대가 '‹ 준비'와 안 겹치게 */
+@media (orientation:landscape) and (max-height:560px){
+  html[data-v13x] body .phone #view-neck.view.on.bcp-detail-on:not(#_), html[data-v13x] body .phone #view-neck.view.on.bcp-know:not(#_){ padding-right:calc(64px + env(safe-area-inset-right,0px)) !important; }
+  #bcPrep .v13-les-top{ padding-left:112px !important; }
+  #bcPrep .bcp-know .bcp-knowlist, #bcpKnow .v13w-know, #view-neck.bcp-know .v13w-know{ columns:2; column-gap:16px; }
+  #view-neck.bcp-know .v13w-know > *{ break-inside:avoid; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on.bcp-know{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:14px; align-content:start; grid-auto-flow:column; grid-template-rows:auto auto auto auto; }
+  #view-neck.bcp-know > h1, #view-neck.bcp-know > #bcPrep{ grid-column:1 / -1; }
+  #view-neck.bcp-know > h1{ grid-row:1; } #view-neck.bcp-know > #bcPrep{ grid-row:2; }
+  #view-neck.bcp-know > p.v13w-know{ grid-row:3; margin:6px 0 4px !important; }
+  #view-neck.bcp-know > div.v13w-know{ grid-row:4; }
+  #view-neck.bcp-know .v13w-know .step-row{ min-height:0 !important; padding-top:8px !important; padding-bottom:8px !important; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  html body .phone #view-neck.view.on.bcp-know{ grid-auto-flow:row; grid-template-rows:none; }
+  #view-neck.bcp-know > p.v13w-know{ grid-column:1 / -1; grid-row:5; margin:4px 0 0 !important; }
+  #view-neck.bcp-know > p.label.v13w-know{ grid-column:1; grid-row:3; }
+  #view-neck.bcp-know > p.label.v13w-know ~ p.label.v13w-know{ grid-column:2; }
+  #view-neck.bcp-know > div.v13w-know{ grid-column:1; grid-row:4; }
+  #view-neck.bcp-know > div.v13w-know ~ div.v13w-know{ grid-column:2; }
+  #view-neck.bcp-know .v13w-know .step-row{ padding-top:5px !important; padding-bottom:5px !important; }
+  #view-neck.bcp-know .v13w-know .step-t{ font-size:15px !important; line-height:20px !important; }
+}
+/* 1차 리뷰 A14: safe-area가 있는 폰에서 이론 카드가 한 화면에 들어오게(그림 높이에서 그만큼 뺌) */
+@media (orientation:portrait) and (max-width:699px){
+  .v13-les .v13-les-fig{ height:clamp(200px, calc(100dvh - 430px - max(0px, var(--bcsa) - 20px)), 600px); }
+  .v13-les.is-last .v13-les-fig{ height:clamp(180px, calc(100dvh - 500px - max(0px, var(--bcsa) - 20px)), 520px); }
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:900px){ #view-neck.bcp-know .v13w-know .step-row{ min-height:0 !important; padding-top:14px !important; padding-bottom:14px !important; } }
+/* 1차 리뷰 B6: 턱 열기 음 이름표가 잘리지 않게 */
+.v13r-fig .v13r-note{ width:auto !important; min-width:44px; overflow:visible !important; }
+.v13r-fig .v13r-note b{ overflow:visible !important; text-overflow:clip !important; max-width:none !important; }
+/* 1차 리뷰 A14: 처음 한 번 뜨는 안내 칸(m-tip)이 있을 때는 캐릭터 말풍선 줄을 잠깐 접어 한 화면에 */
+#view-song:has(#mTip.on) .bella-row, #view-sound:has(#mTip.on) .bella-row{ display:none !important; }
+/* 1차 리뷰 A11: 오늘 화면의 '연습 더 보기'는 큰 단추 띠 밖(위)에 띄워, 띠 자리와 '시작' 단추 높이가 다른 화면과 같게 */
+@media (orientation:portrait), (min-height:561px){
+  body.v13t-on .cta-bar.on{ flex-direction:column !important; align-items:stretch !important; padding-bottom:16px; }
+  body.v13t-on .cta-bar.on #ctaBtn{ flex:none; }
+  body.v13t-on .cta-bar.on #v13tMoreBtn{ position:absolute; left:20px; right:20px; bottom:100%; width:auto; }
+}
+html.bc-fit body .phone .view.on:not(#_):not(#__):not(#___){ padding-bottom:0 !important; }
+/* 1차 리뷰 A14: 가로 태블릿(높이 768)에서 아래 안전 여백이 있을 때 건반·턱 그림을 그만큼 줄여 한 화면에 */
+:root{ --bcsb:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){
+  #view-sound #pianoKeys{ max-height:calc(100dvh - 553px - var(--bcsb)) !important; }
+  #view-resonance .v13r-fig{ max-height:calc(100dvh - 470px - var(--bcsb)) !important; }
+}
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){
+  #bcPrep .bcp-list{ gap:8px !important; }
+  #bcPrep .bcp-list .th-card{ min-height:calc(76px - var(--bcsb) * 0.4) !important; padding-top:8px !important; padding-bottom:8px !important; }
+}
+@media (orientation:portrait) and (min-width:700px){ .v13-les .v13-les-fig{ max-height:calc(100dvh - 416px - var(--bcsb)); } }
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:800px){ .v13-les .v13-les-fig{ max-height:calc(100dvh - 414px - var(--bcsb)); } }

@@ -568,7 +568,7 @@ function useScore(o){stopPreview();unlock();say('악보를 읽는 중…');
   wireLoad(o.xml,o.name).then(function(ok){if(!ok)return;X.loaded=true;
     if(o.label&&$('scoreTitle'))$('scoreTitle').textContent=String(o.label).slice(0,40);
     X.shift=+o.shift||0;applyShift(X.shift);saveLast(o);
-    window.startSong();
+    if(window.BC_SONG_AUTOSTART)window.startSong();/* 1차 리뷰 A2: 곡을 고른 뒤 스스로 재생하지 않음 — 사용자가 '반주 시작하기'를 누름 */
     if(o.src==='ai'){var s=$('songSay');if(s)s.textContent='읽어서 바꾼 악보예요. 틀린 음이 들리면 멈추고 다시 확인해요.';}});}
 /* ---------- 12-11 F16: 마지막에 고른 곡 기억(localStorage bc3_last_song) ----------
    들어 있는 곡은 파일 이름·제목·옮김·파트만, 내가 넣은 악보는 악보 글까지(30만 자 이하일 때만). 앱을 다시 열면 그 곡을 조용히 불러 두어,

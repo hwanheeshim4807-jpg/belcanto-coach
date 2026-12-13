@@ -602,6 +602,7 @@
       LOG.voice = r13 && r13.via === 'file' ? r13.file : (r13 && r13.voice) || '(기기 음성)';
       return;
     }
+    if (!window.BC_TTS_DEVICE){ AU.timers.push(setTimeout(function(){ end('none'); }, Math.min(4000, 600 + String(text || '').length * 90))); return; } /* 1차 리뷰 B8 */
     if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){ AU.timers.push(setTimeout(function(){ end('none'); }, 200)); return; }
     try {
       var u = new SpeechSynthesisUtterance(text), male = maleTeacher();

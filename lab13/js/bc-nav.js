@@ -57,7 +57,7 @@
         var h = v.querySelector('h1'); if (h && h.parentNode === v) v.insertBefore(b, h.nextSibling); else v.insertBefore(b, v.firstChild);
       }
       var hd = document.querySelector('#view-today .v13t-head');
-      if (hd && !$('bcFbMini')){
+      if (window.BC_FB_MINI && hd && !$('bcFbMini')){ /* 1차 리뷰 A21: 오늘 화면의 피드백 알약은 뺌 */
         var m = document.createElement('button'); m.type = 'button'; m.id = 'bcFbMini'; m.className = 'bcfb-mini press'; m.setAttribute('aria-label', '피드백 보내기');
         m.innerHTML = FB_IC + '<span>피드백</span>'; m.addEventListener('click', fbOpen); hd.appendChild(m);
       }
@@ -81,7 +81,8 @@
   var armed = false, skip = 0;
   function poll(){
     try {
-      if (cur() === 'me') meBuild(); else if (ME.open) meClose();
+      /* 1차 리뷰 A20: 설정은 bc-56의 긴 목록 그대로(묶음 2x2 호출 끊음) */
+      if (window.BC_ME_GROUPS){ if (cur() === 'me') meBuild(); else if (ME.open) meClose(); }
       var d = !!deep();
       if (d && !armed){ armed = true; history.pushState({ bcDeep:1 }, ''); }
       else if (!d && armed){ armed = false; skip++; history.back(); }
@@ -122,6 +123,13 @@
       } else if (byUser || MF.gesture) mfBand(true);
     }, function(){ MF.busy = false; MF.quiet = false; if (byUser || MF.gesture) mfBand(true); });
   }
+  /* 1차 리뷰 A7: 마이크 거부 안내는 한 줄만 — 아래에서 올라오는 안내 창(여러 겹)은 띄우지 않고 띠로 대신 */
+  setTimeout(function(){ try {
+    if (typeof window.openSheet === 'function' && !window.openSheet._bcm){ var _os = window.openSheet;
+      window.openSheet = function(t){ if (typeof t === 'string' && !(typeof current !== 'undefined' && current === 'song') && (t.indexOf('마이크가 꺼져') >= 0 || t.indexOf('마이크를 켜') >= 0 || t.indexOf('마이크 허락') >= 0)){ return; } return _os.apply(this, arguments); };
+      window.openSheet._bcm = 1; }
+    var G = window.BCMicGate; if (G && !G._bcA){ G._bcA = 1; G.autoSheet = function(){}; G._bcq = 1; }
+  } catch(e){} }, 700);
   function mfFirstTouch(){ MF.gesture = true; document.removeEventListener('pointerdown', mfFirstTouch, true); document.removeEventListener('touchend', mfFirstTouch, true); document.removeEventListener('click', mfFirstTouch, true);
     if (!MF.ok) setTimeout(function(){ mfAsk(false); }, 0); }
   document.addEventListener('pointerdown', mfFirstTouch, true); document.addEventListener('touchend', mfFirstTouch, true); document.addEventListener('click', mfFirstTouch, true);
@@ -134,12 +142,28 @@
   function pianoCenter(){ try { if (typeof current !== 'undefined' && current === 'sound' && typeof srScrollPiano === 'function') srScrollPiano(); } catch(e){} }
   document.addEventListener('click', function(e){ var t = e.target; if (t && t.closest && t.closest('#view-sound .pattern-btn, #view-sound .transpose-btn, .tab, .prow, .sess-row, .focus-row')){ setTimeout(pianoCenter, 200); setTimeout(pianoCenter, 700); } }, true);
   setInterval(function(){ var c = (typeof current !== 'undefined') ? current : ''; if (c === 'sound' && pianoCenter._c !== 'sound') setTimeout(pianoCenter, 250); pianoCenter._c = c; }, 400);
+  /* 1차 리뷰 A17: 마우스로 건반을 끌면 누르기가 아니라 옆으로 넘기기(6px 넘게 움직이면 누르던 음을 놓음) */
+  (function(){ var D = null;
+    document.addEventListener('pointerdown', function(e){ try { if (e.pointerType !== 'mouse') return; var w = document.getElementById('pianoWrap'); if (!w || !w.contains(e.target)) return; D = { x:e.clientX, l:w.scrollLeft, w:w, drag:false }; } catch(er){} }, true);
+    document.addEventListener('pointermove', function(e){ try { if (!D || e.pointerType !== 'mouse') return; var dx = e.clientX - D.x;
+        if (!D.drag && Math.abs(dx) > 6){ D.drag = true; D.w.style.scrollSnapType = 'none'; try { if (typeof soundHeldMidi !== 'undefined' && soundHeldMidi != null && typeof keyRelease === 'function') keyRelease(soundHeldMidi); } catch(e2){} }
+        if (D.drag) D.w.scrollLeft = D.l - dx; } catch(er){} }, true);
+    function up(){ if (D && D.drag) D.w.style.scrollSnapType = ''; D = null; }
+    document.addEventListener('pointerup', up, true); document.addEventListener('pointercancel', up, true); })();
+  /* 1차 리뷰 A17: 옥타브(도)에서 멈추게 표시 + 부르는 동안 지금 음 건반이 보이는 칸 밖이면 가운데로 따라감 */
+  function pianoOct(){ try { var ks = document.querySelectorAll('#pianoKeys .pkey:not(.black)'); if (!ks.length || ks[0]._bco) return; ks[0]._bco = 1;
+      for (var i = 0; i < ks.length; i++){ var l = ks[i].querySelector('.klabel'); if (l && /^도/.test(l.textContent || '')) ks[i].classList.add('bc-oct'); } } catch(e){} }
+  setInterval(function(){ try { if (typeof current === 'undefined' || current !== 'sound') return; pianoOct();
+      var w = document.getElementById('pianoWrap'), k = w && w.querySelector('.pkey.now'); if (!w || !k || w.scrollWidth <= w.clientWidth + 2) return;
+      var a = k.offsetLeft, b = a + k.offsetWidth; if (a >= w.scrollLeft + 4 && b <= w.scrollLeft + w.clientWidth - 4) return;
+      var to = Math.max(0, Math.min(w.scrollWidth - w.clientWidth, a + k.offsetWidth / 2 - w.clientWidth / 2));
+      if (w.scrollTo) w.scrollTo({ left:to, behavior:'smooth' }); else w.scrollLeft = to; } catch(e){} }, 300);
   /* ---------- bc-59(사용자): 부르기 전 카운트다운 — 크게 3·2·1(연습 박에 맞춤), 첫 음 미리 듣기, 끝나면 '부르세요' → 그때 시작(판정도 그 뒤부터) ---------- */
   var CNT = { on:false, tm:0, el:null, tok:0 };
   function cntEl(){ if (!CNT.el){ var d = document.createElement('div'); d.id = 'bcCount'; d.className = 'bc-count'; d.setAttribute('aria-live', 'assertive'); d.innerHTML = '<b></b>'; document.body.appendChild(d); CNT.el = d; } return CNT.el; }
   function cntHide(){ CNT.on = false; CNT.tok++; clearTimeout(CNT.tm); if (CNT.el) CNT.el.classList.remove('on'); }
   function cntRun(o, done){
-    cntHide(); o = o || {}; var tok = ++CNT.tok, beat = Math.max(0.45, Math.min(1.2, o.beat || 0.8)), n = 3, el = cntEl(), b = el.firstChild;
+    cntHide(); o = o || {}; var tok = ++CNT.tok, beat = Math.max(0.45, Math.min(1.5, o.beat || 0.8)), n = 3, el = cntEl(), b = el.firstChild;
     function alive(){ try { return tok === CNT.tok && (!o.alive || o.alive()); } catch(e){ return false; } }
     function wait(fn){ /* 안내 목소리가 끝난 뒤에 시작(겹치지 않게) */
       var t0 = Date.now(); (function w(){ if (!alive()){ cntHide(); return; } var sp = false; try { sp = !!(window.BCTTS && BCTTS.speaking && BCTTS.speaking()) || !!(window.speechSynthesis && speechSynthesis.speaking); } catch(e){}
@@ -150,7 +174,7 @@
       if (o.midi != null) try { if (typeof ensureCtx === 'function') ensureCtx(); BCSound.piano.note(o.midi, { dur:beat * 2.6, vel:0.7 }); } catch(e){}
       (function step(){ if (!alive()){ cntHide(); return; }
         if (n > 0){ b.textContent = String(n); b.className = ''; void b.offsetWidth; b.className = 'tick'; n--; CNT.tm = setTimeout(step, beat * 1000); return; }
-        b.textContent = '부르세요'; b.className = 'go'; CNT.on = false;
+        b.textContent = o.go || '부르세요'; b.className = 'go'; CNT.on = false;
         CNT.tm = setTimeout(function(){ if (tok === CNT.tok && CNT.el) CNT.el.classList.remove('on'); }, 600);
         try { done(); } catch(e2){ if (window.console) console.warn(e2); } })();
     });
@@ -162,14 +186,19 @@
       if (k === 'song') return (typeof songPlaying !== 'undefined' && songPlaying) || !!(window.BCKaraoke && BCKaraoke.state && (BCKaraoke.state.st === 'play' || BCKaraoke.state.st === 'load'));
       if (typeof drillState !== 'undefined' && drillState[k]) return !!drillState[k].running || !!(window.BCDrills && BCDrills.DS && BCDrills.DS[k] && BCDrills.DS[k].run);
     } catch(e){} return false; }
-  function cntMidi(k){ try { if ((k === 'resonance' || k === 'larynx' || k === 'vowel') && window.BCDrills && BCDrills.rootOf) return BCDrills.rootOf(k); } catch(e){} return null; }
+  /* 1차 리뷰 A3: 부르면서 확인하기의 미리보기 단추도 3·2·1 뒤에 */
+  setTimeout(function(){ try { if (typeof window.startVoice !== 'function' || window.startVoice._bcc) return; var _sv = window.startVoice;
+      window.startVoice = function(issue){ var self = this, args = arguments; if (!issue) return _sv.apply(self, args); if (CNT.on){ cntHide(); return; }
+        cntRun({ beat:0.7, go:'들어 보세요', alive:function(){ return typeof current !== 'undefined' && current === 'voice'; } }, function(){ _sv.apply(self, args); }); };
+      window.startVoice._bcc = 1; } catch(e){} }, 1300);
+  function cntMidi(k){ try { if (k === 'voice' || k === 'vibrato'){ var m0 = null; try { var vg = (typeof voiceGuess === 'function') ? voiceGuess(null) : null, VV = (typeof VOICES !== 'undefined' && VOICES && vg) ? VOICES[vg] : null; m0 = (VV && VV.def) || (/sop|mezzo|alto/.test(String(vg)) ? 69 : 57); } catch(e0){ m0 = 57; } return (m0 != null && isFinite(m0)) ? m0 : null; } if ((k === 'resonance' || k === 'larynx' || k === 'vowel') && window.BCDrills && BCDrills.rootOf) return BCDrills.rootOf(k); } catch(e){} return null; }
   function cntWrap(k){ try { if (typeof CTA === 'undefined' || !CTA[k] || CTA[k]._bcc) return; var c = CTA[k], act = c.act; c._bcc = 1;
       c.act = function(){ var self = this, args = arguments;
         if (CNT.on){ cntHide(); return; }
         if (cntBusy(k)) return act.apply(self, args);
         cntRun({ midi:cntMidi(k), beat:0.8, alive:function(){ return typeof current !== 'undefined' && current === k; } }, function(){ act.apply(self, args); }); };
     } catch(e){} }
-  setTimeout(function(){ var ks = ['voice', 'vibrato', 'resonance', 'larynx', 'vowel', 'song']; for (var i = 0; i < ks.length; i++) cntWrap(ks[i]); }, 1200);
+  setTimeout(function(){ var ks = ['voice', 'vibrato', 'resonance', 'larynx', 'vowel']; /* 1차 리뷰 A2: 노래는 곡을 고른 뒤에 시작(여기서 세지 않음) */ for (var i = 0; i < ks.length; i++) cntWrap(ks[i]); }, 1200);
   if (typeof window.stopAll === 'function'){ var _saC = window.stopAll; window.stopAll = function(){ cntHide(); return _saC.apply(this, arguments); }; }
   window.BCNav = { mic: MF, micAsk: mfAsk, fbOpen: fbOpen, deep: function(){ return !!deep(); }, armed: function(){ return armed; }, meOpen: meOpen, meClose: meClose, me: ME };
 })();

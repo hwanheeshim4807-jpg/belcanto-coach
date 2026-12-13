@@ -42,6 +42,8 @@ function bcFeedbackUrl(){
       var t = warmRow.querySelector('.t');
       if (t && t.textContent === '노래 전 풀기') t.textContent = '노래 전 준비';
     }
+    /* 1차 리뷰 B10: 설정의 '다음 연습' 문구도 같은 이름으로 */
+    var mls = qsa('#view-me .me-line'); for (var mi = 0; mi < mls.length; mi++){ if (mls[mi].textContent.indexOf('노래 전 풀기') >= 0) mls[mi].textContent = mls[mi].textContent.replace('노래 전 풀기', '노래 전 준비'); }
     var cardT = qs('#view-today .v13t-t');
     if (cardT && cardT.textContent === '노래 전 풀기') cardT.textContent = '노래 전 준비';
     var cta = el('ctaBtn');
@@ -106,7 +108,7 @@ function bcFeedbackUrl(){
       img.classList.add('bc-full');
     }
     var body = el('v13obBody');
-    if (body && !qs('.bc-ob-bubble', body)){
+    if (window.BC_OB_BUBBLE && body && !qs('.bc-ob-bubble', body)){ /* 1차 리뷰 A22: 첫 안내 말풍선 없앰 */
       var bub = document.createElement('p');
       bub.className = 'bc-ob-bubble';
       bub.textContent = '안녕하세요! 어느 쪽이세요?';
@@ -313,10 +315,11 @@ function bcFeedbackUrl(){
     /* 다른 파일이 넣은 긴 설명도 짧게 */
     var sds = qsa('.sd', group);
     for (var i = 0; i < sds.length; i++){
+      if (!window.BC_SD_SHORT) break; /* 1차 리뷰 A20: 설명 문구는 bc-56 그대로 */
       if (sds[i].textContent.indexOf('이 기기에만') >= 0) sds[i].textContent = '이 기기에만 저장';
       if (sds[i].textContent.indexOf('눌러서 자세히') >= 0) sds[i].textContent = '눌러서 자세히';
     }
-    if (!el('bcSetReduced')){
+    if (window.BC_SET_REDUCED && !el('bcSetReduced')){ /* 1차 리뷰 A20: '움직임 줄이기' 줄은 만들지 않음 */
       var r = document.createElement('div');
       r.className = 'set-row';
       r.innerHTML = '<div><div class="st">움직임 줄이기</div>' +
@@ -564,7 +567,9 @@ function bcFeedbackUrl(){
       if (typeof current === 'undefined') return;
       var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return;
       var H = window.innerHeight, sy = window.scrollY || 0, r = v.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) || 0;
-      var bottom = r.bottom + sy - pb, lim = H, b = document.getElementById('ctaBtn'), t = document.querySelector('.tabbar'), q;
+      /* 1차 리뷰: 내용 끝은 자식들의 실제 아래 끝으로 잼(아래 여백을 0으로 바꿔도 값이 같게) */
+      var kb = 0, ch = v.children, ci, cr, cs2; for (ci = 0; ci < ch.length; ci++){ cr = ch[ci].getBoundingClientRect(); if (cr.height < 1 || cr.width < 1) continue; cs2 = getComputedStyle(ch[ci]); if (cs2.position === 'fixed' || cs2.position === 'absolute' || cs2.display === 'none') continue; if (cr.bottom > kb) kb = cr.bottom; }
+      var bottom = (kb > 0 ? kb : r.bottom - pb) + sy, lim = H, b = document.getElementById('ctaBtn'), t = document.querySelector('.tabbar'), q;
       var bar = b && b.closest ? b.closest('.cta-bar') : null;
       if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
       if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
