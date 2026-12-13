@@ -907,7 +907,7 @@ html body .phone[data-bcq] #view-larynx .lx-round:not(#_):not(#__){ color:rgba(2
   html body .phone #view-song:has(#krPv:not([hidden])) > #scoreBtn{ padding-top:6px !important; padding-bottom:6px !important; min-height:56px; }
   html body .phone #view-song:has(#krPv:not([hidden])) > .part-row{ gap:4px !important; row-gap:4px !important; }
   html body .phone #view-song:has(#krPv:not([hidden])) > #krPv{ margin-top:6px !important; padding:4px 10px !important; }
-  html body .phone #view-song #krPvScore .kr-sys{ height:36px !important; }
+  html body .phone #view-song #krPvScore .kr-sys{ height:68px !important; } /* bc-61(사용자): 작은 폰도 악보 글자 읽히게 원래 크기로, 스크롤 조금 허용 */
   html body .phone #view-song #krPvNote{ margin-top:2px !important; }
   html body .phone #view-song.on:not(#_){ padding-top:14px !important; }
   html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .bella-row{ margin-top:8px !important; margin-bottom:8px !important; height:88px !important; min-height:0 !important; align-items:center; }
