@@ -141,7 +141,7 @@
   }
 
   /* ---------- 그리기 ---------- */
-  function teacherSrc(){ var t = el('lessonTeacher') || el('songTeacher'); return t ? t.getAttribute('src') : 'img/v3/9329512eb9.webp'; }
+  function teacherSrc(){ try { if (window.BCChar && BCChar.who && !window.BC_TODAY_OLDFACE) return 'img/char/' + BCChar.who() + '_face.webp'; } catch(e0){} /* bc-60(사용자): 오늘 오른쪽 위는 확정 캐릭터 얼굴 */ var t = el('lessonTeacher') || el('songTeacher'); return t ? t.getAttribute('src') : 'img/v3/9329512eb9.webp'; }
   function streakN(){ try { return window.BCStreak ? BCStreak.streak() : 0; } catch(e){ return 0; } }
   function label(){ var s = state(); return s.next < 0 ? '한 번 더 하기' : '시작'; }
   function render(){
@@ -182,6 +182,7 @@
     week.setAttribute('aria-label', '이번 주 ' + cnt + '일 연습, ' + n + '일 연속');
     calRender(s, n, all, days);
     var src = teacherSrc(); if (chr.getAttribute('src') !== src) chr.setAttribute('src', src);
+    if (!window.BCChar){ setTimeout(function(){ var s2 = teacherSrc(); if (chr.getAttribute('src') !== s2) chr.setAttribute('src', s2); }, 400); } /* bc-60: 캐릭터 파일이 늦게 읽혀도 확정 얼굴로 */
     syncLabel();
   }
   var ROWSEL = { find:'#sessFindRow', warm:'#sessWarmRow', lesson:'.sess-row[data-go="lesson"]', sound:'.sess-row[data-go="sound"]', song:'#sessSongRow' };

@@ -544,6 +544,7 @@ function measure(D,seg){var W=D.win,F1=[],F2=[],al=[],f0=[],b=D.base,ref=null;
   if(!f0.length)return null;var ok=F1.length>=C.minVals;
   return{f0:med(f0),F1:ok?med(F1):null,F2:ok?med(F2):null,alpha:al.length?med(al):null,n:F1.length};}
 function tick(key){var D=DS[key];if(!D.run)return;
+  if(D.noMic&&(!window.BCMic||!BCMic.on)){var c9=actx();if(c9){try{evaluate(D,c9.currentTime);}catch(e9){}}return;}/* bc-60: 마이크 없이 — 진행 표시만 */
   if(!window.BCMic||!BCMic.on){if(D.micOk)window.stopDrill(key);return;}
   var c=actx();if(!c)return;var now=c.currentTime,pn=performance.now()/1000,fr=BCMic.frames||[],any=false;
   for(var i=0;i<fr.length;i++){var f=fr[i];if(!(f.t>D.lastFT))continue;D.lastFT=f.t;any=true;ingest(D,f,now-(pn-BCMic.t0-f.t));}
@@ -697,6 +698,10 @@ function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
   BCMic.start().then(function(ok){
     if(tok!==D.tok)return;/* 빠르게 멈춤·다시 시작: 앞 요청 결과는 버림 */
     if(!D.run){if(ok&&!anyRun()&&(BCMic.on||BCMic.pending))BCMic.stop();return;}
+    D.noMic=false;
+    /* bc-60(사용자): 턱 열기 — 마이크가 꺼져 있어도 시범·3·2·1·반주는 끝까지, 판정·결과만 없음(소리 내기 E9와 같은 방식). 위 띠 유지 */
+    if((!ok||!BCMic.on)&&key==='resonance'&&BCMic.denied&&!window.BC_RES_DENY_STOP){D.noMic=true;D.micOk=false;try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(true,true);}catch(e){}render(key,{q:'none',t:'',s:''});
+      var c0=actx();D.tEnd=c0?c0.currentTime+0.1:0;startRound(D,1);D.iv=setInterval(function(){tick(key);},50);return;}
     if(!ok||!BCMic.on){D.run=false;st.running=false;guideShow(key,true);render(key,BCMic.denied?{q:'none',t:'',s:''}:{q:'bad',t:'마이크를 쓸 수 없어요',s:BCMic.err||'마이크를 확인해 주세요.'});/* 1차 리뷰 A7 */if(BCMic.denied){/* 뮤즈 2차 D2: 한 줄 띠로 알림 */try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(true);}catch(e){}}ctaReset(key);if(key==='resonance'&&BCMic.denied&&typeof current!=='undefined'&&current==='resonance')ctaBtn.textContent='부르기 시작';/* 3차 리뷰 E14: 큰 단추 글자는 누르기 전 그대로 */exButtons();return;}
     D.micOk=true;var c=actx();D.lastFT=(BCMic.frames&&BCMic.frames.length)?BCMic.frames[BCMic.frames.length-1].t:-1;
     D.tEnd=c?c.currentTime+0.1:0;startRound(D,key==='larynx'?0:1);
@@ -716,6 +721,7 @@ window.drillCta=function(key){if(!mine(key))return _dc.apply(this,arguments);
 var _sd=window.stopDrill;
 window.stopDrill=function(key){if(!mine(key))return _sd.apply(this,arguments);
   var D=DS[key],was=halt(key);
+  if(D.noMic){D.quiet=true;try{if(window.BCNav&&BCNav.micBand)BCNav.micBand(true);}catch(e){}}/* bc-60: 마이크 없이 한 판은 결과 없음, 띠는 다시 8초 */
   var r=_sd.apply(this,arguments);/* 디자인: running·CTA 글 되돌림 */
   if(was&&!D.quiet){if(!showResult(key))idle(key);}else if(!was)idle(key);
   D.quiet=false;exButtons();return r;};

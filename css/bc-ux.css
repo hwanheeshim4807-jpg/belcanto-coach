@@ -890,3 +890,28 @@ body:has(#view-neck.on) .bc-count b.go{ font-size:18px; }
 html.bc-prep-nocap #bcPrep .bcp-ct{ display:none; }
 /* 3차 리뷰 E10: 후두 그림(어두운 카드) 안의 '1 / 5'는 밝은 글자 그대로 */
 html body .phone[data-bcq] #view-larynx .lx-round:not(#_):not(#__){ color:rgba(255,255,255,.9) !important; }
+/* ---------- bc-60(사용자): 작은 세로 폰(높이 700 이하, 360x667 등) — 소리 내기·노래 화면을 한 화면에(스크롤 0, 큰 단추에 가림 0). 순서·모양 그대로, 크기·간격만 ---------- */
+@media (orientation:portrait) and (max-height:700px){
+  html body .phone #view-sound #pianoKeys:not(#_), html body .phone #view-sound[data-pat="long"] #pianoKeys:not(#_){ height:clamp(84px, calc(100dvh - 568px - var(--bcsb)), 170px) !important; }
+  html body .phone #view-sound #bcSoundGuide{ min-height:0 !important; height:56px !important; margin-top:12px !important; align-items:center; }
+  html body .phone #view-sound #bcSoundGuide .bc-char-row{ height:56px !important; }
+  html body .phone #view-sound #bcSoundGuide .bc-char, html body .phone #view-sound #bcSoundGuide img{ height:56px !important; width:auto !important; }
+  html body .phone #view-sound #toneCard{ margin-top:6px !important; padding:8px 12px 8px !important; }
+  html body .phone #view-sound #toneCard #pianoWrap{ margin-top:6px !important; }
+  html body .phone #view-sound #toneCard #soundCtl{ margin-top:6px !important; gap:4px !important; }
+  html body .phone #view-sound #toneCard #toneStatus{ margin-top:4px !important; }
+  html body .phone #view-sound #soundPatterns{ margin-top:6px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row, html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child, html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row > span:first-child img{ height:48px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .bella-row{ margin-top:2px !important; margin-bottom:2px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .label{ margin-top:6px !important; margin-bottom:4px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > #scoreBtn{ padding-top:6px !important; padding-bottom:6px !important; min-height:56px; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > .part-row{ gap:4px !important; row-gap:4px !important; }
+  html body .phone #view-song:has(#krPv:not([hidden])) > #krPv{ margin-top:6px !important; padding:4px 10px !important; }
+  html body .phone #view-song #krPvScore .kr-sys{ height:36px !important; }
+  html body .phone #view-song #krPvNote{ margin-top:2px !important; }
+  html body .phone #view-song.on:not(#_){ padding-top:14px !important; }
+  html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .bella-row{ margin-top:8px !important; margin-bottom:8px !important; height:88px !important; min-height:0 !important; align-items:center; }
+  html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .bella-row > span:first-child, html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .bella-row > span:first-child img{ height:88px !important; width:auto !important; }
+  html body .phone #view-song:not(:has(#krPv:not([hidden]))) > #scoreBtn{ padding-top:12px !important; padding-bottom:12px !important; }
+  html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .label{ margin-top:12px !important; }
+}

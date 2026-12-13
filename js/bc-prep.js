@@ -24,24 +24,25 @@
     { id:'breath', t:'숨 쉬기', d:'갈비뼈를 넓히고 “스—”', pose:'breath', fx:'rib', reps:3,
       icon:'<path d="M9 12H3M5.5 9.5 3 12l2.5 2.5M15 12h6M18.5 9.5 21 12l-2.5 2.5"/><path d="M12 5v14"/>',
       say:'손을 옆구리에 얹어요. 숨을 들이쉬어 갈비뼈를 옆으로 넓혀요.', doSay:'같이 해요. 들이쉬고, “스—” 길게 내쉬어요.',
+      /* bc-60(사용자): 장면마다 캐릭터가 커졌다 작아지지 않게 — 동작마다 크기 하나로 고정, 움직이는 건 화살표·물결 같은 표시만 */
       /* 1차 리뷰 B1: 움츠림 → 입 열기 → 들이마시며 커짐 → 내쉬기, 장면마다 자세 그림(p)도 바뀜 */
-      ph:[['prep',2,'어깨 힘을 빼요',{s:0.86,y:5,p:'base'}],['open',1.6,'입을 살짝 열어요',{s:0.94,y:4,p:'sing'}],['in',3,'옆구리를 넓혀 들이쉬어요',{s:1.16,y:1}],['s',5,'“스—” 길게 내쉬어요',{s:1,y:0}]] },
+      ph:[['prep',2,'어깨 힘을 빼요',{s:1,y:0,p:'breath',nofx:1}],['open',1.6,'입을 살짝 열어요',{s:1,y:0,p:'sing'}],['in',3,'옆구리를 넓혀 들이쉬어요',{s:1,y:0}],['s',5,'“스—” 길게 내쉬어요',{s:1,y:0}]] },
     { id:'straw', t:'빨대 사이렌', d:'낮은 음에서 높은 음으로', pose:'straw', fx:'wind', reps:3,
       icon:'<path d="M5 19 16 6"/><path d="M19 15V5M15.5 8.5 19 5l3 3.5" transform="translate(-1 0)"/>',
       say:'빨대를 물고 “우—” 해요. 낮은 음에서 높은 음으로 미끄러지듯 올라가요.', doSay:'같이 해요. 소리를 따라 위로, 다시 아래로.',
-      ph:[['bite',2,'빨대를 물어요',{s:1.55,y:14}],['up',3,'낮은 음에서 위로 올라가요',{s:1.05,y:-7}],['down',3,'다시 아래로 내려와요',{s:1.05,y:7}]] },
+      ph:[['bite',2,'빨대를 물어요',{s:1.3,y:6}],['up',3,'낮은 음에서 위로 올라가요',{s:1.3,y:6}],['down',3,'다시 아래로 내려와요',{s:1.3,y:6}]] },
     { id:'hum', t:'허밍', d:'입 다물고 “음—”', pose:'hum', fx:'wave', reps:3,
       icon:'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>',
       say:'입술을 가볍게 닫고 “음—” 해요. 입술과 코 둘레가 울리면 돼요.', doSay:'같이 해요. 들이쉬고, “음—”.',
-      ph:[['in',2,'숨을 들이쉬어요',{s:1.12,y:1,p:'breath'}],['close',2,'입술을 가볍게 닫아요',{s:1.6,y:15}],['hum',5,'“음—” 하고 울려요',{s:1.3,y:8}]] },
+      ph:[['in',2,'숨을 들이쉬어요',{s:1.3,y:8,p:'breath'}],['close',2,'입술을 가볍게 닫아요',{s:1.3,y:8}],['hum',5,'“음—” 하고 울려요',{s:1.3,y:8}]] },
     { id:'trill', t:'입술 떨기', d:'입술을 붙이고 “브르르”', pose:'trill', fx:'wave', reps:3,
       icon:'<path d="M3 12l2.5-4 3 8 3-8 3 8 3-8 2.5 4"/>',
       say:'입술을 가볍게 붙이고 바람을 불어 “브르르” 떨어요. 볼을 손가락으로 받치면 쉬워요.', doSay:'같이 해요. 들이쉬고, “브르르”.',
-      ph:[['in',2,'숨을 들이쉬어요',{s:1.12,y:1,p:'breath'}],['close',2,'입술을 가볍게 붙여요',{s:1.6,y:15}],['trill',4.5,'“브르르” 불어요',{s:1.3,y:8}]] },
+      ph:[['in',2,'숨을 들이쉬어요',{s:1.3,y:8,p:'breath'}],['close',2,'입술을 가볍게 붙여요',{s:1.3,y:8}],['trill',4.5,'“브르르” 불어요',{s:1.3,y:8}]] },
     { id:'jaw', t:'턱 내리기', d:'턱 힘을 빼고 아래로', pose:'jaw', fx:'jaw', reps:4,
       icon:'<path d="M6 6c0 5 2.5 8 6 8s6-3 6-8"/><path d="M12 14v6M9 17.5l3 3 3-3"/>',
       say:'손을 턱에 대요. 하품하듯 턱을 천천히 아래로 내려요.', doSay:'같이 해요. 내리고, 다시 올려요.',
-      ph:[['hand',2,'손을 턱에 대요',{s:1.5,y:13}],['down',2,'턱을 아래로 내려요',{s:1.62,y:9}],['back',2,'천천히 다시 올려요',{s:1.5,y:13}]] }
+      ph:[['hand',2,'손을 턱에 대요',{s:1.5,y:13}],['down',2,'턱을 아래로 내려요',{s:1.5,y:13}],['back',2,'천천히 다시 올려요',{s:1.5,y:13}]] }
   ];
   function cycOf(x){ var s = 0; for (var i = 0; i < x.ph.length; i++) s += x.ph[i][1]; return s; }
 
@@ -118,12 +119,12 @@
   }
 
   /* ---------- 그림(동작 표시) ---------- */
-  function mountStage(x, pose){
+  function mountStage(x, pose, nofx){
     var st = $('bcpStage'); st.innerHTML = '';
     st.setAttribute('data-fx', x.fx); st.setAttribute('data-pose', pose || x.pose);
     if (!window.BCChar) return;
     BCChar.mount(st, { pose: pose || x.pose });
-    if (pose && pose !== x.pose) return; /* 칭찬 자세에는 동작 표시 없음 */
+    if (nofx || (pose && pose !== x.pose)) return; /* 칭찬 자세에는 동작 표시 없음 · bc-60: nofx 장면(어깨 힘 빼기)도 없음 */
     var fig = st.querySelector('.bc-char'), im = st.querySelector('img.bc-char-img');
     var layer = document.createElement('div'); layer.className = 'bc-prep-fx bcp-fx'; layer.setAttribute('aria-hidden', 'true');
     if (fig) fig.appendChild(layer);
@@ -268,7 +269,7 @@
     var prev = $('bcpPrev'), next = $('bcpNext');
     prev.disabled = ST.step === 0 && (!ST.all || ST.ex === 0);
     if (ST.step < n){
-      var st0 = $('bcpStage'), wp = (x.ph[ST.step][3] || {}).p || x.pose; if (st0.getAttribute('data-ex') !== x.id || st0.getAttribute('data-pose') !== wp){ mountStage(x, wp === x.pose ? undefined : wp); st0.setAttribute('data-ex', x.id); }
+      var st0 = $('bcpStage'), o3 = x.ph[ST.step][3] || {}, wp = o3.p || x.pose, pk = wp + (o3.nofx ? '/n' : ''); if (st0.getAttribute('data-ex') !== x.id || st0.getAttribute('data-pk') !== pk){ mountStage(x, (wp === x.pose && !o3.nofx) ? undefined : wp, o3.nofx); st0.setAttribute('data-ex', x.id); st0.setAttribute('data-pk', pk); }
       next.textContent = '다음 ›';
       var ex = ST.ex, step = ST.step;
       st0.classList.add('bcp-sync'); sceneShow(x, step, false);

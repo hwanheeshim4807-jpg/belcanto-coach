@@ -320,7 +320,7 @@
         } else if (L.seg && L.seg.kind === 'open' && voiced){ q = ''; }
         var lo = Dd.root0 + Math.max(0, (L.seg ? L.seg.r : 1) - 1), mm = L.f0 ? midiOf(L.f0) : null;
         setNote(L.seg && L.seg.kind === 'open' ? (mm != null ? mm : L.seg.midi) : null, lo, lo + 7);
-      } else cueT = '마이크 켜는 중';
+      } else cueT = (Dd && Dd.noMic) ? '' : '마이크 켜는 중';
       S.arrow = 0;
     } else {
       if (wasRun){ wasRun = false; }
@@ -346,9 +346,10 @@
   };
   var _sd = window.stopDrill;
   window.stopDrill = function(key){
-    var wasR = key === 'resonance' && run();
+    var wasR = key === 'resonance' && run(), nm = false; try { nm = !!(D() && D().noMic); } catch(eM){}
     var r = _sd.apply(this, arguments);
-    if (wasR){ showResult(); ctaLabel(); }
+    if (wasR && nm){ clearResult(); setCue(''); setNote(null); setQ(''); idlePose(); ctaLabel(); } /* bc-60(사용자): 마이크 없이 한 판은 결과 없이 처음 화면으로 */
+    else if (wasR){ showResult(); ctaLabel(); }
     else if (key === 'resonance') ctaLabel();
     exBtns();
     return r;
