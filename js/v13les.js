@@ -65,16 +65,48 @@
       { t:'g', lb:{ p:'lar', n:'후두', l:'편한 자리에 있어요' }, f:{ k:'an', m:'still', crop:'neck', st:{ a:'oral_side_larynx_stable' } }, x:{ k:'scale', v:'a' }, s:'목울대(후두)는 편한 자리에 그대로' },
       { t:'b', lb:{ p:'lar', n:'후두', l:'음 따라 올라가요' }, f:{ k:'an', m:'up', crop:'neck', st:{ a:'oral_side_larynx_stable', b:'oral_side_larynx_wrong' } }, x:{ k:'scale', v:'a', lar:1 }, s:'음 따라 올라가면 목이 조여요' },
       { t:'g', lb:{ p:'lar', n:'후두', l:'하품 시작처럼 조금 낮게' }, f:{ k:'an', m:'still', st:{ a:'oral_side_larynx_stable' } }, x:{ k:'sus', kind:'good', v:'o', m:-2, d:2.6 }, s:'하품 시작처럼 조금 낮게 두면 소리가 깊어져요' },
-      { t:'b', lb:{ p:'.hf-tongue', n:'혀뿌리', l:'눌려 내려가요' }, f:{ k:'hf', crop:'head', pose:function(e){ return HV('a', { jaw:0.55, lo:22, rx:183, mark:{ lar:'down', tone:'bad' } }); } }, x:{ k:'sus', kind:'good', v:'a', d:2.2, pmod:{ lar:0.82, tilt:2600 } }, s:'억지로 누르지는 않아요' }
+      { t:'b', lb:{ p:'tongue', n:'혀뿌리', l:'눌려 내려가요' }, f:{ k:'an', m:'still', st:{ a:'oral_side_larynx_stable' } }, /* bc-63(사용자): 머리 단면 대신 다른 카드와 같은 해부도 */ x:{ k:'sus', kind:'good', v:'a', d:2.2, pmod:{ lar:0.82, tilt:2600 } }, s:'억지로 누르지는 않아요' }
     ],
     [ /* 5 모음과 딕션 — 머리·목 단면 */
       { t:'n', lb:{ p:'tongue', n:'혀', l:'모음마다 바뀌어요' }, f:{ k:'an', m:'vow', st:{ A:'tongue_vowels#A', I:'tongue_vowels#I', U:'tongue_vowels#U' } }, x:{ k:'vowels' }, s:'모음마다 혀와 입 모양이 달라요' },
-      { t:'b', lb:{ p:'.hf-tongue', n:'혀', l:'가운데 음에서 너무 내려가요' }, f:{ k:'hf', crop:'mouth', pose:function(e){ return HM('i', 'e', 0.95, { mark:{ tone:'bad' } }); } }, x:{ k:'sus', kind:'good', v:'e', d:2.0 }, s:'혀가 너무 내려가면 “이”가 “에”처럼 들려요' },
+      { t:'b', lb:{ p:'tongue', n:'혀', l:'가운데 음에서 너무 내려가요' }, f:{ k:'an', m:'still', st:{ I:'tongue_vowels#I' } }, /* bc-63(사용자) */ x:{ k:'sus', kind:'good', v:'e', d:2.0 }, s:'혀가 너무 내려가면 “이”가 “에”처럼 들려요' },
       { t:'g', lb:{ p:'jaw', n:'아래턱', l:'조금 더 열려요' }, f:{ k:'an', m:'up', st:{ a:'oral_side_basic', b:'oral_side_ma' } }, x:{ k:'scale', v:'a' }, s:'높은 음에선 모음이 조금 열려요' },
       { t:'g', lb:{ p:'tongue', n:'혀', l:'높은 음에서 조금 내려가요' }, f:{ k:'an', m:'still', st:{ I:'tongue_vowels#I' } }, x:{ k:'sus', kind:'good', v:'i', m:5, d:2.2 }, s:'높은 음에서는 혀가 조금 내려가도 괜찮아요' },
       { t:'g', f:{ k:'cv' }, x:{ k:'cv' }, s:'자음은 짧게, 모음은 길게' }
     ]
   ];
+  /* bc-63(사용자): 캐릭터는 카드 글(요약)을 그대로 읽지 않고 친절한 선생님처럼 풀어서 설명한 뒤 그림에 맞는 소리를 들려줌.
+     바른 것·틀린 것은 '전' 소리와 '후' 소리를 이어 들려줘 차이를 바로 듣게 함. q: [{ s:말, x:예시 소리 }, …] */
+  var QSEQ = [
+    [ [ { s:'숨을 들이쉴 때는 배와 옆구리 갈비뼈가 풍선처럼 넓어져요. 먼저 숨을 거의 안 쉬고 낸 소리를 들어 볼게요.', x:{ k:'sus', kind:'collapse', v:'a', d:2.0 } }, { s:'이번엔 배와 갈비뼈를 넓히며 숨을 채운 다음 낸 소리예요. 훨씬 단단하죠?', x:{ k:'sus', kind:'good', v:'a', d:2.4 } } ],
+      [ { s:'숨을 들이쉴 때 어깨가 들썩이면 목까지 같이 굳어요. 어깨로 숨 쉬고 낸 소리부터 들어 봐요.', x:{ k:'sus', kind:'collapse', v:'a', d:2.0 } }, { s:'어깨는 그대로 두고 배로 숨 쉬면 이렇게 편하게 나와요.', x:{ k:'sus', kind:'good', v:'a', d:2.4 } } ],
+      [ { s:'소리를 내는 동안에도 갈비뼈를 넓게 버텨 주면 소리가 오래 가요. 갈비뼈가 금방 좁아지면 이래요.', x:{ k:'sus', kind:'collapse', v:'a', d:2.4 } }, { s:'넓게 지키면서 내면 이렇게 끝까지 고르게 이어져요.', x:{ k:'sus', kind:'good', v:'a', d:3.2 } } ],
+      [ { s:'숨을 한꺼번에 내보내면 소리가 금방 힘을 잃어요. 먼저 천천히 내쉬며 낸 소리예요.', x:{ k:'sus', kind:'good', v:'o', d:2.6 } }, { s:'이번엔 숨이 한 번에 빠져 버린 소리예요. 끝이 꺼지는 게 들리죠?', x:{ k:'sus', kind:'collapse', v:'o', d:2.6 } } ],
+      [ { s:'숨은 수도꼭지를 살짝 연 것처럼 조금씩 고르게 써요. 급하게 쓰면 이래요.', x:{ k:'sus', kind:'collapse', v:'o', d:2.2 } }, { s:'천천히 고르게 쓰면 이렇게 길고 편안해요.', x:{ k:'sus', kind:'good', v:'o', d:3.4 } } ] ],
+    [ [ { s:'낮은 음에서는 성대가 두툼하게 맞닿아 가슴이 울리는 소리가 나요. 이게 가슴 소리예요.', x:{ k:'sus', kind:'good', v:'a', m:-9, d:2.2 } } ],
+      [ { s:'높은 음으로 가면 성대가 얇게 늘어나며 닿아요. 아까 가슴 소리를 다시 들어 보고요.', x:{ k:'sus', kind:'good', v:'a', m:-9, d:1.8 } }, { s:'이게 성대가 얇게 닿는 머리 소리예요. 느낌이 가볍죠?', x:{ k:'sus', kind:'good', v:'a', m:6, d:2.2 } } ],
+      [ { s:'가슴 소리에서 머리 소리로 넘어가는 구간을 파사지오라고 해요. 아래에서 위로 올라가며 들어 봐요.', x:{ k:'ladder' } } ],
+      [ { s:'그 구간을 힘으로 밀어붙이면 소리가 뚝 끊기며 뒤집혀요. 한번 들어 볼까요?', x:{ k:'ladder', brk:1 } }, { s:'힘을 조금 빼고 이어 부르면 이렇게 매끄러워요.', x:{ k:'ladder' } } ],
+      [ { s:'목표는 바뀌는 곳이 티 나지 않게 이어 부르는 거예요. 끊긴 소리와', x:{ k:'ladder', brk:1 } }, { s:'이어진 소리를 비교해 봐요.', x:{ k:'ladder' } } ] ],
+    [ [ { s:'좋은 소리는 성대가 너무 세지도 약하지도 않게 부드럽게 닫힐 때 나요. 먼저 꽉 조인 소리예요.', x:{ k:'sus', kind:'pressed', v:'a', d:1.8 } }, { s:'이번엔 부드럽게 닫힌 소리예요. 훨씬 편하게 울리죠?', x:{ k:'sus', kind:'good', v:'a', d:2.6 } } ],
+      [ { s:'목에 힘을 주면 성대가 세게 눌려서 소리가 답답해져요. 먼저 편한 소리를 들어 봐요.', x:{ k:'sus', kind:'good', v:'a', d:1.8 } }, { s:'이건 목에 힘을 준 소리예요. 조이는 느낌이 들리죠?', x:{ k:'sus', kind:'pressed', v:'a', d:2.6 } } ],
+      [ { s:'반대로 힘을 너무 빼면 성대 사이로 숨이 새어 나가요. 먼저 편한 소리예요.', x:{ k:'sus', kind:'good', v:'a', d:1.8 } }, { s:'이건 숨이 새는 소리예요. 바람 소리가 섞여 있죠?', x:{ k:'sus', kind:'breathy', v:'a', d:2.6 } } ],
+      [ { s:'조인 소리와 새는 소리, 그 가운데를 찾는 거예요. 조인 소리,', x:{ k:'sus', kind:'pressed', v:'o', d:1.6 } }, { s:'숨 새는 소리,', x:{ k:'sus', kind:'breathy', v:'o', d:1.6 } }, { s:'그리고 그 가운데, 편하게 닫힌 소리예요.', x:{ k:'sus', kind:'good', v:'o', d:2.6 } } ] ],
+    [ [ { s:'성대에서 난 작은 소리가 목과 입 안을 지나며 커져요. 그래서 목과 입 안을 울림통이라고 불러요.', x:{ k:'sus', kind:'good', v:'a', d:2.6 } } ],
+      [ { s:'울림이 잘 맞으면 입술과 코 앞이 간질간질해요. 음 하고 울린 다음 아로 열어 볼게요.', x:{ k:'hum' } } ],
+      [ { s:'높이 올라갈수록 턱을 세로로 열어 울림통을 넓혀 줘요. 먼저 턱을 닫고 올라간 소리예요.', x:{ k:'scale', v:'a', flat:1 } }, { s:'이번엔 턱을 세로로 열며 올라간 소리예요.', x:{ k:'scale', v:'a' } } ],
+      [ { s:'턱을 닫은 채 올라가면 울림통이 좁아져 소리가 납작해져요. 먼저 턱을 연 소리예요.', x:{ k:'scale', v:'a' } }, { s:'이건 닫은 채 올라간 소리예요. 납작하게 들리죠?', x:{ k:'scale', v:'a', flat:1 } } ] ],
+    [ [ { s:'목울대, 그러니까 후두는 음이 바뀌어도 편한 자리에 머무는 게 좋아요. 먼저 후두가 따라 올라간 소리예요.', x:{ k:'scale', v:'a', lar:1 } }, { s:'이번엔 편한 자리에 두고 부른 소리예요.', x:{ k:'scale', v:'a' } } ],
+      [ { s:'음을 따라 후두가 올라가면 목이 좁아지며 조여요. 먼저 편하게 부른 소리예요.', x:{ k:'scale', v:'a' } }, { s:'이건 후두가 따라 올라간 소리예요. 끝이 조이죠?', x:{ k:'scale', v:'a', lar:1 } } ],
+      [ { s:'하품을 막 시작할 때처럼 목 안을 살짝 열면 후두가 조금 내려가요. 먼저 보통 소리예요.', x:{ k:'sus', kind:'good', v:'o', m:-2, d:2.0, pmod:{ lar:1.12 } } }, { s:'하품 시작처럼 열고 낸 소리예요. 더 깊고 둥글죠?', x:{ k:'sus', kind:'good', v:'o', m:-2, d:2.6 } } ],
+      [ { s:'그렇다고 혀뿌리로 후두를 꾹 누르면 소리가 먹먹해져요. 먼저 자연스러운 소리예요.', x:{ k:'sus', kind:'good', v:'a', d:2.0 } }, { s:'이건 혀뿌리로 누른 소리예요. 억지로 누르지 않아요.', x:{ k:'sus', kind:'good', v:'a', d:2.2, pmod:{ lar:0.82, tilt:2600 } } } ] ],
+    [ [ { s:'모음이 바뀔 때마다 혀와 입 모양이 조금씩 달라져요. 아, 에, 이, 오, 우를 들어 봐요.', x:{ k:'vowels' } } ],
+      [ { s:'이를 부를 때 혀가 너무 내려가면 에처럼 들려요. 먼저 바른 이 소리예요.', x:{ k:'sus', kind:'good', v:'i', d:1.8 } }, { s:'이건 혀가 내려간 소리예요. 에처럼 들리죠?', x:{ k:'sus', kind:'good', v:'e', d:2.0 } } ],
+      [ { s:'높은 음에서는 모음을 조금 열어 주면 편하게 올라가요. 들어 볼게요.', x:{ k:'scale', v:'a' } } ],
+      [ { s:'높은 음에서는 혀가 조금 내려가도 괜찮아요. 그래야 소리가 편하게 열려요.', x:{ k:'sus', kind:'good', v:'i', m:5, d:2.2 } } ],
+      [ { s:'가사를 부를 때 자음은 짧고 또렷하게, 모음은 길게 이어 불러요. 들어 봐요.', x:{ k:'cv' } } ] ]
+  ];
+  (function(){ for (var t = 0; t < LES.length; t++) for (var i = 0; i < LES[t].length; i++) if (QSEQ[t] && QSEQ[t][i]) LES[t][i].q = QSEQ[t][i]; })();
   window.BCLesson13 = { list:LES, tone:TONE_LABEL };
 
   /* ---------- 완료 기록 ---------- */
@@ -699,6 +731,7 @@
   function needTap(on){ btnSnd.classList.toggle('need', !!on); }
   /* 카드 하나 들려주기: 한 줄 읽기 → 예시 소리 */
   function playCard(card, textOnly){
+    if (!textOnly && card && card.q && card.q.length && !window.BC_LES_OLDREAD) return playSeq(card); /* bc-63 */
     stopAudio();
     var tok = AU.tok;
     var c = actx();
@@ -728,6 +761,41 @@
         AU.timers.push(setTimeout(function(){ if (tok === AU.tok){ SND.tl = null; SND.x = null; } }, 1400));
       }, Math.max(300, (r.end + 0.15) * 1000)));
     });
+  }
+
+  /* bc-63(사용자): 짧은 말 → 소리 → 짧은 말 → 소리 … (그림은 소리에 맞춰 움직임) */
+  function playSeq(card){
+    stopAudio();
+    var tok = AU.tok, k = 0, c = actx();
+    try { if (c && c.state === 'suspended') c.resume(); } catch(e){}
+    btnSnd.classList.add('on');
+    function fin(){ btnSnd.classList.remove('on'); goMotion(); AU.timers.push(setTimeout(function(){ if (tok === AU.tok){ SND.tl = null; SND.x = null; } }, 1400)); }
+    function next(){
+      if (tok !== AU.tok) return;
+      if (k >= card.q.length){ fin(); return; }
+      var st = card.q[k++];
+      box.classList.add('talk'); if (window.BCChar) BCChar.talk(true, box);
+      speak(st.s, function(){
+        if (tok !== AU.tok) return;
+        box.classList.remove('talk'); if (window.BCChar) BCChar.talk(false, box);
+        var cc = actx();
+        if (!st.x || !cc || !window.BCSound || !BCSound.voice){ AU.timers.push(setTimeout(next, 200)); return; }
+        try { if (cc.state === 'suspended') cc.resume(); } catch(e){}
+        if (cc.state !== 'running'){ AU.blocked = true; needTap(true); }
+        try { if (AU.lp){ AU.lp.disconnect(); AU.lp = null; } } catch(e3){}
+        var at = cc.currentTime + 0.12, r = buildEx(st.x, at, false, cc);
+        AU.playing = true; SND.on = true; SND.t0 = at; SND.tl = r.tl; SND.x = st.x; SND.end = r.end;
+        logEv('ex', { x:st.x.k, step:k, end:+r.end.toFixed(2) });
+        goMotion();
+        if (!raf && drawFn && !reduced()){ raf = requestAnimationFrame(loop); }
+        AU.timers.push(setTimeout(function(){
+          if (tok !== AU.tok) return;
+          AU.playing = false; SND.on = false;
+          AU.timers.push(setTimeout(next, 450));
+        }, Math.max(300, (r.end + 0.15) * 1000)));
+      });
+    }
+    next();
   }
 
   window.BCLesson13.log = LOG;

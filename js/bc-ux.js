@@ -187,8 +187,9 @@ function bcFeedbackUrl(){
     function arrow(cls, x1, y1, x2, y2, h){
       var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy) || 1;
       var ux = dx / L, uy = dy / L, px = -uy, py = ux, bx = x2 - ux * h, by = y2 - uy * h, k = h * 0.8;
-      return dbl(cls, 'M' + f(x1) + ' ' + f(y1) + ' L' + f(x2) + ' ' + f(y2) +
-        ' M' + f(bx + px * k) + ' ' + f(by + py * k) + ' L' + f(x2) + ' ' + f(y2) + ' L' + f(bx - px * k) + ' ' + f(by - py * k));
+      /* bc-63(사용자): 몸통은 얇은 점선, 화살촉만 실선 */
+      var shaft = 'M' + f(x1) + ' ' + f(y1) + ' L' + f(bx + ux * h * 0.3) + ' ' + f(by + uy * h * 0.3), head = 'M' + f(bx + px * k) + ' ' + f(by + py * k) + ' L' + f(x2) + ' ' + f(y2) + ' L' + f(bx - px * k) + ' ' + f(by - py * k);
+      return '<g class="' + cls + '"><path class="bc-fx2-halo" d="' + shaft + '"/><path class="bc-fx2-ink bc-fx2-dl" d="' + shaft + '"/><path class="bc-fx2-halo" d="' + head + '"/><path class="bc-fx2-ink" d="' + head + '"/></g>';
     }
     function txt(x, y, t, anchor){
       return '<text class="bc-fx2-txt" x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (anchor || 'start') + '">' + t + '</text>';
@@ -205,21 +206,22 @@ function bcFeedbackUrl(){
     if (kind === 'rib'){
       var wy = a.w[2] * VH, xl = a.w[0] * 100, xr = a.w[1] * 100;
       s += arrow('bc-fx2-outl', xl + 4, wy, xl - 28, wy, 11) + arrow('bc-fx2-outr', xr - 4, wy, xr + 28, wy, 11);
-      s += fan(mx + 6, my, 1, 0.06, 36) + txt(mx + 46, my + 6, '스—');
+      s += fan(mx + 22, my, 1, 0.06, 28) + txt(Math.min(mx + 36, 94), my - 6, '스—');
     } else if (kind === 'wind'){
       var tx = a.t[0] * 100, ty = a.t[1] * VH, L2 = Math.sqrt(a.t[2] * a.t[2] + a.t[3] * a.t[3]) || 1;
       s += fan(tx, ty, a.t[2] / L2, a.t[3] / L2, 24);
       var ux2 = (typeof a.u === 'number') ? a.u : -14;
       s += arrow('bc-fx2-up', ux2, VH * 0.60, ux2, VH * 0.14, 12);
     } else if (kind === 'jaw'){
-      s += arrow('bc-fx2-down', mx, my + 13, mx, my + 46, 13);
+      s += arrow('bc-fx2-down', mx + 38, my - 4, mx + 38, my + 26, 7); /* bc-63(사용자): 몸통을 가리지 않게 턱 옆에 */
     } else if (pose === 'trill'){
-      var zl = 'M' + f(mx - 10) + ' ' + f(my), zr = 'M' + f(mx + 10) + ' ' + f(my), up = 1;
-      for (var q = 1; q <= 5; q++){
-        var yy = q === 5 ? my : my + (up ? -6 : 6); up = !up;
-        zl += ' L' + f(mx - 10 - q * 6) + ' ' + f(yy); zr += ' L' + f(mx + 10 + q * 6) + ' ' + f(yy);
+      /* bc-63(사용자): 얼굴을 가리지 않게 볼 바깥에서 작게 떨림 */
+      var Z0 = 34, zl = 'M' + f(mx - Z0) + ' ' + f(my), zr = 'M' + f(mx + Z0) + ' ' + f(my), up = 1;
+      for (var q = 1; q <= 4; q++){
+        var yy = q === 4 ? my : my + (up ? -3 : 3); up = !up;
+        zl += ' L' + f(mx - Z0 - q * 4) + ' ' + f(yy); zr += ' L' + f(mx + Z0 + q * 4) + ' ' + f(yy);
       }
-      s += dbl('bc-fx2-zz', zl) + dbl('bc-fx2-zz z2', zr) + txt(50, my + 30, '브르르', 'middle');
+      s += dbl('bc-fx2-zz', zl) + dbl('bc-fx2-zz z2', zr) + txt(mx + Z0 + 8, my - 8, '브르르', 'middle');
     } else {
       /* 울림 물결: 얼굴을 가리지 않게 머리 양옆으로 퍼지는 호 */
       var rad = [42, 51, 60];
@@ -228,7 +230,7 @@ function bcFeedbackUrl(){
         s += dbl('bc-fx2-arc r' + r, 'M' + f(mx - c2) + ' ' + f(my - s2) + ' A' + rad[r] + ' ' + rad[r] + ' 0 0 0 ' + f(mx - c2) + ' ' + f(my + s2) +
           ' M' + f(mx + c2) + ' ' + f(my - s2) + ' A' + rad[r] + ' ' + rad[r] + ' 0 0 1 ' + f(mx + c2) + ' ' + f(my + s2));
       }
-      s += txt(50, my + 34, '음—', 'middle');
+      s += txt(Math.min(mx + 52, 100), my - 30, '음—', 'middle');
     }
     return s + '</g></svg>';
   }

@@ -915,3 +915,11 @@ html body .phone[data-bcq] #view-larynx .lx-round:not(#_):not(#__){ color:rgba(2
   html body .phone #view-song:not(:has(#krPv:not([hidden]))) > #scoreBtn{ padding-top:12px !important; padding-bottom:12px !important; }
   html body .phone #view-song:not(:has(#krPv:not([hidden]))) > .label{ margin-top:12px !important; }
 }
+
+/* bc-63(사용자): 준비 동작 표시 — 두꺼운 검은 선·큰 글씨 대신 얇은 주황 점선 화살표, 작은 글씨(얼굴·몸통을 가리지 않음) */
+html body .bc-fx2 .bc-fx2-halo{ stroke:#fff; stroke-width:3.4 !important; opacity:.85; }
+html body .bc-fx2 .bc-fx2-ink{ stroke:#E8590C; stroke-width:1.5 !important; }
+html body .bc-fx2 .bc-fx2-dl, html body .bc-fx2 .bc-fx2-dash .bc-fx2-ink, html body .bc-fx2 .bc-fx2-arc .bc-fx2-ink{ stroke-dasharray:3.2 2.6; }
+html body .bc-fx2 .bc-fx2-dash .bc-fx2-halo{ stroke-width:3.2 !important; }
+html body .bc-fx2 .bc-fx2-ring .bc-fx2-halo{ stroke-width:3.2 !important; } html body .bc-fx2 .bc-fx2-ring .bc-fx2-ink{ stroke-width:1.5 !important; }
+html body .bc-fx2 .bc-fx2-txt{ font-size:6.5px !important; font-weight:700 !important; fill:#C2410C !important; stroke:#fff; stroke-width:2 !important; }
