@@ -244,7 +244,7 @@ window.bcPressLevel=function(F,female,midi,free,f0,voice,alpha){var hi=female&&(
       if(n>=2)return 2;
       if(bl||endP||(rough&&!female)||oth>=1)lv=1;
       /* 전문가는 한 단계 더: 여성 고음역 거칢 혼자·곧은 소리(비브라토 없음)에 다른 근거 하나만 있어도 노랑→빨강 */
-      if(bcExpert()){if(rough&&female)lv=1;if(str&&n>=1)return 2;if(str)lv=1;}}}
+      if(bcExpert()||true){if(rough&&female)lv=1;if(str&&n>=1)return 2;if(str)lv=1;}/* bc-64(사용자 12-15 '너무 후해짐'): 전문가 기준을 모두에게 — 곧은 소리(비브라토 없음, 후두 고정)는 노랑, 근거 하나 더면 빨강 */}}
   if(soft)lv=Math.max(lv,1);/* 최종리뷰 12-13: 전문가의 '맑게 눌린 흔적 혼자 = 빨강'은 한 단계 풂(노랑) — 성악가 녹음(테너·알토)에서 빨강이 7→10·8→10/29로 늘어서 */
   return lv;};
 /* 고침 12-13: 수준(전문가)을 읽음 — 판정을 더 깐깐하게 할 때만 씀 */
@@ -256,7 +256,7 @@ var PRESS_K=['pressed','pressGuard','throat'],BREATH_K=['breathy','noisy','onset
 function voicedRun(all,sec){var best=null,cur=null;for(var i=0;i<all.length;i++){var f=all[i];
     if(f.voiced){if(cur&&f.t-cur.b<=0.25)cur.b=f.t;/* 총괄 절충 12-11: 가사 자음으로 끊긴 틈 0.25초까지 이어 붙임 */else{cur={a:f.t,b:f.t};}if(!best||cur.b-cur.a>best.b-best.a)best={a:cur.a,b:cur.b};}}
   return best;}
-async function judgeRecent(sec,targetMidi,data,sr){var own=!data;data=data||MIC.raw(sec);sr=sr||MIC.sr;if(!data||!window.BCSound)return{q:'none'};
+async function judgeRecent(sec,targetMidi,data,sr,vo){var own=!data;data=data||MIC.raw(sec);sr=sr||MIC.sr;if(!data||!window.BCSound)return{q:'none'};
   var pk=0;for(var i=0;i<data.length;i+=4)pk=Math.max(pk,Math.abs(data[i]));if(pk<0.004)return{q:'none'};
   if(own){var all=MIC.recent(sec),nv=all.filter(function(f){return f.voiced;}).length;
     /* 유성 비율 0.6 미만: 가장 긴 유성 구간만(없으면 none). 0.6 이상이어도 무성(무음·소리 시작) 조각이 섞였으면 같은 방법으로 잘라 냄(못 자르면 창 전체) */
@@ -265,10 +265,10 @@ async function judgeRecent(sec,targetMidi,data,sr){var own=!data;data=data||MIC.
       if(!cutOk&&lowV)return{q:'none',partial:nv>0};
       var i0=cutOk?Math.max(0,Math.round(data.length-(tl-run.a+0.05)*sr)):0,i1=cutOk?Math.min(data.length,Math.round(data.length-(tl-run.b)*sr)):data.length;
       if(cutOk)i0+=Math.round(sr*0.15);if(i1-i0<sr*0.4){if(lowV)return{q:'none',partial:true};i0=0;i1=data.length;}/* 총괄 절충 12-11: 소리 시작 0.15초는 빼고 분석(시작마다 '목이 조여요' 오판 막기) */data=data.subarray(i0,i1);}}
-  var fr=MIC.recent(sec).filter(function(f){return f.voiced;}),f0g=fr.length?median(fr.map(function(f){return f.f0;})):null,voice=voiceGuess(f0g);
+  var fr=own?MIC.recent(sec).filter(function(f){return f.voiced;}):[],f0g=fr.length?median(fr.map(function(f){return f.f0;})):null,voice=vo||voiceGuess(f0g);/* bc-64: 녹음 조각(data)을 줄 때는 마이크의 지난 조각을 섞지 않음 */
   var a,pt=!!(own&&fr.length);/* 유성 조각이 있는데 분석이 못 하면 partial(소리는 들어옴) */try{a=await BCSound.analyze(data,sr,{voice:voice,midi:targetMidi!=null?targetMidi:undefined,free:targetMidi==null});}catch(e){return{q:'none',partial:pt};}
   if(!a||!a.ok)return{q:'none',partial:pt};var s=a.s,bad=a.bad||[],has=function(K){return bad.some(function(k){return K.indexOf(k)>=0;});};
-  if(!f0g&&s.f0){var v2=voiceGuess(s.f0);/* 소리를 직접 받은 길(마이크 조각 없음): 잰 높이로 성부가 달라지면 그 성부 기준으로 다시 판정 */
+  if(!f0g&&!vo&&s.f0){var v2=voiceGuess(s.f0);/* 소리를 직접 받은 길(마이크 조각 없음): 잰 높이로 성부가 달라지면 그 성부 기준으로 다시 판정 */
     if(v2!==voice){voice=v2;try{var a2=await BCSound.analyze(data,sr,{voice:voice,midi:targetMidi!=null?targetMidi:undefined,free:targetMidi==null});if(a2&&a2.ok){a=a2;s=a.s;bad=a.bad||[];}}catch(e){}}}
   var kind='good';
   /* 순서: 확실한 눌림(pressed·pressGuard) → 숨 섞임 → 목 힘(throat, 숨 섞인 소리에도 함께 붙는 경우가 있어 뒤로) */
@@ -404,8 +404,87 @@ function voiceJudged(J){
   var s=J.s;$('voiceVib1').textContent=s.vibRate!=null&&s.vibExt!=null&&s.vibExt>=20?'비브라토 1초에 '+s.vibRate.toFixed(1)+'번':'비브라토 거의 없음';/* 더함(디자인 11차 D2): Hz·¢ 대신 쉬운 말 */
   $('voiceVib2').textContent=J.kind==='pitch'?'중심음이 흔들려요':J.kind==='throat'?'파형이 거칠어요':J.kind==='breath'?'파형이 얇고 흐려요':'파형이 고르고 규칙적이에요';}
 /* 그만 부르기 → 녹음을 2초 창으로 판정해 구간을 만든 뒤 디자인의 다시 듣기 화면을 띄움 */
-function toDesignSeg(g){var I=ISSUES[g.kind];return{from:g.a,to:g.b,q:g.q,hz:g.kind,f0:g.f0||null,
-  title:g.kind==='good'?'좋았던 점':(g.q==='warn'?'애매한 소리 · ':'고칠 점 · ')+I.word,desc:g.fb};}
+function toDesignSeg(g){var I=ISSUES[g.kind]||ISSUES.pitch;return{from:g.a,to:g.b,q:g.q,hz:g.kind,f0:g.f0||null,
+  title:g.title||(g.kind==='good'?'좋았던 점':(g.q==='warn'?'애매한 소리 · ':'고칠 점 · ')+I.word),desc:g.fb};}/* bc-64b: 구간이 제목(종류)·이유를 가지고 오면 그대로 */
+/* ---------- bc-64(사용자 12-15): 녹음 구간 판정을 실시간과 같은 깐깐한 기준으로 ----------
+   예전 BCTake.analyze는 '확실한 조임'만 잡고(약한 조임 = 노랑을 버림) 2초 창 + 한 창 섬 흡수라, 목 조임 4초도 '좋은 소리'로 묻혔음.
+   이제 1.5초 창을 0.5초씩 밀며 judgeRecent(실시간 판정과 같은 함수)로 재고, 창 가운데 0.5초에 그 색을 칠해 잘게 나눔. 섬 흡수 없음 */
+var SEG_FB={good:['목에 힘 없이 소리가 열렸어요. 이 느낌을 기억해요.','숨이 고르게 이어졌어요. 이대로 가요.'],
+  breath:['숨이 새어 소리가 흐려졌어요. "응" 하듯 성대를 살짝 붙이고 다시 내 봐요.','숨소리가 섞였어요. 소리를 반만 크게, 대신 또렷하게 내 봐요.'],
+  pitch:['음이 흔들렸어요. 한 음을 짧게 끊어 내 봐요.','중심음이 출렁였어요. 숨을 고르게, 천천히 내보내요.'],
+  throat:['목이 조였어요. 어깨를 내리고 하품 시작처럼 목 안을 열어요.','소리를 눌러 냈어요. 크기를 줄이고 "하" 하듯 가볍게 시작해요.'],
+  throatW:['목이 조금 조였어요. 소리를 반으로 줄여 봐요.','목에 힘이 살짝 들어갔어요. 더 가볍게 시작해요.']};
+/* bc-64b(사용자 12-15 '애매한 이유·나쁜 이유가 정확하게'): 숫자는 휴대폰으로 믿을 수 있는 것(음정 센트·떨림 속도·폭)만 보여 주고, 배음 차이·선명도·울림대는 절대 기준이 없어(사용자 조사 자료 12-14) 관찰하는 말로만.
+   창마다 판정의 근거(F 항목)를 쉬운 말 + 잰 값으로 옮겨 구간 설명에 붙임.
+   종류: 음 이탈(음이 갑자기 7반음 넘게 튐) · 목 조임 · 숨 섞임 · 음 흔들림(떨림이 느리고 넓음) · 숨 받침(횡격막이 풀려 소리·음이 처짐) · 울림 부족 · 좋은 소리.
+   색: 근거 중 '나쁨' 등급이 있거나 확실한 조임·음 이탈이면 빨강, '주의' 등급이면 노랑, 모두 좋으면 초록 */
+var SEG_KIND={crack:['음 이탈','pitch'],throat:['목 조임','throat'],breath:['숨 섞임','breath'],pitch:['음 흔들림','pitch'],support:['숨 받침(횡격막)','pitch'],ring:['울림 부족','good'],good:['좋은 소리','good']};
+var SEG_FIX={crack:'음이 갑자기 뒤집혔어요. 그 음 앞에서 숨을 더 아래(횡격막)로 받치고, 소리를 키우지 말고 가볍게 넘어가요.',
+  throat:'목에 힘이 들어갔어요. 소리를 반으로 줄이고, 하품 시작처럼 목 안을 열어요.',
+  breath:'숨이 새어 흐려졌어요. "응" 하듯 성대를 살짝 붙이고 또렷하게 내요.',
+  pitch:'떨림이 크고 느려 음이 출렁였어요. 숨을 고르게, 천천히 내보내요.',
+  support:'숨 받침이 풀렸어요. 갈비뼈를 연 채로 아랫배로 천천히 숨을 밀어요.',
+  ring:'소리가 앞으로 울리지 않아요. 입천장을 들고 "이"처럼 앞쪽에 소리를 모아요.',
+  good:'횡격막이 받치고 목은 열린 고른 소리예요. 이 느낌을 기억해요.'};
+function num(ev,re){var m=String(ev||'').match(re);return m?m[1]:null;}
+function whyOf(f){var ev=String(f.ev||''),k=f.key,x;
+  if(k==='pressed'||k==='pressGuard')return '성대를 세게 눌러 닫았어요';
+  if(k==='pressSoft')return '성대를 눌러 닫는 소리 쪽으로 기울었어요(낮은 배음이 약하고 높은 배음이 셈)';
+  if(k==='throat')return ev.split(' · ').map(function(e){
+    if(e.indexOf('비브라토 없음')===0)return '떨림(비브라토)이 없어요 — 후두가 굳어 있어요';
+    if(e.indexOf('고음역이 거칠게')===0)return '높은 배음이 거칠어요(목으로 밀어 올림)';
+    if(e.indexOf('빠르고 잘게 떨림')===0)return '목이 잘게 떨려요';
+    if(e.indexOf('음 끝에서 눌림')===0)return '음 끝에서 목을 눌러요';
+    if(e.indexOf('포먼트 상승')===0)return '후두가 올라갔어요(울림 자리가 높아짐)';
+    if(e.indexOf('딱딱한 시작음')===0)return '소리 시작을 세게 쳤어요';
+    if(e.indexOf('음정이 위로 뜸')===0)return '음이 위로 떠요';
+    return e.replace(/ cent/g,'센트');}).join(' · ');
+  if(k==='straight')return '떨림이 거의 없는 곧은 소리예요(폭 ±'+(num(ev,/±([\d.]+)/)||'?')+'센트 · 성악 떨림은 보통 ±25~60센트)';
+  if(k==='breathy'||k==='noisy'||k==='onsetB'){x=num(ev,/CPP\) ([\d.]+)/);return '숨소리가 섞여 소리가 흐려요(배음이 잡음에 묻힘)';}
+  if(k==='wobble'){var r=num(ev,/초당 ([\d.]+)회/),w=num(ev,/±([\d.]+)/);return '떨림이 느리고 넓어요(1초에 '+(r||'?')+'번, 폭 ±'+(w||'?')+'센트 · 성악 떨림은 보통 1초 4.5~6.5번, ±25~60센트)';}
+  if(k==='bleat')return '떨림이 너무 빠르고 잘아요(염소 소리)';
+  if(k==='support')return '숨 받침이 풀렸어요 — '+ev.replace(/ cent/g,'센트');
+  if(k==='ring')return '앞쪽 울림(2~3 kHz)이 약해요';
+  if(k==='pitch')return '목표 음과 '+(num(ev,/([+-][\d.]+) cent/)||'?')+'센트 어긋났어요';
+  return ev.replace(/ cent/g,'센트');}
+var SEG_KEYS={throat:['pressed','pressGuard','pressSoft','throat','straight'],breath:['breathy','noisy','onsetB'],pitch:['wobble','bleat'],support:['support'],ring:['ring']};
+function crackIn(fr,a,b){var v=fr.filter(function(f){return f.t>a&&f.t<=b&&f.voiced&&f.f0>=70;});
+  for(var i=1;i<v.length-3;i++){if(v[i].t-v[i-1].t>0.15)continue;/* 음 이탈은 아주 짧게 끊겼다 튀기도 함 */var j=1200*Math.log2(v[i].f0/v[i-1].f0);if(Math.abs(j)<700||Math.abs(j)>1500)continue;/* 15반음 넘게는 음 찾기 실수로 봄 */
+    var ok=true;for(var q=i+1;q<i+3;q++)if(Math.abs(1200*Math.log2(v[q].f0/v[i].f0))>150||v[q].t-v[q-1].t>0.045)ok=false;
+    if(ok)return{t:v[i].t,c:Math.round(j)};}return null;}
+function classify(J,cr,edge){var F=(J.F||[]).filter(function(f){return f.level!=='good'&&!f.hold;}),lvOf=function(K){var L=0;F.forEach(function(f){if(K.indexOf(f.key)>=0)L=Math.max(L,f.level==='bad'?2:1);});return L;},
+    why=function(K){return F.filter(function(f){return K.indexOf(f.key)>=0;}).map(whyOf);};
+  if(cr)return{k:'crack',q:'bad',why:['음이 갑자기 '+Math.abs(cr.c/100).toFixed(0)+'반음 '+(cr.c>0?'위로':'아래로')+' 튀었어요(음 이탈)']};
+  var k=J.kind;
+  if(k==='throat')return{k:'throat',q:J.weak?'warn':'bad',why:why(SEG_KEYS.throat)};
+  if(k==='breath')return{k:'breath',q:lvOf(SEG_KEYS.breath)===2?'bad':'warn',why:why(SEG_KEYS.breath)};
+  if(k==='pitch'){var pw=lvOf(SEG_KEYS.pitch);if(pw)return{k:'pitch',q:pw===2?'bad':'warn',why:why(SEG_KEYS.pitch)};
+    var sp=lvOf(SEG_KEYS.support);return{k:'support',q:sp===2?'bad':'warn',why:why(SEG_KEYS.support).concat(why(SEG_KEYS.pitch))};}
+  if(edge&&(k==='good'||k==='pitch'&&!lvOf(SEG_KEYS.pitch)))return{k:'good',q:'good',why:['목 열림 · 고른 떨림 · 숨 받침 모두 기준 안이에요']};/* 프레이즈 끝·시작이 걸친 창: 소리가 자연히 줄고 끝나는 것은 숨 받침 탓으로 치지 않음 */
+  var s2=lvOf(SEG_KEYS.support);if(s2)return{k:'support',q:s2===2?'bad':'warn',why:why(SEG_KEYS.support)};
+  if(lvOf(SEG_KEYS.ring))return{k:'ring',q:'warn',why:why(SEG_KEYS.ring)};
+  return{k:'good',q:'good',why:['목 열림 · 고른 떨림 · 숨 받침 모두 기준 안이에요']};}
+async function strictSegs(take,o){o=o||{};var voice=o.voice||voiceGuess(null),W=o.win||2,H=o.hop||0.5,sr=take.sr,dd=take.data,pk=0,i;
+  for(i=0;i<dd.length;i+=8)pk=Math.max(pk,Math.abs(dd[i]));if(!pk)return[];var y=new Float32Array(dd.length);for(i=0;i<dd.length;i++)y[i]=dd[i]*0.5/pk;
+  var fr=[];try{fr=await window.analyzeBuffer(y,sr);}catch(e){fr=[];}
+  var T=[],last=Math.max(0,take.dur-W);
+  for(var a=0;a<=last+0.001;a+=H){var i0=Math.floor(a*sr),i1=Math.min(y.length,Math.floor((a+W)*sr)),sl=y.subarray(i0,i1),e=0;
+    for(i=0;i<sl.length;i+=16)e+=sl[i]*sl[i];e=Math.sqrt(e/Math.max(1,sl.length/16));
+    var J=e<0.02?{q:'none'}:await judgeRecent(W,o.midi!=null?o.midi:null,sl,sr,voice);
+    var c0=a===0?0:a+(W-H)/2,c1=a+H>last+0.001?take.dur:a+(W+H)/2;
+    var wf=fr.filter(function(f){return f.t>a&&f.t<=a+W;}),edge=wf.length?wf.filter(function(f){return f.voiced&&f.f0>=70;}).length/wf.length<0.9:false;
+    var C=J.q==='none'?null:classify(J,crackIn(fr,c0,c1),edge);
+    T.push({a:c0,b:c1,c:C,f0:J.f0||null});
+    if(T.length%4===0)await new Promise(function(z){setTimeout(z,0);});}
+  var seg=[];T.forEach(function(w){if(!w.c)return;var L=seg[seg.length-1],key=w.c.k+'/'+w.c.q;
+    if(L&&L.key===key&&w.a<=L.b+0.01){L.b=w.b;L.n++;w.c.why.forEach(function(x){if(!L.why.some(function(y){return y.split('(')[0]===x.split('(')[0];})&&L.why.length<4)L.why.push(x);});}
+    else{var u=[];w.c.why.forEach(function(x){if(!u.some(function(y){return y.split('(')[0]===x.split('(')[0];}))u.push(x);});seg.push({a:w.a,b:w.b,key:key,k:w.c.k,q:w.c.q,why:u.slice(0,4),n:1,f0:w.f0});}});/* 같은 이유는 한 번만(숫자는 첫 창 값) */
+  seg.forEach(function(g,j){var K=SEG_KIND[g.k];g.i=j+1;g.kind=K[1];g.word=K[0];
+    g.title=(g.q==='good'?'좋은 소리':g.q==='warn'?'애매한 소리 · ':'나쁜 소리 · ')+(g.q==='good'?'':K[0]);
+    g.fb=(g.q==='good'?'':'왜: ')+g.why.join(' · ')+(g.q==='good'?' — ':'. ')+SEG_FIX[g.k];
+    g.a=Math.round(g.a*10)/10;g.b=Math.round(g.b*10)/10;g.label=g.a.toFixed(1)+'–'+g.b.toFixed(1)+'초';delete g.key;});
+  take.segs=seg;return seg;}
+window.bcStrictSegs=strictSegs;
 window.finishSinging=function(){
   if(!V3.real){/* 1차 리뷰 A1: 진짜 소리 기록이 없으면 꾸민 결과(잘한 소리 등)를 보여 주지 않고 한 줄만 */try{window.stopVoice();}catch(e){}try{setQuality('none','소리가 안 들려요','',false);voiceSay('소리가 안 들려요');}catch(e2){}return;}
   if(V3.analyzing)return;V3.analyzing=true;var gen=V3.gen;
@@ -417,7 +496,7 @@ window.finishSinging=function(){
   /* 고침 12-11 마이크: stopVoice가 '아직 안 불렀어요'로 덮으므로, 끈 다음에 진짜 이유를 큰 글로 다시 씀 */
   function fail(msg,chip){if(gen!==V3.gen)return;V3.analyzing=false;V3.real=false;window.stopVoice();setQuality('warn','다시 불러 주세요',chip||'녹음을 쓰지 못했어요',false);voiceSay(msg);}
   if(!take||take.dur<2.5){fail('녹음이 너무 짧아요. 3초 넘게 불러 주세요.','녹음이 너무 짧아요');return;}
-  BCTake.analyze(take,{voice:voiceGuess(null)}).then(function(seg){if(gen!==V3.gen)return;
+  strictSegs(take,{voice:voiceGuess(null)}).then(function(seg){if(gen!==V3.gen)return;
     var unk=!seg.length;
     V3.take=take;V3.segs=unk?[{from:0,to:Math.round(take.dur*10)/10,q:'none',hz:'none',f0:null,title:'판정 모름',desc:'소리를 또렷하게 잡지 못했어요. 녹음은 다시 들을 수 있어요.'}]:seg.map(toDesignSeg);/* 고침 12-11 마이크: 구간이 0개여도 녹음은 버리지 않고 '판정 모름' 한 구간으로 다시 듣게 함 */
     if((V3.cnt.good+V3.cnt.warn+V3.cnt.bad)>=4)logPractice('voice',V3.cnt);
@@ -426,7 +505,7 @@ window.finishSinging=function(){
     if(unk){/* 1차 리뷰 A1: 목소리를 못 잡았으면 결과 화면 대신 한 줄 */V3.real=false;try{window.stopVoice();}catch(e){}setQuality('none','소리가 안 들려요','',false);voiceSay('소리가 안 들려요');return;}
     _dFinishSinging();
     if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
-    var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 잘한 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 고칠 점 '+G.bad+'곳이에요.');
+    var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 좋은 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 나쁜 소리 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});};
 window.buildSegments=function(el){return V3.real&&V3.segs?mergeSegments(V3.segs.map(function(g){return Object.assign({},g);})):_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
 window.segMs=function(g){return V3.real&&V3.take?Math.max(400,(g.to-g.from)*1000):_dSegMs.apply(this,arguments);};
@@ -453,7 +532,7 @@ function vfPhone(){return document.querySelector('.phone');}
 function vfQ(){var p=vfPhone();return p?(p.getAttribute('data-q')||''):'';}
 function vfPaint(){var ph=vfPhone();if(!ph||!VF.on)return;var q=vfQ(),t=q==='good'?1:q==='warn'?0.5:q==='bad'?0:null;
   if(t==null){VF.s=null;ph.style.setProperty('--vf','#C4CBD3');if(ph.getAttribute('data-vf')!=='none')ph.setAttribute('data-vf','none');return;}
-  var live=V3.real&&voicePlaying&&!V3.analyzing;VF.s=(VF.s==null||!live||t===0)?t:VF.s*0.35+t*0.65;/* 목 조임(빨강)은 섞지 않고 바로 */
+  var live=V3.real&&voicePlaying&&!V3.analyzing;VF.s=t;/* bc-64(사용자 12-15): 색을 섞지 않고 판정 색 그대로(초록·노랑·빨강이 또렷하게) *//* 목 조임(빨강)은 섞지 않고 바로 */
   ph.style.setProperty('--vf',vfMix(VF.s));if(ph.getAttribute('data-vf')!==q)ph.setAttribute('data-vf',q);}
 function vfFx(){if(!VOICE_ST||!window.BCFig)return null;var q=vfQ();if(q!=='bad'&&q!=='warn')return null;var X=BCFig.XPRESETS;
   if(VOICE_ST===X.pressed.st)return{neck:1};if(VOICE_ST===X.breathy.st)return{breathy:1};if(VOICE_ST.support==='weak')return{dia:1};return null;}
@@ -594,7 +673,7 @@ window.startSustainTone=function(midi){window.stopSustainTone();if(!window.BCSou
 window.stopSustainTone=function(){try{_dStopSustain();}catch(e){}var h=SRH;SRH=null;if(!h)return;h.on=false;
   try{var t=S.ctx.currentTime;h.g.gain.cancelScheduledValues(t);h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+0.3);}catch(e){}
   setTimeout(function(){try{h.g.disconnect();}catch(e){}},600);};
-window.startSound=function(){srPrevStop();srClearKeys();_dStartSound();srChainReset();SR.real=false;SR.idx=-1;SR.res=[];SR.tempo=srIsTempo();SR.rres=[];SR.nf={};SR.lastFt=-1;SR.muteAt=0;SR.rpUntil=0;SR.r0=null;srAfterShow(false);/* 고침 12-11 스케일 끝까지 */
+window.startSound=function(){srPrevStop();srExStop();srClearKeys();_dStartSound();srChainReset();SR.real=false;SR.idx=-1;SR.res=[];SR.tempo=srIsTempo();SR.rres=[];SR.nf={};SR.lastFt=-1;SR.muteAt=0;SR.rpUntil=0;SR.r0=null;srAfterShow(false);/* 고침 12-11 스케일 끝까지 */
   srRun(true);srPiano();try{srScrollPiano();}catch(e){}/* 고침 fb7: 한 화면 그대로(건반을 숨기지 않음), 피아노 음원 준비. fb7b: 시작하면 부를 건반이 보이게 옮김 */
   $('soundSay').textContent='마이크를 켜는 중이에요.';$('toneStatus').textContent='마이크를 켜는 중이에요';$('toneFix').textContent='';
   SR.noMic=false;SR.nm0=null;
@@ -628,6 +707,30 @@ function srIntro(){srSol();var pat=SOUND_PATTERNS[soundPattern],ms=patternMidis(
     try{BCSound.piano.note(ms[i],{dur:soundPattern==='long'?1.5:gap/1000*0.95,vel:0.75});}catch(e){}i++;SR.introT=setTimeout(step,gap);})();},2500);}
 /* 지금 불러야 할 음 다시 듣기(더한 단추) — 듣는 동안은 판정을 잠깐 쉼 */
 (function(){var b=document.getElementById('soundReplay');if(b)b.addEventListener('click',function(){buzz();srReplay();});})();
+/* ---------- bc-64(사용자 12-15): 피아노 예시 · 성악가 예시 ----------
+   '피아노 예시' = 불러야 할 음을 피아노로(미리 듣기와 같음). '성악가 예시' = 피아노가 먼저 치고, 이어서 성악 목소리(앱이 만든 내 파트 목소리, "아")가 같은 음을 같은 박으로 따라 불러요. 부르는 중에는 안 됨 */
+var SRX2={tok:null,src:[]};
+function srExStop(){SRX2.tok=null;SRX2.src.forEach(function(x){try{x.stop();}catch(e){}});SRX2.src=[];}
+function srSingerEx(){if(soundPlaying||!window.BCSound)return;srPrevStop();srExStop();srSol();ensureCtx();
+  var ms=patternMidis(),long=soundPattern==='long',pat=SOUND_PATTERNS[soundPattern],gap=long?2.4:pat.sec,tok={},v=voiceGuess(null),V=(typeof VOICES!=='undefined'&&VOICES[v])||null;SRX2.tok=tok;
+  /* 성부 음역에 맞게 옥타브 맞춤(남성 파트는 한 옥타브 아래로 들리지 않게 그대로, 음역 밖이면 옥타브 옮김) */
+  var sh=0;if(V){var mid=(ms[0]+Math.max.apply(null,ms))/2;while(mid+sh>V.hi-2)sh-=12;while(mid+sh<V.lo+2)sh+=12;}
+  $('soundSay').textContent='피아노를 먼저 듣고, 성악가 목소리가 같은 음을 따라 불러요.';
+  srWhenPiano(function(){if(SRX2.tok!==tok)return;var c=BCSound.ctx(),t0=c.currentTime+0.1,i;
+    for(i=0;i<ms.length;i++)(function(i){setTimeout(function(){if(SRX2.tok!==tok)return;markPiano(ms[i]);try{BCSound.piano.note(ms[i],{dur:gap*0.95,vel:0.72});}catch(e){}},i*gap*1000);})(i);
+    var t1=ms.length*gap+0.8;
+    setTimeout(function(){if(SRX2.tok!==tok)return;markPiano(null);$('soundSay').textContent='이제 성악가 목소리예요. 앱이 만든 '+((V&&V.name)||'성악')+' 목소리로 "아—" 하고 이어 불러요.';},t1*1000-300);
+    for(i=0;i<ms.length;i++){var r;try{r=BCSound.voice.sing(v,{midi:ms[i]+sh,dur:gap*(long?1:1.08),vowel:'a',sr:c.sampleRate});}catch(e){r=null;}if(!r)continue;
+      var d=r.data.subarray(r.pre||0),b=c.createBuffer(1,d.length,r.sr);b.copyToChannel(d,0);var src=c.createBufferSource();src.buffer=b;var g=c.createGain();g.gain.value=0.6;src.connect(g);g.connect(BCSound.out());
+      src.start(t0+t1+i*gap);SRX2.src.push(src);
+      (function(i){setTimeout(function(){if(SRX2.tok!==tok)return;markPiano(ms[i]);for(var q=0;q<scaleChips.length;q++)scaleChips[q].className=q<i?'done':(q===i?'now':'');},(t1+i*gap)*1000);})(i);}
+    setTimeout(function(){if(SRX2.tok!==tok)return;markPiano(null);for(var q=0;q<scaleChips.length;q++)scaleChips[q].className='';$('soundSay').textContent='이제 따라 불러 보세요.';SRX2.tok=null;},(t1+ms.length*gap+0.6)*1000);});}
+(function(){var anc=document.getElementById('soundReplay');if(!anc)return;var row=document.createElement('div');row.className='sr-exrow';
+  row.innerHTML='<button type="button" class="press" id="srExPiano">피아노 예시 듣기</button><button type="button" class="press" id="srExSinger">성악가 예시 듣기</button>';
+  var host=document.getElementById('soundChain');host=host&&host.parentNode;(host&&host.parentNode?host.parentNode:anc.parentNode).insertBefore(row,(host&&host.parentNode)?host.nextSibling:anc.nextSibling);
+  var st=document.createElement('style');st.textContent='.sr-exrow{display:flex;gap:8px;margin:10px 0 4px}.sr-exrow button{flex:1 1 0;min-width:0;min-height:44px;border-radius:999px;border:1.5px solid #09131F;background:#fff;color:#09131F;font:700 15px Pretendard Variable,sans-serif;cursor:pointer;white-space:nowrap}.sr-exrow #srExSinger{background:transparent;color:#fff;border-color:#fff}.phone.sr-run .sr-exrow{opacity:.4;pointer-events:none}';document.head.appendChild(st);
+  row.querySelector('#srExPiano').addEventListener('click',function(){buzz();if(soundPlaying)return;srExStop();window.playGuidePreview();});
+  row.querySelector('#srExSinger').addEventListener('click',function(){buzz();srSingerEx();});})();
 function srReplay(){ensureCtx();srSol();var pat=SOUND_PATTERNS[soundPattern];
   if(soundPlaying&&(soundRestUntil||SR.idx>=pat.notes.length))return;
   if(soundPlaying&&SR.real&&SR.idx>=0&&SR.tempo){var m2=startMidi()+pat.notes[SR.idx],pn=performance.now();try{BCSound.piano.note(m2,{dur:TP.piano,vel:0.7});}catch(e){}

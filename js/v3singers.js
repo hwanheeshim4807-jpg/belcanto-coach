@@ -8,6 +8,11 @@
 (function(){
   /* 12-11: null이던 녹음 조와 Lindenbaum(-5→0)은 녹음↔악보 맞추기(scratchpad/singsync_report.md, conf≥0.7)로 잰 값 */
 var L=[
+    /* bc-64(사용자 12-15): 대중 명곡 거장 녹음 — 미 의회도서관 National Jukebox, Public Domain Mark 1.0 (audio/CREDITS.txt). 녹음 조는 모름(null) */
+    ['puccini_o_mio_babbino_caro','audio/singers/o_mio_babbino_caro_alda.mp3','Frances Alda(소프라노)·오케스트라 반주, 퍼블릭 도메인(미 의회도서관 National Jukebox), Internet Archive · 1919년 녹음이라 소리가 거칠 수 있어요','soprano',null],
+    ['dicapua_o_sole_mio','audio/singers/o_sole_mio_caruso.mp3','Enrico Caruso(테너)·오케스트라 반주, 퍼블릭 도메인(미 의회도서관 National Jukebox), Internet Archive · 1916년 녹음이라 소리가 거칠 수 있어요','tenor',null],
+    ['bizet_habanera','audio/singers/habanera_calve.mp3','Emma Calvé(카르멘 역)·오케스트라 반주, 퍼블릭 도메인(미 의회도서관 National Jukebox), Internet Archive · 1916년 녹음이라 소리가 거칠 수 있어요','alto',null],
+    ['bizet_toreador','audio/singers/toreador_degogorza.mp3','Emilio de Gogorza(바리톤)·합창·오케스트라 반주, 퍼블릭 도메인(미 의회도서관 National Jukebox), Internet Archive · 1906년 녹음이라 소리가 거칠 수 있어요','bass',null],
     /* 소프라노 */
     ['schubert_wandrers_nachtlied','audio/singers/wandrers_nachtlied_garcia.mp3','Belén García(노래)·Esther Vilar(피아노), CC BY-SA 4.0, Wikimedia Commons','soprano',0],
     ['schubert_ave_maria','audio/singers/ave_maria_fayne.mp3','Dorothea Fayne(노래)·Uwe Streibel(피아노), CC BY 3.0, Wikimedia Commons · 녹음은 G장조로 옮겨 부름','soprano',-3],

@@ -35,3 +35,12 @@ piano/  Salamander Grand Piano V3 (Yamaha C5) — Alexander Holm — CC-BY 3.0
 - Supertonic 3 (Supertone Inc., https://github.com/supertone-inc/supertonic) 로 기계 합성한 안내 음성. 사람 녹음 아님.
 - 모델 라이선스: OpenRAIL-M. 생성 음성은 '기계 합성 음성'임을 밝히고 배포.
 - 목소리: 전문가 여 F1 · 전문가 남 M2 · 초보 여 F2 · 초보 남 M1.
+
+[대중 명곡 거장 녹음 audio/singers/*] (bc-64, 12-15) — 모두 미 의회도서관 National Jukebox 디지털본(Internet Archive), Public Domain Mark 1.0 · 1926년 전 미국 발표 녹음
+- o_mio_babbino_caro_alda.mp3 — Frances Alda(소프라노), 1919-02-11 · https://archive.org/details/loc-jukebox-31468-o-mio-babbino-caro
+- o_sole_mio_caruso.mp3 — Enrico Caruso(테너), 1916-02-05 · https://archive.org/details/loc-jukebox-16387-o-sole-mio
+- habanera_calve.mp3 — Emma Calvé, 1916-06-06 · https://archive.org/details/loc-jukebox-18045-habanera
+- toreador_degogorza.mp3 — Emilio de Gogorza(바리톤)·New York Grand Opera Chorus, 1906-06-11 · https://archive.org/details/loc-jukebox-123238-chanson-du-toreador
+[대중 명곡 악보 audio/scores/*] (bc-64) — 퍼블릭 도메인 옛 악보에서 노래 선율·가사만 옮겨 적음(대표 구절)
+- 오 미오 바비노 카로: G. Ricordi 1918 (archive.org omiobabbinocaroo00pucc) · 오 솔레 미오: Oliver Ditson 1909 (mysunshineosolem00dica)
+- 투우사의 노래: 1882 악보 (archive.org b89792737) · 하바네라 첫 구절: 위키백과 'Habanera (aria)' 악보 예시

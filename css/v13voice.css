@@ -157,3 +157,20 @@ body:has(.phone.fb6v) .v13-glow{ display:none !important; }
 @media (prefers-reduced-motion:reduce){ .fa-an .fa-im,.fa-an .fa-in,.fa-an .fa-glow{ transition:none; } .fa-an .fa-glow.on{ animation:none; opacity:.65; } }
 html[data-reduced="1"] .fa-an .fa-im,html[data-reduced="1"] .fa-an .fa-in{ transition:none; }
 html[data-reduced="1"] .fa-an .fa-glow.on{ animation:none; opacity:.65; }
+
+/* bc-64(사용자 12-15): 부르면서 확인하기 색 — 연한 색 대신 한눈에 갈리는 색. 초록 = 잘한 소리 · 노랑 = 애매한 소리 · 빨강 = 고칠 점 */
+html body #voiceCard .vr-moment{ opacity:1 !important; border-left:7px solid #B0B8C1; }
+html body #voiceCard .vr-moment.good{ background:#BFEFD3 !important; border-left-color:#0E9F57; }
+html body #voiceCard .vr-moment.warn{ background:#FFE08A !important; border-left-color:#E08A00; }
+html body #voiceCard .vr-moment.bad{ background:#FFC2C4 !important; border-left-color:#D92D33; }
+html body #voiceCard .vr-moment.good .vr-num{ background:#0E9F57 !important; }
+html body #voiceCard .vr-moment.warn .vr-num{ background:#C27400 !important; }
+html body #voiceCard .vr-moment.bad .vr-num{ background:#D92D33 !important; }
+html body #voiceCard .vr-moment .vr-md,html body #voiceCard .vr-moment p{ color:#191F28 !important; }
+html body #voiceCard .vr-moment.good .vr-state{ color:#08703D !important; }
+html body #voiceCard .vr-moment.warn .vr-state{ color:#8A5200 !important; }
+html body #voiceCard .vr-moment.bad .vr-state{ color:#B4181F !important; }
+html body #voiceCard .vr-group.good .vr-group-dot{ background:#0E9F57 !important; }
+html body #voiceCard .vr-group.warn .vr-group-dot{ background:#E08A00 !important; }
+html body #voiceCard .vr-group.bad .vr-group-dot{ background:#D92D33 !important; }
+html body #voiceCard .vr-group-dot{ width:12px !important; height:12px !important; }

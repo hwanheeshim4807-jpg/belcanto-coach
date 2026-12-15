@@ -276,7 +276,7 @@ function exampleSongs(L,part,R){var k=PK[part];if(!k)return[];var kk=k==='barito
   (R||[]).forEach(function(r,n){push(r.i,r,2,n);});
   var more=[];L.forEach(function(o,i){if(!o.raw||used[i])return;var f=bestFit(o.raw,k);if(f)more.push({i:i,f:f});});
   more.sort(function(a,b){return a.f.score-b.f.score;});more.forEach(function(x,n){push(x.i,x.f,3,n);});
-  C.sort(function(a,b){return a.hd-b.hd||a.sh-b.sh||a.pri-b.pri||a.ord-b.ord;});/* 재리뷰 F21: 초보는 '어려움' 곡을 뒤로 */
+  C.forEach(function(x){x.pop=(L[x.i].raw&&L[x.i].raw.popular)?0:1;});C.sort(function(a,b){return a.pop-b.pop||a.hd-b.hd||a.sh-b.sh||a.pri-b.pri||a.ord-b.ord;});/* bc-64(사용자 12-15): 예시곡은 대중 명곡(오 솔레 미오·하바네라 등)을 먼저 *//* 재리뷰 F21: 초보는 '어려움' 곡을 뒤로 */
   C.slice(0,4).forEach(function(x){out.push({i:x.i,rec:x.rec,e:x.e});});
   return out;}
 X.exampleSongs=exampleSongs;
