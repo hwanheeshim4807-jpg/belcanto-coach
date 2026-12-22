@@ -92,7 +92,7 @@ function voiceId(){try{var v=window.BCPrefs&&BCPrefs.voice?BCPrefs.voice():'teno
 function VV(){return (typeof VOICES!=='undefined'&&VOICES[voiceId()])||{def:57,female:false};}
 /* 더함(마이크 점검 12-11): 파트를 안 골랐으면 처음 1초 목소리 높이로 남·여 기준을 고름(GUESS 'm'|'f'|null) */
 var GUESS=null;
-function partUnknown(){try{var p=window.BCPrefs&&BCPrefs.get?BCPrefs.get():null,s=p&&p.part;if(!s){var raw=localStorage.getItem('bc3_part');s=raw?JSON.parse(raw):null;}
+function partUnknown(){try{if(window.BCDay&&BCDay.unknown&&BCDay.unknown())return true;/* bc-65: '모르겠어요'는 저장된 기본 파트(알토)로 보지 않음 */var p=window.BCPrefs&&BCPrefs.get?BCPrefs.get():null,s=p&&p.part;if(!s){var raw=localStorage.getItem('bc3_part');s=raw?JSON.parse(raw):null;}
   return !s||s==='모르겠어요'||(typeof PART_V!=='undefined'&&!PART_V[s]);}catch(e){return true;}}
 function voiceJ(){if(GUESS&&partUnknown())return GUESS==='m'?'baritone':(typeof VOICES!=='undefined'&&VOICES[voiceId()]&&VOICES[voiceId()].female?voiceId():'alto');return voiceId();}
 function fem(){if(GUESS&&partUnknown())return GUESS==='f';return !!VV().female;}
@@ -702,7 +702,7 @@ function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
   st.running=true;st.start=performance.now();ctaBtn.textContent='그만하기';ctaBtn.classList.add('weak');
   u.res.style.display='none';if(u.panel)u.panel.style.display='';guideShow(key,false);/* 부르는 동안은 '이렇게 해요'를 접어 판정·그림이 한 화면에 보이게 */exButtons();
   render(key,{q:'wait',t:'마이크 켜는 중',s:'잠시만요.'});setT(u.read,'—');
-  GUESS=null;D.guessOn=partUnknown();setT(u.note,'이어폰을 끼면 더 정확해요');/* 더함(마이크 점검 12-11) */
+  GUESS=null;D.guessOn=partUnknown();/* bc-65: 첫 화면에서 고른 성별이 있으면 그것 먼저 */try{var sx=D.guessOn&&window.BCPrefs&&(BCPrefs.get()||{}).sex;if(sx==='m'||sx==='f'){GUESS=sx;D.guessOn=false;}}catch(e){}setT(u.note,'이어폰을 끼면 더 정확해요');/* 더함(마이크 점검 12-11) */
   /* 더함(디자인 11차 D28): 낮은 화면(아이폰 SE 등)에서는 판정 글(아래 설명 줄)이 아래 단추 줄 위로 보이게 살짝 내림 */
   setTimeout(function(){var n=document.getElementById({larynx:'larNote',resonance:'resNote',vowel:'vowNote'}[key]);if(!n||!D.run)return;/* 12-13 화면 배치: 높이 700 넘는 태블릿·PC 가로도 판정 글이 아래 고정 단추 밑이면 올려 보여 줌 */if(window.innerHeight>700){var cb13=document.getElementById('ctaBar'),lim13=cb13&&cb13.classList.contains('on')?cb13.getBoundingClientRect().top:window.innerHeight;if(n.getBoundingClientRect().bottom<=lim13)return;}try{n.scrollIntoView({block:'end',behavior:'smooth'});}catch(e){n.scrollIntoView(false);}},120);
   if(!window.BCMic){D.run=false;st.running=false;guideShow(key,true);render(key,{q:'bad',t:'마이크를 쓸 수 없어요',s:'이 화면을 다시 열어 주세요.'});ctaReset(key);return;}

@@ -1,0 +1,48 @@
+/* bc-65(사용자 12-22) */
+/* ---------- 1) 부르면서 확인하기 결과: 소제목 아래 짧은 카드 ---------- */
+#voiceCard .bcs-row{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px; }
+#voiceCard .bcs-play{ flex:1 1 140px; min-height:48px; padding:0 14px; border-radius:9999px; border:0; font:700 15px/20px "Pretendard Variable",Pretendard,sans-serif; display:inline-flex; align-items:center; justify-content:center; gap:8px; color:#fff; white-space:nowrap; cursor:pointer; }
+#voiceCard .bcs-play.good{ background:#08703D; }
+#voiceCard .bcs-play.fix{ background:#B4181F; }
+#voiceCard .bcs-play svg{ width:13px; height:13px; flex:none; }
+#voiceCard .bcs-li{ display:block; margin-top:4px; font-size:15px; line-height:21px; color:#191F28; word-break:keep-all; }
+#voiceCard .bcs-li b{ font-weight:700; }
+#voiceCard .vr-moment:not(.on):not(.waiting):not(.queued) .vr-state{ display:none; }
+#voiceCard .vr-moment:has(.bcs-more){ flex-wrap:wrap; }
+#voiceCard .vr-moment .vr-seg-main{ flex:1 1 0; }
+#voiceCard .bcs-more{ flex:1 0 100%; box-sizing:border-box; padding:0 8px 4px 46px; }
+#voiceCard .bcs-more summary{ display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:700; color:#191F28; cursor:pointer; text-decoration:underline; text-underline-offset:3px; list-style:none; }
+#voiceCard .bcs-more summary::-webkit-details-marker{ display:none; }
+#voiceCard .bcs-more p{ margin:0 0 6px; font-size:14px; line-height:20px; word-break:keep-all; }
+/* ---------- 2) 이론·연습·준비 고르기: 두 칸 타일 ---------- */
+html body .phone #view-theory .sess-list.sess-list,
+html body .phone #view-practice .plist.plist,
+html body .phone #view-neck #bcPrep .bcp-list.bcp-list{ display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:minmax(104px,1fr); gap:12px !important; max-height:none; }
+html body .phone #view-theory .sess-list .th-card.th-card,
+html body .phone #view-practice .plist .prow.prow,
+html body .phone #view-neck #bcPrep .bcp-list .th-card.th-card{ position:relative; display:flex !important; flex-direction:column !important; align-items:flex-start !important; justify-content:space-between !important; gap:10px !important; width:100% !important; min-width:0 !important; min-height:104px !important; margin:0 !important; padding:14px !important; border:0 !important; border-radius:20px !important; background:#F5F7F8 !important; box-shadow:none !important; text-align:left; box-sizing:border-box; }
+html body .phone #view-theory .th-card .txt,html body .phone #view-practice .prow .txt,html body .phone #bcPrep .bcp-list .th-card .txt{ flex:none !important; width:100%; }
+html body .phone #view-theory .th-card .t.t,html body .phone #view-practice .plist .prow .t.t,html body .phone #bcPrep .bcp-list .th-card .t.t{ display:block; font-size:18px !important; line-height:24px !important; font-weight:700 !important; color:#09131F !important; white-space:normal !important; word-break:keep-all; }
+html body .phone #view-theory .th-card .d.d,html body .phone #bcPrep .bcp-list .th-card .d.d,
+html body .phone #view-theory .th-card .chev.chev,html body .phone #view-practice .prow .chev.chev,html body .phone #bcPrep .bcp-list .th-card .chev.chev{ display:none !important; }
+html body .phone #view-theory .th-card .v13-thic,html body .phone #view-practice .plist .prow .ic.ic,html body .phone #bcPrep .bcp-list .th-card .v13-thic.v13-thic{ width:48px !important; height:48px !important; background:#fff !important; flex:none; }
+html body .phone #view-theory .v13-thdone.v13-thdone{ position:absolute; right:14px; top:14px; margin:0 !important; align-self:auto; }
+/* 연습: 노래 연습은 맨 위 넓은 타일 */
+html body .phone #view-practice .plist #v13PracSong{ grid-column:1 / -1; }
+/* 준비: 하는 순서 번호(알아 두기는 번호 없음) */
+html body .phone #bcPrep .bcp-list{ counter-reset:bcp; }
+html body .phone #bcPrep .bcp-item:not(.bcp-knowrow)::after{ counter-increment:bcp; content:counter(bcp); position:absolute; right:14px; top:14px; min-width:26px; height:26px; border-radius:50%; background:#09131F; color:#fff; font:700 14px/26px "Pretendard Variable",Pretendard,sans-serif; text-align:center; }
+html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ background:#fff !important; box-shadow:inset 0 0 0 1.5px #E5E8EB !important; }
+/* 태블릿·PC 가로: 세 칸 */
+@media (min-width:700px) and (min-height:561px){
+  html body .phone #view-theory .sess-list.sess-list,html body .phone #view-practice .plist.plist,html body .phone #view-neck #bcPrep .bcp-list.bcp-list{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+}
+/* 휴대폰 가로: 낮은 타일 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html body .phone #view-theory .sess-list.sess-list,html body .phone #view-practice .plist.plist,html body .phone #view-neck #bcPrep .bcp-list.bcp-list{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; grid-auto-rows:minmax(64px,auto); gap:8px !important; }
+  html body .phone #view-theory .sess-list .th-card.th-card,html body .phone #view-practice .plist .prow.prow,html body .phone #view-neck #bcPrep .bcp-list .th-card.th-card{ flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; min-height:64px !important; padding:8px 12px !important; }
+  html body .phone #view-theory .th-card .txt,html body .phone #view-practice .prow .txt,html body .phone #bcPrep .bcp-list .th-card .txt{ flex:1 1 0 !important; width:auto; min-width:0; }
+  html body .phone #view-theory .th-card .t.t,html body .phone #view-practice .plist .prow .t.t,html body .phone #bcPrep .bcp-list .th-card .t.t{ font-size:16px !important; line-height:21px !important; }
+  html body .phone #view-theory .th-card .v13-thic,html body .phone #view-practice .plist .prow .ic.ic,html body .phone #bcPrep .bcp-list .th-card .v13-thic.v13-thic{ width:36px !important; height:36px !important; }
+  html body .phone #bcPrep .bcp-item:not(.bcp-knowrow)::after{ position:static; order:-1; flex:none; }
+}

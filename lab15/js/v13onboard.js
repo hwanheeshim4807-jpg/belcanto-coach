@@ -440,7 +440,8 @@ if (typeof _show === 'function'){
     return r;
   };
 }
-document.addEventListener('visibilitychange', function(){ if (document.hidden && (S.step === 'testLo' || S.step === 'testHi' || S.step === 'diagRun')){ micOff(); var h = $('v13obHint') || $('v13obDHint'); if (h) h.textContent = '잠깐 멈췄어요. 다시 해 주세요'; } });
+document.addEventListener('visibilitychange', function(){ if (document.hidden && (S.step === 'testLo' || S.step === 'testHi' || S.step === 'diagRun')){ micOff(); var h = $('v13obHint') || $('v13obDHint'); if (h) h.textContent = '잠깐 멈췄어요. 다시 해 주세요'; S.away = S.step; }
+  /* bc-65: 돌아오면 멈춘 단계를 처음부터 다시 */ else if (!document.hidden && S.away){ var aw = S.away; S.away = ''; if (S.step === aw && typeof current !== 'undefined' && current === 'onboard') go(aw); } });
 
 go('sex');
 window.BCOnboard13 = { go:go, state:function(){ return S; }, classify:classify, finish:finish };

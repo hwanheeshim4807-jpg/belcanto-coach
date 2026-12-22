@@ -152,7 +152,8 @@
     var top = list.getBoundingClientRect().top, tb = document.querySelector('.tabbar'), bottom = innerHeight;
     if (tb){ var r = tb.getBoundingClientRect(); if (r.height > 0 && r.top > top && getComputedStyle(tb).display !== 'none') bottom = r.top; }
     var h = Math.floor(bottom - top - 16), n = list.querySelectorAll('.th-card').length || 6;
-    if (h >= n * 76 + (n - 1) * 12) list.style.height = h + 'px';
+    var cols = (getComputedStyle(list).gridTemplateColumns || '').split(' ').length || 1, rw = Math.ceil(n / cols); /* bc-65: 두 칸 타일 — 줄 수만큼, 한 줄은 150px까지 */
+    var hx = Math.min(h, rw * 150 + (rw - 1) * 12); if (hx >= rw * 104 + (rw - 1) * 12) list.style.height = hx + 'px';
   }
   window.addEventListener('resize', function(){ try { fitList(); } catch(e){} });
   listIcons();

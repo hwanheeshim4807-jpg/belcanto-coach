@@ -225,7 +225,7 @@ window.show=function(v){if(typeof current!=='undefined'&&current==='vibrato'&&v!
    v3final.js가 모드 단추를 누를 때 BCVib.compare()를 부름(연습 중이 아닐 때만). 예전엔 늘 '곧은 → 비브라토' 둘 다 → 지금 고른 모드의 올바른 소리 하나만 */
 function voiceId(){return window.BCPrefs&&BCPrefs.voice?BCPrefs.voice():'tenor';}
 function playExample(midi){if(!window.BCSound||!BCSound.voice)return function(){};if(window.ensureCtx)ensureCtx();
-  var mode=drillState.vibrato.mode,v=voiceId(),V=window.VOICES&&VOICES[v],m=midi||(V&&V.def)||57,o={midi:m,dur:2.6,vowel:'a'};
+  var mode=drillState.vibrato.mode,v=voiceId(),V=typeof VOICES!=='undefined'&&VOICES[v],m=midi||(V&&V.def)||57,o={midi:m,dur:2.6,vowel:'a'};
   stopExample();BCSound.stop();
   if(mode==='vib'){o.kind='good';o.pmod={vibR:5.5,vibE:50};}else o.kind='straight';
   var end=BCSound.voice.example(v,o),c=ensureCtx(),ms=Math.max(800,((end||c.currentTime+2.9)-c.currentTime)*1000);
@@ -484,7 +484,7 @@ function vbRes(q,txt){if(!VB.res)return;if(!q){VB.res.hidden=true;return;}VB.res
 function vb8Msg(q,txt){vbRes(q==='bad'?'none':q,txt);}
 function vb8End(){if(vbHasCnt())vbFinal();VB.open=0;vbPose(0,performance.now()/1000);}
 /* ---------- 예시: 성악가 녹음 2.4초 + 초록 물결 ---------- */
-function exPick(){var v=voiceId(),V=window.VOICES&&VOICES[v];var fem=V?!!V.female:!/tenor|baritone|bass/.test(v);return fem?EXC.f:EXC.m;}
+function exPick(){var v=voiceId(),V=typeof VOICES!=='undefined'&&VOICES[v];var fem=V?!!V.female:!/tenor|baritone|bass/.test(v);return fem?EXC.f:EXC.m;}
 function exLoad(E2,c){if(VB.buf[E2.src])return VB.buf[E2.src];VB.buf[E2.src]=fetch(E2.src).then(function(r){if(!r.ok)throw new Error('no');return r.arrayBuffer();}).then(function(a){return c.decodeAudioData(a);});
   VB.buf[E2.src].catch(function(){VB.buf[E2.src]=null;});return VB.buf[E2.src];}
 function vb8ExStop(){var X=VB.ex;if(!X)return;VB.ex=null;cancelAnimationFrame(X.raf);clearTimeout(X.to);try{if(X.src)X.src.stop();}catch(e){}if(X.synth&&window.BCSound)try{BCSound.stop();}catch(e){}
@@ -499,7 +499,7 @@ function vb8Example(){var wasRun=!!drillState.vibrato.running;if(wasRun)window.s
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+0.06);g.gain.setValueAtTime(1,t+X.dur-0.18);g.gain.linearRampToValueAtTime(0,t+X.dur);
     s.connect(g);g.connect((window.S&&S.master)||c.destination);s.start(t,E2.at,X.dur+0.05);X.src=s;X.kind='singer';go(performance.now()/1000+0.05);
   }).catch(function(){if(VB.ex!==X)return;/* 녹음을 못 열면 앱 합성 목소리(좋은 비브라토 5.5번 ±50¢) */
-    X.synth=true;X.kind='synth';X.rate=5.5;X.ext=50;X.dur=2.6;var v=voiceId(),V=window.VOICES&&VOICES[v];
+    X.synth=true;X.kind='synth';X.rate=5.5;X.ext=50;X.dur=2.6;var v=voiceId(),V=typeof VOICES!=='undefined'&&VOICES[v];
     try{if(window.BCSound&&BCSound.voice)BCSound.voice.example(v,{midi:(V&&V.def)||57,dur:2.6,vowel:'a',kind:'good',pmod:{vibR:5.5,vibE:50}});}catch(e){}go(performance.now()/1000);});}
 function exFrame(){var X=VB.ex;if(!X)return;var now=performance.now()/1000,el=now-X.t0,red=vbReduced();
   VB.open+=((el>=0&&el<X.dur?1:0)-VB.open)*0.25;

@@ -825,7 +825,7 @@ function exCard(){var c=$('krExCard'),e=K.M&&exPick();if(!c)return;K.exShown=!!(
   var len=$('krExLen');len.textContent='';if(e.len){len.textContent=mmss(e.len);}else if(!/^https?:/i.test(e.url)){/* 앱 안 파일만 길이를 미리 읽음(밖 주소는 누를 때만 받음) */
     var a=new Audio();a.preload='metadata';a.onloadedmetadata=function(){if(isFinite(a.duration)&&a.duration>0){e.len=a.duration;if(K.M&&exPick()===e)len.textContent=mmss(a.duration);}a.removeAttribute('src');};a.src=e.url;}}
 /* 확인 화면에서 '예시 듣기': 노래방으로 넘어가 카운트다운 없이 예시부터 */
-function exFromCheck(){if(!K.M||!K.exShown)return;K.checked=K.M.id;openScr('sing');K.loop=null;K.lpPick=null;$('krLoop').setAttribute('aria-pressed','false');K.hits={};K.pauseB=0;layoutSing(0);
+function exFromCheck(){if(!K.M||!K.exShown)return;K.checked=K.M.id;openScr('sing');K.loop=null;K.lpPick=null;$('krLoop').setAttribute('aria-pressed','false');K.hits={};K.tmJ={};K.pauseB=0;layoutSing(0);
   try{var c=ctx();if(c&&c.state!=='running')c.resume();}catch(e){}playExample();}
 function closeScr(){K.noMic=false;/* 고침 12차 #10: 노래방을 나가면 다음에는 다시 마이크를 물음 */stopAllMine(false);vClear();if(K.scr){K.scr.hidden=true;K.scr.removeAttribute('data-mode');}K.mode='';document.documentElement.style.overflow='';setBtns();}
 function pickAgain(){closeScr();if(curView()!=='song'&&typeof window.show==='function')window.show('song');setTimeout(function(){var b=$('scoreBtn');if(b)b.click();},30);}
@@ -1214,7 +1214,7 @@ function onMic(f){if(K.st!=='play'||K.demo||!K.lines.length)return;var now=perfo
     else{K.judN++;
     /* F3: 옥타브를 접지 않음. n.m은 내 파트가 실제로 부를 높이(조옮김·남자 파트 한 옥타브 아래는 pickPart에서 이미 반영) — 그 높이와의 실제 반음 차이로 판정.
        ±3반음을 넘으면(한 옥타브 위·아래 포함) '다른 음'으로 따로 셈: 높다·낮다 평균에서 빼서 방향이 뒤집히지 않게 */
-    qJudge(k,d*100);var ok=Math.abs(d)<=0.5,far=Math.abs(d)>3;H.n++;if(ok)H.ok++;if(far)H.far=(H.far||0)+1;else{H.dev+=d;H.near=(H.near||0)+1;}
+    qJudge(k,d*100);var okC=40;try{okC=window.srTol().big;}catch(eO){}var ok=Math.abs(d)*100<=okC,/* bc-65: 점·결과도 화면 색과 같은 기준(빨강이면 맞음으로 세지 않음) */far=Math.abs(d)>3;H.n++;if(ok)H.ok++;if(far)H.far=(H.far||0)+1;else{H.dev+=d;H.near=(H.near||0)+1;}
     if(guideOn())H.gd=(H.gd||0)+1;/* F17: 앱이 내 파트 목소리를 내는 동안 잰 소리(이어폰 없으면 앱 소리가 섞일 수 있음) */
     q=ok?'g':'w';col=ok?'var(--good,#16B364)':'var(--warn,#F5A400)';y=yOf(posOfMidi(n.m+Math.max(-5,Math.min(5,di)),ck));/* 점은 실제 방향(위·아래)대로(순간값), 오선 밖으로 너무 나가지 않게 ±5반음까지만 */}}
   else{H.none++;q='n';col='#B0B8C1';y=yOf(posOfMidi(n.m,ck));qJudge(k,null);}
@@ -1305,7 +1305,7 @@ function sing(b,count){if(!K.M)return;
       micGateSheet(st,b,count);
     },function(){sing._gateOk=true;sing(b,count);});
     return;}
-  openScr('sing');K.loop=null;K.lpPick=null;$('krLoop').setAttribute('aria-pressed','false');if(!b){K.hits={};K.tmJ={};}tmReset();fb4First();
+  openScr('sing');K.loop=null;K.lpPick=null;$('krLoop').setAttribute('aria-pressed','false');K.hits={};K.tmJ={};/* bc-65: 고칠 마디부터 다시 불러도 앞 판정을 섞지 않음 */tmReset();fb4First();
   /* F22: 처음부터 부를 때 전주가 4마디 넘으면 첫 음 3박쯤 앞 마디부터(전주는 '처음부터' 칩으로 들음 — 앱 예시 startDemo와 같은 방식) */
   var b2=b||0,skipped=false;if(!b2){var fn=K.mine.notes[0];if(fn&&siOf(fn.b)>4){b2=measStartAt(Math.max(0,fn.b-3));skipped=b2>0;}}
   var now=performance.now();K.notes=[];
@@ -1400,7 +1400,7 @@ function endSong(natural){var M=K.M;if(!M)return;var mic=K.mic;stopAllMine(false
   else if(tot<20){ev='소리가 거의 잡히지 않았어요.';ev2='휴대폰을 가까이 두고 다시 불러 보세요. 평가는 모름이에요.';}
   else{var pct=ok/tot;ev=pct>=0.8?'음이 잘 맞았어요.':pct>=0.6?'대체로 음이 맞았어요.':'음이 자주 어긋났어요.';
     var a=firstH[0]>=10?firstH[1]/firstH[0]:null,b=lastH[0]>=10?lastH[1]/lastH[0]:null;
-    ev2=(rng?'평가한 곳: '+rng+'. ':'')+'거의 맞은 음 '+Math.round(pct*100)+'%예요.'+((a!=null&&b!=null)?' '+(b-a>0.1?'처음보다 끝이 더 잘 맞았어요.':a-b>0.1?'끝으로 갈수록 음이 흔들렸어요.':'처음과 끝이 고르게 불렸어요.'):'');/* 뮤즈 8차 목업 10: 맞은 음 %를 늘 먼저 */
+    ev2='맞은 음 '+Math.round(pct*100)+'%'+(rng?' · '+rng:'')+((a!=null&&b!=null)?(b-a>0.1?' · 끝이 더 좋아요':a-b>0.1?' · 끝에서 흔들림':''):'');/* bc-65: 짧은 형식 *//* 뮤즈 8차 목업 10: 맞은 음 %를 늘 먼저 */
     /* F17: 앱이 내 파트 목소리를 내는 동안 잰 소리가 절반 넘으면 — 이어폰 없이는 앱 소리가 마이크로 들어가 실제보다 좋게 나올 수 있음 */
     if(mixed){ev='다른 소리가 섞였어요 · 이어폰을 권해요.';ev2='섞인 곳은 \'모름\'으로 뺐어요. 나머지에서 거의 맞은 음 '+Math.round(pct*100)+'%예요.';}/* 12-11 마이크 점검: 절반 넘게 섞이면 점수보다 이어폰 권함이 먼저 */
     else if(gd>tot/2&&pct>=0.6&&!earOn())ev2+=' 스피커로 들었다면 앱 소리가 섞여 실제보다 좋게 나왔을 수 있어요. 이어폰을 쓰거나 \'반주만\'으로 불러 봐요.';}

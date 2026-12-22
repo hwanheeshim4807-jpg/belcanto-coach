@@ -421,7 +421,7 @@ var FB={on:false,listen:false,mic:'',an:null,fd:null,sr:48000,busyUntil:0,base:n
 function earOn(){return LS.get('bc3_kr_earph',null)===true;}
 function fbQuiet(){return FB.listen&&!earOn();}
 function fbBusy(ms){var t=performance.now()+ms;if(t>FB.busyUntil)FB.busyUntil=t;}
-function appBusy(){if(earOn())return false;return !!(BR.say||BR.tts)||performance.now()<FB.busyUntil;}
+function appBusy(){if(earOn())return false;try{if(window.BCTTS&&BCTTS.speaking&&BCTTS.speaking())fbBusy(200);}catch(e){}/* bc-65: 안내 목소리가 나오는 동안과 끝난 뒤 0.2초는 판정에서 뺌 */return !!(BR.say||BR.tts)||performance.now()<FB.busyUntil;}
 function dB(p){return 10*Math.log10(p+1e-12);}
 function fbFeat(){var an=FB.an;if(!an)return null;var fd=FB.fd;an.getFloatFrequencyData(fd);var hz=FB.sr/an.fftSize,lo=0,hi=0,i,v,
   a=Math.round(100/hz),b=Math.round(1500/hz),c=Math.round(3000/hz),d=Math.min(fd.length-1,Math.round(11000/hz));
@@ -440,11 +440,13 @@ document.addEventListener('visibilitychange',fbBack);window.addEventListener('pa
 function fbStart(){fbClose();FB.cuts={};FB.away=false;var dots=document.querySelectorAll('#progDots i');for(var i=0;i<dots.length;i++)dots[i].removeAttribute('data-brq');
   FB.on=true;FB.listen=false;FB.mic='wait';FB.base=null;FB.baseF=[];FB.R=[];FB.judged={};FB.lost=false;FB.res=null;FB.busyUntil=0;
   fbJoin();}
-function fbJoin(){var M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
-  var go=function(){if(!FB.on)return;var was=!!M.on,G=window.BCMicGate,keep=G&&G.autoSheet;if(G)G.autoSheet=function(){};/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
+function fbNoSheet(){}
+function fbJoin(){var tok=FB.tok=(FB.tok||0)+1,M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
+  var go=function(){if(!FB.on||tok!==FB.tok)return;var was=!!M.on,G=window.BCMicGate,keep=G&&(G.autoSheet===fbNoSheet?G._fbKeep:G.autoSheet);if(G){G._fbKeep=keep;G.autoSheet=fbNoSheet;}/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
     M.start(earOn()?null:{echoCancellation:true}).then(function(ok){setTimeout(function(){if(G&&G.autoSheet!==keep)G.autoSheet=keep;},80);
       if(!ok||!M.on){if(!FB.R.length)FB.mic=M.denied?'denied':'off';return;}/* 돌아와서 다시 못 켠 때는 이미 잰 판을 살림 */
       if(!FB.on||!lessonOn()){if(!was&&M.on)M.stop();return;}
+      if(tok!==FB.tok)return;/* bc-65: 켜는 사이 다시 시작했으면 새 요청이 맡음(콜백이 두 번 붙지 않게) */
       FB.weStarted=!was;fbAttach();FB.cb=fbFrame;M.cbs.push(FB.cb);FB.listen=true;FB.mic='on';stageSync();
       if(!FB.unl&&M.listen)FB.unl=M.listen(function(e){if(!FB.on)return;if(e.type==='restarted'){fbAttach();if(M.cbs.indexOf(FB.cb)<0)M.cbs.push(FB.cb);}
         else if(e.type==='dead'||e.type==='hidden'){fbCut();FB.listen=false;stageSync();}});});};
