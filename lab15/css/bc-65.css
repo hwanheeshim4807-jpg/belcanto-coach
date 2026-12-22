@@ -8,7 +8,7 @@
 #voiceCard .bcs-li{ display:block; margin-top:4px; font-size:15px; line-height:21px; color:#191F28; word-break:keep-all; }
 #voiceCard .bcs-li b{ font-weight:700; }
 #voiceCard .vr-moment:not(.on):not(.waiting):not(.queued) .vr-state{ display:none; }
-#voiceCard .vr-moment:has(.bcs-more){ flex-wrap:wrap; }
+#voiceCard .vr-moment:has(.bcs-more){ flex-wrap:wrap; row-gap:0; align-content:flex-start; }
 #voiceCard .vr-moment .vr-seg-main{ flex:1 1 0; }
 #voiceCard .bcs-more{ flex:1 0 100%; box-sizing:border-box; padding:0 8px 4px 46px; }
 #voiceCard .bcs-more summary{ display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:700; color:#191F28; cursor:pointer; text-decoration:underline; text-underline-offset:3px; list-style:none; }
@@ -48,4 +48,6 @@ html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ backgrou
   html body .phone #view-theory .th-card .t.t,html body .phone #view-practice .plist .prow .t.t,html body .phone #bcPrep .bcp-list .th-card .t.t{ font-size:16px !important; line-height:21px !important; }
   html body .phone #view-theory .th-card .v13-thic,html body .phone #view-practice .plist .prow .ic.ic,html body .phone #bcPrep .bcp-list .th-card .v13-thic.v13-thic{ width:36px !important; height:36px !important; }
   html body .phone #bcPrep .bcp-item:not(.bcp-knowrow) .v13-thic::after{ right:10px; top:50%; margin-top:-13px; }
+  html body .phone #view-neck #bcPrep .bcp-list.bcp-list{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  html body .phone #view-neck #bcPrep .bcp-list .bcp-item.bcp-item:not(.bcp-knowrow){ padding-right:44px !important; }
 }
