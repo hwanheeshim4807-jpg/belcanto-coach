@@ -29,7 +29,7 @@
   var STEP = {
     find:   { t:'내 파트 찾기', d:function(){ return '편한 음 두 개, 1분'; }, done:function(){ return !DAYf('unknown'); }, go:function(){ if (T().rfStart) T().rfStart(); } },
     warm:   { t:'노래 전 풀기', d:function(){ return '“스—” · 사이렌 · 허밍, 3분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
-    lesson: { t:'숨 쉬기', d:function(){ return '“스—” 4·3·8, 세 번'; }, log:'breath', go:function(){ if (typeof startLesson === 'function') startLesson(); } },
+    lesson: { t:'숨 쉬기', d:function(){ return '“스—” 4·3·8, 세 번'; }, log:'breath', go:function(){ window._bcLessonGo = Date.now(); if (typeof startLesson === 'function') startLesson(); } },
     sound:  { t:'소리 내기', d:function(){ return DAYf('light') ? '낮은 음으로 짧게' : '한 음 길게, 음계 한 번'; }, log:'sound', go:goView('sound') },
     song:   { t:'노래 연습', d:function(){ return '내 파트로 한 곡'; }, log:'song', go:goView('song') }
   };

@@ -115,7 +115,7 @@ if(_show)window.show=function(v){var cur=typeof current!=='undefined'?current:nu
   if(cur==='lesson'&&v!=='lesson'){if(lessonOn()&&window.stopLesson)window.stopLesson();if(v==='done'){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();}else stopSounds();try{fbStop(true);fbClose();}catch(e){}}/* 결과 화면으로 갈 때는 "끝났어요. 수고했어요."가 끝까지 들리게 */
   if(v==='lesson'){prefetch();try{stageFix();}catch(e){}}
   var r=_show.apply(this,arguments);try{stageSync();}catch(e){}return r;};
-document.addEventListener('visibilitychange',function(){if(document.hidden){stopSounds();BR.key=BR.key?'x':'';stopCards();if(window.BCCards&&BCCards.stop)try{BCCards.stop();}catch(e){}try{fbStop(false);}catch(e){}}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){stopSounds();BR.key=BR.key?'x':'';stopCards();if(window.BCCards&&BCCards.stop)try{BCCards.stop();}catch(e){}try{if(FB.on&&FB.listen&&lessonOn()){fbCut();FB.away=true;}fbStop(false);}catch(e){}}});
 
 /* 숨소리 켬/끔 단추: 레슨 카드 오른쪽 위 작은 단추 */
 var css=document.createElement('style');
@@ -421,7 +421,7 @@ var FB={on:false,listen:false,mic:'',an:null,fd:null,sr:48000,busyUntil:0,base:n
 function earOn(){return LS.get('bc3_kr_earph',null)===true;}
 function fbQuiet(){return FB.listen&&!earOn();}
 function fbBusy(ms){var t=performance.now()+ms;if(t>FB.busyUntil)FB.busyUntil=t;}
-function appBusy(){if(earOn())return false;return !!(BR.say||BR.tts)||performance.now()<FB.busyUntil;}
+function appBusy(){if(earOn())return false;try{if(window.BCTTS&&BCTTS.speaking&&BCTTS.speaking())fbBusy(200);}catch(e){}/* bc-65: 안내 목소리가 나오는 동안과 끝난 뒤 0.2초는 판정에서 뺌 */return !!(BR.say||BR.tts)||performance.now()<FB.busyUntil;}
 function dB(p){return 10*Math.log10(p+1e-12);}
 function fbFeat(){var an=FB.an;if(!an)return null;var fd=FB.fd;an.getFloatFrequencyData(fd);var hz=FB.sr/an.fftSize,lo=0,hi=0,i,v,
   a=Math.round(100/hz),b=Math.round(1500/hz),c=Math.round(3000/hz),d=Math.min(fd.length-1,Math.round(11000/hz));
@@ -433,17 +433,24 @@ function fbFrame(){if(!FB.on||!FB.listen||!lessonOn())return;var x=fbFeat();if(!
   var cn=$('countNum');if(cn&&cn.classList.contains('on')){if(!x.busy&&FB.baseF.length<40)FB.baseF.push(x);return;}
   var ph=phaseNow();if(!ph)return;var R=FB.R[ph.round]||(FB.R[ph.round]={'in':[],hold:[],out:[]});
   x.tp=PHASES[ph.idx].sec-ph.left;R[ph.mode].push(x);}
-function fbStart(){fbClose();var dots=document.querySelectorAll('#progDots i');for(var i=0;i<dots.length;i++)dots[i].removeAttribute('data-brq');
+/* 고침 12-22: 화면을 떠나거나 마이크가 끊겨 듣기가 멎은(다시 붙은) 단계는 잘린 소리라 판정하지 않음 */
+function fbCut(){FB.lost=true;var ph=phaseNow();if(ph)FB.cuts[ph.round+':'+ph.mode]=1;}
+function fbBack(){if(document.hidden||!FB.on||!FB.away||!lessonOn())return;FB.away=false;fbCut();fbJoin();}
+document.addEventListener('visibilitychange',fbBack);window.addEventListener('pageshow',fbBack);
+function fbStart(){fbClose();FB.cuts={};FB.away=false;var dots=document.querySelectorAll('#progDots i');for(var i=0;i<dots.length;i++)dots[i].removeAttribute('data-brq');
   FB.on=true;FB.listen=false;FB.mic='wait';FB.base=null;FB.baseF=[];FB.R=[];FB.judged={};FB.lost=false;FB.res=null;FB.busyUntil=0;
-  var M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
-  var go=function(){if(!FB.on)return;var was=!!M.on,G=window.BCMicGate,keep=G&&G.autoSheet;if(G)G.autoSheet=function(){};/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
+  fbJoin();}
+function fbNoSheet(){}
+function fbJoin(){var tok=FB.tok=(FB.tok||0)+1,M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
+  var go=function(){if(!FB.on||tok!==FB.tok)return;var was=!!M.on,G=window.BCMicGate,keep=G&&(G.autoSheet===fbNoSheet?G._fbKeep:G.autoSheet);if(G){G._fbKeep=keep;G.autoSheet=fbNoSheet;}/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
     M.start(earOn()?null:{echoCancellation:true}).then(function(ok){setTimeout(function(){if(G&&G.autoSheet!==keep)G.autoSheet=keep;},80);
-      if(!ok||!M.on){FB.mic=M.denied?'denied':'off';return;}
+      if(!ok||!M.on){if(!FB.R.length)FB.mic=M.denied?'denied':'off';return;}/* 돌아와서 다시 못 켠 때는 이미 잰 판을 살림 */
       if(!FB.on||!lessonOn()){if(!was&&M.on)M.stop();return;}
+      if(tok!==FB.tok)return;/* bc-65: 켜는 사이 다시 시작했으면 새 요청이 맡음(콜백이 두 번 붙지 않게) */
       FB.weStarted=!was;fbAttach();FB.cb=fbFrame;M.cbs.push(FB.cb);FB.listen=true;FB.mic='on';stageSync();
       if(!FB.unl&&M.listen)FB.unl=M.listen(function(e){if(!FB.on)return;if(e.type==='restarted'){fbAttach();if(M.cbs.indexOf(FB.cb)<0)M.cbs.push(FB.cb);}
-        else if(e.type==='dead'||e.type==='hidden'){FB.lost=true;FB.listen=false;stageSync();}});});};
-  try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(function(s){if(s.state==='denied'){FB.mic='denied';return;}go();},go);else go();}catch(e){go();}}
+        else if(e.type==='dead'||e.type==='hidden'){fbCut();FB.listen=false;stageSync();}});});};
+  try{if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'microphone'}).then(function(s){if(s.state==='denied'){if(!FB.R.length)FB.mic='denied';return;}go();},go);else go();}catch(e){go();}}
 function fbStop(drop){var M=window.BCMic;FB.listen=false;if(M&&FB.cb){var i=M.cbs.indexOf(FB.cb);if(i>=0)M.cbs.splice(i,1);}FB.cb=null;
   try{if(FB.an)FB.an.disconnect();}catch(e){}FB.an=null;if(FB.weStarted&&M&&(M.on||M.pending)&&!M.cbs.length)M.stop();FB.weStarted=false;
   if(FB.unl){FB.unl();FB.unl=null;}if(drop)FB.on=false;document.body.classList.remove('br-listen');}
@@ -484,7 +491,7 @@ var LV={unk:-1,good:0,warn:1,bad:2};
 function worse(a,b){return LV[b]>LV[a]?b:a;}
 function judgeRound(r){if(FB.judged[r])return FB.judged[r];var B=fbBase(),R=FB.R[r],T=PHASES[2]?PHASES[2].sec:8,J;
   if(!B||!R)J={'in':U('nomic'),hold:U('nomic'),out:U('nomic'),lv:'unk'};
-  else{J={'in':judgeIn(R['in'],B),hold:judgeHold(R.hold,B),out:judgeOut(R.out,B,T)};J.lv=worse(worse(worse('unk',J['in'].lv),J.hold.lv),J.out.lv);
+  else{var cx=function(m){return FB.cuts&&FB.cuts[r+':'+m];};J={'in':cx('in')?U('cut'):judgeIn(R['in'],B),hold:cx('hold')?U('cut'):judgeHold(R.hold,B),out:cx('out')?U('cut'):judgeOut(R.out,B,T)};J.lv=worse(worse(worse('unk',J['in'].lv),J.hold.lv),J.out.lv);
     J.n={'in':R['in'].length,hold:R.hold.length,out:R.out.length,busy:R['in'].concat(R.hold,R.out).filter(function(x){return x.busy;}).length};}
   FB.judged[r]=J;var d=document.querySelectorAll('#progDots i')[r];if(d&&J.lv!=='unk')d.setAttribute('data-brq',J.lv);return J;}
 function fbPhase(ph){if(!FB.on)return;if(ph.mode==='in'&&ph.round>0&&!FB.judged[ph.round-1])judgeRound(ph.round-1);}

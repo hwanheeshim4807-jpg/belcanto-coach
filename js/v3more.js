@@ -81,7 +81,7 @@ function sumFrames(fr,voice,mid){var opt={mode:'take',targetMidi:mid,voice:voice
   var d=diagnose(s,opt),V=VOICES[voice],bad=d.F.filter(function(f){return f.level!=='good'&&!f.hold;}).map(function(f){return f.key;}),hard=d.F.filter(function(f){return f.level==='bad'&&!f.hold;}).map(function(f){return f.key;}),has=function(K){return bad.some(function(k){return K.indexOf(k)>=0;});};
   var pj=typeof phonJudge==='function'?phonJudge(s,V.female):null,vj=typeof vibJudge==='function'?vibJudge(s.vibRate,s.vibExt,s.vibCV,V.female,'take'):null;
   /* 판정 순서는 v3wire judgeRecent와 같음(합성 72개 중 70개 맞음) */
-  var pr=window.bcPressed?bcPressed(d.F,!!V.female,s.midi,mid==null,s.f0,voice):hard.indexOf('throat')>=0,pg=d.F.some(function(f){return (f.key==='pressed'||f.key==='pressGuard')&&f.level!=='good'&&!f.hold;});
+  var pr=window.bcPressed?bcPressed(d.F,!!V.female,s.midi,mid==null,s.f0,voice,s.alpha):hard.indexOf('throat')>=0,pg=d.F.some(function(f){return (f.key==='pressed'||f.key==='pressGuard')&&f.level!=='good'&&!f.hold;});
   var k=(pj==='pressed'||(pr&&pg))?'throat':(pj==='breathy'||has(['breathy','noisy','onsetB']))?'breath':pr?'throat':(vj==='wobble'||vj==='bleat'||has(['wobble','bleat']))?'pitch':'good';
   return{kind:k,s:s};}
 var BCTake={
@@ -189,6 +189,12 @@ var BCDrill={
 
 /* 고침 12-11 마이크: '다시 켜기'로 마이크가 새로 열리면 녹음도 새 마이크에 다시 이음 */
 if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(e.type!=='restarted'||!REC.on||REC.own||!BCMic.src||REC.src===BCMic.src)return;
-  try{REC.src.disconnect(REC.sp);}catch(x){}try{BCMic.src.connect(REC.sp);REC.src=BCMic.src;}catch(x){console.warn(x);}});
+  try{REC.src.disconnect(REC.sp);}catch(x){}
+  /* 고침 12-22: 오디오를 새로 만들었으면 녹음 연결도 새 오디오에서 다시 만듦(표본 수가 다르면 처음 것에 맞춤) */
+  if(REC.sp.context!==BCMic.src.context)try{var c=BCMic.src.context,k=c.sampleRate/REC.sr;REC.sp.onaudioprocess=null;try{REC.sp.disconnect();}catch(x){}
+    REC.sp=c.createScriptProcessor(4096,1,1);REC.sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0);if(k===1){REC.chunks.push(new Float32Array(d));return;}
+      var n=Math.floor(d.length/k),o=new Float32Array(n);for(var i=0;i<n;i++)o[i]=d[Math.floor(i*k)];REC.chunks.push(o);};
+    REC.g=c.createGain();REC.g.gain.value=0;REC.sp.connect(REC.g);REC.g.connect(c.destination);}catch(x){console.warn(x);}
+  try{BCMic.src.connect(REC.sp);REC.src=BCMic.src;}catch(x){console.warn(x);}});
 window.BCPrefs=BCPrefs;window.BCMicGate=BCMicGate;window.BCTake=BCTake;window.BCDrill=BCDrill;
 })();

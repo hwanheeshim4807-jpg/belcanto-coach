@@ -11,10 +11,11 @@
     var old = ctx(); if (!old) return;
     try { if (window.SoundGuard) SoundGuard.stopAll('rebuild'); } catch(e){}
     S.ctx = null; S.master = null; S.vol = null; S.voiceBus = null;
-    try { if (typeof SRP !== 'undefined' && SRP){ SRP.ready = false; SRP.wait = null; } } catch(e){}
     try { if (old.state !== 'closed') { var q = old.close(); if (q && q.catch) q.catch(function(){}); } } catch(e){}
     try { if (typeof window.ensureCtx === 'function') window.ensureCtx(); } catch(e){}
-    try { if (typeof MIC !== 'undefined' && MIC && MIC.on && MIC.reacquire) MIC.reacquire(); } catch(e){}
+    /* 고침 12-22: 피아노 음원을 새 오디오에 다시 불러옴(안 그러면 합성음으로 남음) */
+    try { if (window.BCSound && BCSound.piano && BCSound.piano.ready){ var pr = BCSound.piano.ready(); if (pr && pr.catch) pr.catch(function(){}); } } catch(e){}
+    try { if (window.BCMic && BCMic.on && BCMic.regraph) BCMic.regraph();/* 고침 12-22: MIC는 v3wire 안 이름이라 여기서 안 보였음 */ } catch(e){}
   }
   /* 시간이 실제로 흐르는지 0.3초 재 봄 */
   function check(){

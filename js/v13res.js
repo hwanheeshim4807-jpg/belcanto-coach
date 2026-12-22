@@ -225,7 +225,7 @@
       f0.push(f.f0); if (f.F1 != null) F1.push(f.F1); if (f.F2 != null && f.F2 < 3200 && f.F2 > 400) F2.push(f.F2);
       /* 결과용 기록(한 프레임 한 번) */
       if (f._v13r !== Dd.tok){ f._v13r = Dd.tok; var sg = segAt(Dd, ft);
-        if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > Dd.root0 + 1, nd = needF1(v, f.f0, hi);
+        if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > (Dd.r1 != null && sg.r === 1 ? Dd.r1 : Dd.root0) + 1, nd = needF1(v, f.f0, hi);
           LIVE.hist.push({ hi:hi, ok:f.F1 >= nd*0.97, bad:nd > 0 && f.F1 < nd*0.88, midi:sg.midi, i:sg.i, f0:f.f0 }); } }
     }
     var o = { seg:seg, f0:med(f0), F1:F1.length >= 2 ? med(F1) : null, F2:F2.length >= 2 ? med(F2) : null };
@@ -268,20 +268,26 @@
   }
   /* bc-59(사용자): 끝난 뒤 한 번에 — 음마다 초록·노랑·빨강 한 줄 + 큰 문제 1~2개 + 다시 하기·다음(스스로 안 넘어감)
      턱 열림은 기존 기록(bad·ok)을 그대로 모음. 음높이 색은 srTol 기준 */
+  var NSH = ['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
   var NSOL = ['도','도','레','레','미','파','파','솔','솔','라','라','시'], STEPS9 = [0,2,4,5,7,5,4,2,0];
   function noteRow(Dd){
     var box = resBox.querySelector('.v13r-nr'); if (!box){ box = document.createElement('div'); box.className = 'v13r-nr'; resBox.appendChild(box);
       box.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button[data-a]'); if (!b) return; var a = b.getAttribute('data-a');
         if (a === 're'){ clearResult(); try { window.ctaBtn.click(); } catch(e1){} } else { clearResult(); try { stopAll(); } catch(e2){} try { show('practice'); } catch(e3){} } }); }
-    var root = (Dd && Dd.root0 != null) ? Dd.root0 : 57, S = [], i, k, h, html = '<div class="v13r-nrow">', prob = [];
+    var root = (Dd && Dd.root0 != null) ? (Dd.r1 != null && Dd.round <= 1 ? Dd.r1 : Dd.root0) : 57, S = [], i, k, h, html = '<div class="v13r-nrow">', prob = [];
     var TL = { good:15, big:40 }; try { if (typeof window.srTol === 'function') TL = window.srTol(); } catch(eT){} /* 1차 리뷰 A8: 음높이 기준은 소리 내기와 같은 srTol(초보 15/40, 전문가 10/30) */
     var NS = { bad:0, warn:0, pit:0, lo:0, hi:0 }; LIVE.nrSum = NS;
-    for (i = 0; i < 9; i++) S.push({ n:0, bad:0, c:[] });
+    for (i = 0; i < 9; i++) S.push({ n:0, bad:0, c:[], M:{} });
     for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; S[h.i].n++; if (h.hi && h.bad) S[h.i].bad++;
+      var mm = S[h.i].M[h.midi] || (S[h.i].M[h.midi] = { n:0, bad:0, c:[] }); mm.n++; if (h.hi && h.bad) mm.bad++; if (h.f0 > 0) mm.c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2);
       if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
-    for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSOL[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.n ? s.bad / s.n : 0;
+    for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSH[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.n ? s.bad / s.n : 0;
+      
+      /* bc-65: 판마다 반음씩 올라가므로 이름은 실제로 문제가 난 음 높이로 */
+      var pickM = function(sc){ var b = null, bv = -1; for (var kk in s.M){ var v0 = sc(s.M[kk]); if (v0 > bv + 1e-9){ bv = v0; b = +kk; } } return b == null ? nm : NSH[((b % 12) + 12) % 12]; };
+      var nmO = pickM(function(x){ return x.bad; }), nmP = pickM(function(x){ var y = x.c.length ? med(x.c) : 0; return cm != null && y * cm > 0 ? Math.abs(y) : 0; });
       if (s.n >= 3){ q = 'good'; if (open >= 0.2 || (cm != null && Math.abs(cm) > TL.good)) q = 'warn'; if (open >= 0.4 || (cm != null && Math.abs(cm) > TL.big)) q = 'bad';
-        if (open >= 0.2) prob.push({ w:open + 1, t:nm + '에서 턱이 덜 열렸어요' }); else if (cm != null && Math.abs(cm) > TL.good) prob.push({ w:Math.abs(cm) / 100, t:nm + '에서 음이 ' + (cm < 0 ? '낮았어요' : '높았어요') }); }
+        if (open >= 0.2) prob.push({ w:open + 1, t:nmO + '에서 턱이 덜 열렸어요' }), nm = nmO; else if (cm != null && Math.abs(cm) > TL.good) prob.push({ w:Math.abs(cm) / 100, t:nmP + '에서 음이 ' + (cm < 0 ? '낮았어요' : '높았어요') }), nm = nmP; }
       if (q === 'bad') NS.bad++; else if (q === 'warn') NS.warn++;
       if (s.n >= 3 && cm != null && Math.abs(cm) > TL.good){ NS.pit++; if (cm < 0) NS.lo++; else NS.hi++; }
       html += '<i data-q="' + q + '">' + nm + '</i>'; }
@@ -313,12 +319,12 @@
         cueT = liveCue(L.seg, voiced);
         if (L.seg && L.seg.kind === 'open' && voiced && L.F1 != null){
           var op = clamp((L.F1/r[0] - 0.55)/(1.3 - 0.55), 0, 1), sp = L.F2 != null ? clamp((L.F2/r[1] - 0.9)/0.45, 0, 1) : S.spread;
-          var hi = L.seg.midi > Dd.root0 + 1, nd = needF1(v, L.f0, hi);
+          var hi = L.seg.midi > (Dd.r1 != null && L.seg.r === 1 ? Dd.r1 : Dd.root0) + 1, nd = needF1(v, L.f0, hi);
           q = nd > 0 && L.F1 < nd*0.88 ? 'bad' : (nd > 0 && L.F1 < nd*0.97 ? 'warn' : 'good');
           tgt = { open:op, spread:sp, tense:0 };
           if (LIVE.q !== q){ LIVE.qc = LIVE.qc === q ? LIVE.qc : q; }
         } else if (L.seg && L.seg.kind === 'open' && voiced){ q = ''; }
-        var lo = Dd.root0 + Math.max(0, (L.seg ? L.seg.r : 1) - 1), mm = L.f0 ? midiOf(L.f0) : null;
+        var lo = Dd.r1 != null && (!L.seg || L.seg.r <= 1) ? Dd.r1 : Dd.root0 + Math.max(0, (L.seg ? L.seg.r : 1) - 1), mm = L.f0 ? midiOf(L.f0) : null;
         setNote(L.seg && L.seg.kind === 'open' ? (mm != null ? mm : L.seg.midi) : null, lo, lo + 7);
       } else cueT = (Dd && Dd.noMic) ? '' : '마이크 켜는 중';
       S.arrow = 0;
