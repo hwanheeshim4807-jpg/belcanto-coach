@@ -1,0 +1,165 @@
+/* =====================================================================
+   bc-practut.js — bc-60(사용자): 연습 기능 화면마다 사용법 안내
+   · 연습 탭의 소제목(숨 쉬기·소리 내기 등)을 눌러 기능 화면에 처음 들어가면 그 화면 사용법이 한 번 나옴.
+   · 그 화면의 단추를 하나씩 짚어 줌. '다음'을 눌러야 넘어감(스스로 안 넘어감). 글은 한 줄.
+   · 왼쪽 아래 작은 '사용법' 단추를 누르면 그 화면 사용법이 다시 나옴.
+   · 연습 탭 목록·다른 화면은 건드리지 않음. var/function만.
+   · 다시 안 나오게: localStorage 'bc_tut_<화면>'='1'
+   ===================================================================== */
+(function(){
+  'use strict';
+  var CTA = '#ctaBtn', BTN = '#bcptBtn';
+  var LAST = { sel:BTN, t:'이 단추로 사용법을 다시 볼 수 있어요.' };
+  var TUT = {
+    lesson:   [ { sel:'.anat-wrap', t:'그림을 보며 숨을 따라 해요.' },
+                { sel:'#brSndBtn', t:'숨소리를 끄고 켤 수 있어요.' },
+                { sel:CTA, t:'누르면 3·2·1 뒤에 시작해요.' } ],
+    voice:    [ { sel:'.anat-wrap', t:'노래하면 그림이 지금 소리를 보여 줘요.' },
+                { sel:'^.issue-btn', t:'틀리기 쉬운 소리를 미리 들어 봐요.' },
+                { sel:CTA, t:'누르고 노래해요.' } ],
+    sound:    [ { sel:'^.pattern-btn', t:'연습 방식을 골라요.' },
+                { sel:'#pianoKeys', t:'건반을 눌러 시작음을 정해요.' },
+                { sel:CTA, t:'피아노를 따라 한 음씩 불러요.' } ],
+    vibrato:  [ { sel:'.vb8-ex', t:'성악가 예시를 먼저 들어요.' },
+                { sel:CTA, t:'누르고 한 음을 길게 불러요.' } ],
+    resonance:[ { sel:'.bcj-open', t:'턱 여는 법을 먼저 봐요.' },
+                { sel:'.v13r-exg', t:'옳은 예와 틀린 예를 들어요.' },
+                { sel:'^.drill-btn', t:'모음을 골라요.' },
+                { sel:CTA, t:'반주에 맞춰 불러요.' } ],
+    larynx:   [ { sel:'^.dx-exbtn', t:'예시와 틀린 예를 먼저 들어요.' },
+                { sel:'^.drill-btn', t:'허밍이나 스케일을 골라요.' },
+                { sel:CTA, t:'누르고 불러요.' } ],
+    vowel:    [ { sel:'^.dx-exbtn', t:'올바른 예와 틀린 예를 들어요.' },
+                { sel:'^.drill-btn', t:'모음을 골라요.' },
+                { sel:CTA, t:'누르고 불러요.' } ],
+    song:     [ { sel:'#scoreBtn', t:'악보를 넣어요.' },
+                { sel:'^.part-btn', t:'내 파트를 골라요.' },
+                { sel:CTA, t:'반주와 함께 불러요.' } ]
+  };
+  var ST = { v:null, i:-1, steps:null }, box = null, btn = null, hl = null;
+  function $(id){ return document.getElementById(id); }
+  function cur(){ try { return (typeof current !== 'undefined') ? current : null; } catch(e){ return null; } }
+  function vis(el){ if (!el) return false; var r = el.getBoundingClientRect(); if (!(r.width > 4 && r.height > 4)) return false; var c = getComputedStyle(el); return c.display !== 'none' && c.visibility !== 'hidden'; } /* 고정 위치 요소는 offsetParent가 없어서 크기·표시로만 봄 */
+  function css(){
+    if ($('bcptCss')) return;
+    var s = document.createElement('style'); s.id = 'bcptCss';
+    s.textContent =
+      '#bcptBtn{position:fixed;z-index:40;display:none;align-items:center;gap:4px;height:36px;padding:0 12px 0 9px;border-radius:18px;border:1px solid rgba(9,19,31,.14);background:rgba(255,255,255,.96);color:#4E5968;font-family:inherit;font-size:13px;font-weight:600;line-height:1;box-shadow:0 2px 8px rgba(9,19,31,.08)}' +
+      '#bcptBtn::before{content:"";position:absolute;inset:-4px}' +
+      '#bcptBtn.on{display:inline-flex}' +
+      'html.bcpt-on #bcptBtn{z-index:10002}' +
+      '.bcpt-hl{position:relative;z-index:10001 !important;border-radius:14px;box-shadow:0 0 0 4px #FF8369,0 0 0 200vmax rgba(9,19,31,.55) !important}' +
+      '#bcpt{position:fixed;left:16px;right:16px;z-index:10003;max-width:420px;margin:0 auto;background:#fff;color:#09131F;border-radius:20px;padding:18px 18px 14px;box-shadow:0 8px 28px rgba(9,19,31,.25)}' +
+      '#bcpt[hidden]{display:none}' +
+      '#bcpt .bcpt-t{margin:0 0 14px;font-family:inherit;font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all}' +
+      '#bcpt .bcpt-row{display:flex;align-items:center;gap:8px}' +
+      '#bcpt .bcpt-n{font-family:inherit;font-size:13px;font-weight:600;color:#6B7684;margin-right:auto}' +
+      '#bcpt button{min-height:44px;padding:0 16px;border-radius:12px;border:0;font-family:inherit;font-size:15px;font-weight:600}' +
+      '#bcpt .bcpt-skip{background:transparent;color:#6B7684}' +
+      '#bcpt .bcpt-next{background:#09131F;color:#fff}';
+    document.head.appendChild(s);
+  }
+  function makeBtn(){
+    if (btn) return btn;
+    btn = document.createElement('button'); btn.type = 'button'; btn.id = 'bcptBtn'; btn.className = 'press';
+    btn.setAttribute('aria-label', '이 연습 사용법 다시 보기');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.2h.01"/></svg>사용법';
+    btn.addEventListener('click', function(){ var v = cur(); if (TUT[v]) open(v); });
+    document.body.appendChild(btn);
+    return btn;
+  }
+  /* 왼쪽 아래: 큰 단추 띠 바로 위 왼쪽(가로 화면에서 탭바가 왼쪽에 있으면 그 오른쪽) */
+  function place(){
+    if (!btn) return;
+    var v = cur(), on = !!TUT[v] && !(window.BCJaw && BCJaw.isOpen && BCJaw.isOpen());
+    btn.classList.toggle('on', on); if (!on) return;
+    var view = $('view-' + v); if (!view) return;
+    var H = window.innerHeight, W = window.innerWidth, left = 12, bottom = 12;
+    var nav = document.querySelector('nav[aria-label="주요 화면"]');
+    if (nav && vis(nav)){ var r = nav.getBoundingClientRect(); if (r.height > r.width) left = Math.round(r.right + 12); else bottom = Math.max(bottom, Math.round(H - r.top + 8)); }
+    var bar = $('ctaBar');
+    if (bar && vis(bar)){ var c = bar.getBoundingClientRect(); if (c.left < left + 120) bottom = Math.max(bottom, Math.round(H - c.top + 6)); }
+    var bw = btn.offsetWidth || 76, bh = btn.offsetHeight || 36, x, y, RB = rects(view, false), RT = rects(view, true);
+    /* 1) 아래 줄: 왼쪽부터 오른쪽으로 옮겨 가며 아무것도 안 가리는 첫 자리 */
+    y = H - bottom - bh;
+    for (x = left; x <= W - bw - 8; x += 8){ if (!hit(RB, x, y, bw, bh)){ put(x, y); return; } }
+    /* 2) 위 줄: 오른쪽 위 ✕ 왼쪽부터 왼쪽으로 */
+    var X = $('v13X'), xr = (X && vis(X)) ? X.getBoundingClientRect() : { left:W - 8, top:10, height:44 };
+    y = Math.round(xr.top + (xr.height - bh) / 2);
+    for (x = Math.round(xr.left - bw - 8); x >= 8; x -= 8){ if (!hit(RT, x, y, bw, bh)){ put(x, y); return; } }
+    put(left, H - bottom - bh); /* 자리가 전혀 없으면 왼쪽 아래 */
+  }
+  function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; }
+  /* 겹침 검사: 큰 단추·✕·단추·글·건반(아래 줄은 그림도). 자리를 한 번 재 두고 비교 */
+  function rects(view, top){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
+    for (k = 0; k < list.length; k++) a.push(list[k]);
+    for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; out.push(e.getBoundingClientRect()); } return out; }
+  function hit(R, x, y, w, h){ for (var k = 0; k < R.length; k++){ var r = R[k]; if (r.right > x + 1 && r.left < x + w - 1 && r.bottom > y + 1 && r.top < y + h - 1) return true; } return false; }
+  function target(s){
+    if (s.sel === CTA) return $('ctaBtn');
+    if (s.sel === BTN) return btn;
+    var view = $('view-' + ST.v); if (!view) return null;
+    if (s.sel.charAt(0) === '^'){ var e = view.querySelector(s.sel.slice(1)); return e ? e.parentElement : null; }
+    if (s.sel.charAt(0) === '#') return $(s.sel.slice(1));
+    return view.querySelector(s.sel);
+  }
+  function clearHl(){ if (hl){ hl.classList.remove('bcpt-hl'); hl = null; } }
+  function build(){
+    if (box) return box;
+    box = document.createElement('div'); box.id = 'bcpt'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', '연습 사용법');
+    box.innerHTML = '<p class="bcpt-t" id="bcptT"></p><div class="bcpt-row"><span class="bcpt-n" id="bcptN"></span>' +
+      '<button type="button" class="bcpt-skip press" id="bcptSkip">닫기</button><button type="button" class="bcpt-next press" id="bcptNext">다음 ›</button></div>';
+    document.body.appendChild(box);
+    $('bcptSkip').addEventListener('click', function(){ close(); });
+    $('bcptNext').addEventListener('click', function(){ if (ST.i < ST.steps.length - 1) go(ST.i + 1); else close(); });
+    return box;
+  }
+  function go(i){
+    ST.i = i; var s = ST.steps[i]; clearHl();
+    var el = target(s); if (el && vis(el)){ hl = el; el.classList.add('bcpt-hl'); } else el = null;
+    $('bcptT').textContent = s.t;
+    $('bcptN').textContent = (i + 1) + ' / ' + ST.steps.length;
+    $('bcptNext').textContent = i === ST.steps.length - 1 ? '시작하기' : '다음 ›';
+    /* 안내 상자는 짚는 곳과 겹치지 않는 쪽에 */
+    var H = window.innerHeight, r = el ? el.getBoundingClientRect() : null;
+    box.style.top = ''; box.style.bottom = ''; box.style.left = ''; box.style.right = ''; box.style.width = ''; box.style.margin = ''; box.style.transform = '';
+    var W = window.innerWidth;
+    if (W > H * 1.2){ /* 가로 화면: 짚는 곳의 반대쪽 절반, 세로 가운데 */
+      var nav = document.querySelector('nav[aria-label="주요 화면"]'), nl = (nav && vis(nav)) ? Math.round(nav.getBoundingClientRect().right) : 0;
+      var cx = r ? (r.left + r.right) / 2 : W, half = (W - nl) / 2, bw = Math.min(360, Math.round(half - 24));
+      box.style.width = bw + 'px'; box.style.margin = '0'; box.style.top = '50%'; box.style.transform = 'translateY(-50%)';
+      if (cx > nl + half){ box.style.left = (nl + 12) + 'px'; box.style.right = 'auto'; } else { box.style.right = '12px'; box.style.left = 'auto'; }
+      return;
+    }
+    if (r && (r.top + r.bottom) / 2 > H * 0.5) box.style.top = 'calc(12px + env(safe-area-inset-top,0px))';
+    else { var cb = $('ctaBar'), ob = 12; if (cb && vis(cb)){ var cr = cb.getBoundingClientRect(); if (cr.top < H) ob = Math.max(ob, Math.round(H - cr.top + 8)); } box.style.bottom = ob + 'px'; } /* 큰 단추를 덮지 않게 그 위에 */
+  }
+  function open(v){
+    if (!TUT[v]) return;
+    css(); makeBtn(); place(); build();
+    ST.v = v; ST.steps = TUT[v].concat([LAST]);
+    box.hidden = false; document.documentElement.classList.add('bcpt-on'); go(0);
+  }
+  function close(){
+    clearHl(); if (ST.v){ try { localStorage.setItem('bc_tut_' + ST.v, '1'); } catch(e){} }
+    ST.i = -1; ST.v = null; if (box) box.hidden = true; document.documentElement.classList.remove('bcpt-on');
+  }
+  function isOpen(){ return !!(box && !box.hidden); }
+  function seen(v){ try { return localStorage.getItem('bc_tut_' + v) === '1'; } catch(e){ return true; } }
+  function enter(v){
+    place();
+    if (!TUT[v] || seen(v) || isOpen() || window.BC_TUT_OFF) return;
+    setTimeout(function(){ if (cur() === v && !seen(v) && !isOpen()){ place(); open(v); } }, 450);
+  }
+  if (typeof window.show === 'function'){
+    var _s = window.show;
+    window.show = function(name){ if (isOpen()) close(); var r = _s.apply(this, arguments); try { enter(name); } catch(e){} return r; };
+  }
+  /* 연습을 시작하면(큰 단추) 단추를 가리지 않게 안내를 닫음 */
+  document.addEventListener('click', function(e){ var t = e.target; if (!t || !t.closest) return; if (t.closest('#ctaBtn') && isOpen() && !t.closest('#bcpt')) close(); }, true);
+  window.addEventListener('resize', function(){ place(); if (isOpen()) go(ST.i); });
+  setInterval(place, 1000);
+  css(); makeBtn(); setTimeout(place, 300);
+  window.BCPracTut = { open:open, close:close, isOpen:isOpen, state:ST, tut:TUT, place:place };
+})();

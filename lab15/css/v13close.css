@@ -1,0 +1,17 @@
+/* fb13(12-13): 어디서나 바로 나가기 — 오른쪽 위 고정 빨간 ✕ (js/v13close.js) */
+.v13x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:9995;
+  width:44px;height:44px;border-radius:50%;border:0;padding:0;margin:0;background:#E5484D;box-shadow:0 2px 10px rgba(0,0,0,.28);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v13x[hidden]{display:none}
+.v13x svg{width:22px;height:22px;display:block}
+.v13x:active{transform:scale(.94);filter:brightness(.92)}
+.v13x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* 노래방 부르기 머리줄: ⋯가 ✕ 밑에 깔리지 않게 왼쪽으로 */
+html[data-v13x="kr"] .kr-scr .kr-hd{padding-right:52px;box-sizing:border-box}
+html[data-v13x="lesson"] #view-lesson .prog{padding-right:52px;box-sizing:border-box}
+/* 가로 휴대폰: 화면 오른쪽 위 단추들이 ✕ 밑에 깔리지 않게 오른쪽 여백 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html[data-v13x] .phone #view-song.view.on,html[data-v13x] .phone #view-neck.view.on,html[data-v13x] .phone #view-sound.view.on,html[data-v13x] .phone #view-voice.view.on,
+  html[data-v13x] .phone #view-vibrato.view.on,html[data-v13x] .phone #view-larynx.view.on,html[data-v13x] .phone #view-resonance.view.on,html[data-v13x] .phone #view-vowel.view.on,
+  html[data-v13x] .phone #view-lesson.view.on,html[data-v13x] .phone #view-theory-detail.view.on{ padding-right:calc(64px + env(safe-area-inset-right,0px)) !important; }
+}

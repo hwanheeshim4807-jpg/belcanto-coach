@@ -1,0 +1,171 @@
+/* =====================================================================
+   벨칸토 코치 13차 — 소리 내기 한 화면 (fb7 12-12, 시험판 bc-13-app)
+   - 제목 = 연습 이름(한 음 길게 · 도레미파솔 · 도미솔), 위에서부터 게이지 → 큰 피아노 → 한 줄 결과 → 반음·이어 부르기
+   - 부르는 중에도 같은 화면(예전 v13.css의 '부르는 동안 건반 숨김'을 되돌림)
+   - 뺀 것: 큰 '도' 글자, 준비·1음 칩, 불러야 할 음 듣기, 건반 안내 글, 대기 중·비브라토 줄, 음 칩, 음역대 메뉴
+   - 무대 네이비 #09131F, 판정 #16B364 / #F5A400 / #E5484D, 글 14px 이상, 누르는 곳 44px 이상(검은 건반만 피아노 비율상 예외)
+   ===================================================================== */
+
+/* ---------- 뺀 것 (id로 글을 쓰는 코드가 있어 지우지 않고 숨김) ---------- */
+#view-sound #soundSay,
+#view-sound #toneCard .sound-old,
+#view-sound #toneCard #soundRangeInfo,
+#view-sound #toneCard #srAfter,
+#view-sound #soundPatterns .pattern-btn .pd,
+#view-sound #soundPatterns .pattern-btn[data-pattern="range"],
+#view-sound #toneCard .hz-top,
+#view-sound #toneCard .pp-zones,
+#view-sound #toneCard .pp-ticks,
+#view-sound #toneCard .hzbar-labels,
+#view-sound #toneCard .pp-vib,
+#view-sound #toneCard .hz-svg,
+#view-sound #toneCard .hz-foot,
+#view-sound #toneCard .pp-cents,
+#view-sound #toneCard .v13-note,
+#view-sound #soundCtl #transposeReset,
+#view-sound .bella-row{ display:none !important; }
+
+/* ---------- 제목 · 연습 고르기 ---------- */
+#view-sound{ padding-left:16px !important; padding-right:16px !important; }
+#view-sound #soundTitle{ margin-top:2px; font-size:30px; line-height:38px; letter-spacing:-0.03em; }
+#view-sound #soundPatterns{ display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:8px; margin-top:12px; }
+#view-sound #soundPatterns .pattern-btn{ min-height:48px !important; padding:0 8px !important; border-radius:9999px !important; align-items:center; justify-content:center; text-align:center; }
+#view-sound #soundPatterns .pattern-btn .pt{ font-size:16px !important; line-height:20px; font-weight:700; white-space:nowrap; }
+
+/* ---------- 카드: 한 줄로 쌓기(예전 2단 격자·부르는 중 접기를 모두 끔) ---------- */
+#view-sound #toneCard{ display:flex !important; flex-direction:column; align-items:stretch !important; grid-template-columns:none !important; margin-top:12px; padding:12px 12px 14px !important; border-radius:16px !important; }
+#view-sound #toneCard .sound-main{ display:block !important; order:2; margin:0; min-width:0; }
+#view-sound #toneCard .pitch-panel{ order:1; margin:0 !important; padding:0 2px !important; }
+#view-sound #toneCard #toneStatus{ order:3; }
+#view-sound #toneCard #toneFix{ order:4; }
+#view-sound #toneCard .bcmic-hint{ order:5; }
+#view-sound #toneCard #soundCtl{ order:6; }
+
+/* ---------- 피치 게이지: 한 줄 — Hz 숫자 | 흰 바늘·초록 맞음 구간 막대. 판정 색이 숫자·막대 테두리에 ---------- */
+#view-sound #toneCard .pitch-panel{ display:flex !important; align-items:center; gap:12px; position:static !important; padding:4px 2px !important; }
+#view-sound #toneCard .pp-head{ display:flex !important; margin:0 !important; flex:none; gap:0; justify-content:flex-start !important; }
+#view-sound #toneCard .pp-hz{ position:static !important; display:flex !important; align-items:baseline; justify-content:flex-start !important; gap:3px; margin:0 !important; min-width:5.2em; }
+#view-sound #toneCard .pp-hz .hz-num{ font-size:24px !important; line-height:28px !important; font-weight:800 !important; color:#fff !important; letter-spacing:-0.02em !important; }
+#view-sound #toneCard .pp-hz .hz-unit{ font-size:14px !important; line-height:18px !important; font-weight:700 !important; color:rgba(255,255,255,.7) !important; }
+#view-sound #toneCard .pp-note{ display:none !important; }
+.phone.v13-stage #view-sound #soundHzBar{ flex:1 1 auto; min-width:0; height:24px !important; margin:0 !important; border-radius:9999px !important;
+  background:linear-gradient(90deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.18) 40%,#16B364 40%,#16B364 60%,rgba(255,255,255,.18) 60%,rgba(255,255,255,.18) 100%) !important;
+  box-shadow:0 0 0 2px rgba(255,255,255,0); transition:box-shadow .25s ease; }
+.phone.v13-stage #view-sound #soundBarDot{ height:36px !important; margin-top:-6px !important; width:6px !important; border-radius:3px !important; background:#fff !important; box-shadow:0 0 0 2px #09131F !important; }
+#view-sound #toneCard.q-good #soundHzBar{ box-shadow:0 0 0 3px #16B364 !important; }
+#view-sound #toneCard.q-warn #soundHzBar{ box-shadow:0 0 0 3px #F5A400 !important; }
+#view-sound #toneCard.q-bad #soundHzBar{ box-shadow:0 0 0 3px #E5484D !important; }
+#view-sound #toneCard.q-good .pp-hz .hz-num{ color:#16B364 !important; }
+#view-sound #toneCard.q-warn .pp-hz .hz-num{ color:#F5A400 !important; }
+#view-sound #toneCard.q-bad .pp-hz .hz-num{ color:#FF8A8D !important; }
+
+/* ---------- 피아노: 한 대, 크게. 흰 건반 폭 44px 이상(세로 화면에선 옆으로 밀어 보기), 검은 건반은 흰 건반의 62% ---------- */
+/* 고침 fb7b 12-13: 피아노를 틀 끝까지 꽉 채움(틀 안쪽 여백 0). 한 화면에 다 못 들어가면 '보이는 폭 ÷ 들어가는 흰 건반 수'로 폭을 맞추고
+   흰 건반 단위로 딱딱 멈춰 밀리게(scroll-snap) — 양 끝에 반쪽 건반·빈 틈이 생기지 않음. --kw = 흰 건반 한 개 폭 */
+.phone.v13-stage #view-sound #pianoWrap{ display:block !important; margin-top:12px; padding:0 !important; background:#0B141E !important; border:0 !important; border-radius:12px !important;
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; overscroll-behavior-x:contain; container-type:inline-size; scroll-snap-type:x mandatory; }
+#view-sound #pianoWrap::-webkit-scrollbar{ display:none; }
+#view-sound #pianoKeys{ --kw:calc(100cqw / 6); width:calc(var(--wk, 16) * var(--kw)) !important; min-width:100%; height:clamp(190px, 28dvh, 260px) !important; margin:0 !important; display:flex; position:relative; }
+@container (min-width:308px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 7); } }
+@container (min-width:352px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 8); } }
+@container (min-width:396px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 9); } }
+@container (min-width:440px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 10); } }
+@container (min-width:484px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 11); } }
+@container (min-width:528px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 12); } }
+@container (min-width:572px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 13); } }
+@container (min-width:616px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 14); } }
+@container (min-width:660px){ #view-sound #pianoKeys{ --kw:calc(100cqw / 15); } }
+@container (min-width:704px){ #view-sound #pianoKeys{ --kw:max(44px, calc(100cqw / var(--wk, 16))); } }
+#view-sound #pianoKeys .pkey:not(.black){ scroll-snap-align:start; }
+#view-sound[data-pat="long"] #pianoKeys{ height:clamp(220px, 40dvh, 340px) !important; }
+#view-sound #pianoKeys .pkey{ touch-action:pan-x !important; flex:1 1 0; min-width:0; height:100%; margin:0; padding:0; position:relative; cursor:pointer;
+  background:#fff !important; border:0 !important; border-right:1px solid #B9C2CC !important; border-radius:0 0 8px 8px !important; box-shadow:none !important; color:#4E5968 !important; transition:background-color .12s ease; }
+#view-sound #pianoKeys .pkey:first-child{ border-left:1px solid #B9C2CC !important; }
+#view-sound #pianoKeys .pkey:not(.black):not(.in-range){ background:#DCE2E8 !important; color:#6B7684 !important; }
+#view-sound #pianoKeys .pkey .klabel{ position:absolute; left:0; right:0; bottom:12px; font-size:15px !important; font-weight:700; line-height:1; text-align:center; color:inherit !important; pointer-events:none; }
+#view-sound #pianoKeys .pkey .kmark{ position:absolute; left:0; right:0; top:auto; bottom:38px; font-size:22px !important; font-weight:900; line-height:1; text-align:center; color:inherit !important; pointer-events:none; }
+#view-sound #pianoKeys .pkey.black{ position:absolute !important; top:0; flex:none; height:60% !important; z-index:2; transform:none !important;
+  background:#0B141E !important; border:0 !important; border-radius:0 0 6px 6px !important; box-shadow:inset 0 -6px 0 rgba(255,255,255,.08) !important; color:#fff !important; }
+#view-sound #pianoKeys .pkey.black:not(.in-range){ background:#3A4552 !important; }
+#view-sound #pianoKeys .pkey.black .kmark{ bottom:12px; font-size:18px !important; }
+/* 연습할 음(시작음): 건반 아래 네이비 띠 + 굵은 이름. 패턴 음: 작은 점 */
+#view-sound #pianoKeys .pkey.start:not(.black){ box-shadow:inset 0 -8px 0 #09131F !important; color:#09131F !important; }
+#view-sound #pianoKeys .pkey.start .klabel{ font-weight:900; bottom:16px; }
+#view-sound #pianoKeys .pkey.black.start{ box-shadow:inset 0 -8px 0 #fff !important; }
+#view-sound #pianoKeys .pkey.in-pattern::after{ content:""; position:absolute; left:50%; bottom:40px; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#8B95A1 !important; pointer-events:none; }
+#view-sound #pianoKeys .pkey.black.in-pattern::after{ bottom:14px; background:rgba(255,255,255,.55) !important; }
+/* 고침 fb7b 12-13: 눌림(들려줄 때·직접 누를 때) = 건반 전체가 빨강으로 꽉 참. 진짜 건반이 눌린 것처럼 보이게 */
+#view-sound #pianoKeys .pkey.pkey.now,#view-sound #pianoKeys .pkey.pkey.held{ background:#E5484D !important; color:#fff !important; box-shadow:inset 0 3px 6px rgba(0,0,0,.25) !important; }
+#view-sound #pianoKeys .pkey.now::after,#view-sound #pianoKeys .pkey.held::after{ background:#fff !important; }
+/* 끝난 뒤 결과 = 건반은 제 색 그대로, 아래쪽 굵은 띠만 판정 색(초록 맞음 · 노랑 조금 · 빨강 많이 · 회색 소리 없음) + ↑↓.
+   '눌림'은 건반 전체 칠, '결과'는 아래 띠 — 칠하는 방식이 달라 섞이지 않음 */
+#view-sound #pianoKeys .pkey.pkey.pkey[class*=" r-"]{ --rc:#8B95A1; box-shadow:inset 0 -18px 0 var(--rc) !important; }
+#view-sound #pianoKeys .pkey.pkey.black[class*=" r-"]{ box-shadow:inset 0 -14px 0 var(--rc) !important; }
+#view-sound #pianoKeys .pkey.pkey.pkey.r-good{ --rc:#16B364; }
+#view-sound #pianoKeys .pkey.pkey.pkey.r-warn{ --rc:#F5A400; }
+#view-sound #pianoKeys .pkey.pkey.pkey.r-bad{ --rc:#E5484D; }
+#view-sound #pianoKeys .pkey.pkey.pkey.r-none{ --rc:#8B95A1; }
+#view-sound #pianoKeys .pkey[class*=" r-"] .klabel{ bottom:26px; }
+#view-sound #pianoKeys .pkey:not(.black)[class*=" r-"] .kmark{ color:#09131F !important; bottom:52px; }
+#view-sound #pianoKeys .pkey.black[class*=" r-"] .kmark{ bottom:22px; }
+#view-sound #pianoKeys .pkey[class*=" r-"]::after{ display:none; }
+#view-sound[data-pat="long"] #pianoKeys .pkey.in-pattern::after{ display:none; }/* fb7b: 한 음 길게는 음이 하나라 점 대신 아래 띠·빨강 눌림만(이름과 겹치지 않게) */
+#view-sound #pianoKeys .pkey:focus-visible{ outline:3px solid #fff; outline-offset:-3px; }
+
+/* ---------- 한 줄 결과 ---------- */
+#view-sound #toneStatus{ margin-top:12px !important; min-height:0; font-size:17px !important; line-height:24px; font-weight:700; color:#fff !important; text-align:left !important; }
+#view-sound #toneFix{ margin-top:2px !important; min-height:0; font-size:15px !important; line-height:21px; color:rgba(255,255,255,.75) !important; text-align:left !important; }
+
+#view-sound #toneStatus:empty,#view-sound #toneFix:empty{ display:none !important; }
+
+/* ---------- 반음 · 이어 부르기 (도레미파솔·도미솔에만) ---------- */
+#view-sound #soundCtl{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+#view-sound[data-pat="long"] #soundCtl{ display:none !important; }
+#view-sound #soundCtl .transpose-row{ display:grid !important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; margin:0 !important; flex:1 1 300px; min-width:0; }
+#view-sound #soundCtl .transpose-btn{ height:48px !important; min-width:72px; border-radius:9999px !important; font-size:16px !important; font-weight:700; gap:4px; }
+#view-sound #soundCtl .transpose-btn .sign{ font-size:20px !important; color:inherit !important; }
+#view-sound #soundCtl .key-readout{ min-width:96px; }
+#view-sound #soundCtl .kr-main{ font-size:16px !important; line-height:22px; white-space:nowrap; }
+#view-sound #soundChain{ min-height:44px; padding:0 16px 0 10px; border-radius:9999px; display:inline-flex; align-items:center; gap:10px; cursor:pointer;
+  background:rgba(255,255,255,.18); color:#fff; border:1.5px solid rgba(255,255,255,.55); font:700 16px/1 'Pretendard Variable',Pretendard,sans-serif; white-space:nowrap; }
+#view-sound #soundChain .chain-sw{ width:36px; height:22px; border-radius:11px; background:rgba(255,255,255,.3); position:relative; flex:none; transition:background-color .2s ease; }
+#view-sound #soundChain .chain-sw::after{ content:""; position:absolute; left:3px; top:3px; width:16px; height:16px; border-radius:50%; background:#fff; transition:transform .2s ease; }
+#view-sound #soundChain.on{ background:#fff; color:#09131F; border-color:#fff; }
+#view-sound #soundChain.on .chain-sw{ background:#16B364; }
+#view-sound #soundChain.on .chain-sw::after{ transform:translateX(14px); }
+#view-sound #soundChain:active{ transform:scale(.97); }
+
+/* 부르는 동안: 고르기·반음·이어 부르기는 잠깐 흐리게(그만하기로 멈춘 뒤 바꿈). 화면 모양은 그대로 */
+#view-sound.sr-run #soundPatterns,#view-sound.sr-run #soundCtl{ opacity:.4; pointer-events:none; }
+.phone.v13-stage.v13-singing #view-sound #soundPatterns{ display:grid !important; }
+
+@media (prefers-reduced-motion: reduce){
+  #view-sound #pianoKeys .pkey,#view-sound #soundChain .chain-sw,#view-sound #soundChain .chain-sw::after,#view-sound #soundHzBar{ transition:none !important; }
+}
+
+/* ---------- 가로(844x390 등): 피아노를 화면 폭 가득. 주 단추(오른쪽 아래 300px)와 겹치지 않게 결과 줄은 왼쪽 ---------- */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .phone.v13-stage #view-sound.has-cta.on,#view-sound.has-cta.on{ padding:8px 14px 12px 14px !important; display:grid !important; grid-template-columns:auto auto minmax(0,1fr); column-gap:12px; align-items:center; align-content:start; }
+  #view-sound > .back-btn{ grid-column:1; margin:0 !important; }
+  #view-sound #soundTitle{ grid-column:2; margin:0 !important; font-size:24px !important; line-height:30px !important; white-space:nowrap; }
+  #view-sound #soundPatterns{ grid-column:3; margin:0 !important; justify-self:end; width:min(100%,420px); }
+  #view-sound #soundPatterns .pattern-btn{ min-height:44px !important; }
+  html[data-v13x] #view-sound{ --sr-pr:calc(64px + env(safe-area-inset-right,0px)); }/* fb7b: 오른쪽 위 ✕ 자리(v13close.css 64px)는 맨 윗줄만 비우고, 피아노 카드는 그 아래에서 오른쪽 끝까지 */
+  #view-sound #toneCard{ grid-column:1 / -1; min-width:0; margin-right:calc(14px - var(--sr-pr, 14px)); margin-top:8px !important; padding:8px 8px 6px !important; display:flex !important; flex-direction:row !important; flex-wrap:wrap; column-gap:12px; align-items:center; }
+  #view-sound #toneCard .pitch-panel{ order:1; flex:1 1 200px; min-width:0; }
+  #view-sound #toneCard #soundCtl{ order:2; flex:none; margin:0 !important; }
+  #view-sound #toneCard .sound-main{ order:3; flex:0 0 100%; min-width:0; }
+  #view-sound #toneCard #toneStatus,#view-sound #toneCard #toneFix,#view-sound #toneCard .bcmic-hint{ flex:0 0 calc(100% - 300px); max-width:calc(100% - 300px); }
+  #view-sound #toneCard #toneStatus{ order:4; margin-top:6px !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #view-sound #toneCard #toneFix{ order:5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #view-sound #toneCard .bcmic-hint{ order:6; }
+  #view-sound #toneCard #soundCtl{ display:flex; flex-wrap:nowrap; gap:8px; }
+  #view-sound #soundCtl .transpose-row{ display:flex !important; flex:none; gap:6px; }
+  #view-sound #soundCtl .transpose-btn{ height:44px !important; min-width:66px; }
+  #view-sound #soundCtl .key-readout{ min-width:92px; }
+  #view-sound #pianoWrap{ margin-top:8px !important; padding:0 !important; }
+  #view-sound #pianoKeys,#view-sound[data-pat="long"] #pianoKeys{ height:clamp(130px, calc(100dvh - 210px), 200px) !important; }
+  #view-sound #pianoKeys .pkey .klabel{ bottom:8px; }
+  #view-sound #pianoKeys .pkey .kmark{ bottom:30px; }
+  #view-sound #pianoKeys .pkey.in-pattern::after{ bottom:30px; }
+}
