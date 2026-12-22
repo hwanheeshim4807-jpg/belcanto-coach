@@ -42,7 +42,7 @@
     return S.map(function(g,j){var I=issues(g),top=I[0],f=g.W.filter(function(w){return w.f0;})[0],k=g.q==='good'||!top?'good':top.k;
       var o={i:j+1,a:Math.round(g.a*10)/10,b:Math.round(g.b*10)/10,q:g.q,k:k,kind:KIND?KIND[k][1]:k,word:k==='good'?'좋은 소리':NAME[k],n:g.W.length,f0:f?f.f0:null,why:top?top.why:[],
         marks:I.map(function(m){return{k:m.k,q:m.q,name:m.name,deg:m.deg,why:m.why,fix:FIX?FIX[m.k]:''};})};
-      o.title=o.word;o.fb=(g.q==='good'?'목 열림 · 고른 떨림':'')+(I.length?(g.q==='good'?' · ':'')+I.map(function(m){return m.name+' '+m.deg;}).join(', '):'');
+      o.title=o.word;o.fb=(g.q==='good'?(I.length?'대체로 좋아요 · ':'목 열림 · 고른 떨림'):'')+(I.length?I.map(function(m){return m.name+' '+m.deg;}).join(', '):'');
       o.label=o.a.toFixed(1)+'–'+o.b.toFixed(1)+'초';return o;});}
   /* ---------- 결과 화면: 소제목(좋은·애매한·나쁜 소리) 아래 짧은 카드 ---------- */
   function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -58,7 +58,7 @@
       VR_GROUPS.forEach(function(grp){var ix=groupIndices(grp.q);if(!ix.length)return;
         h+='<div class="vr-group '+grp.q+'"><div class="vr-group-head"><span class="vr-group-dot" aria-hidden="true"></span><span class="vr-group-title">'+grp.title+'</span><span class="vr-group-count">'+ix.length+'곳</span></div><div class="vr-group-cards">';
         ix.forEach(function(i){var g=voiceSegments[i],M=g.marks||[],tm=mmss(g.from)+'–'+mmss(g.to),li='',more='';
-          if(g.q==='good')li='<span class="bcs-li"><b>목 열림</b> · 고른 떨림</span>';else if(!g.marks)li='<span class="bcs-li">'+esc(g.desc)+'</span>';
+          if(g.q==='good')li='<span class="bcs-li">'+(M.length?'대체로 좋아요':'<b>목 열림</b> · 고른 떨림')+'</span>';else if(!g.marks)li='<span class="bcs-li">'+esc(g.desc)+'</span>';
           M.forEach(function(m){li+='<span class="bcs-li '+m.q+'"><b>'+esc(m.name)+'</b> '+esc(m.deg)+'</span>';
             more+='<p><b>'+esc(m.name)+'</b> '+esc(m.why.join(' · '))+'</p>'+(m.fix?'<p class="bcs-fix">'+esc(m.fix)+'</p>':'');});
           h+='<div class="vr-moment '+g.q+'" data-moment="'+i+'"><button type="button" class="vr-seg-main" data-seg="'+i+'" aria-label="'+esc((i+1)+'번 구간, '+tm+', '+grp.title+', '+(g.desc||'')+'. 꾹 누르고 있으면 반복 재생되고 떼면 멈춰요')+'">'+

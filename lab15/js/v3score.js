@@ -518,8 +518,8 @@ function openEditor(o,n0){var box=$('bsxEd');if(!box)return;var list=badList(o.c
       if(!r.bad.length)setRawMeas(o,pi,n,r.notes);});
     if(bad.length){$('bsxEdMsg').className='bsx-stat bad';$('bsxEdMsg').textContent='못 읽은 글: '+bad.slice(0,4).join(' ');return;}
     rebuild(o,n);};}
-function setRawMeas(o,pi,n,notes){var p=o.raw.parts[pi];p.measures=normMeasures(p.measures);/* bc-65: 번호가 겹친 마디는 모두 빼고 고친 것 하나만 */p.measures=p.measures.filter(function(x){return x.n!==n;});
-  p.measures.push({n:n,notes:notes});p.measures.sort(function(a,b){return a.n-b.n;});
+function setRawMeas(o,pi,n,notes){var p=o.raw.parts[pi];p.measures=normMeasures(p.measures);/* bc-65: 번호가 겹친 마디는 모두 빼고 고친 것 하나만 */var tm0=null;p.measures.forEach(function(x){if(x.n===n&&x.time&&!tm0)tm0=x.time;});p.measures=p.measures.filter(function(x){return x.n!==n;});
+  var nm0={n:n,notes:notes};if(tm0)nm0.time=tm0;p.measures.push(nm0);p.measures.sort(function(a,b){return a.n-b.n;});
   o.raw.unsure=(o.raw.unsure||[]).filter(function(k){return +k!==n;});}
 function rebuild(o,n){try{var ck=checkSong(o.raw);o.check=ck;o.xml=toXML(ck.o);}catch(e){var m=$('bsxEdMsg');if(m){m.className='bsx-stat bad';m.textContent=e.message;}return;}
   confirmScore(o);openEditor(o,n);var m2=$('bsxEdMsg');if(m2){m2.className='bsx-stat ok';m2.textContent=n+'마디를 고쳤어요.';}}

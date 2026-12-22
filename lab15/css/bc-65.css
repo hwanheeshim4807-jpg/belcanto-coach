@@ -29,9 +29,12 @@ html body .phone #view-theory .th-card .v13-thic,html body .phone #view-practice
 html body .phone #view-theory .v13-thdone.v13-thdone{ position:absolute; right:14px; top:14px; margin:0 !important; align-self:auto; }
 /* 연습: 노래 연습은 맨 위 넓은 타일 */
 html body .phone #view-practice .plist #v13PracSong{ grid-column:1 / -1; }
+/* 숨겨 둔 모음 연습은 그대로 숨김 */
+html body .phone #view-practice .plist .prow.prow.prow[data-go="vowel"]{ display:none !important; }
 /* 준비: 하는 순서 번호(알아 두기는 번호 없음) */
 html body .phone #bcPrep .bcp-list{ counter-reset:bcp; }
-html body .phone #bcPrep .bcp-item:not(.bcp-knowrow)::after{ counter-increment:bcp; content:counter(bcp); position:absolute; right:14px; top:14px; min-width:26px; height:26px; border-radius:50%; background:#09131F; color:#fff; font:700 14px/26px "Pretendard Variable",Pretendard,sans-serif; text-align:center; }
+html body .phone #bcPrep .bcp-item:not(.bcp-knowrow){ counter-increment:bcp; }
+html body .phone #bcPrep .bcp-item:not(.bcp-knowrow) .v13-thic::after{ content:counter(bcp); position:absolute; right:14px; top:14px; min-width:26px; height:26px; border-radius:50%; background:#09131F; color:#fff; font:700 14px/26px "Pretendard Variable",Pretendard,sans-serif; text-align:center; }
 html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ background:#fff !important; box-shadow:inset 0 0 0 1.5px #E5E8EB !important; }
 /* 태블릿·PC 가로: 세 칸 */
 @media (min-width:700px) and (min-height:561px){
@@ -44,5 +47,5 @@ html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ backgrou
   html body .phone #view-theory .th-card .txt,html body .phone #view-practice .prow .txt,html body .phone #bcPrep .bcp-list .th-card .txt{ flex:1 1 0 !important; width:auto; min-width:0; }
   html body .phone #view-theory .th-card .t.t,html body .phone #view-practice .plist .prow .t.t,html body .phone #bcPrep .bcp-list .th-card .t.t{ font-size:16px !important; line-height:21px !important; }
   html body .phone #view-theory .th-card .v13-thic,html body .phone #view-practice .plist .prow .ic.ic,html body .phone #bcPrep .bcp-list .th-card .v13-thic.v13-thic{ width:36px !important; height:36px !important; }
-  html body .phone #bcPrep .bcp-item:not(.bcp-knowrow)::after{ position:static; order:-1; flex:none; }
+  html body .phone #bcPrep .bcp-item:not(.bcp-knowrow) .v13-thic::after{ right:10px; top:50%; margin-top:-13px; }
 }

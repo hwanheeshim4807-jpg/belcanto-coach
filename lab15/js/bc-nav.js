@@ -158,7 +158,7 @@
   document.addEventListener('pointermove', function(e){ try { var P = PD; if (!P || e.pointerId !== P.id) return; var dx = e.clientX - P.x;
       if (P.st !== 'drag' && Math.abs(dx) >= 8){ clearTimeout(P.tm); if (P.st === 'hold') pkFire(P.k, 'pointerup', P); P.st = 'drag'; if (P.pt === 'mouse') P.w.style.scrollSnapType = 'none'; }
       if (P.st === 'drag' && P.pt === 'mouse') P.w.scrollLeft = P.l - dx; } catch(er){} }, true);
-  function pkUp(e){ try { var P = PD; if (!P || (e && e.pointerId !== P.id)) return; PD = null; clearTimeout(P.tm); if (P.pt !== 'mouse' && (P.st === 'drag' || (e && e.type === 'pointercancel'))) PL = { l:P.l, t:Date.now() }; /* 3차 리뷰 E11: 손가락으로 끈 때만 기억(탭은 아님) */
+  function pkUp(e){ if (e && e._bcPass) return; /* bc-65: 우리가 보낸 뗌은 그대로 지나감 */ try { var P = PD; if (!P || (e && e.pointerId !== P.id)) return; PD = null; clearTimeout(P.tm); if (P.pt !== 'mouse' && (P.st === 'drag' || (e && e.type === 'pointercancel'))) PL = { l:P.l, t:Date.now() }; /* 3차 리뷰 E11: 손가락으로 끈 때만 기억(탭은 아님) */
       if (P.st === 'wait' && e && e.type === 'pointerup'){ e.stopPropagation(); /* bc-65: 진짜 뗌은 여기서 멈추고, 0.18초 뒤의 뗌만 건반에 */ pkFire(P.k, 'pointerdown', P); setTimeout(function(){ pkFire(P.k, 'pointerup', P); }, 180); }
       else if (P.st === 'drag'){ if (P.pt === 'mouse'){ var w0 = P.w; setTimeout(function(){ if (!PD) w0.style.scrollSnapType = ''; }, 1700); var mv = P.w.scrollLeft - P.l; pkOctSnap(P.w, P.l, Math.abs(mv) > 40 ? (mv > 0 ? 1 : -1) : 0); } } } catch(er){} }
   document.addEventListener('pointerup', pkUp, true); document.addEventListener('pointercancel', pkUp, true);

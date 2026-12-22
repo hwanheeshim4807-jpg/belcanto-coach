@@ -211,7 +211,7 @@ function micBack(){if(document.visibilityState==='hidden')return;if(S.ctx&&S.ctx
 function srAway(){try{if(soundPlaying&&SR.real&&!SR.hid)SR.hid={p:performance.now(),d:Date.now()};}catch(e){}}
 function srBackTo(){try{var h=SR.hid;SR.hid=null;if(!h||!soundPlaying)return;var dP=performance.now()-h.p,dD=Date.now()-h.d;
   if(SR.tempo){if(SR.r0!=null)SR.r0+=dP;SR.t0+=dP;if(SR.muteAt)SR.muteAt+=dP;SR.rpUntil=performance.now()+120;}else SR.t0+=dD;
-  if(soundRestUntil)soundRestUntil+=dD;if(SR.stA){SR.stA+=dD;SR.stP+=dP;}}catch(e){}}
+  if(SR.nm0!=null)SR.nm0+=dP;if(soundRestUntil)soundRestUntil+=dD;if(SR.stA){SR.stA+=dD;SR.stP+=dP;}}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')srAway();else srBackTo();});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){micAway();try{if(SRX2.tok)srExStop();}catch(e){}/* 고침 12-22: 예시 소리 예약도 끔 */}else micBack();});
 window.addEventListener('pageshow',micBack);window.addEventListener('focus',micBack);
@@ -521,17 +521,18 @@ window.finishSinging=function(){
     if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
     var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 좋은 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 나쁜 소리 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});};
-window.buildSegments=function(el){return V3.real&&V3.segs?mergeSegments(V3.segs.map(function(g){return Object.assign({},g);})):_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
+window.buildSegments=function(el){return V3.real&&V3.segs?V3.segs.map(function(g){return Object.assign({},g);})/* bc-65: 묶기는 bc-seg.js가 이미 함(mergeSegments는 이유 표시를 버림) */:_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
 /* bc-65: 쭉 듣기는 다음 구간 시작까지를 한 구간으로(사이 숨도 그대로 이어 들림), 나머지는 앞 0.15초·뒤 0.25초를 더 들려줌 */
 var RV_PRE=0.15,RV_POST=0.25;
-function rvSpan(g){var a=Math.max(0,g.from-RV_PRE),b=Math.min(V3.take.dur,g.to+RV_POST);return{a:a,b:Math.max(a+0.05,b)};}
+function rvSpan(g){var a=Math.max(0,g.from-RV_PRE),b=Math.min(V3.take.dur,g.to+RV_POST);/* 이어 듣기에서 맞닿은 구간은 겹쳐 들리지 않게 앞 구간이 끝난 데서 */
+  var k=(reviewMode==='group'||reviewMode==='queue')?reviewQueue.indexOf(voiceSegments.indexOf(g)):-1,p=k>0?voiceSegments[reviewQueue[k-1]]:null;if(p&&g.from>=p.to-0.01&&g.from-p.to<RV_PRE+RV_POST)a=Math.min(g.to,p.to+RV_POST);return{a:a,b:Math.max(a+0.05,b)};}
 window.segMs=function(g){if(!(V3.real&&V3.take))return _dSegMs.apply(this,arguments);
   if(reviewMode==='all'){var n=voiceSegments[voiceSegments.indexOf(g)+1];return Math.max(400,((n?n.from:g.to)-g.from)*1000);}
   var s=rvSpan(g);return Math.max(400,(s.b-s.a)*1000);};
 window.reviewTone=function(hz){if(!(V3.real&&V3.take))return _dReviewTone.apply(this,arguments);var g=voiceSegments[reviewCurrent];if(!g)return;
   VOICE_ST=stFor(g.hz);
   if(reviewMode==='all'){/* bc-65: 처음부터 쭉 = 녹음을 한 번에 틀고, 구간이 바뀌어도 소리는 다시 시작하지 않음 */
-    if(!(reviewQueuePos>0&&V3.allOn&&BCTake._src.length)){BCTake.playSeg(V3.take,{a:g.from,b:voiceSegments[voiceSegments.length-1].to});V3.allOn=true;}}
+    if(!(reviewQueuePos>0&&V3.allOn)){BCTake.playSeg(V3.take,{a:g.from,b:voiceSegments[voiceSegments.length-1].to});V3.allOn=true;}}
   else{V3.allOn=false;var sp=rvSpan(g);BCTake.playSeg(V3.take,sp);/* 뚝 끊기지 않게 앞뒤를 부드럽게 */
     try{var rg=window.BCReplay&&BCReplay.last&&BCReplay.last.g;if(rg){var rt=rg.context.currentTime+0.05,rv=rg.gain.value,re=rt+sp.b-sp.a;rg.gain.setValueAtTime(0.0001,rt);rg.gain.linearRampToValueAtTime(rv,rt+0.06);rg.gain.setValueAtTime(rv,Math.max(rt+0.07,re-0.15));rg.gain.linearRampToValueAtTime(0.0001,re);}}catch(e){}}
   if(g.f0){var nn=noteOf(g.f0);voiceGauge.set(g.f0,nn.f,nn.n,true);$('voiceHzNote').textContent='기준 '+nn.n+' '+nn.f.toFixed(1)+' Hz 근처';}};
@@ -860,7 +861,7 @@ function srSummary(res){var n=res.length,ok=res.filter(function(r){return r.q===
   /* 기존 낮음·높음 문구 그대로 */
   var tip=ok===n?'좋아요. 반음 올려서 더 해 봐요.':low>high?'낮은 음이 많아요. 숨을 더 채우고, 소리를 위에서 내려 받듯 생각해요.':high>low?'높은 음이 많아요. 힘을 빼고, 숨을 천천히 내보내요.':(low||high)?'피아노 음을 한 번 더 듣고 가운데에 맞춰 불러요.':none?'휴대폰을 입 가까이 두고, 끊지 말고 이어 불러요.':'';
   if(brief&&ok<n&&line!=='소리가 안 들렸어요')tip=brief+(low>high?' → 숨을 더 채워요':high>low?' → 힘을 빼요':'');
-  return{line:line,tip:tip,ok:ok,n:n};}
+  return{line:line,tip:tip,ok:ok,n:n,brief:brief};}
 function srRoundEnd(now){if(soundRestUntil)return;/* 고침 fb7b 12-13: 쉬는 중에 판 끝 처리가 또 불리면 반음을 한 번 더 올리지 않음(한 판 = 반음 하나) */var R=SR.rres;srPaint(R);SR.idx=SOUND_PATTERNS[soundPattern].notes.length;if(window.BCSound)BCSound.stop();
   /* 고침 최종리뷰 12-13(알토 3): 이어 부르기는 결과를 보고 감 —
      ① 이번 판에 소리가 절반 넘게 없었거나, 목 조임 판정이 여러 음에서 나왔거나, 절반 넘게 소리가 없거나 많이 벗어났으면 거기서 멈추고 '여기까지 좋아요'
@@ -868,7 +869,7 @@ function srRoundEnd(now){if(soundRestUntil)return;/* 고침 fb7b 12-13: 쉬는 �
      ③ 목이 뻐근한 날(BCDay.light)에는 이어 부르기를 쓰지 않음(srChainOn) */
   if(soundPattern==='range'||srChainOn()){var S1=srSummary(R),n=R.length||1,none=R.filter(function(r){return r.q==='none';}).length,bad=R.filter(function(r){return r.q==='bad';}).length,
       thr=(SRX.thr||0)+(n<7&&SRX.thr?(SRX.thrP||0):0)/* 음이 적은 판(도미솔)은 앞 판과 이어서 셈 */,fail=none*2>n?'none':(thr>=2?'throat':((none+bad)*2>n?'off':'')),lo=rangeForPart().lo,rest=function(next,txt){soundNextStart=next;soundRestUntil=now+2600;
-        $('toneStatus').textContent=S1.line;$('toneFix').textContent=txt;$('soundPos').textContent='쉬는 중';$('toneCard').className='tone-card '+(S1.ok===S1.n?'q-good':'q-warn');markPiano(null);buzz();};
+        $('toneStatus').textContent=S1.line;$('toneFix').textContent=(S1.ok<S1.n&&S1.brief?S1.brief+' · ':'')+txt;$('soundPos').textContent='쉬는 중';$('toneCard').className='tone-card '+(S1.ok===S1.n?'q-good':'q-warn');markPiano(null);buzz();};
     SRX.thrP=SRX.thr||0;SRX.thr=0;SRX.buf=[];SRX.rn=(SRX.rn||0)+1;
     if(fail){SRX.end=fail;}
     else if(SRX.dir===-1){if(SRX.downLeft>0&&soundStartMidi-2>=lo){SRX.downLeft--;rest(soundStartMidi-2,'쉬어요. 이제 내려와요. 다음은 '+absName(soundStartMidi-2)+'부터 불러요.');return;}SRX.end='done';}
