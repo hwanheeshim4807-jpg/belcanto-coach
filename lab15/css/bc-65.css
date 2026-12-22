@@ -53,10 +53,10 @@ html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ backgrou
 }
 
 /* ---------- 12-22(사용자): 휴대폰 세로 '부르면서 확인하기' 해부도 크게·가운데 ----------
-   그림 판을 화면 폭 가까이 넓히고, 높이는 화면 높이에서 아래 글·단추 자리(360px)를 뺀 만큼. 작은 폰은 예전 크기(50dvh)보다 작아지지 않음 */
+   그림 판을 화면 폭 가까이 넓히고, 높이는 화면 높이에서 아래 글·단추 자리(374px, 안내 두 줄일 때)를 뺀 만큼 — 음 이름·막대가 단추 밑으로 숨지 않음 */
 @media (orientation:portrait) and (max-width:699px){
   .phone.fb6v #view-voice #voiceCard .anat-wrap{ width:calc(100% + 24px) !important; max-width:none !important; margin-left:-12px !important; margin-right:-12px !important; }
-  .phone.fb6v #view-voice:not(.reviewing) .xr-host{ height:min(max(calc(50dvh - var(--bcsa) * 0.45), calc(100dvh - 360px - var(--bcsa))), calc((100vw - 16px) * 1.265)); }
+  .phone.fb6v #view-voice:not(.reviewing) .xr-host{ height:min(max(230px, calc(100dvh - 374px - var(--bcsa))), calc((100vw - 16px) * 1.265)); }
 }
 /* 부르는 동안에는 음 이름을 가리던 '사용법' 단추를 숨김(부르기 전에는 그대로) */
 body:has(.phone.fb6v.v13-singing) #bcptBtn.on{ display:none; }
