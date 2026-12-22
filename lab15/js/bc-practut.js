@@ -94,7 +94,7 @@
   function rects(view, top){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
     for (k = 0; k < list.length; k++) a.push(list[k]);
     for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; out.push(e.getBoundingClientRect()); } return out; }
-  function hit(R, x, y, w, h){ for (var k = 0; k < R.length; k++){ var r = R[k]; if (r.right > x + 1 && r.left < x + w - 1 && r.bottom > y + 1 && r.top < y + h - 1) return true; } return false; }
+  function hit(R, x, y, w, h){ for (var k = 0; k < R.length; k++){ var r = R[k]; if (r.right > x - 6 && r.left < x + w + 6 && r.bottom > y + 1 && r.top < y + h - 1) return true;/* bc-65: 옆 단추와 6px 띄움 */ } return false; }
   function target(s){
     if (s.sel === CTA) return $('ctaBtn');
     if (s.sel === BTN) return btn;

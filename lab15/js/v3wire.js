@@ -570,7 +570,7 @@ function vfInitFig(){var F=FIG.voice;if(!F||F.vfInit)return;F.vfInit=1;
   /* 숨 섞임 안개를 이 그림에서만 빨갛게(예전 파랑 → 문제 부위 빨강) */
   var g=F.host.querySelector('radialGradient[id$="mistg"]');if(g)[].forEach.call(g.querySelectorAll('stop'),function(s){s.setAttribute('stop-color','#ff4b3e');});
   /* 위아래를 조금 잘라 머리~횡격막을 크게(예전 그림처럼) */
-  var svg=F.host.querySelector('svg');if(svg){svg.setAttribute('viewBox','14 14 308 390');svg.style.overflow='visible';}/* bc-65(사용자 12-22): 둘레 빈 곳을 잘라 몸을 더 크게(이름표 자리 x17~310은 그대로 보임) */}
+  var svg=F.host.querySelector('svg');if(svg){svg.setAttribute('viewBox','14 9 308 390');svg.style.overflow='visible';}/* bc-65(사용자 12-22): 둘레 빈 곳을 잘라 몸을 더 크게(이름표 자리 x17~310은 그대로 보임) */}
 function vfLoop(){VF.raf=0;if(!VF.on)return;var now=performance.now();
   if(V3.real&&voicePlaying&&!V3.analyzing&&now-VF.last>33){VF.last=now;draw2(0.6,VOICE_ST?'out':'');}
   if(now-(VF.lt||0)>50){VF.lt=now;try{vfLabel();}catch(e){console.warn(e);}}
