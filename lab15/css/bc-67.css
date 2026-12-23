@@ -179,3 +179,5 @@ html body .phone #view-vowel .dx-result, html body .phone #view-vowel .dx-result
 html body .phone #view-vowel .dx-result p{ color:#333D4B !important; }
 html body .phone #view-vowel .dx-result button{ min-height:44px; }
 @media (max-width:340px){ #view-vowel .drill-row,#view-vowel .dx-vrow{ gap:4px !important; } }
+/* 준비·이론 상세는 마이크를 쓰지 않음 — 알림 띠가 운동·주제 이름을 덮던 것: 이 두 화면에서만 숨김(부르는 화면에서는 그대로) */
+html:is([data-v13x="neck"],[data-v13x="theory-detail"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ display:none !important; }
