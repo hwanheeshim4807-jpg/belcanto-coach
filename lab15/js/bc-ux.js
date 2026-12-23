@@ -385,9 +385,8 @@ function bcFeedbackUrl(){
       items[i].classList.add('bc-stagger-item');
       items[i].style.setProperty('--bc-i', n++);
     }
-    view.classList.remove('bc-stagger');
-    void view.offsetWidth; /* 탭 바꿀 때마다 다시 */
-    if (!(window.BCChar && BCChar.reduced())) view.classList.add('bc-stagger');
+    /* bc-67: 떠오르기는 css에서 꺼 두어(12-13) 다시 시작시킬 움직임이 없음 → 강제 배치 없이 표시만 */
+    view.classList.toggle('bc-stagger', !(window.BCChar && BCChar.reduced()));
   }
 
   /* ---------- 7) 소리 내기 캐릭터 안내(화면 쪽만, 소리·박자 코드는 안 건드림) ----------

@@ -12,6 +12,9 @@
 .v13ob-sweep::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; border-radius:9999px; background:#FF8369; }
 @keyframes bc67Sweep{ from{ transform:translateX(0); } to{ transform:translateX(100%); } }
 
+/* 파트 테스트 결과 큰 글: 가로에서는 한 줄로(두 줄이면 화면이 밀림) */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ .v13ob-big br{ display:none; } }
+
 /* ---------- 오늘: 단계가 늘었을 때만 막대 칸 → 달력 오늘 불꽃 → 큰 불꽃 차례로 ---------- */
 .v13t-prog i{ position:relative; overflow:hidden; transition:none; }
 .v13t-prog i.on.bc67-new{ background:#E5E8EB; }
@@ -44,6 +47,14 @@
 #bcPrep .v13-les-seg i{ overflow:hidden; }
 #bcPrep .bcp-fill{ display:block; width:100%; height:100%; border-radius:inherit; background:#09131F; transform:scaleX(0); transform-origin:0 50%; }
 
+/* 안내를 말하는 동안에는 동작 표시(화살표·물결·'브르르')를 안 보이게 — 동작이 시작되면 bc-prep.js가 bcp-wait를 뗌 */
+#bcPrep .bcp-stage.bcp-wait .bcp-fx{ visibility:hidden; }
+#bcPrep .bcp-stage.bcp-wait .bc-fx2 *{ transition:none !important; } /* 이 장면에 없는 표시가 옅어지며 비치지 않게 */
+
+/* ---------- 앱 안내 3장: 부르기 전에 숨어 있는 음 게이지를 그 장에서만 보여 줌(v3.html mCoachRender) ---------- */
+html body .phone.fb6v.coach-gauge #view-voice:not(.reviewing) #voiceCard .pitch-panel:not(#_){ display:flex !important; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .phone.fb6v.coach-gauge #view-voice:not(.reviewing) #voiceCard .pitch-panel:not(#_){ display:block !important; } }
+
 /* ---------- 숨 쉬기 결과를 닫을 때: 뒤의 시트는 바로 치우고 결과 층만 옅어짐(js/v3breath.js fbLeave) ---------- */
 .sheet.bc67-cut,.sheet-dim.bc67-cut{ transition:none !important; }
 .brf{ transition:opacity .18s ease; }
@@ -56,3 +67,5 @@
 html[data-reduced="1"] :is(.v13t-c.on.bc67-new svg,.v13t-flame.pop svg,.v13ob-sweep){ animation:none !important; }
 html[data-reduced="1"] .v13t-prog i.bc67-new::before{ animation:none !important; }
 html[data-reduced="1"] .brf{ transition:none; }
+/* 숨 쉬기 결과의 '다음'도 다른 큰 단추처럼 알약·700 */
+.brf .brf-btn{ border-radius:9999px; font-weight:700; }

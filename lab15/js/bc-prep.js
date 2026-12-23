@@ -30,7 +30,7 @@
     { id:'straw', t:'빨대 사이렌', d:'낮은 음에서 높은 음으로', pose:'straw', fx:'wind', reps:3,
       icon:'<path d="M5 19 16 6"/><path d="M19 15V5M15.5 8.5 19 5l3 3.5" transform="translate(-1 0)"/>',
       say:'빨대를 물고 “우—” 해요. 낮은 음에서 높은 음으로 미끄러지듯 올라가요.', doSay:'같이 해요. 소리를 따라 위로, 다시 아래로.',
-      ph:[['bite',2,'빨대를 물어요',{s:1.3,y:6}],['up',3,'낮은 음에서 위로 올라가요',{s:1.3,y:6}],['down',3,'다시 아래로 내려와요',{s:1.3,y:6}]] },
+      ph:[['bite',2,'빨대를 물거나 입술을 오므려요',{s:1.3,y:6}],['up',3,'“우—” 편한 데까지만 올라가요',{s:1.3,y:6}],['down',3,'다시 아래로 내려와요',{s:1.3,y:6}]] },
     { id:'hum', t:'허밍', d:'입 다물고 “음—”', pose:'hum', fx:'wave', reps:3,
       icon:'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>',
       say:'입술을 가볍게 닫고 “음—” 해요. 입술과 코 둘레가 울리면 돼요.', doSay:'같이 해요. 들이쉬고, “음—”.',
@@ -38,7 +38,7 @@
     { id:'trill', t:'입술 떨기', d:'입술을 붙이고 “브르르”', pose:'trill', fx:'wave', reps:3,
       icon:'<path d="M3 12l2.5-4 3 8 3-8 3 8 3-8 2.5 4"/>',
       say:'입술을 가볍게 붙이고 바람을 불어 “브르르” 떨어요. 볼을 손가락으로 받치면 쉬워요.', doSay:'같이 해요. 들이쉬고, “브르르”.',
-      ph:[['in',2,'숨을 들이쉬어요',{s:1.3,y:8,p:'breath'}],['close',2,'입술을 가볍게 붙여요',{s:1.3,y:8}],['trill',4.5,'“브르르” 불어요',{s:1.3,y:8}]] },
+      ph:[['in',2,'숨을 들이쉬어요',{s:1.3,y:8,p:'breath'}],['close',2,'입술을 붙여요. 안 되면 볼을 받쳐요',{s:1.3,y:8}],['trill',4.5,'“브르르” 불어요',{s:1.3,y:8}]] },
     { id:'jaw', t:'턱 내리기', d:'턱 힘을 빼고 아래로', pose:'jaw', fx:'jaw', reps:4,
       icon:'<path d="M6 6c0 5 2.5 8 6 8s6-3 6-8"/><path d="M12 14v6M9 17.5l3 3 3-3"/>',
       say:'손을 턱에 대요. 하품하듯 턱을 천천히 아래로 내려요.', doSay:'같이 해요. 내리고, 다시 올려요.',
@@ -67,7 +67,7 @@
         '<div class="v13-les-fig bcp-fig" id="bcpFig"><div class="bcp-stage" id="bcpStage"></div>' +
           '<p class="bcp-cap" id="bcpCap" aria-live="polite"></p><span class="bcp-sec" id="bcpSec"></span></div>' +
         '<div class="v13-les-say"><p class="v13-les-line" id="bcpLine" aria-live="polite"></p>' +
-          '<button type="button" class="v13-les-snd press" id="bcpSnd" aria-label="다시 듣기"><span aria-hidden="true">🔊</span></button></div>' +
+          '<button type="button" class="v13-les-snd press" id="bcpSnd" aria-label="다시 듣기">' + (window.BC_SPK || '') + '</button></div>' +
         '<div class="v13-les-acts"><div class="v13-les-nav"><button type="button" class="v13-les-prev press" id="bcpPrev">‹ 이전</button>' +
           '<button type="button" class="v13-les-next press" id="bcpNext">다음 ›</button></div></div>' +
       '</div></div>';
@@ -103,16 +103,25 @@
       l.connect(lg); lg.connect(tg.gain); lp.connect(tg); tg.connect(g); l.start(t); l.stop(t + dur + 0.05); keep(l); }
     else lp.connect(g);
     g.connect(outNode(c)); o.start(t); o.stop(t + dur + 0.05); keep(o); }
-  function sirenHz(){ var lo = male() ? 110 : 220, hi = male() ? 330 : 660;
-    try { if (window.BCPass && window.BCDrill && typeof voiceGuess !== 'undefined'){ /* 예전 준비 카드와 같은 음역 */ } } catch(e){}
+  function hzOf(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  /* bc-67 2차: 사이렌 높이 = 파트·잰 음역·목 상태별 값(js/v3prep.js BCPass.siren). 목을 푸는 첫 소리라
+     그 파트의 초보 연습 꼭대기와 예전 시범(남 미4 · 여 미5)보다 높이 올라가지는 않음 */
+  function sirenMidi(){ var top = male() ? 64 : 76, lo = male() ? 45 : 57, hi = top;
+    try { if (window.BCPass && BCPass.siren){ var r = BCPass.siren(); lo = r.lo; hi = Math.min(r.hi, top);
+      var P = (typeof partRangeFor === 'function' && typeof partVal !== 'undefined') ? partRangeFor(partVal, 'beginner') : null;
+      if (P && !(window.BCDay && BCDay.unknown())) hi = Math.min(hi, P.hi);
+      if (hi < lo + 5) lo = hi - 5; } } catch(e){}
     return [lo, hi]; }
+  function sirenHz(){ var m = sirenMidi(); return [hzOf(m[0]), hzOf(m[1])]; }
+  /* 허밍 시범: 예전 높이(남 라3 · 여 레4)를 넘지 않게, 낮은 파트는 그 파트의 편한 음으로(바리톤 파3 · 베이스 레3) */
+  function humHz(){ var m = male() ? 57 : 62; try { var V = VOICES[BCPrefs.voice()]; if (V && V.def) m = Math.min(m, V.def); } catch(e){} return hzOf(m); }
   function schedule(c, x, kind, t, dur){
     var f0 = male() ? 146.8 : 293.7, R = sirenHz();
     if (kind === 'in') sNoise(c, t, dur, 1400, 0.7, 0.06);
     else if (kind === 's') sNoise(c, t, dur, 6500, 1.2, 0.18);
     else if (kind === 'up') sGlide(c, t, dur, R[0], R[1], 0.16);
     else if (kind === 'down' && x.id === 'straw') sGlide(c, t, dur, R[1], R[0], 0.16);
-    else if (kind === 'hum') sTone(c, t, dur, f0 * (male() ? 1.5 : 1), 1100, 0.34, 0); /* 1차 리뷰 B1: 허밍 시범이 휴대폰 스피커에서도 들리게 */
+    else if (kind === 'hum') sTone(c, t, dur, humHz(), 1100, 0.34, 0); /* 1차 리뷰 B1: 허밍 시범이 휴대폰 스피커에서도 들리게 */
     else if (kind === 'trill'){ sTone(c, t, dur, f0, 900, 0.2, 24); sNoise(c, t, dur, 900, 0.8, 0.03); }
     else if (kind === 'down') sGlide(c, t, Math.min(dur, 0.9), 330, 196, 0.07);
     else if (kind === 'back') sGlide(c, t, Math.min(dur, 0.9), 196, 330, 0.07);
@@ -255,19 +264,40 @@
   function bar(){ var x = EX[ST.ex], n = x ? nSc(x) : 3, h = ''; for (var i = 0; i < n; i++) h += '<span class="v13-les-seg' + (i < ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i>' + (i === ST.step ? '<em class="bcp-fill"></em>' : '') + '</i></span>';
     $('bcpBar').innerHTML = h; $('bcpNum').textContent = ST.step < n ? (ST.step + 1) + '/' + n : '끝'; }
   function markWarm(){ try { if (window.BCToday && BCToday.setWarm){ BCToday.setWarm(); return; } } catch(e0){} try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
+  /* bc-67 2차(사용자): 다섯 가지를 그날 모두 끝내면(순서 상관없음) 하루 한 번 연습 기록에 남김 → 달력·불꽃·연속 일수.
+     그날 끝낸 것은 bc3_habits_prep = {d:날짜, ids:[...]}에 적어 앱을 껐다 켜도 이어짐. 날짜가 바뀌면 새로 시작.
+     이름이 bc3_habits로 시작하는 까닭: 설정의 '연습 기록 초기화'가 함께 지움(js/v3wire.js BCResetAll) */
+  var DKEY = 'bc3_habits_prep';
+  var DID = {}; /* 오늘 동작 장면이 하나라도 끝까지 돈 운동 — 이것이 없으면('다음'만 눌러 넘김) 기록에는 세지 않음. 1/3은 전과 같음 */
+  if (typeof window.BCResetAll === 'function'){ var _reset = window.BCResetAll; window.BCResetAll = function(){ DID = {}; return _reset.apply(this, arguments); }; } /* 연습 기록 초기화를 하면 이것도 비움 */
+  function dayOf(t){ var d = t == null ? new Date() : new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function rd(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+  function markOne(id){
+    try {
+      var day = dayOf(); if (DID[id] !== day) return;
+      var m = rd(DKEY), ids = (m && m.d === day && m.ids && m.ids.length) ? m.ids : [], i, L;
+      if (ids.indexOf(id) < 0) ids.push(id);
+      localStorage.setItem(DKEY, JSON.stringify({ d:day, ids:ids }));
+      for (i = 0; i < EX.length; i++) if (ids.indexOf(EX[i].id) < 0) return;
+      L = rd('bc3_log') || []; /* 오늘 이미 남겼으면(옛 준비 카드로 남긴 것도) 다시 안 남김 */
+      for (i = L.length - 1; i >= 0; i--) if (L[i] && L[i].k === 'warm' && typeof L[i].t === 'number' && dayOf(L[i].t) === day) return;
+      if (!window.BCWire || !BCWire.log) return;
+      BCWire.log('warm', { all:EX.length }); localStorage.setItem('bc3_warmlog', JSON.stringify(day));
+    } catch(e){ if (window.console) console.warn(e); }
+  }
   /* 장면 하나의 소리·동작을 한 번만 재생하고 마지막 모습으로 멈춤 */
   function playScene(x, i){
     stopRun();
     var ph = x.ph[i], kind = ph[0], dur = ph[1], c = actx(), r = { raf:0, tm:0 }, T0 = 0, wall0 = performance.now() + 120, useCtx = !!c;
     ST.run = r; LOG.starts++;
     $('bcpStage').classList.add('bcp-sync'); $('bcpFig').classList.add('running');
-    sceneShow(x, i, false);
+    sceneShow(x, i, false); drawFx(x, kind, 0, 0); void $('bcpStage').offsetWidth; $('bcpStage').classList.remove('bcp-wait');
     if (c){ try { if (c.state !== 'running' && c.resume) c.resume(); } catch(e){} T0 = c.currentTime + 0.12; try { schedule(c, x, kind, T0, dur); } catch(e2){} }
     function now(){ if (useCtx && c.state === 'running') return c.currentTime - T0; return (performance.now() - wall0) / 1000; }
     function frame(){
       if (ST.run !== r) return;
       var t = now(); LOG.lastT = t; LOG.frames++;
-      if (t >= dur){ drawFx(x, kind, 1, dur); segFill(1); ST.played = true; ST.run = null; stopNodes(); $('bcpFig').classList.remove('running'); return; }/* 멈춤: 다음으로 넘어가지 않음 */
+      if (t >= dur){ drawFx(x, kind, 1, dur); segFill(1); ST.played = true; DID[x.id] = dayOf(); ST.run = null; stopNodes(); $('bcpFig').classList.remove('running'); return; }/* 멈춤: 다음으로 넘어가지 않음 */
       if (t < 0) t = 0;
       drawFx(x, kind, t / dur, t); segFill(reduced() ? 1 : t / dur);
       if (document.hidden) r.tm = setTimeout(frame, 250); else r.raf = requestAnimationFrame(frame);
@@ -287,14 +317,14 @@
       var st0 = $('bcpStage'), o3 = x.ph[ST.step][3] || {}, wp = o3.p || x.pose, pk = wp + (o3.nofx ? '/n' : ''); if (st0.getAttribute('data-ex') !== x.id || st0.getAttribute('data-pk') !== pk){ mountStage(x, (wp === x.pose && !o3.nofx) ? undefined : wp, o3.nofx); st0.setAttribute('data-ex', x.id); st0.setAttribute('data-pk', pk); }
       next.textContent = '다음 ›';
       var ex = ST.ex, step = ST.step;
-      st0.classList.add('bcp-sync'); sceneShow(x, step, false);
+      st0.classList.add('bcp-sync', 'bcp-wait'); /* bc-67 2차: 화살표·물결은 동작이 시작될 때 나옴(css/bc-67-day.css) */ sceneShow(x, step, false);
       say(x.ph[step][2], function(){ if (ST.ex !== ex || ST.step !== step) return;
         /* 1차 리뷰 A3: 소리 내는 장면은 3·2·1 뒤에 시작 */
         var k = x.ph[step][0], snd = (k === 's' || k === 'up' || k === 'hum' || k === 'trill');
         if (snd && window.BCCount && BCCount.run){ BCCount.run({ beat:0.7, alive:function(){ return ST.ex === ex && ST.step === step; } }, function(){ playScene(x, step); }); }
         else playScene(x, step); });
     } else {
-      mountStage(x, 'praise'); $('bcpStage').removeAttribute('data-ex'); markWarm();
+      mountStage(x, 'praise'); $('bcpStage').removeAttribute('data-ex'); markWarm(); markOne(x.id);
       var last = ST.ex === EX.length - 1;
       next.textContent = ST.all ? (last ? '끝내기' : '다음: ' + EX[ST.ex + 1].t + ' ›') : '목록으로';
       $('bcpCap').textContent = '잘했어요!';
@@ -332,7 +362,7 @@
   /* ---------- 큰 단추: 전부 이어서 하기 ---------- */
   var ALL_T = '준비 시작하기'; /* 1차 리뷰 B2: 큰 단추 이름은 bc-57 그대로 */
   function ctaLabel(){ try { var b = $('ctaBtn'); if (!b || typeof current === 'undefined' || current !== 'neck') return;
-    var tx = b.textContent; if (tx === '준비 시작하기' || tx === '풀기 시작하기' || tx === '연습으로 돌아가기') b.textContent = ALL_T; } catch(e){} }
+    var tx = b.textContent; if (tx === '풀기 시작하기' || tx === '연습으로 돌아가기') b.textContent = ALL_T;/* bc-67: 이미 그 글이면 다시 넣지 않음(0.4초마다 앱 전체 모양을 다시 계산했음) */ } catch(e){} }
   setInterval(function(){ if (!document.hidden) ctaLabel(); }, 400);
   /* 예전 '첫 카드 시작' 길(큰 단추·노래 탭 흐름)은 모두 '전부 이어서 하기'로 */
   document.addEventListener('click', function(e){
@@ -344,7 +374,7 @@
   document.addEventListener('click', function(e){ var t = e.target && e.target.closest && e.target.closest('.tab'); if (t) tabClick = Date.now(); }, true);
   function warmDoneNow(){ try { return !!(window.BCToday && BCToday.warmDone && BCToday.warmDone()); } catch(e){ return false; } }
   function stagger(){ var it = root.querySelectorAll('.bcp-item'); for (var i = 0; i < it.length; i++){ it[i].classList.add('bc-stagger-item'); it[i].style.setProperty('--bc-i', i); }
-    view.classList.remove('bc-stagger'); void view.offsetWidth; view.classList.add('bc-stagger'); }
+    view.classList.add('bc-stagger');/* bc-67: css에서 끈 움직임이라 강제 배치를 하지 않음 */ }
   if (typeof window.show === 'function'){
     var _show = window.show;
     window.show = function(name){
@@ -365,7 +395,7 @@
     window.stopAll = function(){ try { if (ST.run){ stopRun(); hush(); ST.tok++; } } catch(e){} return _sa.apply(this, arguments); };
   }
   document.addEventListener('visibilitychange', function(){ /* bc-67: 동작 중뿐 아니라 말하는 중·세는 중에 떠나도 멈춤(끝난 장면은 그대로 둠) */
-    if (document.hidden && ST.ex >= 0 && ST.step < nSc(EX[ST.ex]) && !ST.played){ stopRun(); countOff(); hush(); ST.tok++; $('bcpCap').textContent = '다시 듣기를 누르면 이어서 해요'; } });
+    if (document.hidden && ST.ex >= 0 && ST.step < nSc(EX[ST.ex]) && !ST.played){ stopRun(); countOff(); hush(); ST.tok++; $('bcpStage').classList.add('bcp-wait'); $('bcpCap').textContent = '다시 듣기를 누르면 이어서 해요'; } });
   mode('list'); stagger();
-  window.BCPrep = { open:open, close:close, runAll:runAll, isOpen:isOpen, state:ST, log:LOG, list:EX };
+  window.BCPrep = { sirenMidi:sirenMidi, humHz:humHz, open:open, close:close, runAll:runAll, isOpen:isOpen, state:ST, log:LOG, list:EX };
 })();

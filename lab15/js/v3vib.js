@@ -212,7 +212,9 @@ function afterStop(){try{vb8End();}catch(e){}if(S.lastD&&S.shown){path.setAttrib
 
 var _dc=window.drillCta;
 window.drillCta=function(key){if(key!=='vibrato'||!window.BCMic)return _dc.apply(this,arguments);
-  var st=drillState.vibrato;if(st.running){window.stopDrill('vibrato');return;}
+  var st=drillState.vibrato;if(st.running){var hd=S.on;window.stopDrill('vibrato');
+    if(hd&&VB.res&&VB.res.hidden)vb8Msg('none','소리를 거의 못 쟀어요');/* 2차: 소리 없이 멈추면 말없이 돌아가던 것 — 턱 열기와 같은 한 줄 */return;}
+  if(VB.res&&!VB.res.hidden&&VB.res.classList.contains('none'))vbRes(null);
   stopDrills();st.running=true;st.start=performance.now();ctaBtn.textContent='그만하기';ctaBtn.classList.add('weak');micStart();};
 var _sd=window.stopDrill;
 window.stopDrill=function(key){if(key!=='vibrato')return _sd.apply(this,arguments);
@@ -480,10 +482,12 @@ function vb8Live(tn,M){if(!VB.g||VB.ex)return;var now=performance.now(),red=vbRe
   VB.lv=vbPaths(segs);vbPartLabel(VB.open>0.4,VB.curQ==='bad');vbPose(VB.open,now/1000);}
 function vbHasCnt(){for(var k in VB.cnt)return true;return false;}
 function vbFinal(){var best=null,n=0;for(var k in VB.cnt){n+=VB.cnt[k];if(!best||VB.cnt[k]>VB.cnt[best])best=k;}VB.cnt={};VB.silT=0;if(!best||n<10)return;
-  var r=RES[best]||['warn','다시 해 봐요'];vbRes(r[0],r[1]);VB.last={k:best,q:r[0],t:Date.now()};}
+  var r=RES[best]||['warn','다시 해 봐요'];vbRes(r[0],r[1]);VB.last={k:best,q:r[0],t:Date.now()};vbTint(r[0]);}
+/* 2차: 결과가 뜨면 남은 물결도 결과 색으로(마지막 순간 색이 남아 '초록 결과 + 노랑 물결'이 되던 것) */
+function vbTint(q){if(!VB.P[q])return;S.pts.forEach(function(p){if(p.k!=null)p.k=q;});var d='',k;for(k in VB.P){d+=VB.P[k].getAttribute('d')||'';VB.P[k].setAttribute('d','');}VB.P[q].setAttribute('d',d);}
 function vbRes(q,txt){if(!VB.res)return;if(!q){VB.res.hidden=true;return;}VB.res.className='vb8-res '+q;VB.res.innerHTML=(RIC[q]||'')+'<span>'+txt+'</span>';VB.res.hidden=false;}
 function vb8Msg(q,txt){vbRes(q==='bad'?'none':q,txt);}
-function vb8End(){if(vbHasCnt())vbFinal();VB.open=0;vbPose(0,performance.now()/1000);}
+function vb8End(){if(vbHasCnt())vbFinal();if(VB.last&&VB.res&&!VB.res.hidden&&VB.res.classList.contains(VB.last.q))vbTint(VB.last.q);VB.open=0;vbPose(0,performance.now()/1000);}
 /* ---------- 예시: 성악가 녹음 2.4초 + 초록 물결 ---------- */
 function exPick(){var v=voiceId(),V=typeof VOICES!=='undefined'&&VOICES[v];var fem=V?!!V.female:!/tenor|baritone|bass/.test(v);return fem?EXC.f:EXC.m;}
 function exLoad(E2,c){if(VB.buf[E2.src])return VB.buf[E2.src];VB.buf[E2.src]=fetch(E2.src).then(function(r){if(!r.ok)throw new Error('no');return r.arrayBuffer();}).then(function(a){return c.decodeAudioData(a);});

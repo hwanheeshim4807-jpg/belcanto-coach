@@ -131,9 +131,9 @@ function exAt(tl,t){var o={dy:0,col:COL.good,arrow:'',voice:false,now:null,done:
 function segAt(D,t){for(var k=D.segs.length-1;k>=0;k--){var s=D.segs[k];if(t>=s.t0&&t<s.t1)return s;if(s.t1<=t)break;}return null;}
 function nRounds(){try{return BCDrills.plan('larynx').N;}catch(e){return 5;}}
 
-var shownRes=false;
+var shownRes=false,noSnd=false;/* noSnd: 소리 없이 멈춤 → 한 줄만 */
 function tick(){
-  if(!view.classList.contains('on')){shownRes=false;return;}
+  if(!view.classList.contains('on')){shownRes=false;noSnd=false;return;}
   var D=window.BCDrills&&BCDrills.DS?BCDrills.DS.larynx:null,t=ctxT(),rm=reduced();
   var tgt=0,col=COL.idle,arrow='',voice=false,now=null,doneAll=false,dim=true,rtxt='',pk='stable';/* pk: 고침 12-13 anat 그림 */
   if(D&&D.run){S.ex=null;dim=false;if(!S.wasRun){S.raised={};S.wasRun=true;}var seg=t!=null?segAt(D,t):null,N=nRounds();
@@ -153,10 +153,14 @@ function tick(){
   paint(S.dy,col,arrow,voice&&!rm);picPaint(S.dy,col,arrow,voice&&!rm,pk,!dim);setBars(now,doneAll,dim);
   if(roundP.textContent!==rtxt)roundP.textContent=rtxt;
   /* 결과: 원래 결과 카드가 보이는 동안만 내 판 */
-  var on=!!(oldRes&&oldRes.style.display!=='none'&&!(D&&D.run));
-  if(on&&!shownRes)verdict(D);res.hidden=!on;shownRes=on;view.classList.toggle('lx-done',on);}
+  var on=!!((noSnd||(oldRes&&oldRes.style.display!=='none'))&&!(D&&D.run));
+  var chg=on!==shownRes;if(on&&!shownRes)verdict(D);res.hidden=!on;shownRes=on;
+  if(chg)setTimeout(function(){try{BCPracTut.place();}catch(e){}},0);/* 결과가 뜨면 '사용법' 단추가 1초를 기다리지 않고 바로 비켜남 */view.classList.toggle('lx-done',on);}
 
-function verdict(D){if(!D)return;var N=nRounds(),judged=0,good=0,anyWarn=false,i;
+function verdict(D){if(!D)return;
+  /* 2차: 잰 것이 하나도 없으면 턱 열기와 같은 한 줄 */
+  if(noSnd||(!Object.keys(D.rr||{}).length&&!(D.events||[]).length)){res.setAttribute('data-q','none');res.querySelector('.lx-res-w').textContent='소리를 거의 못 쟀어요';res.querySelector('.lx-res-l').textContent='';S.col=COL.none;return;}
+  var N=nRounds(),judged=0,good=0,anyWarn=false,i;
   for(i=1;i<=N;i++){var w=D.rr&&D.rr[i]&&D.rr[i].worst;if(w){judged++;if(w==='good')good++;if(w==='warn')anyWarn=true;}}
   var ev=D.events||[],lm=null,nT=0,nD=0,nW=0;
   ev.forEach(function(e){if(e.k==='lar'&&e.q==='bad'&&e.midi!=null&&(lm==null||e.midi<lm))lm=e.midi;if(e.k==='lar'&&e.q==='warn')nW++;if(e.k==='throat')nT++;if(e.k==='dark')nD++;});
@@ -182,6 +186,11 @@ function lxWake(){if(lxRaf||!view.classList.contains('on'))return;CHIP.until=per
 if(window.MutationObserver)new MutationObserver(lxWake).observe(view,{attributes:true,attributeFilter:['class']});else setInterval(lxWake,200);
 lxWake();
 
+/* 2차: 소리 없이 '그만하기'를 누르면 말없이 처음 화면으로 돌아가던 것 */
+if(typeof window.drillCta==='function'){var _dc=window.drillCta;window.drillCta=function(key){if(key!=='larynx')return _dc.apply(this,arguments);
+  var D=window.BCDrills&&BCDrills.DS?BCDrills.DS.larynx:null,was=!!(D&&D.run&&D.micOk);noSnd=false;shownRes=false;var r=_dc.apply(this,arguments);
+  if(was&&!D.run&&!(oldRes&&oldRes.style.display!=='none'))noSnd=true;return r;};}
+
 /* ---------- v3drills.js가 부르는 곳 ---------- */
 window.BCLar13={
   labels:['예시','틀린 예'],
@@ -190,7 +199,7 @@ window.BCLar13={
     var a=(Math.log(sh.r1)+Math.log(sh.r2))/2,dy=clamp(-a/Math.log(1.12)*16,-26,14);
     S.live={t:t,dy:dy,col:COL[sh.q]||COL.none,q:sh.q};},
   idle:function(){S.live=null;S.ex=null;},
-  ex:function(tl){S.ex=tl;},
+  ex:function(tl){S.ex=tl;if(tl)noSnd=false;},
   exStop:function(){S.ex=null;}
 };
 })();

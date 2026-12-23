@@ -163,6 +163,9 @@
   /* 이론 목록을 처음 열 때 새 해부도 그림을 미리 불러 둠 */
   setTimeout(function(){ try { anPreload(); } catch(e){} }, 1500);
 
+  /* 2차(12-23): 다시 듣기 스피커 그림 하나 — 이론·준비(js/bc-prep.js)가 같이 쓰고, 턱 설명(js/bc-jaw.js)과 같은 그림 */
+  var SPK = window.BC_SPK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 010 6"/></svg>';
+
   /* ---------- 화면 틀 ---------- */
   var box = document.createElement('section');
   box.className = 'v13-les'; box.id = 'v13Les'; box.setAttribute('aria-label','이론 레슨');
@@ -172,7 +175,7 @@
       '<svg class="v13-les-leader" aria-hidden="true"><line class="v13-les-leadline" x1="0" y1="0" x2="0" y2="0"></line><circle class="v13-les-leaddot" r="4" cx="0" cy="0"></circle></svg>' +
       '<span class="v13-les-char" aria-hidden="true"></span></div>' +
     '<div class="v13-les-say"><p class="v13-les-line" aria-live="polite"></p>' +
-      '<button type="button" class="v13-les-snd press" aria-label="다시 듣기"><span aria-hidden="true">🔊</span></button></div>' +
+      '<button type="button" class="v13-les-snd press" aria-label="다시 듣기">' + SPK + '</button></div>' +
     '<div class="v13-les-acts">' +
       '<button type="button" class="v13-les-go press">연습하러 가기</button>' +
       '<div class="v13-les-nav"><button type="button" class="v13-les-prev press">‹ 이전</button>' +
@@ -310,6 +313,7 @@
     }, 120);
   }
   /* 지휘봉 끝 → 부위 이름표 점까지 점선 */
+  function setA(e, k, v){ v = String(v); if (e.getAttribute(k) !== v) e.setAttribute(k, v); }/* 같은 값은 다시 넣지 않음(다시 넣으면 배치를 새로 함) */
   function charLeader(){
     if (!leader || !fig || !charHost) return;
     var F = fig.getBoundingClientRect(); if (!F.width) return;
@@ -327,12 +331,12 @@
     var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
     /* 0.35초 동안 지휘봉 끝에서 부위까지 그려지고, 닿으면 점이 0.15초에 커짐 */
     var ms = reduced() ? 9999 : performance.now() - CH.t, u = Math.max(0, Math.min(1, ms / 350)), v = Math.max(0, Math.min(1, (ms - 350) / 150)); u = u * u * (3 - 2 * u);
-    leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
-    ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
-    ln.setAttribute('x2', x1 + (x2 - x1) * u); ln.setAttribute('y2', y1 + (y2 - y1) * u);
-    cd.setAttribute('cx', x2); cd.setAttribute('cy', y2);
-    cd.setAttribute('r', (4 * (0.6 + 0.4 * v)).toFixed(2)); cd.setAttribute('opacity', u >= 1 ? 1 : 0);
-    leader.style.opacity = '1';
+    setA(leader, 'viewBox', '0 0 ' + F.width + ' ' + F.height);
+    setA(ln, 'x1', x1); setA(ln, 'y1', y1);
+    setA(ln, 'x2', x1 + (x2 - x1) * u); setA(ln, 'y2', y1 + (y2 - y1) * u);
+    setA(cd, 'cx', x2); setA(cd, 'cy', y2);
+    setA(cd, 'r', (4 * (0.6 + 0.4 * v)).toFixed(2)); setA(cd, 'opacity', u >= 1 ? 1 : 0);
+    if (leader.style.opacity !== '1') leader.style.opacity = '1';
   }
 
   /* ---------- 그림들 ---------- */
@@ -624,7 +628,8 @@
       S.forEach(function(o){
         var n = vis.indexOf(o), op = 0;
         if (n >= 0){ sum += o.w; op = n === 0 ? 1 : o.w / sum; }
-        o.img.style.opacity = op.toFixed(3); o.img.style.zIndex = n < 0 ? 0 : n === 0 ? 1 : 2;
+        var os = op.toFixed(3), zs = n < 0 ? 0 : n === 0 ? 1 : 2;/* 같은 값은 다시 넣지 않음 */
+        if (o.os !== os){ o.os = os; o.img.style.opacity = os; } if (o.zs !== zs){ o.zs = zs; o.img.style.zIndex = zs; }
       });
       draw.vis = vis;
     }
@@ -650,7 +655,7 @@
       });
       return sw ? { x:sx / sw, y:sy / sw, r:sr / sw } : null;
     };
-    layout(); apply(target(0, -1));
+    apply(target(0, -1));/* 크기 맞추기(layout)는 첫 장을 그릴 때 한 번 — 여기서 재면 화면을 여는 동안 배치가 한 번 더 일어남 */
     return draw;
   }
 
@@ -935,7 +940,7 @@
       /* 새 해부도 그림: 부위 좌표표(BCPartLabel.MAP)로 그림 위 층에 */
       var pid = card.lb.p, dfn = drawFn;
       try {
-        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left', avoid:true });
+        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, defer:!reduced(), dimColor:C[card.t] || C.n, top:56, side:'left', avoid:true });
         LBL.pid = pid; if (card.f.hear) addWave(card.t);
       } catch(e0){ LBL = null; if (window.console) console.warn(e0); }
       return;
@@ -943,7 +948,7 @@
     var svg = drawFn && drawFn.hf ? drawFn.hf.svg : art.querySelector('svg');
     if (!svg) return;
     try {
-      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left', at:card.lb.p === '.fl' ? [0.25, 0.5] : null });/* 성대 점은 틈이 아니라 왼쪽 성대 위에 */
+      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, defer:!reduced(), dimColor:C[card.t] || C.n, top:56, side:'left', at:card.lb.p === '.fl' ? [0.25, 0.5] : null });/* 성대 점은 틈이 아니라 왼쪽 성대 위에 */
     } catch(e){ LBL = null; if (window.console) console.warn(e); }
   }
   /* 진행 막대 = 카드 칸들. 칸을 누르면 그 카드로 */
@@ -993,7 +998,8 @@
     btnNext.hidden = last && !LES[topic + 1];
     if (!same){
       art.innerHTML = '';
-      art.classList.remove('in'); void art.offsetWidth; art.classList.add('in');
+      /* 속도(12-23): 이름만 다른 같은 움직임을 번갈아 붙여 처음부터 다시 나오게(강제 배치 없이) */
+      var inC = art.classList.contains('in') ? 'in2' : 'in'; art.classList.remove('in', 'in2'); art.classList.add(inC);
     }
     if (last){
       setColor(C.sand);
@@ -1143,8 +1149,9 @@
     '.v13-les-spread.on{animation:v13LesSpread .4s ease-out forwards}' +
     '@keyframes v13LesSpread{from{clip-path:circle(0% at 50% 55%)}to{clip-path:circle(75% at 50% 55%)}}' +
     '.v13-les-art{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}' +
-    '.v13-les-art.in{animation:v13LesIn .4s ease-out}' +
+    '.v13-les-art.in{animation:v13LesIn .4s ease-out}.v13-les-art.in2{animation:v13LesIn2 .4s ease-out}' +
     '@keyframes v13LesIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}' +
+    '@keyframes v13LesIn2{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}' +
     /* 해부도: 이름표·안내 글은 숨기고 그림만 */
     '.v13-les-xrw{height:100%;display:flex;align-items:center;justify-content:center}' +
     '.v13-les .xr-host.v13-les-xr{width:auto !important;max-width:none !important;height:100%;margin:0;cursor:default}' +
@@ -1201,9 +1208,10 @@
     '.v13-les-line{position:relative;flex:1;margin:0;padding:14px 16px;border-radius:18px;background:#fff;font-size:18px;line-height:26px;font-weight:700;color:#09131F;word-break:keep-all;box-shadow:0 2px 10px rgba(9,19,31,.10)}' +
     '.v13-les-line::before{content:"";position:absolute;right:64px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}' +
     '.v13-les.talk .v13-les-line{box-shadow:inset 0 0 0 2px #09131F}' +
+    '.v13-les.talk .v13-les-line::before{display:none}' +/* 말꼬리가 말하는 동안의 테두리를 지우던 것 */
     /* 🔊 다시 듣기 */
-    '.v13-les-snd{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
-    '.v13-les-snd.on{background:#09131F}' +
+    '.v13-les-snd{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
+    '.v13-les-snd.on{background:#09131F;color:#fff}' +
     '.v13-les-snd:active{transform:scale(.97)}' +
     '.v13-les-snd.need::after{content:"";position:absolute;inset:-4px;border-radius:9999px;border:3px solid #09131F;animation:v13LesNeed 1.2s ease-in-out infinite}' +
     '@keyframes v13LesNeed{0%,100%{opacity:.25}50%{opacity:1}}' +

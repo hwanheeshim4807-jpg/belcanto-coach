@@ -25,6 +25,7 @@ var NK = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 var SOL = ['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'];
 function nm(m){ m = Math.round(m); return NK[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
 function ko(m){ m = Math.round(m); return SOL[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); }
+function nmS(m){ return showHz() ? nm(m) : ko(m); } /* bc-67 2차: 초보에게는 '라3', 전문가는 전처럼 'A3' */
 function midiOf(f){ return 69 + 12 * Math.log(f / 440) / Math.LN2; }
 var PARTS = {
   '소프라노':{ lo:60, hi:81, f:true, d:'높은 여자 목소리' },
@@ -36,12 +37,7 @@ var PARTS = {
 };
 /* 고침 최종리뷰 12-13: 결과 화면에 칠하는 파트 음역은 v3.html 음역 표(PART_FULL: 맨 아래 min ~ 파트 고음 pro)와 같은 값 — 테너 도3~도5, 베이스 미2~미4 … (위 숫자는 표가 없을 때만) */
 (function(){ try { if (typeof PART_FULL === 'undefined') return; for (var k in PARTS) if (PART_FULL[k]){ PARTS[k].lo = PART_FULL[k].min; PARTS[k].hi = PART_FULL[k].pro; } } catch(e){} })();
-/* 음역 테스트(사이렌)에서 그 파트 사람이 흔히 닿는 양 끝 — 파트 고르기(classify)의 기준. 연습 음역이 아니라 '잰 값'의 기준이라 따로 둠.
-   여성: 소프라노도 라3·솔3까지는 내려가고 라5 위로 오름(그 위는 얼마든 소프라노) / 알토는 미3 근처까지 내려가고 머리 소리로 파5쯤 */
-var TYP = {
-  '소프라노':{ lo:57, hi:81 }, '메조소프라노':{ lo:55, hi:79 }, '알토':{ lo:52, hi:77 },
-  '테너':{ lo:48, hi:69 }, '바리톤':{ lo:43, hi:65 }, '베이스':{ lo:40, hi:62 }
-};
+/* 파트 고르기의 기준표(TYP)와 계산은 js/v3prep.js BCDay.classify 한 곳 — 오늘의 '내 파트 찾기'와 같이 씀(bc-67 2차) */
 function showHz(){ try { return typeof level !== 'undefined' && level === 'expert'; } catch(e){ return false; } }/* Hz 숫자는 초보(첫 화면 기본)에게 숨김 */
 var MP = ['테너','바리톤','베이스'], FP = ['소프라노','메조소프라노','알토'];
 function josa(p, a, b){ var c = p.charCodeAt(p.length - 1) - 0xAC00; return (c >= 0 && c % 28) ? p + a : p + b; }
@@ -79,7 +75,7 @@ var KLO = 36, KHI = 84, X = {}, WHITE = [];
 function xOf(m){ m = Math.max(KLO, Math.min(KHI, m)); var a = Math.floor(m), b = Math.min(KHI, a + 1), t = m - a; return X[a] + (X[b] - X[a]) * t; }
 function keysHtml(extra){
   var h = '<div class="v13ob-keys">', n = WHITE.length;
-  for (var i = 0; i < n; i++) h += '<i class="w' + (WHITE[i] % 12 === 0 ? ' c' : '') + '">' + (WHITE[i] % 12 === 0 ? '<b>C' + (WHITE[i] / 12 - 1) + '</b>' : '') + '</i>';
+  for (var i = 0; i < n; i++) h += '<i class="w' + (WHITE[i] % 12 === 0 ? ' c' : '') + '">' + (WHITE[i] % 12 === 0 ? '<b>' + (showHz() ? 'C' : '도') + (WHITE[i] / 12 - 1) + '</b>' : '') + '</i>';
   for (var m = KLO; m <= KHI; m++){ var k = m % 12; if (k === 1 || k === 3 || k === 6 || k === 8 || k === 10) h += '<span class="bk" style="left:' + X[m].toFixed(2) + '%"></span>'; }
   return h + (extra || '') + '</div>';
 }
@@ -129,7 +125,7 @@ function micOn(cb){
     return true;
   }, function(){ return false; });
 }
-function levelText(){ try { var L = window.BCMic && BCMic.level ? BCMic.level() : null; if (L && (L.state === 'silent' || L.state === 'noise')) return L.text; } catch(e){} return ''; }
+function levelText(){ try { var L = window.BCMic && BCMic.level ? BCMic.level() : null; if (L && L.state === 'noise') return L.text + (L.sub ? '. ' + L.sub : ''); if (L && L.state === 'silent') return L.text; } catch(e){} return ''; }
 
 /* ---------- 그리기 ---------- */
 function setTop(){
@@ -180,7 +176,7 @@ R.testIntro = function(){
 };
 function liveHtml(title, sub, n){
   return '<p class="v13ob-k">' + n + ' / 2</p><h1 class="v13ob-h">' + title + '</h1><p class="v13ob-sub">' + sub + '</p>' +
-    '<div class="v13ob-live"><div class="v13ob-note"><b id="v13obNote">—</b><span id="v13obHz">소리를 기다려요</span></div>' +
+    '<div class="v13ob-live"><div class="v13ob-note"><b id="v13obNote"></b><span id="v13obHz">소리를 기다려요</span></div>' +
     keysHtml('<i class="v13ob-mark" id="v13obMark"></i><i class="v13ob-span" id="v13obSpan"></i>') +
     '<div class="v13ob-bar"><i id="v13obBar"></i></div><p class="v13ob-hint" id="v13obHint"></p></div>' +
     '<div class="v13ob-acts"><button type="button" class="v13ob-sec" data-act="replay">시작음 다시 듣기</button>' +
@@ -201,8 +197,8 @@ function testRun(which){
       T[which].push(m); T.voiced += 0.05; T.last = now;
       if (T.min == null || m < T.min) T.min = m; if (T.max == null || m > T.max) T.max = m;
       var n = $('v13obNote'), hz = $('v13obHz'), mk = $('v13obMark'), sp = $('v13obSpan'), bar = $('v13obBar');
-      if (n) n.textContent = nm(m);
-      if (hz) hz.textContent = showHz() ? Math.round(f.f0) + ' Hz · ' + ko(m) : ko(m);
+      if (n) n.textContent = nmS(m);
+      if (hz) hz.textContent = showHz() ? Math.round(f.f0) + ' Hz · ' + ko(m) : ''; /* bc-67 2차: 초보는 큰 글이 이미 우리말 음 이름 */
       if (mk){ mk.style.left = xOf(m).toFixed(2) + '%'; mk.classList.add('on'); }
       if (sp){ var a = pct(T[which], .05), b = pct(T[which], .95); sp.style.left = xOf(a).toFixed(2) + '%'; sp.style.width = Math.max(0.8, xOf(b) - xOf(a)).toFixed(2) + '%'; }
       if (bar) bar.style.width = Math.min(100, T.voiced / need * 100) + '%';
@@ -237,34 +233,19 @@ function testNext(){
   S.cands = classify(lo, hi);
   go('result');
 }
-/* 성별 + 음역으로 파트 고르기. 두 후보 점수가 가까우면 둘 다 보여 줌.
-   고침 최종리뷰 12-13(소프라노 교수 3): 예전엔 연습 음역과의 거리(낮은 끝 1 · 높은 끝 0.6)라 라3~도6을 내는 소프라노가 '메조'로 먼저 나옴.
-   이제 사이렌으로 흔히 닿는 양 끝(TYP)과 견줌 — 여성은 높은 끝을 낮은 끝만큼 무겁게 보고, 높이 올라가는 것은 소프라노의 벌점이 아님:
-   · 높은 끝이 기준에 못 미치면 반음마다 1(여성) / 0.6(남성). 기준을 넘으면: 맨 위 파트(소프라노·테너)는 벌점 없음, 다른 파트는 여성 1 · 남성 0.6
-   · 낮은 끝은 반음마다 1. 단 맨 위 파트가 덜 내려간 것, 맨 아래 파트가 더 내려간 것은 0.3만 */
-function classify(lo, hi){
-  var fem = S.sex === 'f' ? true : S.sex === 'm' ? false : (lo >= 55 ? true : lo <= 50 ? false : hi >= 69);
-  var L = fem ? FP : MP, sc = [], wl = 1, wh = fem ? 1 : 0.6;
-  for (var i = 0; i < L.length; i++){
-    var P = TYP[L[i]] || PARTS[L[i]], top = i === 0, bot = i === L.length - 1;
-    var dh = hi >= P.hi ? (top ? 0 : (hi - P.hi) * wh) : (P.hi - hi) * wh;
-    var dl = lo >= P.lo ? (lo - P.lo) * (top ? 0.3 : wl) : (P.lo - lo) * (bot ? 0.3 : wl);
-    sc.push({ p:L[i], s:dl + dh });
-  }
-  sc.sort(function(a, b){ return a.s - b.s; });
-  return (sc[1].s - sc[0].s < 2) ? [sc[0].p, sc[1].p] : [sc[0].p];
-}
+/* 성별 + 음역으로 파트 고르기. 두 후보 점수가 가까우면 둘 다 보여 줌 — 계산은 BCDay.classify */
+function classify(lo, hi){ return BCDay.classify(lo, hi, S.sex); }
 R.result = function(){
   var c = S.cands, p = c[0], P = PARTS[p];
   var fill = '<i class="v13ob-prange" style="left:' + xOf(P.lo).toFixed(2) + '%;width:' + (xOf(P.hi) - xOf(P.lo)).toFixed(2) + '%"></i>' +
              '<i class="v13ob-urange" style="left:' + xOf(S.lo).toFixed(2) + '%;width:' + (xOf(S.hi) - xOf(S.lo)).toFixed(2) + '%"></i>';
   var h = '<div class="v13ob-conf" aria-hidden="true">' + confetti() + '</div>';
   if (c.length === 1){
-    h += '<p class="v13ob-k">테스트 결과</p><h1 class="v13ob-h v13ob-big">당신은 ' + josa(short(p), '이에요!', '예요!') + '</h1>';
+    h += '<p class="v13ob-k">테스트 결과</p><h1 class="v13ob-h v13ob-big">지금은 ' + josa(short(p), '이', '가') + ' <br>편해 보여요</h1>';
   } else {
-    h += '<p class="v13ob-k">테스트 결과</p><h1 class="v13ob-h v13ob-big">' + short(c[0]) + '와 ' + short(c[1]) + ' 사이예요</h1>';
+    h += '<p class="v13ob-k">테스트 결과</p><h1 class="v13ob-h v13ob-big">' + josa(short(c[0]), '과', '와') + ' ' + short(c[1]) + ' 사이예요</h1>';
   }
-  h += '<p class="v13ob-range">음역 <b>' + nm(S.lo) + ' ~ ' + nm(S.hi) + '</b></p>' +
+  h += '<p class="v13ob-range">음역 <b>' + nmS(S.lo) + ' ~ ' + nmS(S.hi) + '</b></p>' +
     '<div class="v13ob-rbox">' + keysHtml(fill) +
     '<p class="v13ob-legend"><span><i class="u"></i>내 음역</span><span><i class="p"></i>' + short(p) + ' 음역</span></p></div>' +
     '<p class="v13ob-line">' + (c.length === 1 ? '이 음역이면 ' + josa(short(p), '이라고', '라고') + ' 볼 수 있어요' : '더 편한 쪽을 골라 주세요') + '</p>' +

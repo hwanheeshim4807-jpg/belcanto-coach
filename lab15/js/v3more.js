@@ -88,13 +88,19 @@ var BCTake={
   /* 녹음 시작: v3wire 마이크가 켜져 있으면 그 소리를 같이 받고, 아니면 직접 켬 */
   start:async function(){if(REC.on)return true;var c=ctx(),src;
     if(window.BCMic&&BCMic.on&&BCMic.src)src=BCMic.src;else{try{REC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}catch(e){return false;}src=c.createMediaStreamSource(REC.stream);REC.own=src;}
-    REC.chunks=[];REC.sr=c.sampleRate;REC.sp=c.createScriptProcessor(4096,1,1);REC.sp.onaudioprocess=function(e){REC.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));};
-    REC.g=c.createGain();REC.g.gain.value=0;src.connect(REC.sp);REC.sp.connect(REC.g);REC.g.connect(c.destination);REC.src=src;REC.on=true;REC.t0=Date.now();return true;},
+    await BCCap.ready(c);if(REC.on)return true;/* bc-67: 모으기는 v3wire BCCap(AudioWorklet, 못 쓰면 옛 ScriptProcessor) */
+    if(!REC.own&&BCMic.src!==src){if(!BCMic.on||!BCMic.src)return false;src=BCMic.src;c=src.context;}if(!REC.own&&!BCMic.on)return false;/* 기다리는 사이 마이크가 바뀌었으면 새 것에 */
+    var ch=REC.chunks=[];REC.sr=c.sampleRate;REC.sp=BCCap.make(c,4096,function(d){ch.push(d);});
+    REC.sp.on(src);REC.src=src;REC.on=true;REC.t0=Date.now();return true;},
   /* 녹음 끝(재생 멈춤 stop과 이름이 겹쳐 덮이던 것을 finish로 나눔) */
-  finish:function(){if(!REC.on)return null;REC.on=false;try{REC.src.disconnect(REC.sp);}catch(e){}try{REC.sp.disconnect();}catch(e){}REC.sp.onaudioprocess=null;
+  finish:function(){if(!REC.on)return null;REC.on=false;REC.sp.stop();
     if(REC.stream)REC.stream.getTracks().forEach(function(t){t.stop();});REC.stream=null;
     var n=REC.chunks.reduce(function(a,b){return a+b.length;},0),d=new Float32Array(n),o=0;REC.chunks.forEach(function(b){d.set(b,o);o+=b.length;});REC.chunks=null;
     return{id:'t'+REC.t0,t:REC.t0,sr:REC.sr,data:d,dur:n/REC.sr};},
+  /* bc-67: 아직 오는 중인 소리까지 모두 받은 뒤 끝냄(끝부분이 잘리지 않게). 기다리는 사이 finish가 먼저 불렸으면 null.
+     같은 녹음인지는 녹음 번호(REC.t0)로 봄 — 앱을 나갔다 오면 기다리는 사이에도 소리 연결(REC.sp)은 새것으로 바뀔 수 있음. 바뀌었으면 새 연결의 남은 소리도 받음 */
+  finishAll:function(){if(!REC.on)return Promise.resolve(null);var id=REC.t0,n=0,go=function(){if(!REC.on||REC.t0!==id)return null;var sp=REC.sp;
+      return sp.flush().then(null,function(){}).then(function(){if(!REC.on||REC.t0!==id)return null;return REC.sp!==sp&&n++<2?go():BCTake.finish();});};return Promise.resolve(go());},
   recording:function(){return REC.on;},
   /* 구간 코드화: 전체를 한 번 0.02초 간격으로 분석 → 2초 창을 1초씩 밀며(합성 시험: 테너 5구간 모두 맞음, 소프라노는 소리 끝에서 짧은 목 조임 오판 2곳) 판정 → 같은 색이 이어지면 합침 */
   analyze:async function(take,o){o=o||{};var voice=o.voice||BCPrefs.voice(),W=o.win||2,H=o.hop||1;
@@ -189,12 +195,11 @@ var BCDrill={
 
 /* 고침 12-11 마이크: '다시 켜기'로 마이크가 새로 열리면 녹음도 새 마이크에 다시 이음 */
 if(window.BCMic&&BCMic.listen)BCMic.listen(function(e){if(e.type!=='restarted'||!REC.on||REC.own||!BCMic.src||REC.src===BCMic.src)return;
-  try{REC.src.disconnect(REC.sp);}catch(x){}
+  REC.sp.cut(REC.src);
   /* 고침 12-22: 오디오를 새로 만들었으면 녹음 연결도 새 오디오에서 다시 만듦(표본 수가 다르면 처음 것에 맞춤) */
-  if(REC.sp.context!==BCMic.src.context)try{var c=BCMic.src.context,k=c.sampleRate/REC.sr;REC.sp.onaudioprocess=null;try{REC.sp.disconnect();}catch(x){}
-    REC.sp=c.createScriptProcessor(4096,1,1);REC.sp.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0);if(k===1){REC.chunks.push(new Float32Array(d));return;}
-      var n=Math.floor(d.length/k),o=new Float32Array(n);for(var i=0;i<n;i++)o[i]=d[Math.floor(i*k)];REC.chunks.push(o);};
-    REC.g=c.createGain();REC.g.gain.value=0;REC.sp.connect(REC.g);REC.g.connect(c.destination);}catch(x){console.warn(x);}
-  try{BCMic.src.connect(REC.sp);REC.src=BCMic.src;}catch(x){console.warn(x);}});
+  if(REC.sp.ctx!==BCMic.src.context)try{var c=BCMic.src.context,k=c.sampleRate/REC.sr,ch=REC.chunks,was=REC.sp;was.flush().then(was.stop,was.stop);/* 나가기 전에 모은 조각이 아직 오는 중이면 마저 받고 끔(새 소리보다 먼저 옴) */
+    REC.sp=BCCap.make(c,4096,function(d){if(k===1){ch.push(d);return;}
+      var n=Math.floor(d.length/k),o=new Float32Array(n);for(var i=0;i<n;i++)o[i]=d[Math.floor(i*k)];ch.push(o);});}catch(x){console.warn(x);}
+  try{REC.sp.on(BCMic.src);REC.src=BCMic.src;}catch(x){console.warn(x);}});
 window.BCPrefs=BCPrefs;window.BCMicGate=BCMicGate;window.BCTake=BCTake;window.BCDrill=BCDrill;
 })();

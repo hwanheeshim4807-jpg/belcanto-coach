@@ -52,7 +52,7 @@
       var v = $('view-me');
       if (v && !$('bcFbBig')){
         var b = document.createElement('button'); b.type = 'button'; b.id = 'bcFbBig'; b.className = 'bcfb-big press';
-        b.innerHTML = '<span class="ic">' + FB_IC + '</span><span class="tx"><b>피드백 보내기</b><i>불편한 점·아이디어를 알려 주세요 · 1분</i></span><svg class="go" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.innerHTML = '<span class="ic">' + FB_IC + '</span><span class="tx"><b>피드백 보내기</b><i>불편한 점·아이디어를 알려 주세요</i></span><svg class="go" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         b.addEventListener('click', fbOpen);
         var h = v.querySelector('h1'); if (h && h.parentNode === v) v.insertBefore(b, h.nextSibling); else v.insertBefore(b, v.firstChild);
       }

@@ -5,7 +5,9 @@
 /* ---------- 1. 소리 내기(세로 휴대폰): 한 화면에, 부르는 동안 건반이 움직이지 않게 ----------
    캐릭터 줄·여백을 먼저 줄이고 남은 높이를 모두 건반에 줌. 결과 한 줄 + 고칠 점 두 줄 자리(60px)는 처음부터 비워 둠 — '이어 부르기'를 켜거나 결과가 떠도 아래가 안 밀림 */
 @media (orientation:portrait) and (max-width:699px){
-  html body .phone #view-sound #soundTitle{ margin-top:0 !important; line-height:34px !important; }
+  /* 옆 여백은 다른 연습과 같은 20px(카드 안쪽을 그만큼 줄여 건반 폭은 그대로). 뒤로·제목은 건반이 가장 커진 뒤에 남는 높이만큼만 다른 연습 자리(22·72)로 내려감 */
+  html body .phone #view-sound:not(#_){ padding-left:20px !important; padding-right:20px !important; padding-top:calc(14px + env(safe-area-inset-top,0px) + clamp(0px, calc(100dvh - 891px - var(--bcsa)), 14px)); }
+  html body .phone #view-sound #soundTitle{ margin-top:clamp(0px, calc(100dvh - 903px - var(--bcsa)), 7px) !important; line-height:34px !important; }
   html body .phone #view-sound #soundPatterns:not(#_){ margin-top:4px !important; }
   html body .phone #view-sound #soundPatterns .pattern-btn:not(#_){ min-height:44px !important; height:44px; }
   html body .phone #view-sound #bcSoundGuide:not(#_){ display:flex !important; min-height:0 !important; height:44px !important; margin-top:4px !important; align-items:center; }
@@ -14,7 +16,7 @@
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-char, html body .phone #view-sound #bcSoundGuide:not(#_) img{ height:44px !important; width:auto !important; }
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble{ margin-bottom:0 !important; padding:8px 14px !important; }
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble::before{ bottom:13px; }
-  html body .phone #view-sound #toneCard:not(#_){ margin-top:4px !important; padding:4px 12px !important; }
+  html body .phone #view-sound #toneCard:not(#_){ margin-top:4px !important; padding:4px 8px !important; }
   html body .phone #view-sound #toneCard .sr-exrow{ margin:0 !important; }
   html body .phone #view-sound #toneCard .pitch-panel{ padding:6px 2px !important; }
   html body .phone #view-sound #toneCard #pianoWrap:not(#_){ margin-top:4px !important; }
@@ -95,3 +97,10 @@ body:has(#view-voice.bc67-cut) #ctaBtn{ opacity:.45; }
 
 @media (prefers-reduced-motion:reduce){ .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; } }
 html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; }
+
+/* ---------- 모음 연습 결과(지금은 숨긴 화면): 흰 카드 위 흰 글이던 것 ---------- */
+html body .phone .view.on .dx-result:not(#_){ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) h3{ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) p{ color:#333D4B !important; }
+html body .phone .view.on .dx-result:not(#_) p.dx-next{ color:#09131F !important; }
+html body .phone .view.on .dx-result:not(#_) .dx-again{ min-height:44px; }

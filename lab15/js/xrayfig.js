@@ -198,12 +198,12 @@ class XRay{
     E.tongueF.setAttribute('d',E.tongue.getAttribute('d'));
     A(E.lar,{transform:`translate(0,${Ly-212})`});E.lar.querySelector('rect').setAttribute('y',212-10);
     const fc=P.th?'#E5484D':'#f1e6da';A(E.vf,{y1:213,y2:213,stroke:P.amp>0?fc:'rgba(241,230,218,.45)'});
-    const lead=(n,tx,ty,px,py)=>{A(E['l-'+n],{y:ty});A(E['ld-'+n],{x1:tx<100?tx+(this._leftW&&this._leftW[n]||40):tx-3,y1:ty-3.5,x2:px,y2:py});A(E['ldd-'+n],{cx:px,cy:py});};
+    const lead=(n,tx,ty,px,py)=>{if(tx>100&&this._rx)tx=this._rx;A(E['l-'+n],{y:ty});A(E['ld-'+n],{x1:tx<100?tx+(this._leftW&&this._leftW[n]||40):tx-3,y1:ty-3.5,x2:px,y2:py});A(E['ldd-'+n],{cx:px,cy:py});};
     lead('dia',276,Math.min(Fy+18,398),Fx-2,Fy);lead('lar',276,Math.max(188,Ly+6),205,Ly+1);lead('hy',276,Math.max(170,Ly-20),210,Ly-21);lead('epi',8,Math.max(174,Ly-24),186,Ly-24);
     if(this.lab['목 안']){const L=this.lab['목 안'];const px=182-P.pw/2+1,py=Math.min(172,Ly-26);A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}
     const pt=(n,px,py)=>{const L=this.lab[n];if(L){A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}};pt('심장',200,hy-16);pt('식도',176,Ly+34);
     A(E.scm,{d:'M150,142 Q192,192 224,242',stroke:P.ten?`rgba(255,90,79,${0.4+0.55*P.ten})`:'rgba(184,84,77,.35)',filter:P.ten?`url(#${this.id}glow)`:''});
-    A(E['l-tense'],{y:Ly+20});E['l-tense'].textContent=P.ten>0.5?'목에 힘!':'';
+    A(E['l-tense'],{y:Ly+20});{const lt=P.ten>0.5&&!(P.fx&&P.fx.neck)?'목에 힘!':'';if(E['l-tense'].textContent!==lt)E['l-tense'].textContent=lt;}/* bc-67: 매 장 넣었다 지우지 않음 */
     // 숨의 흐름
     const ptsOut=[[176,330],[184,300],[190,Ly+8],[190,Ly-4],[182,122],[205,124],[250,126],[300,124]];
     const pts=P.air<0?[[300,124],[250,126],[205,124],[182,122],[190,Ly-4],[184,300],[176,330]]:ptsOut;
@@ -235,13 +235,13 @@ class XRay{
     const tag=(key,lines,base,color)=>{const T=E['l-'+key],R=E['tg-'+key],sig=lines?lines.join('|')+color:'';
       if(T._sig!==sig){T._sig=sig;if(lines){T.innerHTML=lines.map((l,i)=>`<tspan x="${T.getAttribute('x')}" dy="${i?13:0}">${l}</tspan>`).join('');}else T.textContent=base;
         T.setAttribute('fill',lines?'#fff':AN.txt);T.setAttribute('font-weight',lines?'800':'400');T.setAttribute('font-size',lines?'11':'10.5');}
-      if(lines){const b=T.getBBox();A(R,{x:b.x-5,y:b.y-3,width:b.width+10,height:b.height+6,fill:color,opacity:0.85+0.15*pu});}else R.setAttribute('opacity',0);};
+      if(lines){/* bc-67: 글·자리가 그대로면 크기를 다시 재지 않음 */const bk=sig+T.getAttribute('x')+','+T.getAttribute('y');if(T._bk!==bk||!T._bb||!T._bb.width){T._bk=bk;T._bb=T.getBBox();}const b=T._bb;A(R,{x:b.x-5,y:b.y-3,width:b.width+10,height:b.height+6,fill:color,opacity:0.85+0.15*pu});}else R.setAttribute('opacity',0);};
     tag('dia',dz?['숨이','출렁여요']:null,'횡격막',AN.red);
     tag('lar',nk?['소리가','눌린 듯해요']:fx.breathy?['숨이','섞여요']:null,'성대',/* 더함(디자인 11차 D14): 14px 이름표가 그림 안에 들어가게 짧게 */nk?AN.red:'#2f6fd6');
     E['l-sh'].setAttribute('y',226-shy);tag('sh',sz?['어깨가','올라갔어요']:null,'',AN.red);
-    if(nk)E['l-tense'].textContent='';
+    if(nk&&E['l-tense'].textContent)E['l-tense'].textContent='';
     this.cmpDraw(P.pitch);
-    E.fstate.textContent=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 떨림';
+    const fs=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 떨림';if(E.fstate.textContent!==fs)E.fstate.textContent=fs;/* bc-67: 같은 글을 매 장 다시 넣으면 앱 전체 모양을 다시 계산함(css :has) */
   }
 }
 /* ---------- 더함(디자인 11차 D14): 해부도 이름표 — 꼭 필요한 4개(폐·갈비뼈·횡격막·성대)만 14px 진한 글씨로 늘 보이고,
@@ -274,8 +274,17 @@ function xrLab14(xr){var host=xr.host,svg=host.querySelector('svg');if(!svg)retu
     var syncCap=function(){var v=fs.textContent||'';var t=v?'작은 원은 위에서 본 성대예요 · '+v:'작은 원은 위에서 본 성대예요';if(cap.textContent!==t)cap.textContent=t;};syncCap();if(window.MutationObserver)new MutationObserver(syncCap).observe(fs,{childList:true,characterData:true,subtree:true});}
   var wrap=host.parentNode;if(wrap&&!wrap.querySelector('.xr-hint')){var h=document.createElement('p');h.className='xr-hint';h.textContent='그림을 누르면 이름이 더 나와요';wrap.appendChild(h);}
   xr._leftW={};
+  /* bc-67: 그림을 담은 판이 넘치는 것을 자를 때(부르면서 확인하기)만, 잘리는 이름표를 판 가장자리에서 6px 안으로 옮김. 그림 크기·자리는 그대로. 다른 화면은 원래 자리 */
+  function inPanel(t){var x0=t._x0!=null?t._x0:(t._x0=+t.getAttribute('x')),x=x0,w=host.parentNode,m=svg.getScreenCTM();
+    if(w&&m&&m.a>0&&getComputedStyle(w).overflowX!=='visible'){var r=w.getBoundingClientRect(),lo=(r.left+6-m.e)/m.a,hi=(r.right-6-m.e)/m.a;
+      if(r.width>0){if(x0<100)x=Math.max(x0,lo);else{var n=t.getComputedTextLength();if(n>0)x=Math.min(x0,Math.max(lo,hi-n));}}}
+    x=Math.round(x*10)/10;if(+t.getAttribute('x')!==x){t.setAttribute('x',x);[].forEach.call(t.querySelectorAll('tspan'),function(p){p.setAttribute('x',x);});}return x;}
   function fit(){var w=svg.getBoundingClientRect().width;if(!(w>0))return;host.style.setProperty('--xr-k',(340/w).toFixed(3));
-    [].forEach.call(lg.querySelectorAll('text'),function(t){var x=+t.getAttribute('x');if(x<100&&t.getAttribute('text-anchor')==='start'){var lb=L[t.textContent];if(lb){try{lb.ln.setAttribute('x1',(x+t.getComputedTextLength()+3).toFixed(1));}catch(e){}}}});
+    [].forEach.call(lg.querySelectorAll('text'),function(t){var x=t.getAttribute('text-anchor')==='start'?inPanel(t):+t.getAttribute('x');if(x<100&&t.getAttribute('text-anchor')==='start'){var lb=L[t.textContent];if(lb){try{lb.ln.setAttribute('x1',(x+t.getComputedTextLength()+3).toFixed(1));}catch(e){}}}});
+    /* 오른쪽 이름표(횡격막·성대 …)도 판 끝에 닿으면 같은 만큼 안으로. 지시선 시작은 update()가 _rx로 맞춤 */
+    for(var rk in L){var rt=L[rk].ln.nextSibling&&L[rk].dt.nextSibling;if(rt&&+rt._x0>100)L[rk].ln.setAttribute('x1',(+rt.getAttribute('x')-3).toFixed(1));}
+    var rx=276;['dia','lar','hy'].forEach(function(n){var t=xr.q('.l-'+n);if(t){t._x0=276;rx=Math.min(rx,inPanel(t));}});
+    ['dia','lar','hy'].forEach(function(n){var t=xr.q('.l-'+n),d=xr.q('.ld-'+n);if(t){t.setAttribute('x',rx);[].forEach.call(t.querySelectorAll('tspan'),function(p){p.setAttribute('x',rx);});}if(d)d.setAttribute('x1',rx-3);});xr._rx=rx<276?rx:0;
     var ep=xr.q('.l-epi');if(ep){try{xr._leftW.epi=Math.max(40,ep.getComputedTextLength()+3);}catch(e){}}}
   fit();if(window.ResizeObserver){new ResizeObserver(function(){fit();}).observe(svg);}else window.addEventListener('resize',fit);
   /* 이름표가 처음 숨겨진 채로 시작했다가 보이면 글자 폭이 바뀌므로 누를 때도 다시 맞춤 */host.addEventListener('click',function(){setTimeout(fit,0);});}

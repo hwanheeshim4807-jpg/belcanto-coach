@@ -28,7 +28,7 @@
   /* ---------- 오늘 3단계: 풀기 → 레슨(숨 쉬기) → 노래(노래 연습 줄이 있으면) / 소리 내기 ---------- */
   var STEP = {
     find:   { t:'내 파트 찾기', d:function(){ return '편한 음 두 개, 1분'; }, done:function(){ return !DAYf('unknown'); }, go:function(){ if (T().rfStart) T().rfStart(); } },
-    warm:   { t:'노래 전 준비', d:function(){ return '“스—” · 사이렌 · 허밍, 3분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
+    warm:   { t:'노래 전 준비', d:function(){ return '다섯 가지, 2분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
     lesson: { t:'숨 쉬기', d:function(){ return '“스—” 4·3·8, 세 번'; }, log:'breath', go:function(){ window._bcLessonGo = Date.now(); if (typeof startLesson === 'function') startLesson(); } },
     sound:  { t:'소리 내기', d:function(){ return DAYf('light') ? '낮은 음으로 짧게' : '한 음 길게, 음계 한 번'; }, log:'sound', go:goView('sound') },
     song:   { t:'노래 연습', d:function(){ return '내 파트로 한 곡'; }, log:'song', go:goView('song') }
@@ -152,7 +152,7 @@
     GREW = null; if (!on) return;
     var lit = !!logDays()[k], all = s.next < 0, was = SHOWN;
     SHOWN = { day:k, n:s.n, lit:lit, all:all, plan:s.plan.join() };
-    if (was && was.day === k && was.plan === SHOWN.plan && s.n > was.n) GREW = { from:was.n, lit:lit && !was.lit, all:all && !was.all };
+    if (was && was.day === k && was.plan === SHOWN.plan && (s.n > was.n || (lit && !was.lit))) GREW = { from:was.n, lit:lit && !was.lit, all:all && !was.all };
   }
   function render(){
     var s = state(), total = s.plan.length, all = s.next < 0, n = streakN();
@@ -283,6 +283,7 @@
     try {
       var on = name === 'today';
       document.body.classList.toggle('v13t-on', on);
+      if (name === 'done') doneNext();
       if (on) render(); else { pendingStart = false; closeSheets(true); }
     } catch(e){ if (window.console) console.warn(e); }
     return r;
@@ -301,7 +302,7 @@
   var FL_D = 'M12 1.5c1.2 4.6 6.8 7.6 6.8 15.3A6.8 6.8 0 0 1 5.2 16.8c0-3.1 1.5-5.2 3.1-6.7.1 2.2 1.1 3.6 2.4 3.9C9.6 9.4 10.4 5 12 1.5z';
   var FL_IN = 'M12 14.2c.9 2.6 3.7 3.8 3.7 7.1a3.7 3.7 0 0 1-7.4 0c0-1.9 1.2-3 2-3.8.3 1.1.9 1.7 1.6 1.8-.4-1.9-.3-3.6.1-5.1z';
   function flameSvg(fill){ return '<svg viewBox="0 0 24 26" aria-hidden="true"><path d="' + FL_D + '" fill="' + fill + '"/><path d="' + FL_IN + '" fill="#fff" fill-opacity=".5"/></svg>'; }
-  var KIND = { warm:'노래 전 풀기', breath:'숨 쉬기', lesson:'숨 쉬기', sound:'소리 내기', voice:'부르면서 확인하기', song:'노래 연습', vibrato:'비브라토', larynx:'후두 안정', resonance:'높은 음에서 턱 열기' };
+  var KIND = { warm:'노래 전 준비', breath:'숨 쉬기', lesson:'숨 쉬기', sound:'소리 내기', voice:'부르면서 확인하기', song:'노래 연습', vibrato:'비브라토', larynx:'후두 안정', resonance:'높은 음에서 턱 열기' };
   var MDOW = ['월','화','수','목','금','토','일'];
   var calDefs = '<svg class="v13t-defs" aria-hidden="true" focusable="false"><defs>' +
     '<linearGradient id="v13tFg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF8369"/><stop offset="1" stop-color="#E4B45E"/></linearGradient>' +
@@ -367,16 +368,46 @@
       if (on){ cnt++; h += '<button type="button" class="' + cls + '" data-k="' + key + '" aria-label="' + lab + '"><i class="v13t-c-band" aria-hidden="true"></i>' + flameSvg('url(#v13tFg)') + '<span>' + dd + '</span></button>'; }
       else h += '<span class="' + cls + '" aria-label="' + lab + '"><span>' + dd + '</span></span>';
     }
-    calGrid.innerHTML = h;
+    if (calGrid._h !== h){ calGrid._h = h; calGrid.innerHTML = h; }/* bc-67: 그대로면 다시 그리지 않음 */
     calGrid.setAttribute('aria-label', (m + 1) + '월 달력, ' + cnt + '일 연습');
   }
   function earliest(){ var L = logs(), t = 0; for (var i = 0; i < L.length; i++){ var x = L[i]; if (x && typeof x.t === 'number' && (!t || x.t < t)) t = x.t; } return t ? new Date(t) : null; }
   for (var cn = 0; cn < calNav.length; cn++) calNav[cn].addEventListener('click', function(){ var d = +this.getAttribute('data-d'); calOff = Math.min(0, calOff + d); try { if (typeof buzz === 'function') buzz(); } catch(e){} render(); });
-  calGrid.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('button.v13t-c'); if (!b) return; try { if (typeof buzz === 'function') buzz(); } catch(er){} openDay(b.getAttribute('data-k')); });
+  /* bc-67 2차: 보이는 크기는 그대로 두고 눌리는 넓이만 — 누른 곳에서 가장 가까운 '연습한 날'이 44×44 안이면 그날을 엶(작은 폰은 칸 높이가 17px) */
+  function dayAt(e){
+    var t = e.target, b = t && t.closest ? t.closest('button.v13t-c') : null; if (!e.clientX && !e.clientY) return b; /* 키보드 */
+    if (t && t.closest && t.closest('.v13t-cal-nav')) return null;
+    var L = calGrid.querySelectorAll('button.v13t-c'), best = b, bd = b ? -1 : 1e9;
+    if (!b) for (var i = 0; i < L.length; i++){ var r = L[i].getBoundingClientRect(), dx = Math.abs(e.clientX - (r.left + r.right) / 2), dy = Math.abs(e.clientY - (r.top + r.bottom) / 2);
+      if (dx <= Math.max(22, r.width / 2) && dy <= Math.max(22, r.height / 2) && dx * dx + dy * dy < bd){ bd = dx * dx + dy * dy; best = L[i]; } }
+    return best;
+  }
+  calGrid.parentNode.addEventListener('click', function(e){ var b = dayAt(e); if (!b) return; try { if (typeof buzz === 'function') buzz(); } catch(er){} openDay(b.getAttribute('data-k')); });
 
   var onToday = typeof current !== 'undefined' && current === 'today';
   document.body.classList.toggle('v13t-on', onToday);
   render();
+  /* bc-67 2차(평가 12·17): 소리 내기가 끝난 뒤 — 판정·기록은 js/v3wire.js 그대로 두고 결과만 봄.
+     · 소리가 하나도 안 들렸으면 그 기록을 거둠(단계 완료·달력·연속 일수에 안 들어가고, 큰 단추는 '다시 부르기' 그대로)
+     · 맞은 음이 3개 이하(그리고 절반이 안 됨)면 작은 글로 무엇부터 할지 알려 줌 */
+  if (typeof window.finishSound === 'function'){
+    var _fs = window.finishSound;
+    window.finishSound = function(){
+      var n0 = logs().length, r = _fs.apply(this, arguments);
+      try {
+        var L = logs(), x = L[L.length - 1], d = x && x.d, i, heard = false;
+        if (!x || x.k !== 'sound' || !d || Date.now() - x.t > 3000 || (L.length === n0 && n0 < 500)) return r;
+        if (d.res){ var hn = 0; for (i = 0; i < d.res.length; i++) if (d.res[i] != null) hn++; heard = hn >= 2; /* 한 음만 잡힌 것은 잡음일 수 있어 부른 것으로 안 침 */ } else heard = !(d.none != null && d.none >= d.n);
+        if (!heard){ L.pop(); localStorage.setItem('bc3_log', JSON.stringify(L)); if (window.BCWire && BCWire.renderMe) BCWire.renderMe(); }
+        else if (d.pat === 'long' && !d.ok && window.srLongEnd && srLongEnd.short && /흔들렸어요/.test(el('toneStatus').textContent)){ /* 음은 맞았는데 4초를 못 채운 것 — '흔들렸어요'는 사실과 다름 */
+          el('toneStatus').textContent = '음은 맞았어요'; el('toneFix').textContent = '조금 더 길게 이어 봐요'; }
+        else if (d.pat !== 'long' && d.ok <= 3 && d.ok * 2 < d.n){ var fx = el('toneFix'); if (fx) fx.textContent = '‘한 음 길게’로 한 음부터 맞춰 봐요'; }
+      } catch(e){ if (window.console) console.warn(e); }
+      return r;
+    };
+  }
+  /* bc-67 2차: 숨 쉬기 완료 화면의 '다음 레슨' = 오늘 카드가 가리키는 실제 다음 할 일(다 끝냈으면 내일 첫 할 일) */
+  function doneNext(){ var e = el('doneNext'); if (!e) return; var s = state(); e.textContent = s.next < 0 ? '내일 ' + STEP[s.plan[0]].t : STEP[s.plan[s.next]].t; }
   window.BCTodayV13 = { flow:function(){ return !!FLOW.on; }, render:render, state:state, plan:plan, openMore:function(){ openSheetV(moreSheet); }, openNeck:function(){ openSheetV(neckSheet); }, close:function(){ closeSheets(); } };
 })();
 

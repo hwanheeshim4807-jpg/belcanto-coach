@@ -33,6 +33,18 @@
     } catch(e3){}
     return '소프라노';
   }
+  /* bc-67 2차: 남·여를 정하는 하나뿐인 기준 — 캐릭터 그림, 안내 목소리, 숨 세는 목소리, 준비 시범 높이가 모두 이것을 씀.
+     파트를 골랐으면 그 파트의 성별 / 파트가 '모르겠어요'면 처음에 고른 성별(bc3_prefs.sex) / 둘 다 없으면 예전과 같음(기본 파트) */
+  function sex(){
+    try {
+      var pp = typeof profilePart !== 'undefined' ? profilePart : '', dv = typeof PART_DEFAULT !== 'undefined' ? PART_DEFAULT : '알토';
+      if (pp === '모르겠어요' || (!pp && (typeof partVal === 'undefined' || !partVal || partVal === dv))){
+        var s = (window.BCPrefs && BCPrefs.get ? BCPrefs.get() : JSON.parse(localStorage.getItem('bc3_prefs') || 'null')) || {};
+        if (s.sex === 'm' || s.sex === 'f') return s.sex;
+      }
+    } catch(e){}
+    return FEMALE[partNow()] ? 'f' : 'm';
+  }
   function levelNow(){
     try { if (typeof level !== 'undefined' && level) return level; } catch(e){}
     try {
@@ -43,7 +55,7 @@
   }
   /* ef 전문가 여 · em 전문가 남 · bf 초보 여 · bm 초보 남 */
   function who(){
-    return (levelNow() === 'expert' ? 'e' : 'b') + (FEMALE[partNow()] ? 'f' : 'm');
+    return (levelNow() === 'expert' ? 'e' : 'b') + sex();
   }
   function src(pose, w){
     if (!POSES[pose]) pose = 'explain';
@@ -111,6 +123,7 @@
     var list = document.querySelectorAll('.bc-char');
     for (var i = 0; i < list.length; i++) paint(list[i]);
   }
-  window.BCChar = { src:src, who:who, mount:mount, make:make, setPose:setPose,
+  if (window.BCBreathVoice) BCBreathVoice.male = function(){ return sex() === 'm'; }; /* 이론 카드·안내 목소리가 묻는 곳 */
+  window.BCChar = { src:src, who:who, sex:sex, mount:mount, make:make, setPose:setPose,
                     talk:talk, refresh:refresh, reduced:reduced, poses:POSES };
 })();

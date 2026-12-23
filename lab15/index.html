@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <script>/* bc-65(12-22): 기능 파일(js)을 하나라도 못 받으면 화면을 한 번 더 받음(최대 2번, 인터넷이 있을 때만) */(function(){var bad=0;window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/\/js\//.test(t.src||''))bad++;},true);window.addEventListener('load',function(){try{var n=+(sessionStorage.getItem('bc_reget')||0);if(!bad){sessionStorage.removeItem('bc_reget');return;}if(n<2&&navigator.onLine!==false){sessionStorage.setItem('bc_reget',String(n+1));setTimeout(function(){location.reload();},600);}}catch(x){}});})();</script>
+    <script>/* bc-65(12-22): 기능 파일(js)을 하나라도 못 받으면 화면을 한 번 더 받음(최대 2번, 인터넷이 있을 때만) */(function(){var bad=0;/* bc-67: 로고는 앱 파일(js·css)이 다 온 뒤에만 걷음(bcOk). js가 빠져 곧 새로 받을 때는 기다림. 20초가 넘으면 '다시 받기' */window.bcOk=false;document.addEventListener('DOMContentLoaded',function(){var n=0;try{n=+(sessionStorage.getItem('bc_reget')||0);}catch(x){}if(bad&&n<2&&navigator.onLine!==false)return;window.bcOk=true;setTimeout(function(){if(window.bcWant&&window.mDismissSplash)mDismissSplash();},0);setTimeout(function(){var s=document.getElementById('mSplash');if(!s||s.classList.contains('m-out'))return;if(window.mDismissSplash)mDismissSplash();else s.style.display='none';},4000);});setTimeout(function(){var s=document.getElementById('mSplash');if(window.bcOk||!s)return;var d=document.createElement('div'),b=document.createElement('button');d.style.cssText='position:absolute;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:0 24px;text-align:center';d.innerHTML='<p style="margin:0 0 12px;font-size:15px;color:#4E5968">아직 받는 중이에요</p>';b.type='button';b.className='btn-pill press';b.textContent='다시 받기';b.onclick=function(e){e.stopPropagation();location.reload();};d.appendChild(b);s.removeAttribute('role');s.removeAttribute('aria-label');s.appendChild(d);},20000);window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/\/js\//.test(t.src||''))bad++;},true);window.addEventListener('load',function(){try{var n=+(sessionStorage.getItem('bc_reget')||0);if(!bad){sessionStorage.removeItem('bc_reget');return;}if(n<2&&navigator.onLine!==false){sessionStorage.setItem('bc_reget',String(n+1));setTimeout(function(){location.reload();},600);}}catch(x){}});})();</script>
     <link rel="icon" href="icons/favicon-32.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -1688,6 +1688,18 @@
 <meta name="robots" content="noindex,nofollow"></head>
   <body>
     <div class="phone" data-level="beginner" data-onboard="1">
+      <!-- splash: wordmark + vocal-fold line mark, teal sparkle once (motion finish). bc-67: 화면보다 먼저 와야 앱 화면이 비치지 않음 -->
+      <div class="m-splash" id="mSplash" role="img" aria-label="벨칸토 코치">
+        <div class="m-splash-in">
+          <svg class="m-splash-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M22 10 C30 22 30 42 22 54" stroke="#191F28" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M42 10 C34 22 34 42 42 54" stroke="#09131F" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+          <div class="m-splash-word">벨칸토 코치</div>
+          <div class="m-spark" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <link rel="preload" as="script" href="js/engine.js?v=L1223-2001"><link rel="preload" as="script" href="js/parts.js?v=L1223-2001"><link rel="preload" as="script" href="js/voice.js?v=L1223-2001"><link rel="preload" as="script" href="js/choir-sound.js?v=L1223-2001"><link rel="preload" as="script" href="js/soundkit.js?v=L1223-2001"><link rel="preload" as="script" href="js/ear.js?v=L1223-2001"><link rel="preload" as="script" href="js/xrayfig.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-seg.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3wire.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13audiofix.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3more.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3prep.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3final.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3vib.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3drills.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13tts.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3breath.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3score.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3karaoke.js?v=L1223-2001"><link rel="preload" as="script" href="js/feature-keys.js?v=L1223-2001"><link rel="preload" as="script" href="js/feature-streak.js?v=L1223-2001"><link rel="preload" as="script" href="js/feature-share.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3singsync.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3singers.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3install.js?v=L1223-2001"><link rel="preload" as="script" href="js/v3guard.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13headfig.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13label.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13les.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13res.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13today.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13larynx.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13replay.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13close.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13warm.js?v=L1223-2001"><link rel="preload" as="script" href="js/v13onboard.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-char.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-ux.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-prep.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-nav.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-jaw.js?v=L1223-2001"><link rel="preload" as="script" href="js/bc-practut.js?v=L1223-2001">
 
 
       <!-- ===== 처음 설정 (회원가입처럼, 탭보다 먼저) ===== -->
@@ -1976,12 +1988,12 @@
         <p class="sub" style="margin:0">레슨 완료</p>
         <div class="done-big">
           <div class="done-num">호흡 3회, 끝까지 했어요</div>
-          <p class="body-txt" style="margin:0">마지막 숨이 제일 길었어요.</p>
+          <p class="body-txt" id="doneLast" style="margin:0" hidden>마지막 숨이 제일 길었어요.</p><!-- bc-67: 실제로 재서 맞을 때만(v3breath.js bcLastLongest) -->
         </div>
         <div class="done-lines">
           <div class="row"><span class="k">걸린 시간</span><span class="v" id="doneTime">45초</span></div>
-          <div class="row"><span class="k">오늘 목 상태</span><span class="v" id="doneNeck">고르지 않았어요</span></div>
-          <div class="row"><span class="k">다음 레슨</span><span class="v">부르면서 확인하기</span></div>
+          <div class="row" id="doneNeckRow" style="display:none"><span class="k">오늘 목 상태</span><span class="v" id="doneNeck">고르지 않았어요</span></div>
+          <div class="row"><span class="k">다음 레슨</span><span class="v" id="doneNext">부르면서 확인하기</span></div>
         </div>
       </main>
 
@@ -2551,7 +2563,7 @@
           <ol class="drill-steps">
             <li>편한 음으로 길게 내요. 입·턱은 편하게 열어 둬요.</li>
             <li>반음씩 올려요. 음이 오를수록 턱을 세로로 조금씩 더 열어요.</li>
-            <li>“아”는 낮은 음에서부터, “이·우”는 더 높은 음부터 턱을 열어요.</li>
+            <li>“이·우”는 낮은 음에서부터, “아”는 더 높은 음부터 턱을 열어요.</li>
           </ol>
           <p class="pose-stop">목이 따끔하거나 힘들면 바로 멈춰요.</p>
         </div>
@@ -2805,7 +2817,7 @@
           <div class="set-row">
             <div>
               <div class="st">앱 안내</div>
-              <div class="sd">오늘·연습·나 탭을 차례로 짚어줘요.</div>
+              <div class="sd">오늘·연습·설정 탭을 차례로 짚어줘요.</div>
             </div>
             <button type="button" class="set-btn press" id="mCoachReplay">보기</button>
           </div>
@@ -2821,7 +2833,7 @@
       <div class="sheet-dim" id="sheetDim"></div>
       <div class="sheet" id="sheet" role="dialog" aria-label="결과">
         <h2 id="sheetTitle">3번 다 했어요</h2>
-        <p class="body-txt" id="sheetBody">마지막 숨이 제일 길었어요.</p>
+        <p class="body-txt" id="sheetBody"></p>
         <div class="fb-chips" id="sheetChips" style="display:none"></div>
         <button type="button" class="btn-pill press" id="sheetBtn">결과 보기</button>
         <!-- 더함(디자인 11차 D30): 둘째 단추 — openSheet 여섯째 값이 있을 때만 보임 -->
@@ -2829,17 +2841,6 @@
       </div>
 
 
-      <!-- splash: wordmark + vocal-fold line mark, teal sparkle once (motion finish) -->
-      <div class="m-splash" id="mSplash" role="img" aria-label="벨칸토 코치">
-        <div class="m-splash-in">
-          <svg class="m-splash-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M22 10 C30 22 30 42 22 54" stroke="#191F28" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M42 10 C34 22 34 42 42 54" stroke="#09131F" stroke-width="3.4" stroke-linecap="round"/>
-          </svg>
-          <div class="m-splash-word">벨칸토 코치</div>
-          <div class="m-spark" aria-hidden="true"><i></i><i></i><i></i></div>
-        </div>
-      </div>
 
       <!-- personalizing loader, then completion (motion finish) -->
       <div class="m-setup" id="mSetup" role="dialog" aria-label="사용자에 맞게 앱 구성 중">
@@ -2964,7 +2965,7 @@
           ctaBar.classList.remove('m-cta-out');
           ctaBar.classList.add('on');
           if (!ctaWasOn && typeof mRetrigger === 'function') mRetrigger(ctaBar, 'm-cta-in');
-          ctaBtn.textContent = c.label;
+          txtSet('ctaBtn', c.label);
           ctaBtn.classList.toggle('weak', !!c.weak);
           if (name === 'today' && typeof level !== 'undefined' && level === 'expert') ctaBtn.textContent = '노래 연습 시작하기';
         }
@@ -2989,7 +2990,7 @@
           show(this.getAttribute('data-tab'));
         });
       }
-      ctaBtn.addEventListener('click', function(){ buzz(); var c = CTA[current]; if (c) c.act(); });
+      ctaBtn.addEventListener('click', function(){ buzz(); if (current === 'sound' && typeof mHideTip === 'function') mHideTip(); /* bc-67 2차: 시작하면 말풍선을 내림 */ var c = CTA[current]; if (c) c.act(); });
 
       /* practice rows */
       var prows = document.querySelectorAll('.prow');
@@ -3177,12 +3178,13 @@
       var TOTAL = 3 * (4 + 3 + 8);
       var running = false, rafId = null, startTs = 0, lessonStart = 0;
 
+      function txtSet(id, s){ var e = $(id); if (!e || e.textContent === s) return; var t = e.firstChild; if (t && t.nodeType === 3 && !t.nextSibling) t.nodeValue = s; else e.textContent = s; } /* bc-67: 같은 글은 다시 넣지 않고, 바뀔 때도 글자만 바꿈 — 글 조각을 새로 끼우면 css의 :has 때문에 앱 전체 모양을 다시 계산함 */
       function setProgress(round, frac){
         var dots = $('progDots').children;
         for (var i = 0; i < 3; i++){
           dots[i].className = i < round ? 'done' : (i === round && running ? 'now' : '');
         }
-        $('progTxt').textContent = Math.min(round, 3) + ' / 3';
+        txtSet('progTxt', Math.min(round, 3) + ' / 3');
         /* bc-67: 옛 한 판 19초 대신 실제 길이(3판을 고르게) — 끝나기 10초 전에 다 차던 것 */
         $('progFill').style.transform = 'scaleX(' + Math.min(1, (round + frac) / 3) + ')';
       }
@@ -3241,8 +3243,8 @@
         var t = (inRound - phStart) / ph.sec;
         var p = ph.mode === 'in' ? t : (ph.mode === 'hold' ? 1 : 1 - t);
         draw(p, ph.mode);
-        $('phaseWord').textContent = ph.word;
-        $('phaseSec').textContent = Math.ceil(ph.sec - (inRound - phStart)) + '초';
+        txtSet('phaseWord', ph.word);
+        txtSet('phaseSec', Math.ceil(ph.sec - (inRound - phStart)) + '초');
         var _ph = $('phaseHint'); if (_ph) _ph.classList.toggle('on', ph.mode === 'in'); /* 고침 12차 #9 */
         if ($('bellaSay').textContent !== ph.say) $('bellaSay').textContent = ph.say;
         setProgress(round, inRound / 15);
@@ -3254,10 +3256,10 @@
         if (beginRun._iv) clearInterval(beginRun._iv);
         $('countNum').classList.remove('on');
         draw(0, '');
-        $('phaseWord').textContent = '준비됐어요';
-        $('phaseSec').textContent = '';
+        txtSet('phaseWord', '준비됐어요');
+        txtSet('phaseSec', '');
         if ($('phaseHint')) $('phaseHint').classList.remove('on'); /* 고침 12차 #9 */
-        $('bellaSay').textContent = '갈비뼈 옆과 배가 함께 넓어져요.'; /* 더함(디자인 11차 D5) */
+        txtSet('bellaSay', '갈비뼈 옆과 배가 함께 넓어져요.'); /* 더함(디자인 11차 D5) */
         setProgress(0, 0);
         if (current === 'lesson'){
           ctaBtn.textContent = '숨 쉬기 시작하기';
@@ -3280,7 +3282,8 @@
         buzz();
         $('doneTime').textContent = Math.round((Date.now() - lessonStart) / 1000) + '초';
         $('doneNeck').textContent = neckVal ? neckVal : '고르지 않았어요';
-        openSheet('3번 다 했어요', '마지막 숨이 제일 길었어요.', '', '결과 보기', function(){ show('done'); });
+        $('doneNeckRow').style.display = neckVal ? '' : 'none'; /* bc-67 2차: 지금은 묻지 않는 항목 — 고른 값이 있을 때만 보임 */
+        var _last = !!(window.bcLastLongest && bcLastLongest()); $('doneLast').hidden = !_last; openSheet('3번 다 했어요', _last ? '마지막 숨이 제일 길었어요.' : '', '', '결과 보기', function(){ show('done'); });
       }
 
       /* ---------- result sheet: one sheet, content swapped per flow ---------- */
@@ -3370,9 +3373,9 @@
       }
       function hzReset(prefix){
         var num = $(prefix + 'HzNum'), path = $(prefix + 'HzPath'), live = $(prefix + 'HzLive');
-        if (num) num.textContent = '—';
+        if (num) txtSet(num.id, '—');
         if (path){ path.setAttribute('d', 'M0 17 L300 17'); path.classList.remove('on'); }
-        if (live){ live.classList.remove('on'); live.innerHTML = '<i></i>대기 중'; }
+        if (live){ live.classList.remove('on'); if (live.textContent !== '대기 중') live.innerHTML = '<i></i>대기 중'; }
       }
       /* ---------- pitch gauge engine: spring marker on rAF (144Hz급), transform only ---------- */
       var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3397,14 +3400,14 @@
           if (REDUCED){ g.angle = g.target; g.vel = 0; }
           else { g.vel += (g.target - g.angle) * 0.085; g.vel *= 0.74; g.angle += g.vel; }
           var pct = (g.angle / 1.5 + 100) / 200;
-          var w = bar.clientWidth || 0;
+          var w = g.w == null ? bar.clientWidth || 0 : g.w; /* bc-67: 매 장 너비를 재지 않고, 크기가 바뀔 때 받은 값을 씀 */
           dot.style.transform = 'translateX(' + (pct * w - 4) + 'px)';
           /* bc-67: 바늘이 자리에 닿으면 쉼. 새 값·처음으로·크기 바뀜 때 다시 돎 */
           if (Math.abs(g.target - g.angle) < 0.02 && Math.abs(g.vel) < 0.02){ g.raf = null; return; }
           g.raf = requestAnimationFrame(frame);
         }
         function wake(){ if (g.on && !g.raf) g.raf = requestAnimationFrame(frame); }
-        if (bar && window.ResizeObserver) try { new ResizeObserver(wake).observe(bar); } catch(e){}
+        if (bar && window.ResizeObserver) try { new ResizeObserver(function(){ g.w = bar.clientWidth || 0; wake(); }).observe(bar); } catch(e){}
         g.start = function(){ g.on = true; wake(); };
         g.stop = function(){ g.on = false; if (g.raf) cancelAnimationFrame(g.raf); g.raf = null; };
         g.idle = function(){ g.target = 0; wake(); };
@@ -3415,22 +3418,21 @@
           var nowMs = Date.now();
           if (!force && g.lastTxt && nowMs - g.lastTxt < 100) return;
           g.lastTxt = nowMs;
-          $(ids.num).textContent = freq.toFixed(1);
-          $(ids.note).textContent = '목표 ' + targetName + ' · ' + targetF.toFixed(1) + ' Hz';
+          txtSet(ids.num, freq.toFixed(1));
+          txtSet(ids.note, '목표 ' + targetName + ' · ' + targetF.toFixed(1) + ' Hz');
           var rc = Math.round(cents);
           var ce = $(ids.cents);
-          ce.textContent = Math.abs(cents) <= 8 ? '딱 맞아요' : ((Math.abs(cents) <= 25 ? '조금 ' : '많이 ') + (cents < 0 ? '낮아요' : '높아요')); /* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */
+          txtSet(ids.cents, Math.abs(cents) <= 8 ? '딱 맞아요' : ((Math.abs(cents) <= 25 ? '조금 ' : '많이 ') + (cents < 0 ? '낮아요' : '높아요'))); /* 더함(디자인 11차 D2): ¢ 대신 쉬운 말 */
           ce.className = 'pp-cents ' + (Math.abs(cents) <= 8 ? 'ok' : (Math.abs(cents) <= 25 ? 'warn' : 'bad'));
-          $(ids.min).textContent = (targetF * Math.pow(2, -100 / 1200)).toFixed(1) + ' Hz';
-          $(ids.mid).textContent = '목표 ' + targetF.toFixed(1) + ' Hz';
-          $(ids.max).textContent = (targetF * Math.pow(2, 100 / 1200)).toFixed(1) + ' Hz';
+          txtSet(ids.min, (targetF * Math.pow(2, -100 / 1200)).toFixed(1) + ' Hz');
+          txtSet(ids.mid, '목표 ' + targetF.toFixed(1) + ' Hz');
+          txtSet(ids.max, (targetF * Math.pow(2, 100 / 1200)).toFixed(1) + ' Hz');
         };
         g.reset = function(){
           g.target = 0; wake();
-          $(ids.num).textContent = '—';
-          $(ids.note).textContent = '목표 —';
-          var ce = $(ids.cents); ce.textContent = '—'; ce.className = 'pp-cents';
-          $(ids.min).textContent = '—'; $(ids.mid).textContent = '목표 —'; $(ids.max).textContent = '—';
+          txtSet(ids.num, '—'); txtSet(ids.note, '목표 —');
+          txtSet(ids.cents, '—'); $(ids.cents).className = 'pp-cents';
+          txtSet(ids.min, '—'); txtSet(ids.mid, '목표 —'); txtSet(ids.max, '—');
         };
         return g;
       }
@@ -3867,9 +3869,11 @@
         var el = (now - reviewSegStart) / 1000;
         var frac = Math.min(1, (now - reviewSegStart) / segMs(g));
         draw2(.55 + .25 * Math.sin(el * 1.6), 'out');
+        if (!document.querySelector('.phone').classList.contains('fb6v')){ /* bc-67: 이 화면에서 숨긴 파형 막대·Hz 파형은 듣는 동안 고치지 않음 */
         for (var i = 0; i < waveBars.length; i++)
           waveBars[i].style.height = (8 + Math.abs(Math.sin(el * 3 + i * .8)) * 22) + 'px';
         voiceHzDraw(el, g.hz);
+        }
         if (reviewProgEl) reviewProgEl.style.transform = 'scaleX(' + frac + ')';
         $('voiceReviewBar').style.transform = 'scaleX(' + reviewOverallFrac(frac) + ')';
         if (reviewMode === 'hold' && heldSegs[reviewCurrent]) updateMomentStates();
@@ -4283,15 +4287,19 @@
           btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
         }
         var row = $('scaleRow');
-        row.innerHTML = ''; scaleChips = [];
-        for (var i = 0; i < pat.sol.length; i++){
-          var ch = document.createElement('span');
-          ch.textContent = pat.sol[i];
-          row.appendChild(ch); scaleChips.push(ch);
-        }
-        $('keyName').textContent = '시작음 ' + absName(startMidi());
-        $('keyOffset').textContent = transposeSemi === 0 ? '음역대 맨 아래예요'
-          : '+' + transposeSemi + '반음 · 맨 아래로';
+        /* bc-67: 음 이름이 그대로면 칸을 다시 만들지 않고 표시만 지움 */
+        if (row._sol !== pat.sol.join() || row.children.length !== pat.sol.length){
+          row.innerHTML = ''; scaleChips = [];
+          for (var i = 0; i < pat.sol.length; i++){
+            var ch = document.createElement('span');
+            ch.textContent = pat.sol[i];
+            row.appendChild(ch); scaleChips.push(ch);
+          }
+          row._sol = pat.sol.join();
+        } else for (var i2 = 0; i2 < scaleChips.length; i2++){ scaleChips[i2].className = ''; scaleChips[i2].removeAttribute('title'); }
+        /* 음 이름(keyName)은 아래에서 한 번만 넣음 */
+        txtSet('keyOffset', transposeSemi === 0 ? '음역대 맨 아래예요'
+          : '+' + transposeSemi + '반음 · 맨 아래로');
         $('transposeDown').disabled = soundStartMidi <= r.lo;
         $('transposeUp').disabled = soundStartMidi >= maxStartMidi();
         $('transposeReset').className = 'key-reset' + (transposeSemi !== 0 ? ' on' : '');
@@ -4301,12 +4309,12 @@
           var steps = Math.max(0, maxStartMidi() - soundStartMidi);
           info += ' · ' + (steps + 1) + '번 이어 불러요';
         }
-        $('soundRangeInfo').innerHTML = info;
+        if ($('soundRangeInfo')._h !== info){ $('soundRangeInfo')._h = info; $('soundRangeInfo').innerHTML = info; }
         /* 고침 fb7 12-12: 제목 = 지금 연습 이름. 화면 모양(반음·이어 부르기 줄은 도레미파솔·도미솔에만)은 data-pat으로 */
         var SOUND_TITLE = { long:'한 음 길게', scale:'도레미파솔', arp:'도미솔', range:'도레미파솔' };
-        if ($('soundTitle')) $('soundTitle').textContent = SOUND_TITLE[soundPattern] || '도레미파솔';
+        txtSet('soundTitle', SOUND_TITLE[soundPattern] || '도레미파솔');
         $('view-sound').setAttribute('data-pat', soundPattern === 'range' ? 'scale' : soundPattern);
-        $('keyName').textContent = (soundPattern === 'long' ? '연습할 음 ' : '시작음 ') + absName(startMidi());
+        txtSet('keyName', (soundPattern === 'long' ? '연습할 음 ' : '시작음 ') + absName(startMidi()));
         if (!soundPlaying && !soundGuideTimer){
           $('noteBig').textContent = pat.sol[0];
           $('soundPos').textContent = '준비 · ' + pat.sol.length + '음';
@@ -4675,10 +4683,10 @@
         document.querySelector('.phone').setAttribute('data-q', '');
         soundGauge.reset();
         hzReset('sound');
-        $('toneStatus').textContent = '시작하면 불러야 하는 음을 하나씩 들려줘요';
-        $('toneFix').textContent = '';
-        $('soundSay').textContent = SOUND_PATTERNS[soundPattern].say;
-        $('soundVib1').textContent = '비브라토 —';
+        txtSet('toneStatus', '시작하면 불러야 하는 음을 하나씩 들려줘요');
+        txtSet('toneFix', '');
+        txtSet('soundSay', SOUND_PATTERNS[soundPattern].say);
+        txtSet('soundVib1', '비브라토 —');
         $('soundHzNote').textContent = '목표에 가까울수록 파형이 고르게 이어져요';
         renderSoundSetup();
         if (current === 'sound'){
@@ -5370,7 +5378,7 @@
         renderThContent(i);
         renderThStep(1);
         show('theory-detail');
-        if (typeof mStagger === 'function'){
+        if (typeof mStagger === 'function' && !$('view-theory-detail').classList.contains('v13-les-on')){ /* 속도(12-23): 카드 레슨이 켜지면 아래 옛 글은 숨어 있음 */
           mStagger(document.querySelectorAll('#thBody0 .th-list li'), 40, 40);
           var thLate = [$('thRefs'), $('thGo')];
           for (var tl2 = 0; tl2 < thLate.length; tl2++){
@@ -5484,7 +5492,7 @@
         '목이 조여요': [
           { type:'이론', t:'올바른 발성', d:'바른 소리와 목 조인 소리 구분하기', th:2, sum:'바른 소리와 목 조인 소리는 어떻게 다를까요' },
           { type:'연습', t:'부르면서 확인하기', d:'목이 조이면 화면이 빨개져요. 흘깃 보며 힘 빼기', go:'voice' },
-          { type:'연습', t:'노래 전 풀기', d:'빨대 사이렌으로 목 힘 빼고 소리 풀기', go:'neck' }
+          { type:'연습', t:'노래 전 준비', d:'빨대 사이렌으로 목 힘 빼고 소리 풀기', go:'neck' }
         ],
         '고음이 어려워요': [
           /* 더함(디자인 11차 D2): 고음에서 걸리는 곳은 파사지오 — 이론을 성구와 파사지오로, 셋째를 빨대 사이렌(호흡 자세 화면)으로 */
@@ -5500,7 +5508,7 @@
         '숨이 모자라요': [
           { type:'이론', t:'숨과 지지', d:'내쉬는 동안 숨 압력을 고르게 다루는 법', th:0, sum:'내쉬는 동안 숨 압력을 고르게 다루는 법' },
           { type:'연습', t:'숨 쉬기', d:'4초 들이쉬고 3초 머물고 8초 내쉬기', go:'lesson' }, /* 더함(디자인 11차 D5) */
-          { type:'연습', t:'노래 전 풀기', d:'갈비뼈 넓히고 “스—”로 숨 준비하기', go:'neck' }
+          { type:'연습', t:'노래 전 준비', d:'갈비뼈 넓히고 “스—”로 숨 준비하기', go:'neck' }
         ]
       };
       function renderSession(){
@@ -5654,6 +5662,9 @@
          Seen-flags live in memory for this session only (static page, nothing is stored). */
       function mRetrigger(el, cls){
         if (!el) return;
+        /* 속도(12-23): 안 보이는 화면의 글과 움직임을 끈 큰 단추는 표시만 붙임 — 강제 배치 없이. 화면이 켜지면 그때 움직임이 처음부터 나옴(전과 같음) */
+        var mv = el === ctaBtn || el === ctaBar ? null : el.closest('.view');
+        if (el === ctaBtn || el === ctaBar || (mv && !mv.classList.contains('on'))){ el.classList.add(cls); return; }
         el.classList.remove(cls);
         void el.offsetWidth;
         el.classList.add(cls);
@@ -5770,6 +5781,7 @@
       var mSplashDone = false;
       function mDismissSplash(){
         if (mSplashDone) return;
+        if (window.bcOk === false){ window.bcWant = true; return; }/* bc-67: 앱 파일이 다 오기 전에는 눌러도 안 걷힘. 다 오면 바로(머리말 스크립트) */
         mSplashDone = true;
         var sp = $('mSplash');
         if (!sp) return;
@@ -5783,12 +5795,8 @@
         var sp = $('mSplash');
         if (!sp){ mSplashDone = true; return; }
         sp.addEventListener('click', mDismissSplash);
-        /* bc-67: 정한 시간과 앱 파일 준비(load)가 둘 다 된 뒤에 걷음. load가 안 와도 6초면 걷음 */
-        var mWait = 2;
-        function mReady(){ if (--mWait <= 0) mDismissSplash(); }
-        setTimeout(mReady, REDUCED ? 800 : 1250);
-        if (document.readyState === 'complete') mReady(); else window.addEventListener('load', mReady);
-        setTimeout(mDismissSplash, 6000);
+        /* bc-67: 정한 시간과 앱 파일 준비(bcOk)가 둘 다 된 뒤에 걷음. 그림이 늦는 것은 기다리지 않음 */
+        setTimeout(mDismissSplash, REDUCED ? 800 : 1250);
       }
 
       /* ---------- personalizing loader -> completion ---------- */
@@ -5855,7 +5863,7 @@
           hole.style.opacity = '0';
           hole.style.left = '50%'; hole.style.top = '50%';
           hole.style.width = '0'; hole.style.height = '0';
-          card.style.bottom = '';
+          card.style.bottom = card.style.left = card.style.right = card.style.width = '';
           return;
         }
         /* bc-67: 짚을 곳이 숨어 있으면(부르기 전 게이지) 해부도 카드를 대신 짚음 */
@@ -5873,7 +5881,13 @@
         hole.style.width = (r.width + 16) + 'px';
         hole.style.height = (r.height + 16) + 'px';
         if (hole.style.left + hole.style.top !== was) mRetrigger(hole, 'm-hole-in'); /* bc-67: 미끄러져 옮기는 대신 새 자리에서 나타남 */
-        if (window.innerWidth > window.innerHeight && window.innerHeight <= 560) card.style.bottom = '';
+        card.style.left = card.style.right = card.style.width = '';
+        if (window.innerWidth > window.innerHeight && window.innerHeight <= 560){
+          card.style.bottom = '';
+          /* bc-67 2차: 가로에서 카드(오른쪽)가 짚는 곳을 덮으면 왼쪽으로 옮김 */
+          var kr = card.getBoundingClientRect(), kw = Math.min(264, r.left - 116);
+          if (r.right + 8 > kr.left && r.bottom + 8 > kr.top && kw >= 220){ card.style.left = '100px'; card.style.right = 'auto'; card.style.width = kw + 'px'; }
+        }
         else if (r.top > window.innerHeight * 0.45)
           card.style.bottom = (window.innerHeight - r.top + 18) + 'px';
         else card.style.bottom = '';
@@ -5893,6 +5907,8 @@
           $('mCoachDesc').textContent = s.d;
           $('mCoachNext').textContent = '다음';
         }
+        /* bc-67 2차: 3장은 '게이지'를 말하므로, 그 장에서만 부르기 전에 숨어 있는 게이지를 보여 주고 짚음(css/bc-67-day.css) */
+        document.querySelector('.phone').classList.toggle('coach-gauge', !done && M_COACH[mCoachIdx].sel === '#view-voice .pitch-panel');
         mRetrigger($('mCoachTitle'), 'm-cross');
         mRetrigger($('mCoachDesc'), 'm-cross');
         mRetrigger($('mCoachCard'), 'm-coach-card');
@@ -5912,6 +5928,7 @@
         mCoachOn = false;
         if (finished) mCoachSeen = true; else mCoachSkipped = true;
         $('mCoach').classList.remove('on');
+        document.querySelector('.phone').classList.remove('coach-gauge');
         stopAll();
         show('today');
       }
@@ -5940,6 +5957,7 @@
       function mTipOnce(key){
         if (!key || mTipSeen[key] || mCoachOn || !mSplashDone) return;
         if ($('mSetup').classList.contains('on')) return;
+        if (key === 'sound' && typeof soundPlaying !== 'undefined' && soundPlaying) return; /* bc-67 2차: 부르는 중에는 안내·결과를 덮지 않음 */
         mTipSeen[key] = true;
         $('mTipTitle').textContent = M_TIPS[key][0];
         $('mTipDesc').textContent = M_TIPS[key][1];
@@ -5953,50 +5971,7 @@
 
       obShowStep(1);
     </script>
-      <script src="js/engine.js?v=L1223-1459"></script>
-    <script src="js/parts.js?v=L1223-1459"></script>
-    <script src="js/voice.js?v=L1223-1459"></script>
-    <script src="js/choir-sound.js?v=L1223-1459"></script>
-    <script src="js/soundkit.js?v=L1223-1459"></script>
-    <script src="js/ear.js?v=L1223-1459"></script>
-    <script src="js/xrayfig.js?v=L1223-1459"></script>
-    <script src="js/bc-seg.js?v=L1223-1459"></script><!-- bc-65: 녹음 구간 묶기 -->
-    <script src="js/v3wire.js?v=L1223-1459"></script>
-    <script src="js/v13audiofix.js?v=L1223-1459"></script>
-    <script src="js/v3more.js?v=L1223-1459"></script>
-    <script src="js/v3prep.js?v=L1223-1459"></script>
-    <script src="js/v3final.js?v=L1223-1459"></script>
-    <script src="js/v3vib.js?v=L1223-1459"></script>
-    <script src="js/v3drills.js?v=L1223-1459"></script>
-    <script src="js/v13tts.js?v=L1223-1459"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
-    <script src="js/v3breath.js?v=L1223-1459"></script>
-    <script src="js/v3score.js?v=L1223-1459"></script>
-    <script src="js/v3karaoke.js?v=L1223-1459"></script>
-    <script src="js/feature-keys.js?v=L1223-1459"></script>
-    <script src="js/feature-streak.js?v=L1223-1459"></script>
-    <script src="js/feature-share.js?v=L1223-1459"></script>
-    <script src="js/v3singsync.js?v=L1223-1459"></script>
-    <script src="js/v3singers.js?v=L1223-1459"></script>
-    <script src="js/v3install.js?v=L1223-1459"></script>
-    <script src="js/v3guard.js?v=L1223-1459"></script>
-    <script src="js/v13.js?v=L1223-1459"></script>
-    <script src="js/v13headfig.js?v=L1223-1459"></script>
-    <script src="js/v13label.js?v=L1223-1459"></script>
-    <script src="js/v13les.js?v=L1223-1459"></script>
-    <script src="js/v13res.js?v=L1223-1459"></script>
-    <script src="js/v13today.js?v=L1223-1459"></script>
-    <script src="js/v13larynx.js?v=L1223-1459"></script>
-    <script src="js/v13replay.js?v=L1223-1459"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
-    <script src="js/v13close.js?v=L1223-1459"></script>
-    <script src="js/v13warm.js?v=L1223-1459"></script>
-    <script src="js/v13onboard.js?v=L1223-1459"></script>
-    <script src="js/bc-char.js?v=L1223-1459"></script>
-    <script src="js/bc-ux.js?v=L1223-1459"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
-    <script src="js/bc-prep.js?v=L1223-1459"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
-    <script src="js/bc-nav.js?v=L1223-1459"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
-    <script src="js/bc-jaw.js?v=L1223-1459"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
-    <script src="js/bc-practut.js?v=L1223-1459"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
-    <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false,_swTouch=false;/* bc-67: 이미 앱을 누른 뒤면 새로 고치지 않음(녹음·연습이 날아가지 않게) — 새 판은 다음에 열 때 */window.addEventListener('pointerdown',function(){_swTouch=true;},{capture:true,once:true,passive:true});navigator.serviceWorker.addEventListener('controllerchange',function(){var ua=navigator.userActivation;if(ua?ua.hasBeenActive:_swTouch)return;if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
+<!-- bc-67: 꾸미기(css)는 js보다 먼저 — js가 늦게 와도 모양이 깨진 화면이 안 보이게. 순서를 바꾸지 않음(js가 넣는 style은 모두 head에 들어가 늘 이보다 앞) -->
 <style id="kr-motion">
 /* 뮤즈 10차 모션(kr-final-motion.css를 옮김, 순수 CSS). 실시간 음정 점·선·가사 차오름에는 모션을 주지 않음.
    prefers-reduced-motion이면 아래 모션을 전부 끔(요소는 최종 상태로 바로 보임). */
@@ -8904,6 +8879,60 @@ button:where(:active){ transition-duration:0s; }
 /* 초점 이동(v3.html show): 제목이 초점을 받아도 테두리를 그리지 않음 */
 .view h1[tabindex="-1"]:focus,.view[tabindex="-1"]:focus{ outline:none; }
 
+/* ===== 2차(12-23) 디자인 평가 (가) ===== */
+/* 1. 턱 열기 결과: 낮은 화면(판 높이 200~230)에서 제목·단추가 판 밖으로 잘리지 않게 줄임. 보통 화면 값은 js/v13res.js */
+@media (orientation:portrait) and (max-height:740px),(orientation:landscape) and (max-height:560px){
+  .v13r-res,.v13r-nr{ gap:8px; }
+  .v13r-res{ padding:2px 20px; }
+  #view-resonance .v13r-res p{ font-size:20px; line-height:26px; }
+  .v13r-nrow i{ height:32px; }
+  .v13r-np{ gap:0; }
+  .v13r-np span{ font-size:15px; line-height:20px; }
+  .v13r-nb button{ height:44px; }
+}
+/* 후두 결과: 낮은 휴대폰에서 결과 판이 큰 단추 밑으로 밀리고 '사용법'이 판을 덮던 것 — 끝난 뒤에만 그림을 줄여 한 화면에 */
+@media (orientation:portrait) and (max-height:700px){ html body .phone #view-larynx.lx13.lx-done .lx-svg{ max-height:134px !important; } }
+/* 2. 준비 상세: 두 줄 글이 캐릭터 바지 위에 겹치던 것 */
+#bcPrep .bcp-cap.bcp-scene{ font-size:20px; line-height:24px; bottom:2px; }
+/* 3. 설치 안내: '나중에'는 둘째 단추(다른 시트의 둘째 단추와 같게) */
+.bci-btn.bci-sub{ background:#fff !important; color:#09131F !important; box-shadow:inset 0 0 0 1.5px #09131F !important; }
+/* 5. 마이크 띠: 제목을 덮던 것 → 제목 아래. 소리 내기는 연습 방식 단추 아래(안내 말풍선 자리). 부르면서 확인하기는 제목이 없어 그대로 */
+@media (orientation:portrait){
+  html:is([data-v13x="resonance"],[data-v13x="larynx"],[data-v13x="vibrato"],[data-v13x="vowel"],[data-v13x="song"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:calc(env(safe-area-inset-top,0px) + 116px) !important; }
+  html[data-v13x="sound"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:calc(env(safe-area-inset-top,0px) + 140px) !important; }
+}
+/* 5-2. 숨 쉬기: 위에는 단계 글·소리 단추가 있어 띠를 아래('사용법' 옆, 큰 단추 바로 위)에. 가로는 폭만 줄여 단계 글 앞에서 끝냄 */
+@media (orientation:portrait) and (max-width:699px){
+  html[data-v13x="lesson"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:auto !important; bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 154px) !important; left:96px !important; right:12px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html[data-v13x="lesson"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ max-width:min(400px,50vw) !important; }
+}
+/* 6. 노래방 아래 재생 막대: '끝내기'가 판정 테두리에 닿던 것 */
+.kr-scr .kr-sing .kr-tp{ column-gap:8px; }
+.kr-scr .kr-sing .kr-tps{ gap:6px; }
+.kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{ padding:0 10px; }
+/* 9. 알아 두기: 다른 화면처럼 뒤로 → 제목 */
+@media (orientation:portrait),(min-height:561px){
+  html body .phone #view-neck.view.on.bcp-know{ display:flex !important; flex-direction:column; }
+  html body .phone #view-neck.bcp-know > #bcPrep{ order:-1; }
+}
+@media (orientation:landscape) and (max-height:560px){ html body .phone #view-neck.bcp-know > h1{ grid-row:2; } html body .phone #view-neck.bcp-know > #bcPrep{ grid-row:1; } }
+/* 12. 턱 설명 단추: 알약 · 700 */
+.bcj-nav button{ border-radius:9999px; font-weight:700; }
+/* 15. 노래방 더보기 스위치 켜짐 = 설정과 같은 초록 */
+.kr-mrow[aria-pressed="true"] .kr-sw{ background:#16B364; }
+/* 16. 곡 고르기 파트 칩 = 설정·노래 연습 칩과 같게 */
+.bsx-pchip{ border:0; background:#F2F4F6; color:#191F28; font-size:15px !important; font-weight:600; padding:0 2px; letter-spacing:-0.04em; }
+.bsx-pchip.on{ background:#09131F; color:#fff; }
+/* 18. ♯·♭: 쓰는 글꼴(Pretendard)에 ♭가 없어 기기 글꼴로 넓게 벌어지던 것('미 ♭ 3') — 두 글자만 든 작은 글꼴(직접 그림, 1KB) */
+@font-face{ font-family:"Pretendard Variable"; src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMqwUaj4AAAEoAAAAYGNtYXAmhCbHAAABlAAAADxnbHlmtZYLOgAAAdgAAACAaGVhZC+ZnBwAAACsAAAANmhoZWEFmAEIAAAA5AAAACRobXR4BW4AbgAAAYgAAAAMbG9jYQAiAEAAAAHQAAAACG1heHAACAAUAAABCAAAACBuYW1lx2QhWQAAAlgAAAB1cG9zdAADAAAAAALQAAAAIAABAAAAAQAAkNnkRF8PPPUAAwPoAAAAAOdRLBgAAAAA51EsGAAo/+wBuAMgAAAAAwACAAAAAAAAAAEAAAO2/wYAAAHgACgAHgG4AAEAAAAAAAAAAAAAAAAAAAADAAEAAAADABIABAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwHPAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAPz8/PwAAJm0mbwO2/wYAAAO2APoAAAAAAAAAAAAAAAAAAAAgAAAB4AAAAeAAKAGuAEYAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACJm0mb///AAAmbSZv///ZldmSAAEAAAAAAAAAAAAAACIAQAAEACj/7AG4AvgAAwAHAAsADwAAFxE3ETcRNxElNSUVJTUlFXhGZEb+wAGQ/nABkBQCxhT9Oh4CxhT9On1kWmSMZFpkAAIARgAAAZADIAADABEAADMzESMTJDU0IyIHFTYzMhUUB0ZGRiMBJ31VRkE8RrkDIPzgqqqMPFVBS254AAAABAA2AAEAAAAAAAEADgAAAAEAAAAAAAIABwAOAAMAAQQJAAEAHAAVAAMAAQQJAAIADgAxQkMgQWNjaWRlbnRhbHNSZWd1bGFyAEIAQwAgAEEAYwBjAGkAZABlAG4AdABhAGwAcwBSAGUAZwB1AGwAYQByAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format("truetype"); unicode-range:U+266D,U+266F; font-weight:45 920; }
+@font-face{ font-family:"Pretendard"; src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMqwUaj4AAAEoAAAAYGNtYXAmhCbHAAABlAAAADxnbHlmtZYLOgAAAdgAAACAaGVhZC+ZnBwAAACsAAAANmhoZWEFmAEIAAAA5AAAACRobXR4BW4AbgAAAYgAAAAMbG9jYQAiAEAAAAHQAAAACG1heHAACAAUAAABCAAAACBuYW1lx2QhWQAAAlgAAAB1cG9zdAADAAAAAALQAAAAIAABAAAAAQAAkNnkRF8PPPUAAwPoAAAAAOdRLBgAAAAA51EsGAAo/+wBuAMgAAAAAwACAAAAAAAAAAEAAAO2/wYAAAHgACgAHgG4AAEAAAAAAAAAAAAAAAAAAAADAAEAAAADABIABAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwHPAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAPz8/PwAAJm0mbwO2/wYAAAO2APoAAAAAAAAAAAAAAAAAAAAgAAAB4AAAAeAAKAGuAEYAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACJm0mb///AAAmbSZv///ZldmSAAEAAAAAAAAAAAAAACIAQAAEACj/7AG4AvgAAwAHAAsADwAAFxE3ETcRNxElNSUVJTUlFXhGZEb+wAGQ/nABkBQCxhT9Oh4CxhT9On1kWmSMZFpkAAIARgAAAZADIAADABEAADMzESMTJDU0IyIHFTYzMhUUB0ZGRiMBJ31VRkE8RrkDIPzgqqqMPFVBS254AAAABAA2AAEAAAAAAAEADgAAAAEAAAAAAAIABwAOAAMAAQQJAAEAHAAVAAMAAQQJAAIADgAxQkMgQWNjaWRlbnRhbHNSZWd1bGFyAEIAQwAgAEEAYwBjAGkAZABlAG4AdABhAGwAcwBSAGUAZwB1AGwAYQByAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format("truetype"); unicode-range:U+266D,U+266F; font-weight:45 920; }
+/* 19. 처음 소개 음역 재기: 음이 잡히기 전에는 음 이름 자리를 비움(높이는 그대로) */
+.v13ob-note:has(b:empty){ min-height:60px; align-items:center; }
+.v13ob-note b:empty{ display:none; }
+@media (orientation:landscape) and (max-height:560px){ .v13ob-note:has(b:empty){ min-height:44px; } }
+
 /* A10. 움직임 줄이기: 기기 설정과 앱 표시 둘 다 바로 끝 상태로 */
 @media (prefers-reduced-motion:reduce){
   button,.press,.press::after,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,
@@ -8915,6 +8944,58 @@ button:where(:active){ transition-duration:0s; }
 html[data-reduced="1"] .press::after,
 html[data-reduced="1"] :is(button,.press,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,.kr-more,.kr-mdim,.kr-msheet,.bcj,#bcpt){ transition:none !important; }
 html[data-reduced="1"] :is(.m-swap,.m-swap-slow,.m-cross,.m-cross-up,.m-cross-fast,.m-count,.m-in,.m-in-220,.m-in-fade,.m-panel-in,.m-coach-card,.m-coach-hole.m-hole-in,.m-tip.on,.sheet.bc67-swap > *,.kr-p > *,.kr-row,.kr-mdim,.kr-msheet,.bci-dim,.bci-sheet,.bcj,#bcpt,.bcmic-toast,.bcmic-hint){ animation:none !important; }
+/* ===== 3차(12-23) 기기·접근성: 작은 화면 조건 안에서만. 360×750 모습은 그대로 ===== */
+/* D1. 폭 340 이하: 노래방 아래 재생 막대가 창보다 넓어 '끝내기'가 잘리던 것 */
+@media (max-width:340px){
+  .kr-scr .kr-sing .kr-tp{ grid-template-columns:auto auto auto; justify-content:center; column-gap:4px; }
+  .kr-scr .kr-sing .kr-tps{ gap:4px; }
+  .kr-scr .kr-sing .kr-pp{ width:60px; height:60px; min-width:60px; }
+  .kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{ padding:0 8px; }
+}
+/* D4. 곡 고르기(휴대폰 가로): 파트 칩이 찾기 칸에 막혀 일부만 보이던 것 → 칩 한 줄, 찾기 한 줄. 좁은 가로는 곡 카드 한 칸(곡 이름이 다 보이게) */
+@media (orientation:landscape) and (max-height:500px){
+  .bsx .bsx-prow{ flex:1 1 100%; gap:4px; }
+  .bsx .bsx-pchip{ flex:1 1 auto; padding:0 6px; }
+  .bsx .bsx-search{ flex:1 1 100%; }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:767px){ .bsx .bsx-list{ grid-template-columns:minmax(0,1fr); } }
+/* D5. 처음 소개(높이 600 이하): 큰 단추가 첫 화면 아래로 걸치던 것 — 그림은 비율 그대로 작게 */
+@media (orientation:portrait) and (max-height:600px){
+  .v13ob-fig{ width:80%; margin-left:auto; margin-right:auto; }
+  .v13ob-h{ margin-top:12px; }
+  .v13ob-live{ margin-top:12px; }
+  .v13ob-k{ margin-top:4px; }
+  .v13ob-note{ margin-bottom:6px; }
+}
+/* D6. 노래 연습(휴대폰 가로): 뒤로 단추의 빈 넓이가 위 줄을 다 차지해 '사용법'이 악보 위로 밀리던 것 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .phone #view-song.on > .back-btn{ justify-self:start; } }
+/* D7. 준비 상세(휴대폰 세로, 모든 높이 — 360×750도 12px 어긋났음): '다음'이 다른 화면의 큰 단추와 12~18px 어긋나고 320×568에서는 탭바에 가리던 것 → 같은 자리 */
+@media (orientation:portrait) and (max-width:699px){ #bcPrep .bcp-fig{ height:max(140px, calc(100dvh - 406px - var(--bcsa))); } }
+/* D8. 부르기 결과를 밀었을 때(높이 740 이하): 떠 있는 '연습'·'사용법' 뒤로 글이 비치던 것 — 윗줄에 화면과 같은 바탕 띠(안 밀었을 때는 안 보임) */
+@media (orientation:portrait) and (max-width:699px) and (max-height:740px){
+  .phone.fb6v #view-voice.reviewing::before{ content:""; display:block; position:sticky; top:0; z-index:4; height:calc(62px + env(safe-area-inset-top,0px)); margin:calc(-10px - env(safe-area-inset-top,0px)) -20px -52px; background:var(--vf); pointer-events:none; }
+}
+/* D9. 부르면서 확인하기(위 노치가 있는 폰): '‹ 연습'이 성대 그림을 덮던 것 — 노치만큼 그림도 내림(높이 계산에는 이미 들어 있음). 노치가 없으면 0 */
+@media (orientation:portrait) and (max-width:699px){ html body .phone.fb6v #view-voice.on:not(#_){ padding-top:calc(14px + env(safe-area-inset-top,0px)) !important; } html body .phone.fb6v #view-voice.on.reviewing:not(#_){ padding-top:calc(10px + env(safe-area-inset-top,0px)) !important; } }
+/* D10. 오늘(낮은 세로 화면): 오늘 동그라미가 위아래 날짜를 덮던 것 */
+@media (orientation:portrait) and (max-height:720px){ .v13t-c.today::after{ width:28px; height:22px; margin:-11px 0 0 -14px; border-radius:11px; } }
+/* D12. 준비 상세(좁은 휴대폰 가로): 장면 번호가 자리를 다 차지해 글이 세 줄로 그림 위에 겹치고 끝이 잘리던 것 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:767px){
+  #bcPrep .bcp-cap.bcp-scene{ gap:6px; padding:0 6px; font-size:16px; line-height:20px; }
+  #bcPrep .bcp-ns{ gap:2px; align-items:center; }
+  #bcPrep .bcp-ns b{ width:20px; height:20px; font-size:14px; line-height:20px; }
+  #bcPrep .bcp-ns b.on{ width:28px; height:28px; margin-top:0; font-size:17px; line-height:28px; }
+}
+/* D14. 부르기 결과 '자세히' 누르는 폭 44(보이는 글은 그대로) */
+#voiceCard .bcs-more summary{ min-width:44px; }
+/* D15. 이론 카드 위 진행 칸: 누르는 폭을 칸 사이까지(보이는 막대는 그대로) */
+.v13-les-seg::after{ left:-3px; right:-3px; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ #v13Les .v13-les-top{ gap:0; } }
+/* D16. 모음 연습 결과(지금은 목록에서 숨긴 화면): 흰 카드 위 흰 글 */
+html body .phone #view-vowel .dx-result, html body .phone #view-vowel .dx-result h3{ color:#191F28 !important; }
+html body .phone #view-vowel .dx-result p{ color:#333D4B !important; }
+html body .phone #view-vowel .dx-result button{ min-height:44px; }
+@media (max-width:340px){ #view-vowel .drill-row,#view-vowel .dx-vrow{ gap:4px !important; } }
 
 </style>
 <style data-css="css/bc-67-les.css">
@@ -8955,7 +9036,9 @@ html[data-reduced="1"] #v13Les .v13-les-wave{ display:none; }
 /* ---------- 1. 소리 내기(세로 휴대폰): 한 화면에, 부르는 동안 건반이 움직이지 않게 ----------
    캐릭터 줄·여백을 먼저 줄이고 남은 높이를 모두 건반에 줌. 결과 한 줄 + 고칠 점 두 줄 자리(60px)는 처음부터 비워 둠 — '이어 부르기'를 켜거나 결과가 떠도 아래가 안 밀림 */
 @media (orientation:portrait) and (max-width:699px){
-  html body .phone #view-sound #soundTitle{ margin-top:0 !important; line-height:34px !important; }
+  /* 옆 여백은 다른 연습과 같은 20px(카드 안쪽을 그만큼 줄여 건반 폭은 그대로). 뒤로·제목은 건반이 가장 커진 뒤에 남는 높이만큼만 다른 연습 자리(22·72)로 내려감 */
+  html body .phone #view-sound:not(#_){ padding-left:20px !important; padding-right:20px !important; padding-top:calc(14px + env(safe-area-inset-top,0px) + clamp(0px, calc(100dvh - 891px - var(--bcsa)), 14px)); }
+  html body .phone #view-sound #soundTitle{ margin-top:clamp(0px, calc(100dvh - 903px - var(--bcsa)), 7px) !important; line-height:34px !important; }
   html body .phone #view-sound #soundPatterns:not(#_){ margin-top:4px !important; }
   html body .phone #view-sound #soundPatterns .pattern-btn:not(#_){ min-height:44px !important; height:44px; }
   html body .phone #view-sound #bcSoundGuide:not(#_){ display:flex !important; min-height:0 !important; height:44px !important; margin-top:4px !important; align-items:center; }
@@ -8964,7 +9047,7 @@ html[data-reduced="1"] #v13Les .v13-les-wave{ display:none; }
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-char, html body .phone #view-sound #bcSoundGuide:not(#_) img{ height:44px !important; width:auto !important; }
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble{ margin-bottom:0 !important; padding:8px 14px !important; }
   html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble::before{ bottom:13px; }
-  html body .phone #view-sound #toneCard:not(#_){ margin-top:4px !important; padding:4px 12px !important; }
+  html body .phone #view-sound #toneCard:not(#_){ margin-top:4px !important; padding:4px 8px !important; }
   html body .phone #view-sound #toneCard .sr-exrow{ margin:0 !important; }
   html body .phone #view-sound #toneCard .pitch-panel{ padding:6px 2px !important; }
   html body .phone #view-sound #toneCard #pianoWrap:not(#_){ margin-top:4px !important; }
@@ -9046,6 +9129,13 @@ body:has(#view-voice.bc67-cut) #ctaBtn{ opacity:.45; }
 @media (prefers-reduced-motion:reduce){ .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; } }
 html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; }
 
+/* ---------- 모음 연습 결과(지금은 숨긴 화면): 흰 카드 위 흰 글이던 것 ---------- */
+html body .phone .view.on .dx-result:not(#_){ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) h3{ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) p{ color:#333D4B !important; }
+html body .phone .view.on .dx-result:not(#_) p.dx-next{ color:#09131F !important; }
+html body .phone .view.on .dx-result:not(#_) .dx-again{ min-height:44px; }
+
 </style>
 <style data-css="css/bc-67-day.css">
 /* =====================================================================
@@ -9061,6 +9151,9 @@ html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ tra
 .v13ob-sweep{ left:12%; width:74%; border-radius:0; background:none; animation-name:bc67Sweep; }
 .v13ob-sweep::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; border-radius:9999px; background:#FF8369; }
 @keyframes bc67Sweep{ from{ transform:translateX(0); } to{ transform:translateX(100%); } }
+
+/* 파트 테스트 결과 큰 글: 가로에서는 한 줄로(두 줄이면 화면이 밀림) */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ .v13ob-big br{ display:none; } }
 
 /* ---------- 오늘: 단계가 늘었을 때만 막대 칸 → 달력 오늘 불꽃 → 큰 불꽃 차례로 ---------- */
 .v13t-prog i{ position:relative; overflow:hidden; transition:none; }
@@ -9094,6 +9187,14 @@ html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ tra
 #bcPrep .v13-les-seg i{ overflow:hidden; }
 #bcPrep .bcp-fill{ display:block; width:100%; height:100%; border-radius:inherit; background:#09131F; transform:scaleX(0); transform-origin:0 50%; }
 
+/* 안내를 말하는 동안에는 동작 표시(화살표·물결·'브르르')를 안 보이게 — 동작이 시작되면 bc-prep.js가 bcp-wait를 뗌 */
+#bcPrep .bcp-stage.bcp-wait .bcp-fx{ visibility:hidden; }
+#bcPrep .bcp-stage.bcp-wait .bc-fx2 *{ transition:none !important; } /* 이 장면에 없는 표시가 옅어지며 비치지 않게 */
+
+/* ---------- 앱 안내 3장: 부르기 전에 숨어 있는 음 게이지를 그 장에서만 보여 줌(v3.html mCoachRender) ---------- */
+html body .phone.fb6v.coach-gauge #view-voice:not(.reviewing) #voiceCard .pitch-panel:not(#_){ display:flex !important; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .phone.fb6v.coach-gauge #view-voice:not(.reviewing) #voiceCard .pitch-panel:not(#_){ display:block !important; } }
+
 /* ---------- 숨 쉬기 결과를 닫을 때: 뒤의 시트는 바로 치우고 결과 층만 옅어짐(js/v3breath.js fbLeave) ---------- */
 .sheet.bc67-cut,.sheet-dim.bc67-cut{ transition:none !important; }
 .brf{ transition:opacity .18s ease; }
@@ -9106,8 +9207,57 @@ html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ tra
 html[data-reduced="1"] :is(.v13t-c.on.bc67-new svg,.v13t-flame.pop svg,.v13ob-sweep){ animation:none !important; }
 html[data-reduced="1"] .v13t-prog i.bc67-new::before{ animation:none !important; }
 html[data-reduced="1"] .brf{ transition:none; }
+/* 숨 쉬기 결과의 '다음'도 다른 큰 단추처럼 알약·700 */
+.brf .brf-btn{ border-radius:9999px; font-weight:700; }
 
 </style>
+<link rel="bc-worker" href="js/bc-an-worker.js?v=L1223-2001" />
+<link rel="bc-worker" href="js/bc-cap-worklet.js?v=L1223-2001" />
+<!-- bc-worker: js 안에서 따로 부르는 파일. 브라우저는 안 읽고, 배포 묶음·오프라인 저장(sw.js)·검사가 이 줄을 봄 -->
+      <script src="js/engine.js?v=L1223-2001"></script>
+    <script src="js/parts.js?v=L1223-2001"></script>
+    <script src="js/voice.js?v=L1223-2001"></script>
+    <script src="js/choir-sound.js?v=L1223-2001"></script>
+    <script src="js/soundkit.js?v=L1223-2001"></script>
+    <script src="js/ear.js?v=L1223-2001"></script>
+    <script src="js/xrayfig.js?v=L1223-2001"></script>
+    <script src="js/bc-seg.js?v=L1223-2001"></script><!-- bc-65: 녹음 구간 묶기 -->
+    <script src="js/v3wire.js?v=L1223-2001"></script>
+    <script src="js/v13audiofix.js?v=L1223-2001"></script>
+    <script src="js/v3more.js?v=L1223-2001"></script>
+    <script src="js/v3prep.js?v=L1223-2001"></script>
+    <script src="js/v3final.js?v=L1223-2001"></script>
+    <script src="js/v3vib.js?v=L1223-2001"></script>
+    <script src="js/v3drills.js?v=L1223-2001"></script>
+    <script src="js/v13tts.js?v=L1223-2001"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
+    <script src="js/v3breath.js?v=L1223-2001"></script>
+    <script src="js/v3score.js?v=L1223-2001"></script>
+    <script src="js/v3karaoke.js?v=L1223-2001"></script>
+    <script src="js/feature-keys.js?v=L1223-2001"></script>
+    <script src="js/feature-streak.js?v=L1223-2001"></script>
+    <script src="js/feature-share.js?v=L1223-2001"></script>
+    <script src="js/v3singsync.js?v=L1223-2001"></script>
+    <script src="js/v3singers.js?v=L1223-2001"></script>
+    <script src="js/v3install.js?v=L1223-2001"></script>
+    <script src="js/v3guard.js?v=L1223-2001"></script>
+    <script src="js/v13.js?v=L1223-2001"></script>
+    <script src="js/v13headfig.js?v=L1223-2001"></script>
+    <script src="js/v13label.js?v=L1223-2001"></script>
+    <script src="js/v13les.js?v=L1223-2001"></script>
+    <script src="js/v13res.js?v=L1223-2001"></script>
+    <script src="js/v13today.js?v=L1223-2001"></script>
+    <script src="js/v13larynx.js?v=L1223-2001"></script>
+    <script src="js/v13replay.js?v=L1223-2001"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
+    <script src="js/v13close.js?v=L1223-2001"></script>
+    <script src="js/v13warm.js?v=L1223-2001"></script>
+    <script src="js/v13onboard.js?v=L1223-2001"></script>
+    <script src="js/bc-char.js?v=L1223-2001"></script>
+    <script src="js/bc-ux.js?v=L1223-2001"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
+    <script src="js/bc-prep.js?v=L1223-2001"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
+    <script src="js/bc-nav.js?v=L1223-2001"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
+    <script src="js/bc-jaw.js?v=L1223-2001"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
+    <script src="js/bc-practut.js?v=L1223-2001"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
+    <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false,_swTouch=false;/* bc-67: 이미 앱을 누른 뒤면 새로 고치지 않음(녹음·연습이 날아가지 않게) — 새 판은 다음에 열 때 */window.addEventListener('pointerdown',function(){_swTouch=true;},{capture:true,once:true,passive:true});navigator.serviceWorker.addEventListener('controllerchange',function(){var ua=navigator.userActivation;if(ua?ua.hasBeenActive:_swTouch)return;if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 <!-- 시험판 전용 검토 도구: 앱 코드에는 없음(labpush.sh가 시험판 index.html에만 넣음) -->
 <style>
 #bl-b{position:fixed;left:0;top:42%;z-index:99998;border:0;border-radius:0 12px 12px 0;padding:10px 12px 10px 10px;min-height:44px;background:#FF8369;color:#09131F;font:700 14px/1.2 Pretendard Variable,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;text-align:left}
@@ -9131,7 +9281,7 @@ html[data-reduced="1"] .brf{ transition:none; }
 </style>
 <button type="button" id="bl-b" aria-haspopup="dialog"></button>
 <div id="bl-p" role="dialog" aria-modal="true" aria-label="시험판 검토 도구"><div id="bl-s">
-<button type="button" id="bl-x">닫기</button><h2>시험판 검토</h2><p>시험판 1223-1459 · 정식 앱은 그대로예요.<br>번호를 누르면 그 화면으로 가요.</p>
+<button type="button" id="bl-x">닫기</button><h2>시험판 검토</h2><p>시험판 1223-2001 · 정식 앱은 그대로예요.<br>번호를 누르면 그 화면으로 가요.</p>
 <h3 id="bl-t"></h3><textarea id="bl-n" aria-label="이 화면 메모" placeholder="이 화면에서 고칠 점을 적어 두세요"></textarea>
 <div class="r"><button type="button" class="m" id="bl-c">메모 모두 복사</button><button type="button" id="bl-d">메모 지우기</button></div><p id="bl-ok" role="status"></p>
 <h3>화면 목록</h3><ol id="bl-l"></ol></div></div>
@@ -9164,7 +9314,7 @@ $('bl-p').addEventListener('click',function(e){if(e.target===this)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('bl-p').classList.contains('on'))close();});
 $('bl-n').addEventListener('input',function(){var N=notes(),i=now(),k=i<0?'x':i;if(this.value.trim())N[k]=this.value;else delete N[k];save(N);});
 $('bl-l').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;close();try{stopAll();}catch(x){}try{L[+b.getAttribute('data-k')][1]();}catch(x){console.warn(x);}window.scrollTo(0,0);badge();});
-function text(){var N=notes(),o=[];L.forEach(function(x,k){if(N[k])o.push('['+(k+1)+'번 '+x[0]+']\n'+N[k].trim());});if(N.x)o.push('[그 밖]\n'+N.x.trim());return o.length?'벨칸토 시험판 피드백 (시험판 1223-1459)\n\n'+o.join('\n\n'):'';}
+function text(){var N=notes(),o=[];L.forEach(function(x,k){if(N[k])o.push('['+(k+1)+'번 '+x[0]+']\n'+N[k].trim());});if(N.x)o.push('[그 밖]\n'+N.x.trim());return o.length?'벨칸토 시험판 피드백 (시험판 1223-2001)\n\n'+o.join('\n\n'):'';}
 $('bl-c').addEventListener('click',function(){var t=text(),ok=function(){$('bl-ok').textContent='복사했어요. 채팅에 붙여 넣어 주세요.';};if(!t){$('bl-ok').textContent='아직 적은 메모가 없어요.';return;}
   var old=function(){var a=document.createElement('textarea');a.value=t;$('bl-s').appendChild(a);a.select();var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();if(r)ok();else $('bl-ok').textContent='복사가 안 돼요. 메모를 길게 눌러 복사해 주세요.';};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old();});
