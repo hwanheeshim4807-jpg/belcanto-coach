@@ -175,11 +175,13 @@
   function seen(v){ try { return localStorage.getItem('bc_tut_' + v) === '1'; } catch(e){ return true; } }
   /* bc-67: '오늘'의 시작으로 들어와 숨 쉬기가 이미 돌고 있으면 덮지 않음(봤다고 치지 않아서 다음에 멈춘 채 들어올 때 나옴) */
   function lessonRun(v){ try { return v === 'lesson' && typeof running !== 'undefined' && !!running; } catch(e){ return false; } }
+  /* bc-67: 설정의 '앱 안내'가 떠 있으면 그 위에 덮지 않음('봤음'도 안 남김) */
+  function coachOn(){ return !!document.querySelector('.m-coach.on'); }
   function enter(v){
     place();
     setTimeout(place, 150); setTimeout(place, 500); /* bc-67: 화면이 자리 잡은 뒤 다시 잼(들어온 순간에는 크기가 덜 정해져 있을 수 있음) */
     if (!TUT[v] || seen(v) || isOpen() || window.BC_TUT_OFF) return;
-    setTimeout(function(){ if (cur() === v && !seen(v) && !isOpen() && !lessonRun(v)){ place(); open(v); } }, 450);
+    setTimeout(function(){ if (cur() === v && !seen(v) && !isOpen() && !lessonRun(v) && !coachOn()){ place(); open(v); } }, 450);
   }
   if (typeof window.show === 'function'){
     var _s = window.show;
@@ -189,6 +191,16 @@
   document.addEventListener('click', function(e){ var t = e.target; if (!t || !t.closest) return; if (t.closest('#ctaBtn') && isOpen() && !t.closest('#bcpt')) close(); }, true);
   window.addEventListener('resize', function(){ place(); if (isOpen()) go(ST.i); });
   setInterval(function(){ if (!document.hidden) place(); }, 1000);
+  /* bc-67: 부르는 동안 숨었던 단추(bc-65.css .v13-singing)가 다시 나타날 때 — 화면이 그려지기 전에 자리부터 다시 재서, 부르는 동안의 자리에 잠깐 보이지 않게.
+     부르기 결과가 열리고 닫힐 때도 같음. 부르는 동안에는 아무것도 안 함 */
+  (function(){
+    if (!window.MutationObserver) return;
+    var ph = document.querySelector('.phone'), vv = $('view-voice');
+    function again(){ if (cur() !== 'voice' || !ph || ph.classList.contains('v13-singing')) return; place(); }
+    var mo = new MutationObserver(again);
+    if (ph) mo.observe(ph, { attributes:true, attributeFilter:['class', 'data-vf'] });
+    if (vv) mo.observe(vv, { attributes:true, attributeFilter:['class'] });
+  })();
   css(); makeBtn(); setTimeout(place, 300);
   window.BCPracTut = { open:open, close:close, isOpen:isOpen, state:ST, tut:TUT, place:place };
 })();

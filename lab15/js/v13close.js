@@ -66,7 +66,13 @@ btn.addEventListener('click',go);
 function layer(){
   if(window.BCPracTut&&BCPracTut.isOpen&&BCPracTut.isOpen())return function(){BCPracTut.close();};
   if(window.BCJaw&&BCJaw.isOpen&&BCJaw.isOpen())return function(){BCJaw.close(false);};
+  /* bc-67: 숨 쉬기 질문·결과 — 질문이면 '모르겠어요'(답을 지어내지 않고 결과로), 결과면 '다음'(완료로)을 누른 것과 같음 */
+  var br=document.querySelector('.brf:not(.bc67-out)');if(br){var bg=br.querySelector('#brfGo')||br.querySelector('.brf-skip');if(bg)return function(){bg.click();};}
+  /* bc-67: 노래방 '더보기' — 바깥을 누른 것과 같음(노래방과 부르던 것은 그대로). 공용 시트가 그 위에 있으면 시트부터 */
+  var kd=$('krMoreS');if(kd&&!kd.hidden&&krOpen()&&!sheetOpen()){var km=kd.querySelector('.kr-mdim');if(km)return function(){km.click();};}
   var d=document.querySelector('.bci-dim');if(d)return function(){d.click();};
+  /* bc-67: 설정의 '앱 안내' — '안내 그만 보기'와 같은 길. 그 단추가 없는 마지막 장에서는 끝내는 단추 */
+  if(document.querySelector('.m-coach.on')){var ms=$('mCoachSkip'),mn=$('mCoachNext'),mb=ms&&ms.style.display!=='none'?ms:mn;if(mb)return function(){mb.click();};}
   if(document.querySelector('.v13me-sheet.on')){var m=document.querySelector('.v13me-dim');if(m)return function(){m.click();};}
   return null;}
 function sheetOpen(){var s=$('sheet');return !!(s&&s.classList.contains('on'));}

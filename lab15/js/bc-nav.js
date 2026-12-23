@@ -69,7 +69,7 @@
   function sheetOn(){ var s = $('sheet'); return !!(s && s.classList.contains('on')); }
   function deep(){
     try {
-      /* bc-67: 사용법 안내 · 턱 '설명' · 설치 안내 · 내 연습 정보가 열려 있으면 그것부터 닫음 */
+      /* bc-67: 사용법 안내 · 턱 '설명' · 숨 쉬기 질문과 결과 · 노래방 더보기 · 설치 안내 · 앱 안내 · 내 연습 정보가 열려 있으면 그것부터 닫음 */
       var ly = window.BCClose13 && BCClose13.layer && BCClose13.layer(); if (ly) return ly;
       if (sheetOn()) return function(){ var d = $('sheetDim'); if (d) d.click(); else if (typeof window.closeSheet === 'function') closeSheet(); };
       var ts = document.querySelector('.v13t-sheet.on');

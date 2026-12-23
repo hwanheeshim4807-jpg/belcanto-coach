@@ -32,6 +32,8 @@ button:where(:active){ transition-duration:0s; }
 .bcfb-big{ animation:none; }
 
 /* A6. 노래방: 카드가 60ms씩 차례로 올라오는 움직임(kr-motion)은 정해진 디자인이라 그대로. 뒤로·아래 단추 띠만 가만히 */
+/* 차례가 다섯째 칸까지만 적혀 있어 여섯째부터 먼저 올라오던 것: 이어서 .3초 */
+.kr-p:not(.kr-sing) > *:nth-child(n+6){ animation-delay:.3s; }
 .kr-p > .kr-foot,.kr-p > .kr-back{ animation:none; }
 
 /* A7. 갑자기 나타나던 창 — 아래에 붙는 판은 시트처럼, 나머지는 투명도만.

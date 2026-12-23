@@ -9,7 +9,7 @@
    ===================================================================== */
 var BC_FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdHl-RgaHQiD6zcQ4PUwgnjln4OitYTsa6UyPLSQGKDLhjivw/viewform'; /* 12-13 사용자 구글 폼 */
 var BC_FEEDBACK_PREFILL = {
-  version: 'bc-59',
+  version: 'bc-67',
   entry: { info: 'entry.275268658' } /* 폼의 '앱 정보' 칸 하나에 판·파트·기기를 함께 */
 };
 function bcFeedbackUrl(){
@@ -569,10 +569,10 @@ function bcFeedbackUrl(){
 (function(){
   var last = null;
   function vis(e){ if (!e) return false; var c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }
-  function check(){
-    try {
-      if (typeof current === 'undefined') return;
-      var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return;
+  /* bc-67: 지금 화면이 한 화면에 들어오는지 재기만 함(화면이 없으면 null) */
+  function measure(){
+      if (typeof current === 'undefined') return null;
+      var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return null;
       var H = window.innerHeight, sy = window.scrollY || 0, r = v.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) || 0;
       /* 1차 리뷰: 내용 끝은 자식들의 실제 아래 끝으로 잼(아래 여백을 0으로 바꿔도 값이 같게) */
       var kb = 0, ch = v.children, ci, cr, cs2; for (ci = 0; ci < ch.length; ci++){ cr = ch[ci].getBoundingClientRect(); if (cr.height < 1 || cr.width < 1) continue; cs2 = getComputedStyle(ch[ci]); if (cs2.position === 'fixed' || cs2.position === 'absolute' || cs2.display === 'none') continue; if (cr.bottom > kb) kb = cr.bottom; }
@@ -580,7 +580,17 @@ function bcFeedbackUrl(){
       var bar = b && b.closest ? b.closest('.cta-bar') : null;
       if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
       if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
-      var fit = bottom <= lim + 3;
+      /* bc-67: 오늘 화면은 큰 단추 위 '연습 더 보기'까지 비켜야 함(조금도 겹치지 않게) */
+      var mo = document.getElementById('v13tMoreBtn'); if (bar && vis(mo) && getComputedStyle(bar).position === 'fixed'){ q = mo.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top - 3); }
+      return bottom <= lim + 3;
+  }
+  function check(){
+    try {
+      var fit = measure(), de = document.documentElement; if (fit === null) return;
+      /* bc-67: 잠그면 아래 여백이 0이 되어 늘어나는 화면(오늘)이 길어 보임 → 풀림 → 다시 잠김을 1초마다 되풀이했음.
+         풀려는 순간에는 잠금을 잠깐 뗀 모습으로 다시 재서, 늘 '잠그지 않은 모습' 하나로만 정함(화면에는 안 보임) */
+      if (!fit && de.classList.contains('bc-fit')){ de.classList.remove('bc-fit'); fit = measure(); de.classList.add('bc-fit'); }
+      var sy = window.scrollY || 0;
       if (fit !== last){ last = fit; lock(fit); document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
       else if (fit && sy > 0) window.scrollTo(0, 0);
     } catch(e){}

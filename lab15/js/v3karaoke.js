@@ -827,7 +827,7 @@ function exCard(){var c=$('krExCard'),e=K.M&&exPick();if(!c)return;K.exShown=!!(
 /* 확인 화면에서 '예시 듣기': 노래방으로 넘어가 카운트다운 없이 예시부터 */
 function exFromCheck(){if(!K.M||!K.exShown)return;K.checked=K.M.id;openScr('sing');K.loop=null;K.lpPick=null;$('krLoop').setAttribute('aria-pressed','false');K.hits={};K.tmJ={};K.pauseB=0;layoutSing(0);
   try{var c=ctx();if(c&&c.state!=='running')c.resume();}catch(e){}playExample();}
-function closeScr(){K.noMic=false;/* 고침 12차 #10: 노래방을 나가면 다음에는 다시 마이크를 물음 */stopAllMine(false);vClear();if(K.scr){K.scr.hidden=true;K.scr.removeAttribute('data-mode');}K.mode='';document.documentElement.style.overflow='';setBtns();}
+function closeScr(){K.noMic=false;/* 고침 12차 #10: 노래방을 나가면 다음에는 다시 마이크를 물음 */stopAllMine(false);vClear();var mv=$('krMoreS');if(mv)mv.hidden=true;/* bc-67: 더보기를 연 채 닫아도 다음에 열린 채 남지 않게 */if(K.scr){K.scr.hidden=true;K.scr.removeAttribute('data-mode');}K.mode='';document.documentElement.style.overflow='';setBtns();}
 function pickAgain(){closeScr();if(curView()!=='song'&&typeof window.show==='function')window.show('song');setTimeout(function(){var b=$('scoreBtn');if(b)b.click();},30);}
 
 /* 노래방 화면 그리기 */
@@ -1380,7 +1380,7 @@ function setBtns(){var on=K.st==='play'||K.st==='load'||K.st==='ex',p=$('krPlay'
   if(curView()==='song'&&typeof ctaBtn!=='undefined'&&K.M&&!K.mode){ctaBtn.textContent='반주 시작하기';ctaBtn.classList.remove('weak');}}
 
 /* 끝내기 / 곡 끝 → 결과 */
-function endSong(natural){var M=K.M;if(!M)return;var mic=K.mic;stopAllMine(false);K.pauseB=0;K.loop=null;
+function endSong(natural){var M=K.M;if(!M)return;var me=$('krMoreS');if(me)me.hidden=true;/* bc-67: 더보기를 연 채 끝나도 결과를 덮지 않게 */var mic=K.mic;stopAllMine(false);K.pauseB=0;K.loop=null;
   var rows=[],tot=0,ok=0,firstH=[0,0],lastH=[0,0],half=M.seq.length/2,byNum={},sLo=-1,sHi=-1,gd=0,unk=0;
   Object.keys(K.hits).forEach(function(si){var h=K.hits[si];if(!h)return;tot+=h.n;ok+=h.ok;unk+=h.unk||0;var X=(+si<half)?firstH:lastH;X[0]+=h.n;X[1]+=h.ok;
     var num=M.meas[M.seq[+si].mi].num,r=byNum[num];if(!r){r=byNum[num]={num:num,si:+si,n:0,ok:0,dev:0,none:0,far:0,near:0};rows.push(r);}r.n+=h.n;r.ok+=h.ok;r.dev+=h.dev;r.none+=h.none;r.far+=h.far||0;r.near+=h.near||0;
