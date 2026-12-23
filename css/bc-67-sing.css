@@ -1,0 +1,106 @@
+/* =====================================================================
+   bc-67(12-23) 연습 탭(부르기) — 앞의 css를 덮어씀. 자리·간격·움직임만, 판정 없음.
+   ===================================================================== */
+
+/* ---------- 1. 소리 내기(세로 휴대폰): 한 화면에, 부르는 동안 건반이 움직이지 않게 ----------
+   캐릭터 줄·여백을 먼저 줄이고 남은 높이를 모두 건반에 줌. 결과 한 줄 + 고칠 점 두 줄 자리(60px)는 처음부터 비워 둠 — '이어 부르기'를 켜거나 결과가 떠도 아래가 안 밀림 */
+@media (orientation:portrait) and (max-width:699px){
+  /* 옆 여백은 다른 연습과 같은 20px(카드 안쪽을 그만큼 줄여 건반 폭은 그대로). 뒤로·제목은 건반이 가장 커진 뒤에 남는 높이만큼만 다른 연습 자리(22·72)로 내려감 */
+  html body .phone #view-sound:not(#_){ padding-left:20px !important; padding-right:20px !important; padding-top:calc(14px + env(safe-area-inset-top,0px) + clamp(0px, calc(100dvh - 891px - var(--bcsa)), 14px)); }
+  html body .phone #view-sound #soundTitle{ margin-top:clamp(0px, calc(100dvh - 903px - var(--bcsa)), 7px) !important; line-height:34px !important; }
+  html body .phone #view-sound #soundPatterns:not(#_){ margin-top:4px !important; }
+  html body .phone #view-sound #soundPatterns .pattern-btn:not(#_){ min-height:44px !important; height:44px; }
+  html body .phone #view-sound #bcSoundGuide:not(#_){ display:flex !important; min-height:0 !important; height:44px !important; margin-top:4px !important; align-items:center; }
+  html body .phone #view-sound #bcSoundGuide.bc-hide:not(#_){ visibility:hidden; }
+  html body .phone #view-sound #bcSoundGuide:not(#_) .bc-char-row{ height:44px !important; align-items:center; }
+  html body .phone #view-sound #bcSoundGuide:not(#_) .bc-char, html body .phone #view-sound #bcSoundGuide:not(#_) img{ height:44px !important; width:auto !important; }
+  html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble{ margin-bottom:0 !important; padding:8px 14px !important; }
+  html body .phone #view-sound #bcSoundGuide:not(#_) .bc-bubble::before{ bottom:13px; }
+  html body .phone #view-sound #toneCard:not(#_){ margin-top:4px !important; padding:4px 8px !important; }
+  html body .phone #view-sound #toneCard .sr-exrow{ margin:0 !important; }
+  html body .phone #view-sound #toneCard .pitch-panel{ padding:6px 2px !important; }
+  html body .phone #view-sound #toneCard #pianoWrap:not(#_){ margin-top:4px !important; }
+  html body .phone #view-sound #toneCard #toneStatus:not(#_){ display:block !important; min-height:22px; line-height:22px; margin-top:2px !important; }
+  html body .phone #view-sound #toneCard #toneFix:not(#_){ display:block !important; min-height:38px; line-height:19px; margin-top:0 !important; }
+  html body .phone #view-sound #toneCard #soundCtl:not(#_){ margin-top:4px !important; gap:4px !important; }
+  html body .phone #view-sound #soundCtl .transpose-btn:not(#_){ height:44px !important; }
+  html body .phone #view-sound #pianoKeys:not(#_):not(#__){ height:clamp(84px, calc(100dvh - 591px - var(--bcsa)), 300px) !important; }
+  html body .phone #view-sound[data-pat="long"] #pianoKeys:not(#_):not(#__){ height:clamp(150px, calc(100dvh - 495px - var(--bcsa)), 380px) !important; }
+}
+/* 아주 낮은 폰(700 이하): 결과가 없을 때 빈 자리를 두지 않아 한 화면에 들어옴 */
+@media (orientation:portrait) and (max-width:699px) and (max-height:700px){
+  html body .phone #view-sound #toneCard #toneFix:not(#_){ min-height:0; }
+  html body .phone #view-sound #toneCard #toneStatus:empty:not(#_), html body .phone #view-sound #toneCard #toneFix:empty:not(#_){ display:none !important; }
+  html body .phone #view-sound[data-pat="long"] #pianoKeys:not(#_):not(#__){ height:clamp(84px, calc(100dvh - 495px - var(--bcsa)), 380px) !important; }
+}
+
+/* ---------- 5·6·10. 녹음 결과 판 ---------- */
+/* 가로줄 = 구절 색 띠(자리는 v3wire.js vrPaint) + 지금 듣는 자리를 가리키는 흰 막대 */
+.phone.fb6v #view-voice.reviewing #voiceCard .vr-track{ height:12px; border-radius:6px; margin-top:12px; overflow:hidden; background:var(--vrseg, rgba(255,255,255,.28)) !important; }
+/* 듣는 자리 막대는 줄 안에서만(옆으로 밀려 문서가 넓어지지 않게). clip을 모르는 옛 브라우저는 위 hidden 그대로 — 막대가 줄 높이만큼만 보임 */
+@supports (overflow:clip){ .phone.fb6v #view-voice.reviewing #voiceCard .vr-track{ overflow-x:clip; overflow-y:visible; } }
+.phone.fb6v #view-voice.reviewing #voiceCard .vr-fill{ position:relative; background:transparent !important; border-radius:0; }
+.phone.fb6v #view-voice.reviewing #voiceCard .vr-fill::before{ content:""; position:absolute; left:-3px; top:-5px; width:6px; height:22px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #09131F; }
+.phone.fb6v #voiceCard .vr-now{ color:rgba(255,255,255,.82) !important; }
+.phone.fb6v #voiceCard .vr-title{ white-space:nowrap; }
+#voiceCard .bcs-row{ margin-top:8px; }
+/* 다시 듣기를 시작할 때만 끼어들어 판을 48px 밀던 음 줄은 세로에서도 숨김(가로는 전부터 숨김) */
+.phone.fb6v #view-voice.reviewing #voiceCard .pitch-panel:not(#_){ display:none !important; }
+
+/* ---------- 9. 녹음을 나누는 동안: 같은 가로줄이 잰 만큼 차고, 큰 단추는 쉬는 모양 ---------- */
+.phone.fb6v #view-voice.bc67-cut #voiceCard #voiceReview{ display:block !important; position:static !important; grid-row:auto !important; width:auto !important; height:auto !important; margin-top:16px !important; padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; animation:none !important; overflow:visible !important; }
+.phone.fb6v #view-voice.bc67-cut #voiceCard #voiceReview > *:not(.vr-track){ display:none !important; }
+.phone.fb6v #view-voice.bc67-cut #voiceCard .vr-track{ height:12px; border-radius:6px; margin-top:0; background:rgba(9,19,31,.16) !important; }
+.phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ background:#09131F !important; border-radius:6px; transition:transform .4s linear; }
+body:has(#view-voice.bc67-cut) #ctaBtn{ opacity:.45; }
+
+/* ---------- 11. 부르는 동안 줄이 들썩이지 않게: 고칠 점 두 줄 자리 · 음 이름 칸 폭 고정 ---------- */
+@media not ((orientation:landscape) and (max-height:560px) and (max-width:1023px)){
+  .phone.fb6v.v13-singing #view-voice:not(.reviewing) #voiceCard .qchip{ min-height:48px; align-items:flex-start; }
+  .phone.fb6v #voiceCard .v13-note{ flex:none; width:64px; }
+}
+
+/* ---------- 7. 휴대폰 가로 결과: 상태 글은 ← 뒤로와 ✕ 사이 윗줄, 판은 그 아래 ~ 큰 단추 위 ---------- */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .phone.fb6v #view-voice.reviewing #voiceCard .voice-review:not(#_){ grid-column:2 / auto !important; grid-row:auto !important; left:0; right:12px; top:62px; width:auto; margin:0 !important; height:calc(100dvh - 62px - 76px - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+  .phone.fb6v #view-voice.reviewing #voiceCard .status-word:not(#_){ grid-column:2 / auto !important; grid-row:auto !important; position:absolute; left:92px; right:68px; top:17px; margin:0 !important; font-size:22px !important; line-height:30px !important; white-space:nowrap !important; overflow:hidden; text-overflow:ellipsis; }
+}
+/* 좁은 가로(667·740 등): 윗줄에 글이 다 안 들어가 한 줄 아래로 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:767px){
+  .phone.fb6v #view-voice.reviewing #voiceCard .status-word:not(#_){ left:0; right:12px; top:58px; line-height:28px !important; }
+  .phone.fb6v #view-voice.reviewing #voiceCard .voice-review:not(#_){ top:92px; height:calc(100dvh - 92px - 76px - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+}
+
+/* ---------- 4-1. 비브라토(세로 휴대폰): 결과가 떠도 '예시'가 큰 단추 밑에 숨지 않게 ----------
+   여백·결과 카드 두께를 줄이고 그림 칸은 모자란 만큼만. 높이 701 이상은 결과 자리를 처음부터 비워 두어 결과가 떠도 그림·'예시'가 안 움직임 */
+@media (orientation:portrait) and (max-width:699px){
+  #view-vibrato .vb8{ gap:8px; margin-top:4px; }
+  #view-vibrato .vb8-res{ min-height:60px; padding:8px 18px; }
+  #view-vibrato .vb8-fig{ max-height:min(480px, calc(100dvh - 322px - var(--bcsa))); }
+}
+@media (orientation:portrait) and (max-width:699px) and (min-height:701px){
+  #view-vibrato .vb8-fig{ max-height:min(480px, calc(100dvh - 390px - var(--bcsa))); }
+  #view-vibrato .vb8-res[hidden]{ display:flex; visibility:hidden; }
+}
+
+/* ---------- 4. 비브라토 등 어두운 연습 화면의 바탕이 밝아질 때 뒤로 화살표도 어둡게 ---------- */
+.phone.v13-stage[data-bcq] .view.on .back-btn svg{ stroke:#09131F !important; }
+
+/* ---------- 속도: 판정이 바뀔 때 그림자(box-shadow)를 천천히 바꾸던 것을 바로 바꿈(색은 그대로) ---------- */
+.v13-glow{ transition:none !important; }
+.phone.v13-stage #view-sound #soundHzBar{ transition:none; }
+#view-vibrato .vb8-vfc{ transition:none; }
+@media (prefers-reduced-motion:no-preference){
+  html:not([data-reduced="1"]) #view-vibrato #vibCard{ transition:background-color .2s ease; }
+  html:not([data-reduced="1"]) #view-resonance .v13r-fig{ transition:background-color .4s ease; }
+}
+
+@media (prefers-reduced-motion:reduce){ .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; } }
+html[data-reduced="1"] .phone.fb6v #view-voice.bc67-cut #voiceCard .vr-fill{ transition:none; }
+
+/* ---------- 모음 연습 결과(지금은 숨긴 화면): 흰 카드 위 흰 글이던 것 ---------- */
+html body .phone .view.on .dx-result:not(#_){ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) h3{ color:#191F28 !important; }
+html body .phone .view.on .dx-result:not(#_) p{ color:#333D4B !important; }
+html body .phone .view.on .dx-result:not(#_) p.dx-next{ color:#09131F !important; }
+html body .phone .view.on .dx-result:not(#_) .dx-again{ min-height:44px; }

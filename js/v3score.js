@@ -27,7 +27,7 @@ window.BCScoreX=X;
 '.bsx-row:active,.bsx-row:hover{background:#F5F7F8}',
 '.bsx-row .t{font-size:15px;font-weight:600;line-height:21px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '.bsx-row .d{font-size:12px;color:var(--sub);line-height:17px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-'.bsx-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:14px;border:1px solid #09131F;background:#fff;color:#09131F;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 12px;box-sizing:border-box;text-align:center}',
+'.bsx-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border-radius:9999px;border:1px solid #09131F;background:#fff;color:#09131F;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:8px 12px;box-sizing:border-box;text-align:center}',
 '.bsx-btn.fill{background:#09131F;color:#fff}',
 '.bsx-btn[disabled]{opacity:.5;cursor:default}',
 '.bsx-keybox>*+*{margin-top:6px}.bsx-keybox{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}',
@@ -61,6 +61,10 @@ window.BCScoreX=X;
 '.bsx-ss{font-size:13px;line-height:18px;color:var(--sub)}',
 '.bsx-card{display:flex;align-items:center;gap:8px;width:100%;flex:none;min-height:69px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:#fff;padding:9px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}',
 '.bsx-card:hover,.bsx-card:active{background:#F5F7F8}',
+/* 속도(12-23): 화면 밖 카드는 다가올 때 그림. 높이 = 이름 22 + 줄 수 × 줄 높이(글자 크기 설정 포함)라 미는 막대 길이가 안 바뀜 */
+'.bsx-card{content-visibility:auto;contain-intrinsic-block-size:calc(22px + var(--ln,3) * 1.4 * (14px + var(--ts-d,0px)))}',
+/* 줄 높이는 브라우저가 1/64px 아래로 끊어 셈 — 같게 맞춤(안 맞추면 79곡에서 1~2px 달라짐) */
+'@supports (width:round(down,1px,1px)){.bsx-card{contain-intrinsic-block-size:calc(22px + var(--ln,3) * round(down,1.4 * (14px + var(--ts-d,0px)),.015625px))}}',
 '.bsx-cbody{flex:1;min-width:0;display:flex;flex-direction:column}',
 '.bsx-ct{display:flex;align-items:center;gap:6px;min-width:0}',
 '.bsx-ctn{font-size:16px;font-weight:700;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}',
@@ -99,6 +103,7 @@ window.BCScoreX=X;
 ' .bsx .bsx-pchip{flex:none}',
 ' .bsx .bsx-search{flex:0 0 210px;height:38px}',
 ' .bsx .bsx-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+' .bsx .bsx-card{content-visibility:visible}',/* 두 칸이면 옆 카드 높이에 맞춰 늘어난 값이 찾기 뒤에 남으므로 끔 */
 ' .bsx .bsx-list>.bsx-sec,.bsx .bsx-list>p{grid-column:1/-1}',
 ' .bsx-card{min-height:62px;padding:7px 12px}',
 ' .bsx-cc,.bsx-cm,.bsx-cko{font-size:calc(13px + var(--ts-d,0px) / 2)}',
@@ -146,8 +151,8 @@ var COMF0={mezzo:[57,77],soprano:[60,79],alto:[55,74],tenor:[48,67],baritone:[45
 var FULL0={mezzo:[57,79],soprano:[60,84],alto:[53,77],tenor:[48,72],baritone:[43,67],bass:[40,64]};
 var NEAR={mezzo:['alto','soprano'],soprano:['mezzo'],alto:['mezzo'],tenor:[],baritone:[],bass:['baritone']};
 var MALE={tenor:1,baritone:1,bass:1};
-var NKO=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
-var NKO_F=['도','레b','레','미b','미','파','솔b','솔','라b','라','시b','시'];/* 뮤즈 11차 D18: 플랫 조(keyFifths<0)는 플랫 이름 */
+var NKO=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'];
+var NKO_F=['도','레♭','레','미♭','미','파','솔♭','솔','라♭','라','시♭','시'];/* 뮤즈 11차 D18: 플랫 조(keyFifths<0)는 플랫 이름 */
 function koN(m,f){m=Math.round(m);return (f<0?NKO_F:NKO)[((m%12)+12)%12]+(Math.floor(m/12)-1);}/* v3drills.js ko()와 같은 표기(레3) */
 function keyAfter(f,n){f=+f||0;n=Math.round(+n||0);if(!n)return f;var g=((f+7*n)%12+12)%12;if(g>6)g-=12;return g;}/* 반음 n 옮긴 뒤 조표(v3karaoke newKey와 같음) */
 function comfOf(k){var ko2={soprano:'소프라노',mezzo:'메조소프라노',alto:'알토',tenor:'테너',baritone:'바리톤',bass:'베이스'}[k];
@@ -249,7 +254,8 @@ function metaOf(o,k,rec){var R=o.raw;if(!R||!R.range)return o.ex?'연습곡 · �
 /* rec: 추천·맞춤 조(bestFit) 결과(없으면 원래 조) · tag: 딱지 HTML(빈 글이면 딱지 없음, undefined면 rec일 때 '추천') · recKey: 녹음 예시가 있는 곡을 옮기면 '녹음은 원래 조예요' */
 function rowHTML(o,i,rec,k,tag,recKey){var c=o.ex?'연습곡':(CKO[o.c]||o.c||'');var sh=rec&&rec.shift||0,rn=recKey?recNote(o,curPart(),sh):'';
   var t=tag!=null?tag:(rec?'<span class="bsx-rtag">추천</span>':'');
-  return '<button type="button" class="bsx-card'+(rec?' rec':'')+'" role="listitem" data-i="'+i+'"'+(rec?' data-rec="1"':'')+(sh?' data-sh="'+sh+'"':'')+(sh&&recKey?' data-rk="1"':'')+'>'+
+  var ln=(o.raw&&o.raw.ko?1:0)+(c?1:0)+1+((sh||rn)?1:0);/* 곡 이름 아래 줄 수 — 화면 밖 카드의 높이를 미리 앎(아래 css) */
+  return '<button type="button" style="--ln:'+ln+'" class="bsx-card'+(rec?' rec':'')+'" role="listitem" data-i="'+i+'"'+(rec?' data-rec="1"':'')+(sh?' data-sh="'+sh+'"':'')+(sh&&recKey?' data-rk="1"':'')+'>'+
     '<span class="bsx-cbody"><span class="bsx-ct">'+t+'<span class="bsx-ctn">'+esc(o.ti||o.t)+'</span></span>'+(o.raw&&o.raw.ko?'<span class="bsx-cko">'+esc(o.raw.ko)+'</span>':'')+
     '<span class="bsx-cc">'+esc(c)+'</span><span class="bsx-cm">'+esc(metaOf(o,k,rec))+'</span>'+((sh||rn)?'<span class="bsx-cm bsx-shl">'+(sh?shiftKo(sh)+shiftWhy(sh):'')+(rn?'<span class="bsx-rk">'+(sh?' · ':'')+esc(rn)+'</span>':'')+'</span>':'')+'</span><span class="bsx-chev" aria-hidden="true">›</span></button>';}
 /* 재리뷰 디자인 13: 옮기는 까닭 — 내리면 맨 위가 높아서, 올리면 맨 아래가 낮아서 */
@@ -480,7 +486,7 @@ function confirmScore(o){var sc;try{sc=scan(o.xml);}catch(e){say(e.message);open
 /* 뮤즈 8차: 마디 수·빠르기는 노래방(BCKaraoke.facts)과 같은 값 — 도돌이표를 펼친 마디 수 · 숫자 빠르기. 노래방이 없으면 이 파일의 값 */
 function numsOf(o,sc){var F=null;try{if(window.BCKaraoke&&BCKaraoke.facts)F=BCKaraoke.facts(o.xml);}catch(e){F=null;}
   var bp=Math.round(F?F.bpm:sc.bpm),tw=bp<60?'느리게':bp>100?'빠르게':'보통';/* 뮤즈 11차 D20: 정수 + 말 */
-  if(F)return[F.meas+'마디','빠르기 '+bp+' · '+tw,F.time+'박자'];return[sc.meas+'마디','빠르기 '+bp+' · '+tw,sc.beats+'/'+sc.bt+'박자'];}
+  if(F)return[F.meas+'마디','빠르기 '+bp+'('+tw+')',F.time+'박자'];return[sc.meas+'마디','빠르기 '+bp+'('+tw+')',sc.beats+'/'+sc.bt+'박자'];}
 /* 뮤즈 11차 D20: MusicXML 파트 이름(영어)을 한국어로 — 모르는 이름은 원문 그대로 */
 var PNK={soprano:'소프라노','mezzo-soprano':'메조소프라노',mezzosoprano:'메조소프라노',mezzo:'메조소프라노',alto:'알토',contralto:'알토',tenor:'테너',baritone:'바리톤',bass:'베이스',voice:'노래',singstimme:'노래',stimme:'노래',gesang:'노래',choir:'합창',solo:'독창'};
 function partKo(n){var t=String(n||'').split(/\n/)[0].trim(),k=t.toLowerCase().replace(/[.\s]+$/,''),m;if(PNK[k])return PNK[k];
@@ -535,7 +541,7 @@ function staffSVG(o,n){var parts=o.check.o.parts,W=300,rowH=46,h=parts.length*ro
         for(var k=dn;k<=-2;k++)if(k%2===0)out.push('<line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+(y0+24-k*3)+'" y2="'+(y0+24-k*3)+'" stroke="#B9C2CC"/>');
         for(var k2=dn;k2>=10;k2--)if(k2%2===0)out.push('<line x1="'+(cx-7)+'" x2="'+(cx+7)+'" y1="'+(y0+24-k2*3)+'" y2="'+(y0+24-k2*3)+'" stroke="#B9C2CC"/>');
         out.push('<ellipse cx="'+cx+'" cy="'+cy+'" rx="4.2" ry="3.2" fill="'+(x.d>=2?'#fff':'#191F28')+'" stroke="#191F28" stroke-width="1.2"/>');
-        if(q.alter)out.push('<text x="'+(cx-13)+'" y="'+(cy+4)+'" font-size="10" fill="#191F28">'+(q.alter>0?'#':'b')+'</text>');});
+        if(q.alter)out.push('<text x="'+(cx-13)+'" y="'+(cy+4)+'" font-size="10" fill="#191F28">'+(q.alter>0?'♯':'♭')+'</text>');});
       pos+=x.d;});});
   return '<svg viewBox="0 0 '+W+' '+h+'" width="100%" role="img" aria-label="'+n+'마디 음 그림">'+out.join('')+'</svg>';}
 function dia(q){return q.oct*7+'CDEFGAB'.indexOf(q.step);}

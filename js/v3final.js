@@ -39,6 +39,7 @@ if(prof&&prof.part){
 lessonTeacher();
 
 /* ---------- 스플래시: 두 번째부터 짧게 ---------- */
+/* bc-67: 0.7초와 앱 파일(js·css) 준비가 둘 다 된 뒤에 걷음(준비를 기다리는 것은 v3.html mDismissSplash의 bcOk) */
 if(LS.get('bc3_opened',false))setTimeout(function(){if(typeof mDismissSplash==='function')mDismissSplash();},700);
 LS.set('bc3_opened',true);
 
@@ -104,7 +105,7 @@ document.querySelectorAll('.drill-btn[data-drill^="vibrato:"]').forEach(function
    ===================================================================== */
 (function(){
 var DAY=window.BCDay;if(!DAY||typeof CTA==='undefined')return;
-var NK=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
+var NK=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'];
 function ko(m){m=Math.round(m);return NK[((m%12)+12)%12]+(Math.floor(m/12)-1);}
 function warmDone(){return LS.get('bc3_warm','')===dayKey();}
 function setWarm(){LS.set('bc3_warm',dayKey());}
@@ -131,9 +132,9 @@ if(list){
   (function(){var rv=list.querySelector('.sess-row[data-go="voice"]'),rs=list.querySelector('.sess-row[data-go="sound"]'),t2=list.querySelector('.sess-row[data-th="2"]');
     if(rv&&rs){list.insertBefore(rs,rv);if(t2)list.insertBefore(t2,rv);}})();}
 /* 번호는 보이는 순서대로(가로 화면 격자에서는 order도 봄) */
-function renumber(){if(!list)return;var grid=/grid|flex/.test(getComputedStyle(list).display),rows=[].slice.call(list.children).filter(function(r){return r.classList.contains('sess-row')&&r.style.display!=='none';});
+function renumber(){if(!list)return;/* bc-67: 화면 크기와 보이는 줄이 그대로면 번호도 그대로 — 탭을 바꿀 때마다 모양을 다시 계산하지 않음 */var ph=document.querySelector('.phone'),key=innerWidth+'x'+innerHeight+(ph?ph.getAttribute('data-level'):'')+[].map.call(list.children,function(r){return r.id+(r.getAttribute('data-go')||r.getAttribute('data-th')||'')+r.style.display+r.style.order;}).join();if(key===renumber.k)return;renumber.k=key;var grid=/grid|flex/.test(getComputedStyle(list).display),rows=[].slice.call(list.children).filter(function(r){return r.classList.contains('sess-row')&&r.style.display!=='none';});
   rows=rows.map(function(r,i){return{r:r,i:i,o:grid?(parseInt(getComputedStyle(r).order,10)||0):0};}).sort(function(a,b){return a.o-b.o||a.i-b.i;});
-  rows.forEach(function(x,n){var st=x.r.querySelector('.sess-type');if(st)st.textContent=(n+1)+' · '+(x.r.classList.contains('th-card')?'이론':'연습');});}
+  rows.forEach(function(x,n){var st=x.r.querySelector('.sess-type');var tx=(n+1)+' · '+(x.r.classList.contains('th-card')?'이론':'연습');if(st&&st.textContent!==tx)st.textContent=tx;});}
 
 /* ---------- F7: 풀기 흐름 — 호흡 자세 화면(빨대 사이렌·허밍 카드)을 그대로 씀. 큰 단추는 '다음' ---------- */
 var warmFlow=false,neckCta=CTA.neck?{label:CTA.neck.label,act:CTA.neck.act}:null;
@@ -202,7 +203,7 @@ function focusPat(){var fl=$('focusList');if(!fl)return;fl.querySelectorAll('.fo
 /* ---------- F18·D11: '성구와 파사지오' 이론 — 고른 파트의 전환 위치 ---------- */
 var PV={'소프라노':'soprano','메조소프라노':'mezzo','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};/* 더함(디자인 11차 D8) */
 function passLine(){var head='전환 위치는 성부마다 달라요. ',p=typeof profilePart!=='undefined'?profilePart:'',v=PV[p];
-  if(!v||!window.PartCfg)return head+'여성은 첫 전환(가슴 소리→머리 소리)이 미4~솔4, 둘째 전환이 레5~파#5 근처예요. 남성은 레4~솔4 근처이고, 그 위로는 가성이 아니라 모음을 조금 덮어 이어요.';/* 고침 재리뷰 function6 *//* 더함(디자인 11차 D2): M1·M2 대신 쉬운 말 */
+  if(!v||!window.PartCfg)return head+'여성은 첫 전환(가슴 소리→머리 소리)이 미4~솔4, 둘째 전환이 레5~파♯5 근처예요. 남성은 레4~솔4 근처이고, 그 위로는 가성이 아니라 모음을 조금 덮어 이어요.';/* 고침 재리뷰 function6 *//* 더함(디자인 11차 D2): M1·M2 대신 쉬운 말 */
   var P=PartCfg.pass(v),fem=!!(VOICES[v]&&VOICES[v].female),nm=function(b){return b.lo===b.hi?ko(b.lo):ko(b.lo)+'~'+ko(b.hi);};
   if(!P.length)return head;
   if(fem)return head+p+josa(p)+' 첫 전환(가슴 소리→머리 소리)이 '+nm(P[0])+(P[1]?', 둘째 전환(머리 소리 안)이 '+nm(P[1]):'')+' 근처예요.';
@@ -245,8 +246,10 @@ function rfDone(){var v=RF.vals.slice(),which=RF.which;rfStop();
   if(which==='lo'){RF.lo=m;openSheet('이번엔 편한 높은 음','소리 지르지 말고, 편하게 낼 수 있는 높은 음으로 “아—” 3초.','','높은 음 재기',function(){rfMeasure('hi');});return;}
   var lo=Math.min(RF.lo,m),hi=Math.max(RF.lo,m);
   if(hi-lo<4){openSheet('두 음이 너무 가까워요','높은 음을 조금 더 높게 내 봐요.','','높은 음 다시 재기',function(){rfMeasure('hi');});return;}
-  DAY.setRange(lo,hi);var p=DAY.suggest(lo,hi);dayApply();if(typeof soundPlaying!=='undefined'&&!soundPlaying&&typeof applyPartRange==='function')applyPartRange();
-  openSheet(p+' 파트가 맞아 보여요','편한 음 '+ko(lo)+' ~ '+ko(hi)+'. 나 탭에서 언제든 바꿀 수 있어요.','',p+(p==='바리톤'?'으로':'로')+' 할게요',function(){setPart(p);todayLabel();});}
+  DAY.setRange(lo,hi);var c=DAY.classify(lo,hi),p=c[0];dayApply();if(typeof soundPlaying!=='undefined'&&!soundPlaying&&typeof applyPartRange==='function')applyPartRange();
+  /* bc-67 2차: 첫 화면 테스트와 같은 글. 단추를 눌러야만 파트가 바뀜. 둘이 가까우면 둘 다 고를 수 있게 */
+  var sn=function(x){return x==='메조소프라노'?'메조':x;},bt=function(x){return sn(x)+(x==='바리톤'?'으로':'로')+' 할게요';},pick=function(x){return function(){setPart(x);todayLabel();};};
+  openSheet(c.length>1?sn(p)+(p==='바리톤'?'과 ':'와 ')+sn(c[1])+' 사이예요':'지금은 '+sn(p)+(p==='바리톤'?'이':'가')+' 편해 보여요','편한 음 '+ko(lo)+' ~ '+ko(hi)+'. 설정 탭에서 언제든 바꿀 수 있어요.','',bt(p),pick(p),c.length>1?{label:bt(c[1]),action:pick(c[1])}:null);}
 
 /* ---------- 화면 바뀔 때: 오늘 큰 단추 글 · 풀기 흐름 끝 · 파트 찾기 마이크 끄기 ---------- */
 var _sh3=window.show;window.show=function(v){if(RF.on&&v!==current)rfStop();if(warmFlow&&v!=='neck')warmEnd();var r=_sh3.apply(this,arguments);if(v==='today'){todayLabel();renumber();}return r;};
@@ -261,7 +264,7 @@ function rowOf(sel){return list?list.querySelector(sel):null;}
 function goView(v){return function(){stopAll();show(v);};}
 var STEPS=[
   {k:'find',t:'내 파트 찾기',cta:'내 파트 찾기 시작하기',d:function(){return '편한 낮은 음과 높은 음을 불러 내 파트를 찾아요. 1분이면 돼요.';},on:function(){return DAY.unknown();},done:function(){return false;},go:function(){rfStart();},row:function(){return rowFind;}},
-  {k:'warm',t:'노래 전 풀기',cta:'노래 전 풀기 시작하기',d:function(){return '숨 “스—”·빨대 사이렌·허밍으로 3~5분 몸과 소리를 풀어요.';},on:function(){return true;},done:function(){return warmDone();},go:function(){goWarm();},row:function(){return rowWarm;}},
+  {k:'warm',t:'노래 전 준비',cta:'노래 전 풀기 시작하기',d:function(){return '숨 “스—”·빨대 사이렌·허밍으로 3~5분 몸과 소리를 풀어요.';},on:function(){return true;},done:function(){return warmDone();},go:function(){goWarm();},row:function(){return rowWarm;}},
   {k:'lesson',t:'숨 쉬기',cta:'숨 쉬기 시작하기',d:function(){return '4초 들이쉬고, 3초 머물고, 8초 내쉬어요. 3번 반복해요.';},log:'breath',go:function(){startLesson();},row:function(){return rowOf('.sess-row[data-go="lesson"]');}},
   {k:'sound',t:'소리 내기',cta:'소리 내기 시작하기',d:function(){return DAY.light()?'낮은 음으로 짧게, 한 음 길게·음계를 불러요.':'한 음 길게(롱톤)·음계(스케일)를 건반 소리 따라 불러요.';},log:'sound',go:goView('sound'),row:function(){return rowOf('.sess-row[data-go="sound"]');}},
   {k:'voice',t:'부르면서 확인하기',cta:'부르면서 확인하기 시작하기',d:function(){return '노래하면서 흘깃 보면, 지금 소리를 알려줘요.';},log:'voice',go:goView('voice'),row:function(){return rowOf('.sess-row[data-go="voice"]');}},
@@ -326,7 +329,7 @@ var _da=dayApply;dayApply=function(){var r=_da.apply(this,arguments);lightIntro(
   var cap=card.querySelector('.pm-caption');if(cap)cap.parentNode.insertBefore(ul,cap.nextSibling);else fig.parentNode.insertBefore(ul,fig.nextSibling);});
 /* D2: 게이지 글 — 초보는 Hz 숫자·영문 음 이름(G3) 대신 우리말(솔3) */
 (function(){var KO={C:'도',D:'레',E:'미',F:'파',G:'솔',A:'라',B:'시'};
-  function plain(s){return s.replace(/\s*·?\s*-?\d+(?:\.\d+)?\s*Hz(?:\s*근처)?/g,'').replace(/([도레미파솔라시][#♯]?)\s+[A-G][#♯b]?(-?\d)/g,'$1$2').replace(/\b([A-G])([#♯]?)(\d)\b/g,function(m,l,a,o){return KO[l]+(a?'#':'')+o;});}
+  function plain(s){return s.replace(/\s*·?\s*-?\d+(?:\.\d+)?\s*Hz(?:\s*근처)?/g,'').replace(/([도레미파솔라시][#♯]?)\s+[A-G][#♯b]?(-?\d)/g,'$1$2').replace(/\b([A-G])([#♯]?)(\d)\b/g,function(m,l,a,o){return KO[l]+(a?'♯':'')+o;});}
   function fix(el){if(typeof level!=='undefined'&&level==='expert')return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),n;while((n=w.nextNode())){var v=n.nodeValue,p=plain(v);if(p!==v)n.nodeValue=p;}}
   ['keyName','soundNoteName','soundTarget','soundBarMin','soundBarMid','soundBarMax','soundRangeInfo','soundHzNote','voiceNoteName','voiceBarMin','voiceBarMid','voiceBarMax','voiceHzNote'].forEach(function(id){var el=$(id);if(!el)return;fix(el);
     if(window.MutationObserver)new MutationObserver(function(){fix(el);}).observe(el,{childList:true,characterData:true,subtree:true});});})();

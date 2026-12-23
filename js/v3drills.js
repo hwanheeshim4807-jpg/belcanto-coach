@@ -96,7 +96,7 @@ function partUnknown(){try{if(window.BCDay&&BCDay.unknown&&BCDay.unknown())retur
   return !s||s==='모르겠어요'||(typeof PART_V!=='undefined'&&!PART_V[s]);}catch(e){return true;}}
 function voiceJ(){if(GUESS&&partUnknown())return GUESS==='m'?'baritone':(typeof VOICES!=='undefined'&&VOICES[voiceId()]&&VOICES[voiceId()].female?voiceId():'alto');return voiceId();}
 function fem(){if(GUESS&&partUnknown())return GUESS==='f';return !!VV().female;}
-var NK=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'],NE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var NK=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시'],NE=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 function ko(m){m=Math.round(m);return NK[((m%12)+12)%12]+(Math.floor(m/12)-1);}
 function en(m){m=Math.round(m);return NE[((m%12)+12)%12]+(Math.floor(m/12)-1);}
 function midiOf(f){if(!(f>0))return null;return (typeof hzToMidi==='function')?hzToMidi(f):69+12*Math.log(f/440)/Math.LN2;}

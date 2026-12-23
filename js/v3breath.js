@@ -96,6 +96,8 @@ function phaseWatch(){if(!lessonOn())return;var ph=phaseNow();if(!ph)return;BR.c
   if(key!==BR.key){BR.key=key;onPhase(ph);}
   if(ph.mode==='hold'){var n=Math.ceil(ph.left);if(n>=1&&n<=3&&n!==BR.lastN){BR.lastN=n;beep('soft');}}}
 
+/* bc-67: 판정이 '스—' 소리로 하므로 날숨 글도 '스—'를 시킴(말은 v3.html PHASES의 word 자리) */
+try{if(typeof PHASES!=='undefined'&&PHASES[2]&&PHASES[2].mode==='out')PHASES[2].word='“스—” 내쉬어요';}catch(e){}
 var _tick=window.tick;
 if(_tick)window.tick=function(){var r=_tick.apply(this,arguments);try{phaseWatch();}catch(e){}return r;};
 var _begin=window.beginRun;
@@ -113,7 +115,7 @@ if(_finish)window.finishRun=function(){stopSounds();BR.key='';BR.cur=null;var re
 var _show=window.show;
 if(_show)window.show=function(v){var cur=typeof current!=='undefined'?current:null;
   if(cur==='lesson'&&v!=='lesson'){if(lessonOn()&&window.stopLesson)window.stopLesson();if(v==='done'){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();}else stopSounds();try{fbStop(true);fbClose();}catch(e){}}/* 결과 화면으로 갈 때는 "끝났어요. 수고했어요."가 끝까지 들리게 */
-  if(v==='lesson'){prefetch();try{stageFix();}catch(e){}}
+  if(v==='lesson'){if(cur!=='lesson'&&!lessonOn())fbDots();prefetch();try{stageFix();}catch(e){}}
   var r=_show.apply(this,arguments);try{stageSync();}catch(e){}return r;};
 document.addEventListener('visibilitychange',function(){if(document.hidden){stopSounds();BR.key=BR.key?'x':'';stopCards();if(window.BCCards&&BCCards.stop)try{BCCards.stop();}catch(e){}try{if(FB.on&&FB.listen&&lessonOn()){fbCut();FB.away=true;}fbStop(false);}catch(e){}}});
 
@@ -194,9 +196,11 @@ function drawOverlay(x,O,mode,p,P,t){var on=!!mode;O.g.setAttribute('opacity',on
   A(O.sh,{d:'M128,224 L238,224',opacity:0.85});
   /* 공기 흐름: 들숨 코 → 폐, 날숨 폐 → 입 */
   var ap=mode==='in'?AIR_IN:mode==='out'?AIR_OUT:'';
-  if(O._ap!==ap){O._ap=ap;if(ap){O.air.setAttribute('d',ap);try{O.len=O.air.getTotalLength();}catch(e){O.len=0;}}}
+  if(O._ap!==ap){O._ap=ap;if(ap){O.air.setAttribute('d',ap);try{O.len=O.air.getTotalLength();}catch(e){O.len=0;}
+    /* bc-67: 점마다 매 장 길 위 자리를 재지 않게 240칸 표로 한 번만 잼(칸 사이는 이어서 계산) */
+    O.pts=[];for(var q=0;O.len&&q<=240;q++){var g=O.air.getPointAtLength(q/240*O.len);O.pts.push([g.x,g.y]);}}}
   if(ap&&O.len){A(O.air,{opacity:0.8,'stroke-dashoffset':(-t*(mode==='in'?28:18))%9});
-    var sp=mode==='in'?0.42:0.22;O.dots.forEach(function(c,k){var s=(t*sp+k/O.dots.length)%1,pt=O.air.getPointAtLength(s*O.len);A(c,{cx:pt.x,cy:pt.y,opacity:Math.sin(Math.PI*s)});});}
+    var sp=mode==='in'?0.42:0.22;O.dots.forEach(function(c,k){var s=(t*sp+k/O.dots.length)%1,u=s*240,j=Math.min(239,Math.floor(u)),a=O.pts[j],b=O.pts[j+1];u-=j;A(c,{cx:a[0]+(b[0]-a[0])*u,cy:a[1]+(b[1]-a[1])*u,opacity:Math.sin(Math.PI*s)});});}
   else{A(O.air,{opacity:0});O.dots.forEach(function(c){c.setAttribute('opacity',0);});}
   /* 이름표 */
   var T=O.tags,dy=Math.min(470,dmid+30);
@@ -373,7 +377,7 @@ function brImg(ph,p){var I=STG.I;if(!I||!I['in'])return;if(STG.ring&&STG.host&&S
 /* 12-13: 날숨 '스—' 실시간 판정 → 고리 테두리 색. 고르면 초록, 세기가 흔들리면 노랑, 끊기거나(0.45초 넘게) 세게 터지면 빨강. 마이크 없음/다른 단계 = 네이비 */
 function brLiveQ(){if(!FB.on||!FB.listen)return '';var B=fbBase(),pn=phaseNow();if(!B||!pn||pn.mode!=='out')return '';var R=FB.R[pn.round];if(!R||!R.out)return '';
   var F=R.out.filter(function(x){return !x.busy;}),n=F.length,i,H=[],first=-1,last=-1;if(n<4)return '';
-  for(i=0;i<n;i++){H.push(isHiss(F[i],B));if(H[i]){if(first<0)first=i;last=i;}}if(first<0)return '';
+  for(i=0;i<n;i++){H.push(isHiss(F[i],B));if(H[i]){if(first<0)first=i;last=i;}}if(first<0)return '';if(!isS(F.slice(first).filter(function(x){return isHiss(x,B);}).slice(-20),sFloor(R.hold)))return '';/* bc-67: 숨소리에는 고리를 물들이지 않음 */
   if((n-1-last)*0.05>=TH.GAP)return pn.left>0.8?'bad':'';/* 날숨 끝 무렵 멈춤은 끊김이 아님 */
   var hs=[],rec=[];for(i=first;i<n;i++)if(H[i]){hs.push(F[i].hi);if(i>=n-20)rec.push(F[i].hi);}
   var cur=mean(rec.slice(-4)),hiss0=(n-first)*0.05;
@@ -386,7 +390,7 @@ function brLive(ph){var r=STG.ring;if(!r)return;var q=ph==='out'?brLiveQ():'',no
     r.classList.toggle('q-good',q==='good');r.classList.toggle('q-warn',q==='warn');r.classList.toggle('q-bad',q==='bad');}}
 /* ---------- 부위 이름표(공통 규칙): 그 단계에서 움직이는 부위 하나만 빛남 + 지시선 + 흰 칩(이름 15px/700 · 움직임 14px) ----------
    나중에 공용 BCPartLabel(js/v13label.js)이 생기면 이 함수만 바꾸면 됨 */
-var PART={'in':['.diaph','dia','횡격막','숨 쉴 때 내려가요'],hold:['.ribs','rib','갈비뼈','옆으로 넓어져요'],out:['.ribs','rib','갈비뼈','넓힌 채 버텨요']};
+var PART={'in':['.diaph','dia','횡격막','숨 쉴 때 내려가요'],hold:['.ribs','rib','갈비뼈','옆으로 넓어져요'],out:['.ribs','rib','갈비뼈','넓은 채로 둬요']};
 /* 새 그림 부위 자리(그림 파일을 직접 보고 잰 비율 [가운데x, 가운데y, 반지름x, 반지름y], at = 지시선 끝). 그림이 바뀌면 이 표 하나만 고침 */
 var PARTI={dia:{el:[[0.5,0.81,0.34,0.065]],at:[0.76,0.8]},rib:{el:[[0.15,0.6,0.09,0.21],[0.85,0.6,0.09,0.21]],at:[0.9,0.52]}};
 function brPart(ph){var h=STG.host,w=STG.wrap;if(!h||!w)return;var P=PART[ph]||null,bad=ph==='out'&&STG.q==='bad';
@@ -413,7 +417,7 @@ function brPart(ph){var h=STG.host,w=STG.wrap;if(!h||!w)return;var P=PART[ph]||n
 
 /* ---------- (4) 판정: 마이크 ---------- */
 /* 문턱값(dB, 처음 바닥 소음 기준): */
-var TH={HISS:12/*날숨 고주파(3~11kHz)가 바닥보다 이만큼 크면 '스—'*/,TILT:3/*고주파 오름이 저주파(0.1~1.5kHz) 오름보다 이만큼 이상 작지 않아야 '스—'(목소리·말소리 빼기)*/,
+var TH={HISS:12/*날숨 고주파(3~11kHz)가 바닥보다 이만큼 크면 '스—'*/,SOFT:6,SOFTS:1/*bc-67 작은 '스—': 바닥과 바로 앞 멈춤보다 6dB 넘게, 모두 합쳐 1초 넘게*/,SHAPE:9/*bc-67 '스—'는 5~9kHz가 1.5~3kHz보다 9dB 넘게 큼(앱 목소리 ㅅ 11~23, ㅎ −18~6). 아니면 숨소리*/,TILT:3/*고주파 오름이 저주파(0.1~1.5kHz) 오름보다 이만큼 이상 작지 않아야 '스—'(목소리·말소리 빼기)*/,
   GASP:20/*들숨: 전체 소리가 바닥보다 이만큼 큰 조각이*/,GASPN:3/*이만큼(0.05초×) 이어지면 '급하게 들이켬'*/,
   LEAK_HI:10,LEAK_ALL:12,LEAKN:8/*멈춤: 0.4초 넘게 소리가 나면 '새요'*/,
   GAP:0.45/*날숨 중 '스—'가 이 초 넘게 끊기면*/,EARLY:1.5/*목표보다 이 초 넘게 일찍 끝나면*/,BURST:6,BURST_BAD:10/*처음 1.5초가 뒤쪽보다 이 dB 크면*/,UNEVEN:4/*세기 표준편차*/};
@@ -426,7 +430,8 @@ function dB(p){return 10*Math.log10(p+1e-12);}
 function fbFeat(){var an=FB.an;if(!an)return null;var fd=FB.fd;an.getFloatFrequencyData(fd);var hz=FB.sr/an.fftSize,lo=0,hi=0,i,v,
   a=Math.round(100/hz),b=Math.round(1500/hz),c=Math.round(3000/hz),d=Math.min(fd.length-1,Math.round(11000/hz));
   for(i=a;i<=b;i++){v=fd[i];if(v>-200)lo+=Math.pow(10,v/10);}for(i=c;i<=d;i++){v=fd[i];if(v>-200)hi+=Math.pow(10,v/10);}
-  return{lo:dB(lo),hi:dB(hi),all:dB(lo+hi)};}
+  function band(l,h){var p=0,j=Math.round(l/hz),e=Math.min(fd.length-1,Math.round(h/hz));for(;j<=e;j++)if(fd[j]>-200)p+=Math.pow(10,fd[j]/10);return p;}
+  return{lo:dB(lo),hi:dB(hi),all:dB(lo+hi),s5:band(5000,9000),m2:band(1500,3000)};}
 function fbAttach(){var M=window.BCMic,c=ctx();if(!M||!M.src||!c)return;try{if(FB.an)FB.an.disconnect();}catch(e){}
   FB.an=c.createAnalyser();FB.an.fftSize=2048;FB.an.smoothingTimeConstant=0;FB.fd=new Float32Array(FB.an.frequencyBinCount);FB.sr=c.sampleRate;M.src.connect(FB.an);}
 function fbFrame(){if(!FB.on||!FB.listen||!lessonOn())return;var x=fbFeat();if(!x)return;x.busy=appBusy();x.t=performance.now()/1000;
@@ -440,6 +445,8 @@ document.addEventListener('visibilitychange',fbBack);window.addEventListener('pa
 function fbStart(){fbClose();FB.cuts={};FB.away=false;var dots=document.querySelectorAll('#progDots i');for(var i=0;i<dots.length;i++)dots[i].removeAttribute('data-brq');
   FB.on=true;FB.listen=false;FB.mic='wait';FB.base=null;FB.baseF=[];FB.R=[];FB.judged={};FB.lost=false;FB.res=null;FB.busyUntil=0;
   fbJoin();}
+/* bc-67: 새로 들어오면 지난번 결과 색을 지우고 시작 */
+function fbDots(){var d=document.querySelectorAll('#progDots i');for(var i=0;i<d.length;i++)d[i].removeAttribute('data-brq');}
 function fbNoSheet(){}
 function fbJoin(){var tok=FB.tok=(FB.tok||0)+1,M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
   var go=function(){if(!FB.on||tok!==FB.tok)return;var was=!!M.on,G=window.BCMicGate,keep=G&&(G.autoSheet===fbNoSheet?G._fbKeep:G.autoSheet);if(G){G._fbKeep=keep;G.autoSheet=fbNoSheet;}/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
@@ -473,14 +480,31 @@ function judgeHold(F,B){var v=F.filter(function(x){return !x.busy&&x.tp>=0.4;});
   v.forEach(function(x){if(x.hi-B.hi>=TH.LEAK_HI||x.all-B.all>=TH.LEAK_ALL){run++;if(run>best)best=run;}else run=0;});
   if(best>=TH.LEAKN)return{lv:'warn',k:'leak',why:'머물 때 숨이 새요',next:'다음엔 목은 연 채로 숨만 멈춰요'};
   return{lv:'good',k:'still'};}
-function isHiss(x,B){var r=x.hi-B.hi;return r>=TH.HISS&&r>=(x.lo-B.lo)-TH.TILT;}
-function judgeOut(F,B,T){var v=F.filter(function(x){return !x.busy;});if(v.length<20)return U('few');
-  var H=v.filter(function(x){return isHiss(x,B);});if(H.length<5)return{lv:'unk',k:'nohiss',why:'\'스—\' 소리가 안 들렸어요'};
+function isHiss(x,B,th){var r=x.hi-B.hi;return r>=(th||TH.HISS)&&r>=(x.lo-B.lo)-TH.TILT;}
+/* bc-67: 치찰음('스—')과 입으로 내쉬는 숨을 가름 — 방 소리를 뺀 5~9kHz와 1.5~3kHz의 비. 가운데 대역이 방 소리에 묻혀 모르면 '스—'가 아닌 쪽으로 봄(틀린 칭찬보다 '모름') */
+function medOf(F,k){return pct(F.map(function(x){return x[k];}),0.5);}
+function sFloor(HF){var h=(HF||[]).filter(function(x){return !x.busy&&x.s5!=null;}),b=FB.baseF.filter(function(x){return x.s5!=null;}),s=[],m=[];
+  [h,b].forEach(function(F){if(F.length>=6){s.push(medOf(F,'s5'));m.push(medOf(F,'m2'));}});return s.length?{s:Math.max.apply(null,s),m:Math.min.apply(null,m)}:null;}
+function isS(W,f){if(!f||!W.length||W[0].s5==null)return false;var a=0,b=0;W.forEach(function(x){a+=x.s5;b+=x.m2;});a/=W.length;b/=W.length;
+  if(a<f.s*2)return false;return dB(a-f.s)-dB(Math.max(b,f.m)*1.122-f.m)>=TH.SHAPE;}/* 1.122 = 가운데 대역을 0.5dB 크게 잡음 */
+function markS(F,HF){var f=sFloor(HF),v=F.filter(function(x){return !x.busy;});v.forEach(function(x,i){x.ss=isS(v.slice(Math.max(0,i-4),i+5),f);});}
+function sPart(L){return L.length?L.filter(function(x){return x.ss;}).length/L.length:0;}
+/* bc-67(사용자 12-23): 작게 낸 '스—'를 '안 들렸어요'나 '끊겼어요'로 하지 않게 — 보통 문턱(12dB)으로 못 들었거나 겨우 넘긴 때만 낮은 문턱(6dB)으로 치찰음 조각만 한 번 더 봄.
+   겨우 넘긴 때는 뒤에 이어진 소리가 앞과 같은 크기(3dB 안)일 때만. 소리는 났는데 '스—'인지 모르면 탓하지도 칭찬하지도 않고 '모름'(faint) */
+function judgeOut(F,B,T,HF){var a=outAt(F,B,T),b,S,h,f,q,tail;if(a.k==='few')return a;markS(F,HF);
+  if(a.k!=='nohiss'){q=sPart(F.filter(function(x){return !x.busy&&isHiss(x,B);}));if(q<(a.lv==='good'?0.8:0.5))return U('faint');
+    if(a.lv==='good'||a.k==='burst'||a.md-B.hi>=TH.HISS+4)return a;
+    tail=F.filter(function(x){return !x.busy&&x.tp>a.last&&x.tp<T-0.3;});if(tail.length&&pct(hiOf(tail),0.5)<a.md-3)return a;}
+  h=(HF||[]).filter(function(x){return !x.busy;});f=h.length>=6?Math.max(B.hi,pct(hiOf(h),0.5)):B.hi;S={lo:B.lo,hi:f,all:B.all};
+  if(F.filter(function(x){return !x.busy&&isHiss(x,S,TH.SOFT);}).length*0.05<TH.SOFTS)return a;
+  b=outAt(F,S,T,TH.SOFT,1);if(b.lv==='good'){b.soft=1;return b;}return a.k==='nohiss'||outAt(F,S,T,TH.SOFT).lv==='good'?U('faint'):a;}
+function outAt(F,B,T,th,ss){function isH(x){return isHiss(x,B,th)&&(!ss||x.ss);}var v=F.filter(function(x){return !x.busy;});if(v.length<20)return U('few');
+  var H=v.filter(isH);if(H.length<5)return{lv:'unk',k:'nohiss',why:'\'스—\' 소리가 안 들렸어요'};
   var first=H[0].tp,last=H[H.length-1].tp,gap=0,run=0,started=false,i,x;
-  for(i=0;i<F.length;i++){x=F[i];if(x.busy)continue;if(isHiss(x,B)){if(started&&run>gap)gap=run;run=0;started=true;}else if(started)run+=0.05;}
+  for(i=0;i<F.length;i++){x=F[i];if(x.busy)continue;if(isH(x)){if(started&&run>gap)gap=run;run=0;started=true;}else if(started)run+=0.05;}
   var E=H.filter(function(x){return x.tp<=first+1.5;}),L=H.filter(function(x){return x.tp>=first+2&&x.tp<=last-0.3;}),M=H.filter(function(x){return x.tp>=first+0.5&&x.tp<=last-0.3;});
   var burst=L.length>=6&&E.length>=4?mean(hiOf(E))-pct(hiOf(L),0.5):0,dev=M.length>=8?sd(hiOf(M)):0,dur=last-first+0.05;
-  var o={dur:+dur.toFixed(2),last:+last.toFixed(2),gap:+gap.toFixed(2),burst:+burst.toFixed(1),sd:+dev.toFixed(1),T:T},early=last<T-TH.EARLY;
+  var o={dur:+dur.toFixed(2),last:+last.toFixed(2),gap:+gap.toFixed(2),burst:+burst.toFixed(1),sd:+dev.toFixed(1),T:T,md:pct(hiOf(H),0.5)},early=last<T-TH.EARLY;
   function R(lv,k,why,next){o.lv=lv;o.k=k;o.why=why;o.next=next;return o;}
   if(burst>=TH.BURST)return R(burst>=TH.BURST_BAD?'bad':'warn','burst','처음에 세게 나가요','다음엔 처음을 더 약하게');
   if(gap>=TH.GAP)return R(early?'bad':'warn','cut','중간에 끊겼어요','다음엔 가늘게 쭉 이어서');
@@ -491,7 +515,7 @@ var LV={unk:-1,good:0,warn:1,bad:2};
 function worse(a,b){return LV[b]>LV[a]?b:a;}
 function judgeRound(r){if(FB.judged[r])return FB.judged[r];var B=fbBase(),R=FB.R[r],T=PHASES[2]?PHASES[2].sec:8,J;
   if(!B||!R)J={'in':U('nomic'),hold:U('nomic'),out:U('nomic'),lv:'unk'};
-  else{var cx=function(m){return FB.cuts&&FB.cuts[r+':'+m];};J={'in':cx('in')?U('cut'):judgeIn(R['in'],B),hold:cx('hold')?U('cut'):judgeHold(R.hold,B),out:cx('out')?U('cut'):judgeOut(R.out,B,T)};J.lv=worse(worse(worse('unk',J['in'].lv),J.hold.lv),J.out.lv);
+  else{var cx=function(m){return FB.cuts&&FB.cuts[r+':'+m];};J={'in':cx('in')?U('cut'):judgeIn(R['in'],B),hold:cx('hold')?U('cut'):judgeHold(R.hold,B),out:cx('out')?U('cut'):judgeOut(R.out,B,T,R.hold)};J.lv=worse(worse(worse('unk',J['in'].lv),J.hold.lv),J.out.lv);if(J.lv==='good'&&J.out.lv!=='good')J.lv='unk';/* bc-67: '스—'가 확인된 판만 초록 */
     J.n={'in':R['in'].length,hold:R.hold.length,out:R.out.length,busy:R['in'].concat(R.hold,R.out).filter(function(x){return x.busy;}).length};}
   FB.judged[r]=J;var d=document.querySelectorAll('#progDots i')[r];if(d&&J.lv!=='unk')d.setAttribute('data-brq',J.lv);return J;}
 function fbPhase(ph){if(!FB.on)return;if(ph.mode==='in'&&ph.round>0&&!FB.judged[ph.round-1])judgeRound(ph.round-1);}
@@ -505,7 +529,15 @@ function fbFinish(){if(!FB.on)return null;for(var r=0;r<3;r++)if(FB.R[r]||FB.lis
     rounds:J.map(function(j){return j?j.lv:'unk';}),
     out:has?pickCat(J.map(function(j){return j&&j.out;})):U('nomic'),'in':has?pickCat(J.map(function(j){return j&&j['in'];})):U('nomic'),hold:has?pickCat(J.map(function(j){return j&&j.hold;})):U('nomic'),
     detail:J};
+  /* bc-67: 세 판 중 두 판 넘게 '스—'가 확인됐을 때만 좋다고 함 */
+  var qn=0,hn=0;J.forEach(function(j){if(!j)return;if(j.out.k==='nohiss')qn++;else if(j.out.lv!=='unk')hn++;});res.quiet=qn>=2&&!hn;res.heard=hn;
   fbStop(false);FB.on=false;FB.res=res;return res;}
+
+/* bc-67: 완료 화면의 '마지막 숨이 제일 길었어요'가 정말 맞는지 — 세 판의 '스—' 길이를 모두 쟀고 마지막이 0.3초 넘게 길 때만 true, 아니면 false, 못 쟀으면 null.
+   작게 내서 낮은 문턱으로 잰 판(soft)이 섞이면 길이를 견줄 수 없어 null */
+function fbLongest(res){res=res||FB.res;if(!res||res.mic!=='on'||res.lost)return null;var D=(res.detail||[]).map(function(j){return j&&j.out&&j.out.lv!=='unk'&&!j.out.soft&&j.out.dur!=null?j.out.dur:null;});
+  if(D.length<3||D[0]==null||D[1]==null||D[2]==null)return null;return res.detail[2].out.k!=='cut'&&D[2]>=Math.max(D[0],D[1])+0.3;}
+window.bcLastLongest=function(){return fbLongest()===true;};
 
 /* ---------- (4) 판정: 질문(그림 단추 2개) ---------- */
 var IC={/* 질문 그림: 네이비 선, 단계 색 칠 */
@@ -525,6 +557,13 @@ var QS=[
   {id:'wide',q:'배와 갈비뼈 옆이 넓어졌나요?',a:[{t:'예',ic:'wide',lv:'good',k:'ok',good:'배와 옆이 넓어졌어요'},{t:'아니요',ic:'narrow',lv:'warn',k:'narrow',why:'배와 옆이 안 넓어졌어요',next:'다음엔 손을 옆구리에 얹고 들이쉬어요'}]},
   {id:'left',q:'끝에 숨이 남았나요?',a:[{t:'남았어요',ic:'left',lv:'good',k:'ok',good:'끝까지 숨이 남았어요'},{t:'모자랐어요',ic:'empty',lv:'warn',k:'short',why:'끝에 숨이 모자랐어요',next:'다음엔 처음을 더 약하게'}]}];
 var OV=null;
+/* bc-67: 결과를 닫을 때 뒤에 깔린 시트가 드러나 내려가던 것 — 시트는 움직임 없이 치우고 완료 화면을 연 뒤, 결과 층만 옅어지며 사라짐 */
+function fbLeave(sb){var ov=OV,dim=$('sheetDim');OV=null;/* 화면을 옮길 때 fbClose가 먼저 지우지 않게 */
+  sb.classList.add('bc67-cut');if(dim)dim.classList.add('bc67-cut');
+  try{$('sheetBtn').click();}catch(e){if(window.console)console.warn(e);}
+  void sb.offsetWidth;setTimeout(function(){sb.classList.remove('bc67-cut');if(dim)dim.classList.remove('bc67-cut');},60);
+  function off(){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);}
+  if(!ov)return;if(reducedM()){off();return;}ov.classList.add('bc67-out');setTimeout(off,200);}
 function fbClose(){if(OV&&OV.parentNode)OV.parentNode.removeChild(OV);OV=null;}
 function fbAsk(res){fbClose();var qi=(+LS.get('bc3_br_qi',0)||0)%QS.length,Q=QS[qi];LS.set('bc3_br_qi',(qi+1)%QS.length);
   OV=document.createElement('div');OV.className='brf';OV.setAttribute('role','dialog');OV.setAttribute('aria-modal','true');OV.setAttribute('aria-label','숨 쉬기 판정');
@@ -539,8 +578,10 @@ function fbAsk(res){fbClose();var qi=(+LS.get('bc3_br_qi',0)||0)%QS.length,Q=QS[
 function fbMerge(res,Q,A){var items=[res.out,res['in'],res.hold].filter(function(j){return j&&j.lv!=='unk';}),ans=A?{lv:A.lv,k:A.k,why:A.why,next:A.next}:null;
   if(ans){var agree=(ans.k==='shoulder'&&res['in'].k==='gasp')||(ans.k==='short'&&(res.out.k==='burst'||res.out.k==='early'))||(ans.k==='narrow'&&res['in'].k==='gasp');
     if(agree){ans.lv='bad';}items.push(ans);}
-  if(!items.length)return{v:'none',big:'모름',why:'이번엔 판정할 수 없었어요',next:'마이크를 켜고 다시 해 봐요'};
+  var on=res.mic==='on'||res.mic==='nobase',none={v:'none',big:'모름',why:on&&res.quiet?'\'스—\' 소리가 안 들렸어요':'이번엔 판정할 수 없었어요',sub:A&&A.good?A.good:'',next:on?'휴대폰을 입 가까이 두고 다시 해요':'마이크를 켜고 다시 해 봐요'};
+  if(!items.length)return none;
   var top=items[0];items.forEach(function(j){if(LV[j.lv]>LV[top.lv])top=j;});
+  if(top.lv==='good'&&(res.out.lv!=='good'||!(res.heard>=2)))return none;/* bc-67: '스—'를 들었을 때만 '잘 쉬었어요'. 못 들었으면 나쁘다고 하지 않고 모름 */
   if(top.lv==='good'){var w=res.out.lv==='good'?'끝까지 고르게 내쉬었어요':A&&A.good?A.good:'세 번 다 했어요';return{v:'good',big:'잘 쉬었어요',why:w,next:'다음에도 이렇게 해요'};}
   return{v:top.lv,big:top.lv==='bad'?'다시 해 봐요':'조금만 고쳐요',why:top.why,sub:top.sub||'',next:top.next};}
 /* 최종리뷰 12-13(레슨 선생 3): 결과 화면 표현만 부드럽게 — 판정 계산(judge*·fbMerge)과 저장값은 그대로.
@@ -563,9 +604,9 @@ function fbShow(res,Q,A){var M=fbMerge(res,Q,A),rec={t:Date.now(),v:M.v,why:M.wh
   OV.innerHTML='<div class="brf-in"><div class="brf-res"><div class="brf-face '+M.v+'" role="status">'+IC[M.v]+'<div class="brf-big">'+M.big+'</div><div class="brf-why">'+M.why+'</div>'+(M.sub?'<div class="brf-sub">'+M.sub+'</div>':'')+micLine+'</div>'+
     '<div style="display:flex;flex-direction:column;gap:14px"><div class="brf-next">'+IC.next+'<span>'+M.next+'</span></div>'+(dots?'<div class="brf-dots" aria-label="판마다 결과">'+dots+'</div>':'')+
     '<button type="button" class="brf-btn" id="brfGo">다음</button></div></div></div>';
-  var go=OV.querySelector('#brfGo');go.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}fbClose();var sb=$('sheet');if(sb&&sb.classList.contains('on')&&$('sheetBtn'))$('sheetBtn').click();});
+  var go=OV.querySelector('#brfGo');go.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}var sb=$('sheet');if(sb&&sb.classList.contains('on')&&$('sheetBtn'))fbLeave(sb);else fbClose();});
   try{go.focus();}catch(e){}}
 try{stageSync();}catch(e){}
 
-window.BCBreath={stop:function(){stopSounds();stopCards();},sndOn:sndOn,state:BR,fb:FB,th:TH,stage:STG,judge:{round:judgeRound,merge:fbMerge,out:judgeOut,'in':judgeIn,hold:judgeHold,base:fbBase},log:function(){return LS.get('bc3_br_fb',[]);}};
+window.BCBreath={longest:fbLongest,stop:function(){stopSounds();stopCards();},sndOn:sndOn,state:BR,fb:FB,th:TH,stage:STG,judge:{round:judgeRound,merge:fbMerge,out:judgeOut,'in':judgeIn,hold:judgeHold,base:fbBase},log:function(){return LS.get('bc3_br_fb',[]);}};
 })();

@@ -12,6 +12,7 @@
      opts  : { box: 이름표를 올릴 상자(기본 svg.parentNode, position:relative가 됨),
                dim: 나머지 흐리게(기본 true), dimColor: 흐림 막 색(기본 그 상자 바탕색, 없으면 흰색), dimAlpha: 0.45,
                side: 'left'|'right'(기본 = 부위 반대쪽 빈 곳), top: 칩을 놓지 않을 위쪽 여백 px(기본 52 — 카드 '바른 것' 표 자리),
+               avoid: true면 칩이 빛 고리를 덮지 않게 위아래로 비킴(그림만),
                at: [x0~1, y0~1] 지시선 끝(부위 상자 안 비율, 기본 [0.5,0.5]), revealed: true면 바로 보임 }
      · 빛 = 부위 요소를 <use>로 흐림 막 위에 다시 그리고 색 번짐 필터. <use>는 원본과 이어져 있어 원본이 움직이면 같이 움직임.
      · 그림이 움직이면 그리는 고리에서 손잡이.update()를 불러 이름표·지시선 자리를 따라가게.
@@ -134,18 +135,30 @@
     chip.querySelector('i').style.background = col;
     chip.setAttribute('role', 'note');
     lay.appendChild(chip); box.appendChild(lay);
+    var av = 0, avK = '', lastP = '';
     function place(px, py, bw, bh, edge){
       var cw = chip.offsetWidth, ch = chip.offsetHeight, pad = 12, topM = opts.top == null ? 52 : opts.top;
       var side = opts.side || (px > bw / 2 ? 'left' : 'right');
       var cx = side === 'left' ? pad : bw - cw - pad;
       var cy = Math.max(topM, Math.min(bh - ch - pad, py - ch / 2));
+      /* bc-67: opts.avoid(이론 카드만) — 칩이 고리를 덮으면 고리 아래(자리가 없으면 위)로 비켜 놓음. 한 번 비키면 상자 크기가 바뀔 때까지 그쪽에 */
+      if (opts.avoid && edge > 0){
+        if (avK !== bw + 'x' + bh){ avK = bw + 'x' + bh; av = 0; }
+        var hit = px + edge + 4 > cx && px - edge - 4 < cx + cw && py + edge + 4 > cy && py - edge - 4 < cy + ch, dn = py + edge + 8, up = py - edge - 8 - ch;
+        if (!av && hit) av = dn <= bh - ch - 6 ? 1 : up >= 6 ? 2 : 0;
+        if (av) cy = av === 1 ? Math.min(dn, bh - ch - 6) : Math.max(up, 6);
+      }
+      /* 속도(12-23): 자리가 그대로면 다시 넣지 않음(매 장 배치를 새로 하던 것) */
+      var pk = [cx, cy, side, px, py, edge, cw, ch, av].join(); if (pk === lastP) return; lastP = pk;
       chip.style.left = cx + 'px'; chip.style.top = cy + 'px';
       chip.classList.toggle('l', side === 'left');
       var ex = side === 'left' ? cx + cw : cx;
       /* 지시선 끝은 빛 고리 가장자리(그림) 또는 부위 점(svg) */
       var tx = px, ty = py;
       if (edge > 0){ var dx = ex - px, dy = cy + ch / 2 - py, dd = Math.sqrt(dx * dx + dy * dy) || 1; if (dd > edge){ tx = px + dx / dd * edge; ty = py + dy / dd * edge; } }
-      ln.setAttribute('x1', ex); ln.setAttribute('y1', cy + ch / 2); ln.setAttribute('x2', tx); ln.setAttribute('y2', ty);
+      var ey = cy + ch / 2;
+      if (av){ ex = Math.max(cx + 14, Math.min(cx + cw - 14, px)); ey = av === 1 ? cy : cy + ch; var ax = ex - px, ay = ey - py, ad = Math.sqrt(ax * ax + ay * ay) || 1; tx = px + ax / ad * Math.min(edge, ad); ty = py + ay / ad * Math.min(edge, ad); }
+      ln.setAttribute('x1', ex); ln.setAttribute('y1', ey); ln.setAttribute('x2', tx); ln.setAttribute('y2', ty);
       dot.setAttribute('cx', tx); dot.setAttribute('cy', ty);
     }
     return { lay:lay, chip:chip, place:place };
@@ -153,7 +166,7 @@
   /* 그림(img) 위 이름표: 부위만 뚫린 흐림 막 + 색 고리 빛 */
   function showImg(img, part, name, line, col, opts){
     var box = opts.box || img.parentNode;
-    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    if (!opts.defer && getComputedStyle(box).position === 'static') box.style.position = 'relative';
     var gid = ++N, dimC = opts.dimColor || bgOf(box), a = opts.dimAlpha == null ? 0.45 : opts.dimAlpha;
     var dim = document.createElement('div'); dim.className = 'bcpl-dim bcpl-glow bcpl-' + gid;
     dim.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:2';
@@ -163,7 +176,7 @@
     box.appendChild(ring);
     var C = chipLayer(box, gid, col, name, line, opts);
     function rgba(c){ var m = /rgba?\(([^)]+)\)/.exec(c); if (m){ var p = m[1].split(','); return 'rgba(' + p[0] + ',' + p[1] + ',' + p[2] + ',' + a + ')'; } if (/^#([0-9a-f]{6})$/i.test(c)){ var n = parseInt(c.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; } return 'rgba(255,255,255,' + a + ')'; }
-    var dimRGBA = rgba(dimC);
+    var dimRGBA = rgba(dimC), lastU = '';
     function where(){
       var p = part;
       if (typeof p === 'function') return p();
@@ -176,15 +189,16 @@
       var B = box.getBoundingClientRect(); if (!B.width) return;
       var w = where(); if (!w) return;
       var r = w.r;
+      var uk = [w.x, w.y, r].join(); if (uk !== lastU){ lastU = uk;
       dim.style.background = 'radial-gradient(circle at ' + w.x.toFixed(1) + 'px ' + w.y.toFixed(1) + 'px, transparent ' + (r * 1.05).toFixed(1) + 'px, ' + dimRGBA + ' ' + (r * 1.7).toFixed(1) + 'px)';
       ring.style.left = (w.x - r).toFixed(1) + 'px'; ring.style.top = (w.y - r).toFixed(1) + 'px';
-      ring.style.width = ring.style.height = (2 * r).toFixed(1) + 'px';
+      ring.style.width = ring.style.height = (2 * r).toFixed(1) + 'px'; }
       C.place(w.x, w.y, B.width, B.height, r);
     }
     function reveal(){ C.lay.classList.add('bcpl-on'); update(); }
     function hide(){ C.lay.classList.remove('bcpl-on'); }
     function remove(){ [C.lay, dim, ring].forEach(function(e){ if (e.parentNode) e.parentNode.removeChild(e); }); }
-    update();
+    if (!opts.defer) update();/* defer: 부르는 쪽이 첫 장을 그릴 때 update()를 부름(js/v13les.js) */
     if (opts.revealed || reduced()) reveal();
     return { update:update, reveal:reveal, hide:hide, remove:remove, el:C.lay, chip:C.chip, setPart:function(p){ part = p; update(); } };
   }
@@ -195,7 +209,7 @@
     if (svg && svg.tagName && svg.tagName.toLowerCase() !== 'svg') return showImg(svg, part, name, line, col, opts);
     var list = typeof part === 'string' ? [].slice.call(svg.querySelectorAll(part)) : (part && part.length != null ? [].slice.call(part) : (part ? [part] : []));
     var box = opts.box || svg.parentNode;
-    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    if (!opts.defer && getComputedStyle(box).position === 'static') box.style.position = 'relative';
     var gid = ++N;
     /* 1) 흐림 막 + 빛나는 복제 */
     var top = mk('g', { 'class':'bcpl-top bcpl-' + gid, 'pointer-events':'none' }, svg);
@@ -215,7 +229,7 @@
 
     function update(){
       var B = box.getBoundingClientRect(); if (!B.width) return;
-      wraps.forEach(function(x){ var m = parentMatrix(svg, x.el); if (m) x.w.setAttribute('transform', m); else x.w.removeAttribute('transform'); });
+      wraps.forEach(function(x){ var m = parentMatrix(svg, x.el); if (m === x.m) return; x.m = m; if (m) x.w.setAttribute('transform', m); else x.w.removeAttribute('transform'); });
       var r = null;
       list.forEach(function(el){ var q = el.getBoundingClientRect(); if (!q.width && !q.height) return; if (!r) r = { l:q.left, t:q.top, r:q.right, b:q.bottom }; else { r.l = Math.min(r.l, q.left); r.t = Math.min(r.t, q.top); r.r = Math.max(r.r, q.right); r.b = Math.max(r.b, q.bottom); } });
       if (!r) return;
@@ -226,7 +240,7 @@
     function reveal(){ lay.classList.add('bcpl-on'); update(); }
     function hide(){ lay.classList.remove('bcpl-on'); }
     function remove(){ if (lay.parentNode) lay.parentNode.removeChild(lay); if (top.parentNode) top.parentNode.removeChild(top); }
-    update();
+    if (!opts.defer) update();
     if (opts.revealed || reduced()) reveal();
     return { update:update, reveal:reveal, hide:hide, remove:remove, el:lay, chip:chip };
   }

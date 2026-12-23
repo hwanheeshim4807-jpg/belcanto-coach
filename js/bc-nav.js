@@ -52,7 +52,7 @@
       var v = $('view-me');
       if (v && !$('bcFbBig')){
         var b = document.createElement('button'); b.type = 'button'; b.id = 'bcFbBig'; b.className = 'bcfb-big press';
-        b.innerHTML = '<span class="ic">' + FB_IC + '</span><span class="tx"><b>피드백 보내기</b><i>불편한 점·아이디어를 알려 주세요 · 1분</i></span><svg class="go" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.innerHTML = '<span class="ic">' + FB_IC + '</span><span class="tx"><b>피드백 보내기</b><i>불편한 점·아이디어를 알려 주세요</i></span><svg class="go" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         b.addEventListener('click', fbOpen);
         var h = v.querySelector('h1'); if (h && h.parentNode === v) v.insertBefore(b, h.nextSibling); else v.insertBefore(b, v.firstChild);
       }
@@ -63,12 +63,14 @@
       }
     } catch(e){}
   }
-  setTimeout(fbBuild, 600); setInterval(fbBuild, 3000);
+  setTimeout(fbBuild, 600); setInterval(function(){ if (!document.hidden) fbBuild(); }, 3000);
 
   /* ---------- (1) 기기 뒤로가기 ---------- */
   function sheetOn(){ var s = $('sheet'); return !!(s && s.classList.contains('on')); }
   function deep(){
     try {
+      /* bc-67: 사용법 안내 · 턱 '설명' · 숨 쉬기 질문과 결과 · 노래방 더보기 · 설치 안내 · 앱 안내 · 내 연습 정보가 열려 있으면 그것부터 닫음 */
+      var ly = window.BCClose13 && BCClose13.layer && BCClose13.layer(); if (ly) return ly;
       if (sheetOn()) return function(){ var d = $('sheetDim'); if (d) d.click(); else if (typeof window.closeSheet === 'function') closeSheet(); };
       var ts = document.querySelector('.v13t-sheet.on');
       if (ts) return function(){ var d = document.querySelector('.v13t-dim.on') || document.querySelector('.v13t-dim'); if (d) d.click(); };
@@ -95,7 +97,7 @@
     var f = deep(); if (f){ try { f(); } catch(e){} }
     setTimeout(poll, 30);
   });
-  setInterval(poll, 250);
+  setInterval(function(){ if (!document.hidden) poll(); }, 250);
   /* ---------- (3) bc-59(사용자): 마이크는 앱을 열 때 한 번 묻고, 받은 스트림을 앱 전체가 그대로 씀 ----------
      BCMic.start()로 받고 바로 BCMic.stop() → v3wire가 스트림을 살려 둠(MIC.warm). 화면마다 다시 묻지 않음.
      브라우저가 터치를 요구하면 첫 터치 때 다시 시도. 거부되면 한 줄 띠만('마이크가 꺼져 있어요 · 다시 켜기') */
@@ -141,7 +143,7 @@
   /* bc-59(사용자): 소리 내기 건반 — 화면을 열 때·연습이나 시작 음을 바꿀 때 지금 음이 가운데 오게 */
   function pianoCenter(){ try { if (typeof current !== 'undefined' && current === 'sound' && typeof srScrollPiano === 'function') srScrollPiano(); } catch(e){} }
   document.addEventListener('click', function(e){ var t = e.target; if (t && t.closest && t.closest('#view-sound .pattern-btn, #view-sound .transpose-btn, .tab, .prow, .sess-row, .focus-row')){ setTimeout(pianoCenter, 200); setTimeout(pianoCenter, 700); } }, true);
-  setInterval(function(){ var c = (typeof current !== 'undefined') ? current : ''; if (c === 'sound' && pianoCenter._c !== 'sound') setTimeout(pianoCenter, 250); pianoCenter._c = c; }, 400);
+  setInterval(function(){ if (document.hidden) return; var c = (typeof current !== 'undefined') ? current : ''; if (c === 'sound' && pianoCenter._c !== 'sound') setTimeout(pianoCenter, 250); pianoCenter._c = c; }, 400);
   /* 2차 리뷰 C2: 건반 — 끌기는 넘기기만(소리 없음), 8px보다 적게 움직인 누름만 음. 놓으면 가까운 옥타브(도)에 멈춤.
      원래 건반 누름(pointerdown)은 먼저 붙잡아 두었다가, 누름으로 확인되면 그대로 다시 보냄 */
   var PD = null, PNO = 0, PL = null;
@@ -168,7 +170,7 @@
   /* 1차 리뷰 A17: 옥타브(도)에서 멈추게 표시 + 부르는 동안 지금 음 건반이 보이는 칸 밖이면 가운데로 따라감 */
   function pianoOct(){ try { var ks = document.querySelectorAll('#pianoKeys .pkey:not(.black)'); if (!ks.length || ks[0]._bco) return; ks[0]._bco = 1;
       for (var i = 0; i < ks.length; i++){ var l = ks[i].querySelector('.klabel'); if (l && /^도/.test(l.textContent || '')) ks[i].classList.add('bc-oct'); } } catch(e){} }
-  setInterval(function(){ try { if (typeof current === 'undefined' || current !== 'sound') return; pianoOct();
+  setInterval(function(){ if (document.hidden) return; try { if (typeof current === 'undefined' || current !== 'sound') return; pianoOct();
       var w = document.getElementById('pianoWrap'), k = w && w.querySelector('.pkey.now'); if (!w || !k || w.scrollWidth <= w.clientWidth + 2) return;
       var a = k.offsetLeft, b = a + k.offsetWidth; if (a >= w.scrollLeft + 4 && b <= w.scrollLeft + w.clientWidth - 4) return;
       var to = Math.max(0, Math.min(w.scrollWidth - w.clientWidth, a + k.offsetWidth / 2 - w.clientWidth / 2));

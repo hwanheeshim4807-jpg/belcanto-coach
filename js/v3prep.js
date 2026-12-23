@@ -96,9 +96,24 @@ var BCDay={
   range:function(){var r=LS.get('bc3_range',null);return r&&r.lo!=null&&r.hi!=null&&r.hi>r.lo?r:null;},
   setRange:function(lo,hi){LS.set('bc3_range',{lo:lo,hi:hi,t:Date.now()});},
   /* 편한 낮은 음·높은 음 → 파트 제안. 낮은 음이 남녀를 가장 잘 가름(남성 편한 낮은 음 ≤ 레3, 여성 ≥ 파3 근처) */
-  suggest:function(lo,hi){var fem=lo>=55?true:lo<=50?false:hi>=69;
-    if(fem)return (hi>=76||lo>=58)?'소프라노':'알토';
-    if(lo<=43)return '베이스';if(lo<=47&&hi<66)return '바리톤';return '테너';}
+  suggest:function(lo,hi){return this.classify(lo,hi)[0];},
+  /* bc-67 2차: 첫 화면의 파트 테스트(v13onboard.js)와 오늘의 '내 파트 찾기'(v3final.js)가 같이 쓰는 하나뿐인 계산. 첫째가 1순위, 점수가 가까우면 둘을 돌려줌.
+     성별: 넘겨받은 것 → 앱에서 이미 고른 것(bc3_prefs.sex) → 둘 다 없을 때만 음으로 짐작.
+     TYP = 사이렌으로 그 파트 사람이 흔히 닿는 양 끝(연습 음역이 아니라 '잰 값'의 기준). 소프라노도 라3·솔3까지는 내려가고 라5 위로 오름 / 알토는 미3 근처까지 내려가고 파5쯤
+     · 높은 끝이 기준에 못 미치면 반음마다 1(여성)/0.6(남성). 넘으면: 맨 위 파트(소프라노·테너)는 벌점 없음, 다른 파트는 여성 1·남성 0.6
+     · 낮은 끝은 반음마다 1. 단 맨 위 파트가 덜 내려간 것, 맨 아래 파트가 더 내려간 것은 0.3만
+     · 잰 꼭대기가 TYP.hi보다 5반음 넘게 낮은 파트는 1순위로 두지 않음(초보는 낮은 소리도 덜 나서, 고음이 안 나는 사람이 높은 파트로 가던 것). 세 파트 모두 그러면 가장 덜 모자란(낮은) 파트부터 */
+  TYP:{'소프라노':{lo:57,hi:81},'메조소프라노':{lo:55,hi:79},'알토':{lo:52,hi:77},'테너':{lo:48,hi:69},'바리톤':{lo:43,hi:65},'베이스':{lo:40,hi:62}},
+  classify:function(lo,hi,sex){
+    if(sex!=='f'&&sex!=='m'){try{sex=(BCPrefs.get()||{}).sex;}catch(e){sex='';}}
+    var fem=sex==='f'?true:sex==='m'?false:(lo>=55?true:lo<=50?false:hi>=69),L=fem?['소프라노','메조소프라노','알토']:['테너','바리톤','베이스'],sc=[],wh=fem?1:0.6;
+    /* bc-67 2차 리뷰: 가장 낮은 음부터 높은데(여 도4·남 도3 이상) 꼭대기도 덜 올라간 사람은 어느 쪽인지 알 수 없음 → 맨 아래 파트로 보내지 않고 위 두 파트 '사이예요'. 위 규칙대로 맨 위 파트는 둘째에 둠 */
+    if(lo>=(fem?60:48)&&this.TYP[L[0]].hi-hi>5)return [L[1],L[0]];
+    for(var i=0;i<3;i++){var P=this.TYP[L[i]],top=i===0,bot=i===2;
+      var dh=hi>=P.hi?(top?0:(hi-P.hi)*wh):(P.hi-hi)*wh,dl=lo>=P.lo?(lo-P.lo)*(top?0.3:1):(P.lo-lo)*(bot?0.3:1);
+      sc.push({p:L[i],s:dl+dh,d:P.hi-hi});}
+    sc.sort(function(a,b){var x=a.d>5,y=b.d>5;if(x!==y)return x?1:-1;return (x?a.d-b.d:0)||a.s-b.s;});
+    return Math.abs(sc[1].s-sc[0].s)<2?[sc[0].p,sc[1].p]:[sc[0].p];}
 };
 
 /* ---------------- 준비 카드 가이드 소리 ---------------- */

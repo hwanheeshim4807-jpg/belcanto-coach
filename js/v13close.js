@@ -23,7 +23,11 @@ function want(){if(krOpen())return 'kr';var v=cur();if(v!=='neck')neckTab=false;
 var last='';
 function sync(){var w=want(),on=!!w;if(btn.hidden===on)btn.hidden=!on;
   if(w!==last){last=w;document.documentElement.setAttribute('data-v13x',w);}}
-setInterval(sync,250);sync();
+setInterval(function(){if(!document.hidden)sync();},250);sync();
+/* bc-67: 노래방은 화면 이동 없이 덮이므로, 열리고 닫히는 순간 바로 ✕를 맞춤 */
+(function(){if(!window.MutationObserver)return;var seen=null;
+  function hook(){var d=$('krScr');if(!d||d===seen)return;seen=d;new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['hidden']});sync();}
+  new MutationObserver(hook).observe(document.body,{childList:true});hook();})();
 /* 화면을 돌리거나 크기가 바뀌면 바로 다시 맞춤(자리는 CSS right/top만 씀 — px로 재는 값 없음) */
 window.addEventListener('resize',sync);window.addEventListener('orientationchange',function(){sync();setTimeout(sync,300);});
 if(window.visualViewport)visualViewport.addEventListener('resize',sync);
@@ -58,11 +62,27 @@ function go(){var w=want();if(!w)return;var tab=tabOn(),ft=fromToday();
 btn.addEventListener('click',go);
 /* 12-13 화면 배치(PC 키보드): Esc — 열린 공용 시트(곡 고르기·결과 등)는 닫고, 아니면 ✕와 같은 나가기.
    노래방·오늘 시트·내 설정 시트는 각자 Esc를 처리하므로 건드리지 않음 */
+/* bc-67: 화면 위에 덮인 안내 — 맨 위 것을 닫는 함수(없으면 null). 기기 뒤로가기(bc-nav.js)와 Esc가 같이 씀 */
+function layer(){
+  if(window.BCPracTut&&BCPracTut.isOpen&&BCPracTut.isOpen())return function(){BCPracTut.close();};
+  if(window.BCJaw&&BCJaw.isOpen&&BCJaw.isOpen())return function(){BCJaw.close(false);};
+  /* bc-67: 숨 쉬기 질문·결과 — 질문이면 '모르겠어요'(답을 지어내지 않고 결과로), 결과면 '다음'(완료로)을 누른 것과 같음 */
+  var br=document.querySelector('.brf:not(.bc67-out)');if(br){var bg=br.querySelector('#brfGo')||br.querySelector('.brf-skip');if(bg)return function(){bg.click();};}
+  /* bc-67: 노래방 '더보기' — 바깥을 누른 것과 같음(노래방과 부르던 것은 그대로). 공용 시트가 그 위에 있으면 시트부터 */
+  var kd=$('krMoreS');if(kd&&!kd.hidden&&krOpen()&&!sheetOpen()){var km=kd.querySelector('.kr-mdim');if(km)return function(){km.click();};}
+  var d=document.querySelector('.bci-dim');if(d)return function(){d.click();};
+  /* bc-67: 설정의 '앱 안내' — '안내 그만 보기'와 같은 길. 그 단추가 없는 마지막 장에서는 끝내는 단추 */
+  if(document.querySelector('.m-coach.on')){var ms=$('mCoachSkip'),mn=$('mCoachNext'),mb=ms&&ms.style.display!=='none'?ms:mn;if(mb)return function(){mb.click();};}
+  if(document.querySelector('.v13me-sheet.on')){var m=document.querySelector('.v13me-dim');if(m)return function(){m.click();};}
+  return null;}
 function sheetOpen(){var s=$('sheet');return !!(s&&s.classList.contains('on'));}
 function otherLayer(){return !!document.querySelector('.v13t-sheet.on,.v13me-sheet.on,.bci-dim.on,.brf,.m-coach.on');}
 document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented)return;
+  var ly=layer();if(ly){ly();return;}
   if(sheetOpen()){var d=$('sheetDim');if(d)d.click();else if(typeof window.closeSheet==='function')closeSheet();return;}
   if(krOpen()||otherLayer())return;
+  /* bc-67: 아래 '준비' 탭으로 들어온 때(✕ 없음) — 열린 운동이나 '알아 두기'를 닫고 목록으로. 기기 뒤로가기와 같음 */
+  if(cur()==='neck'&&!want()&&window.BCPrep&&BCPrep.isOpen&&BCPrep.isOpen()){BCPrep.close();return;}
   var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
   if(want())go();});
 /* 공용 시트가 열려 있는 동안: 초점을 시트 안으로, 뒤 화면은 Tab이 못 가게(inert). 닫히면 원래 자리로 */
@@ -78,5 +98,5 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPr
         try{f.focus({preventScroll:true});}catch(e){}},80);}
     else{var l=lastF;lastF=null;if(l&&l.focus&&document.body.contains(l)&&(document.activeElement===document.body||s.contains(document.activeElement)))try{l.focus({preventScroll:true});}catch(e){}}}
   new MutationObserver(syncSheet).observe(s,{attributes:true,attributeFilter:['class']});syncSheet();})();
-window.BCClose13={go:go,stop:stopEverything,want:want};
+window.BCClose13={layer:layer,go:go,stop:stopEverything,want:want};
 })();

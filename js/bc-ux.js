@@ -9,7 +9,7 @@
    ===================================================================== */
 var BC_FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdHl-RgaHQiD6zcQ4PUwgnjln4OitYTsa6UyPLSQGKDLhjivw/viewform'; /* 12-13 사용자 구글 폼 */
 var BC_FEEDBACK_PREFILL = {
-  version: 'bc-59',
+  version: 'bc-67',
   entry: { info: 'entry.275268658' } /* 폼의 '앱 정보' 칸 하나에 판·파트·기기를 함께 */
 };
 function bcFeedbackUrl(){
@@ -385,9 +385,8 @@ function bcFeedbackUrl(){
       items[i].classList.add('bc-stagger-item');
       items[i].style.setProperty('--bc-i', n++);
     }
-    view.classList.remove('bc-stagger');
-    void view.offsetWidth; /* 탭 바꿀 때마다 다시 */
-    if (!(window.BCChar && BCChar.reduced())) view.classList.add('bc-stagger');
+    /* bc-67: 떠오르기는 css에서 꺼 두어(12-13) 다시 시작시킬 움직임이 없음 → 강제 배치 없이 표시만 */
+    view.classList.toggle('bc-stagger', !(window.BCChar && BCChar.reduced()));
   }
 
   /* ---------- 7) 소리 내기 캐릭터 안내(화면 쪽만, 소리·박자 코드는 안 건드림) ----------
@@ -518,7 +517,7 @@ function bcFeedbackUrl(){
     clear: function(){ judgePaint(''); },
     get: function(){ return lastQ || ''; }
   };
-  setInterval(function(){ try { judgePaint(judgeQ()); soundGuideTick(); } catch(e){} }, 250);
+  setInterval(function(){ if (document.hidden) return; try { judgePaint(judgeQ()); soundGuideTick(); } catch(e){} }, 250);
 
   /* ---------- 화면이 바뀔 때: 이름·캐릭터·끄덕임 ---------- */
   var TALK_VIEWS = { today:1, lesson:1, voice:1, song:1, neck:1 };
@@ -569,10 +568,10 @@ function bcFeedbackUrl(){
 (function(){
   var last = null;
   function vis(e){ if (!e) return false; var c = getComputedStyle(e); if (c.display === 'none' || c.visibility === 'hidden') return false; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4; }
-  function check(){
-    try {
-      if (typeof current === 'undefined') return;
-      var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return;
+  /* bc-67: 지금 화면이 한 화면에 들어오는지 재기만 함(화면이 없으면 null) */
+  function measure(){
+      if (typeof current === 'undefined') return null;
+      var v = document.getElementById('view-' + current); if (!v || !v.offsetParent) return null;
       var H = window.innerHeight, sy = window.scrollY || 0, r = v.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) || 0;
       /* 1차 리뷰: 내용 끝은 자식들의 실제 아래 끝으로 잼(아래 여백을 0으로 바꿔도 값이 같게) */
       var kb = 0, ch = v.children, ci, cr, cs2; for (ci = 0; ci < ch.length; ci++){ cr = ch[ci].getBoundingClientRect(); if (cr.height < 1 || cr.width < 1) continue; cs2 = getComputedStyle(ch[ci]); if (cs2.position === 'fixed' || cs2.position === 'absolute' || cs2.display === 'none') continue; if (cr.bottom > kb) kb = cr.bottom; }
@@ -580,8 +579,18 @@ function bcFeedbackUrl(){
       var bar = b && b.closest ? b.closest('.cta-bar') : null;
       if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
       if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
-      var fit = bottom <= lim + 3;
-      if (fit !== last){ last = fit; document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
+      /* bc-67: 오늘 화면은 큰 단추 위 '연습 더 보기'까지 비켜야 함(조금도 겹치지 않게) */
+      var mo = document.getElementById('v13tMoreBtn'); if (bar && vis(mo) && getComputedStyle(bar).position === 'fixed'){ q = mo.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top - 3); }
+      return bottom <= lim + 3;
+  }
+  function check(){
+    try {
+      var fit = measure(), de = document.documentElement; if (fit === null) return;
+      /* bc-67: 잠그면 아래 여백이 0이 되어 늘어나는 화면(오늘)이 길어 보임 → 풀림 → 다시 잠김을 1초마다 되풀이했음.
+         풀려는 순간에는 잠금을 잠깐 뗀 모습으로 다시 재서, 늘 '잠그지 않은 모습' 하나로만 정함(화면에는 안 보임) */
+      if (!fit && de.classList.contains('bc-fit')){ de.classList.remove('bc-fit'); fit = measure(); de.classList.add('bc-fit'); }
+      var sy = window.scrollY || 0;
+      if (fit !== last){ last = fit; lock(fit); document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
       else if (fit && sy > 0) window.scrollTo(0, 0);
     } catch(e){}
   }
@@ -590,10 +599,38 @@ function bcFeedbackUrl(){
       /* 2차 리뷰 C2: 옆으로 밀리는 칸(건반 등)도 손가락 끌기를 막지 않음 */
       if (e.scrollWidth > e.clientWidth + 4){ var ox = getComputedStyle(e).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; }
   function hold(e){ if (!last) return; if (e.touches && e.touches.length > 1) return; if (inScroller(e.target)) return; if (e.target && e.target.closest && e.target.closest('input,select,textarea')) return; if (e.cancelable) e.preventDefault(); }
-  try { document.addEventListener('touchmove', hold, { passive:false }); document.addEventListener('wheel', hold, { passive:false }); } catch(e){}
+  /* bc-67: 손가락 끌기 감시는 잠글 때만 붙임(밀리는 화면에서는 브라우저가 기다리지 않고 바로 밂) */
+  function lock(on){ try { var f = on ? 'addEventListener' : 'removeEventListener'; document[f]('touchmove', hold, { passive:false }); document[f]('wheel', hold, { passive:false }); } catch(e){} }
   window.addEventListener('scroll', function(){ if (last && (window.scrollY || 0) > 0) window.scrollTo(0, 0); }, { passive:true });
   window.BCFit = { check: check, on: function(){ return !!last; } };
   window.addEventListener('resize', function(){ setTimeout(check, 60); });
-  setInterval(check, 700);
+  /* bc-67: 화면이 바뀌면 0.7초를 기다리지 않고 바로 다시 잼(앞 화면의 잠금이 남아 안 밀리던 것) */
+  if (typeof window.show === 'function'){
+    var _show = window.show;
+    window.show = function(){ var r = _show.apply(this, arguments); setTimeout(check, 0); setTimeout(check, 120); return r; };
+  }
+  setInterval(function(){ if (!document.hidden) check(); }, 700);
   setTimeout(check, 300);
+})();
+
+/* ---------- bc-67: 이미 열린 시트의 내용이 바뀔 때만(곡 고르기 → 확인 등) 새 내용이 제자리에서 나타남 ----------
+   처음 열 때는 시트가 올라오는 움직임만. 시트 단추를 눌러 닫자마자 같은 순간에 다시 여는 경우도 '바뀜'으로 봄.
+   제목이 같으면(빠르기 숫자만 고침 등) 움직이지 않음. 큰 단추는 가만히 둠(css/bc-67.css) */
+(function(){
+  var s = document.getElementById('sheet'), t = document.getElementById('sheetTitle'), off = 0;
+  if (!s || !t || typeof window.openSheet !== 'function' || typeof window.closeSheet !== 'function') return;
+  var _open = window.openSheet, _close = window.closeSheet;
+  window.closeSheet = function(){ if (s.classList.contains('on')) off = Date.now(); return _close.apply(this, arguments); };
+  window.openSheet = function(){
+    var was = s.classList.contains('on') || Date.now() - off < 40, old = t.textContent;
+    var r = _open.apply(this, arguments);
+    s.classList.remove('bc67-swap');
+    if (was && s.classList.contains('on') && t.textContent !== old){ void s.offsetWidth; s.classList.add('bc67-swap'); }
+    return r;
+  };
+})();
+/* bc-67: 다 뜬 뒤부터 시트 움직임을 켬(css/bc-67.css) */
+(function(){
+  function on(){ setTimeout(function(){ document.documentElement.classList.add('bc67-on'); }, 120); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', on); else on();
 })();

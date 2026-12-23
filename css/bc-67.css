@@ -1,0 +1,183 @@
+/* =====================================================================
+   bc-67(12-23) 공통 움직임 — 앞의 css를 덮어씀(bc-ux.css 뒤에 불러옴)
+   기준: 누르는 순간 0 · 돌아오기 180 · 닫기와 내용 바뀜 180 · 열기 240. 튕김 없음.
+   transform·opacity만. 큰 단추·탭바는 움직이지 않음. 화면 전환 움직임은 넣지 않음(1차 리뷰 A12).
+   ===================================================================== */
+:root{ --m-base:180ms; --m-slow:240ms; }
+
+/* A1. 큰 단추: 글이 바뀔 때 단추 전체가 사라졌다 나타나던 것 없앰 */
+#ctaBtn.m-cross-fast{ animation:none !important; }
+
+/* A3. 아래에서 올라오는 시트 셋을 같은 움직임으로(닫을 때도 내려감) */
+.sheet,.v13t-sheet,.v13me-sheet{ pointer-events:none; transition:transform var(--m-base) var(--m-out), visibility 0s linear var(--m-base); }
+.sheet.on,.v13t-sheet.on,.v13me-sheet.on{ pointer-events:auto; transition:transform var(--m-slow) var(--m-in), visibility 0s; }
+.sheet-dim,.v13t-dim,.v13me-dim{ transition:opacity var(--m-base) var(--m-out); }
+.sheet-dim.on,.v13t-dim.on,.v13me-dim.on{ transition:opacity var(--m-slow) var(--m-in); }
+
+/* 켜질 때: 꾸미기가 스크립트보다 늦게 읽혀 숨은 시트가 '닫히는 움직임'을 한 번 하던 것 막음(js/bc-ux.js가 다 뜬 뒤 bc67-on을 붙임) */
+html:not(.bc67-on) :is(.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,.kr-more,.kr-mdim,.kr-msheet,.bcj,#bcpt){ transition:none !important; }
+
+/* A4. 누름: 어느 단추나 0.97로 바로 눌리고, .press와 같은 180ms에 돌아옴.
+   :where는 우선순위가 0이라 자기 전환이 있는 단추·건반은 그대로 */
+:where(button){ transition:transform .18s ease; }
+button:where(:active){ transition-duration:0s; }
+.tab{ transition:color 150ms ease, transform .18s ease; }
+.tab:active{ transition-duration:0s; }
+.kr-scr.kr-scr :is(.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-bt,.kr-bw,.kr-chip,.kr-row,.kr-exbtn,.kr-shc,.kr-fn,.kr-tx,.kr-gate-b),.bsx-close,#krPvFirst{ transition-duration:.18s; }
+.kr-scr.kr-scr :is(.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-bt,.kr-bw,.kr-chip,.kr-row,.kr-exbtn,.kr-shc,.kr-fn,.kr-tx,.kr-gate-b):active,.bsx-close:active,#krPvFirst:active{ transition-duration:0s; }
+.v13x:active{ transform:scale(.97); filter:none; }
+.bc-song-row:active,.v13t-c.on:active svg{ transform:scale(.97); }
+
+/* A5. 설정 '피드백 보내기'만 늦게 떠오르던 것 없앰 */
+.bcfb-big{ animation:none; }
+
+/* A6. 노래방: 카드가 60ms씩 차례로 올라오는 움직임(kr-motion)은 정해진 디자인이라 그대로. 뒤로·아래 단추 띠만 가만히 */
+/* 차례가 다섯째 칸까지만 적혀 있어 여섯째부터 먼저 올라오던 것: 이어서 .3초 */
+.kr-p:not(.kr-sing) > *:nth-child(n+6){ animation-delay:.3s; }
+.kr-p > .kr-foot,.kr-p > .kr-back{ animation:none; }
+
+/* A7. 갑자기 나타나던 창 — 아래에 붙는 판은 시트처럼, 나머지는 투명도만.
+   닫기는 display를 잠깐 남길 수 있는 브라우저에서만 움직이고, 아니면 전처럼 바로 사라짐 */
+@keyframes bc67Up{ from{ transform:translateY(100%); } to{ transform:translateY(0); } }
+.kr-more:not([hidden]) .kr-mdim,.bci-dim,.bcj:not([hidden]),#bcpt:not([hidden]),.bcmic-toast.on,.bcmic-hint.on{ animation:mFade var(--m-base) var(--m-in); }
+.kr-more:not([hidden]) .kr-msheet,.bci-sheet{ animation:bc67Up var(--m-slow) var(--m-in); }
+@supports (transition-behavior:allow-discrete){
+  .kr-more[hidden]{ pointer-events:none; transition:display var(--m-base) allow-discrete; }
+  .kr-more .kr-mdim,.kr-more .kr-msheet{ transition:opacity var(--m-base) var(--m-out), transform var(--m-base) var(--m-out); }
+  .kr-more[hidden] .kr-mdim{ opacity:0; }
+  .kr-more[hidden] .kr-msheet{ transform:translateY(100%); }
+  .bcj[hidden],#bcpt[hidden]{ pointer-events:none; opacity:0; transition:opacity var(--m-base) var(--m-out), display var(--m-base) allow-discrete; }
+}
+
+/* A8. 이미 열린 시트의 내용이 바뀔 때(js/bc-ux.js가 표시) — 큰 단추는 빼고 새 내용만 */
+.sheet.bc67-swap > *:not(#sheetBtn):not(#sheetBtn2){ animation:mFade var(--m-base) var(--m-in); }
+
+/* D-10. 앱 안내: 구멍은 자리를 미끄러지지 않고 새 자리에서 나타남(어두운 막이 구멍의 그림자라 0부터 켜면 화면이 번쩍여서 반쯤부터).
+   안내 카드 단추는 어두운 연습 화면 위에서도 늘 남색 */
+.m-coach-hole{ transition:none; }
+.m-coach-hole.m-hole-in{ animation:bc67Hole var(--m-base) var(--m-in); }
+@keyframes bc67Hole{ from{ opacity:.5; } to{ opacity:1; } }
+.m-coach #mCoachNext{ background:#09131F !important; color:#fff !important; }
+
+/* 초점 이동(v3.html show): 제목이 초점을 받아도 테두리를 그리지 않음 */
+.view h1[tabindex="-1"]:focus,.view[tabindex="-1"]:focus{ outline:none; }
+
+/* ===== 2차(12-23) 디자인 평가 (가) ===== */
+/* 1. 턱 열기 결과: 낮은 화면(판 높이 200~230)에서 제목·단추가 판 밖으로 잘리지 않게 줄임. 보통 화면 값은 js/v13res.js */
+@media (orientation:portrait) and (max-height:740px),(orientation:landscape) and (max-height:560px){
+  .v13r-res,.v13r-nr{ gap:8px; }
+  .v13r-res{ padding:2px 20px; }
+  #view-resonance .v13r-res p{ font-size:20px; line-height:26px; }
+  .v13r-nrow i{ height:32px; }
+  .v13r-np{ gap:0; }
+  .v13r-np span{ font-size:15px; line-height:20px; }
+  .v13r-nb button{ height:44px; }
+}
+/* 후두 결과: 낮은 휴대폰에서 결과 판이 큰 단추 밑으로 밀리고 '사용법'이 판을 덮던 것 — 끝난 뒤에만 그림을 줄여 한 화면에 */
+@media (orientation:portrait) and (max-height:700px){ html body .phone #view-larynx.lx13.lx-done .lx-svg{ max-height:134px !important; } }
+/* 2. 준비 상세: 두 줄 글이 캐릭터 바지 위에 겹치던 것 */
+#bcPrep .bcp-cap.bcp-scene{ font-size:20px; line-height:24px; bottom:2px; }
+/* 3. 설치 안내: '나중에'는 둘째 단추(다른 시트의 둘째 단추와 같게) */
+.bci-btn.bci-sub{ background:#fff !important; color:#09131F !important; box-shadow:inset 0 0 0 1.5px #09131F !important; }
+/* 5. 마이크 띠: 제목을 덮던 것 → 제목 아래. 소리 내기는 연습 방식 단추 아래(안내 말풍선 자리). 부르면서 확인하기는 제목이 없어 그대로 */
+@media (orientation:portrait){
+  html:is([data-v13x="resonance"],[data-v13x="larynx"],[data-v13x="vibrato"],[data-v13x="vowel"],[data-v13x="song"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:calc(env(safe-area-inset-top,0px) + 116px) !important; }
+  html[data-v13x="sound"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:calc(env(safe-area-inset-top,0px) + 140px) !important; }
+}
+/* 5-2. 숨 쉬기: 위에는 단계 글·소리 단추가 있어 띠를 아래('사용법' 옆, 큰 단추 바로 위)에. 가로는 폭만 줄여 단계 글 앞에서 끝냄 */
+@media (orientation:portrait) and (max-width:699px){
+  html[data-v13x="lesson"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ top:auto !important; bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 154px) !important; left:96px !important; right:12px !important; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html[data-v13x="lesson"] body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ max-width:min(400px,50vw) !important; }
+}
+/* 6. 노래방 아래 재생 막대: '끝내기'가 판정 테두리에 닿던 것 */
+.kr-scr .kr-sing .kr-tp{ column-gap:8px; }
+.kr-scr .kr-sing .kr-tps{ gap:6px; }
+.kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{ padding:0 10px; }
+/* 9. 알아 두기: 다른 화면처럼 뒤로 → 제목 */
+@media (orientation:portrait),(min-height:561px){
+  html body .phone #view-neck.view.on.bcp-know{ display:flex !important; flex-direction:column; }
+  html body .phone #view-neck.bcp-know > #bcPrep{ order:-1; }
+}
+@media (orientation:landscape) and (max-height:560px){ html body .phone #view-neck.bcp-know > h1{ grid-row:2; } html body .phone #view-neck.bcp-know > #bcPrep{ grid-row:1; } }
+/* 12. 턱 설명 단추: 알약 · 700 */
+.bcj-nav button{ border-radius:9999px; font-weight:700; }
+/* 15. 노래방 더보기 스위치 켜짐 = 설정과 같은 초록 */
+.kr-mrow[aria-pressed="true"] .kr-sw{ background:#16B364; }
+/* 16. 곡 고르기 파트 칩 = 설정·노래 연습 칩과 같게 */
+.bsx-pchip{ border:0; background:#F2F4F6; color:#191F28; font-size:15px !important; font-weight:600; padding:0 2px; letter-spacing:-0.04em; }
+.bsx-pchip.on{ background:#09131F; color:#fff; }
+/* 18. ♯·♭: 쓰는 글꼴(Pretendard)에 ♭가 없어 기기 글꼴로 넓게 벌어지던 것('미 ♭ 3') — 두 글자만 든 작은 글꼴(직접 그림, 1KB) */
+@font-face{ font-family:"Pretendard Variable"; src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMqwUaj4AAAEoAAAAYGNtYXAmhCbHAAABlAAAADxnbHlmtZYLOgAAAdgAAACAaGVhZC+ZnBwAAACsAAAANmhoZWEFmAEIAAAA5AAAACRobXR4BW4AbgAAAYgAAAAMbG9jYQAiAEAAAAHQAAAACG1heHAACAAUAAABCAAAACBuYW1lx2QhWQAAAlgAAAB1cG9zdAADAAAAAALQAAAAIAABAAAAAQAAkNnkRF8PPPUAAwPoAAAAAOdRLBgAAAAA51EsGAAo/+wBuAMgAAAAAwACAAAAAAAAAAEAAAO2/wYAAAHgACgAHgG4AAEAAAAAAAAAAAAAAAAAAAADAAEAAAADABIABAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwHPAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAPz8/PwAAJm0mbwO2/wYAAAO2APoAAAAAAAAAAAAAAAAAAAAgAAAB4AAAAeAAKAGuAEYAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACJm0mb///AAAmbSZv///ZldmSAAEAAAAAAAAAAAAAACIAQAAEACj/7AG4AvgAAwAHAAsADwAAFxE3ETcRNxElNSUVJTUlFXhGZEb+wAGQ/nABkBQCxhT9Oh4CxhT9On1kWmSMZFpkAAIARgAAAZADIAADABEAADMzESMTJDU0IyIHFTYzMhUUB0ZGRiMBJ31VRkE8RrkDIPzgqqqMPFVBS254AAAABAA2AAEAAAAAAAEADgAAAAEAAAAAAAIABwAOAAMAAQQJAAEAHAAVAAMAAQQJAAIADgAxQkMgQWNjaWRlbnRhbHNSZWd1bGFyAEIAQwAgAEEAYwBjAGkAZABlAG4AdABhAGwAcwBSAGUAZwB1AGwAYQByAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format("truetype"); unicode-range:U+266D,U+266F; font-weight:45 920; }
+@font-face{ font-family:"Pretendard"; src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMqwUaj4AAAEoAAAAYGNtYXAmhCbHAAABlAAAADxnbHlmtZYLOgAAAdgAAACAaGVhZC+ZnBwAAACsAAAANmhoZWEFmAEIAAAA5AAAACRobXR4BW4AbgAAAYgAAAAMbG9jYQAiAEAAAAHQAAAACG1heHAACAAUAAABCAAAACBuYW1lx2QhWQAAAlgAAAB1cG9zdAADAAAAAALQAAAAIAABAAAAAQAAkNnkRF8PPPUAAwPoAAAAAOdRLBgAAAAA51EsGAAo/+wBuAMgAAAAAwACAAAAAAAAAAEAAAO2/wYAAAHgACgAHgG4AAEAAAAAAAAAAAAAAAAAAAADAAEAAAADABIABAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwHPAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAPz8/PwAAJm0mbwO2/wYAAAO2APoAAAAAAAAAAAAAAAAAAAAgAAAB4AAAAeAAKAGuAEYAAAACAAAAAwAAABQAAwABAAAAFAAEACgAAAAGAAQAAQACJm0mb///AAAmbSZv///ZldmSAAEAAAAAAAAAAAAAACIAQAAEACj/7AG4AvgAAwAHAAsADwAAFxE3ETcRNxElNSUVJTUlFXhGZEb+wAGQ/nABkBQCxhT9Oh4CxhT9On1kWmSMZFpkAAIARgAAAZADIAADABEAADMzESMTJDU0IyIHFTYzMhUUB0ZGRiMBJ31VRkE8RrkDIPzgqqqMPFVBS254AAAABAA2AAEAAAAAAAEADgAAAAEAAAAAAAIABwAOAAMAAQQJAAEAHAAVAAMAAQQJAAIADgAxQkMgQWNjaWRlbnRhbHNSZWd1bGFyAEIAQwAgAEEAYwBjAGkAZABlAG4AdABhAGwAcwBSAGUAZwB1AGwAYQByAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=) format("truetype"); unicode-range:U+266D,U+266F; font-weight:45 920; }
+/* 19. 처음 소개 음역 재기: 음이 잡히기 전에는 음 이름 자리를 비움(높이는 그대로) */
+.v13ob-note:has(b:empty){ min-height:60px; align-items:center; }
+.v13ob-note b:empty{ display:none; }
+@media (orientation:landscape) and (max-height:560px){ .v13ob-note:has(b:empty){ min-height:44px; } }
+
+/* A10. 움직임 줄이기: 기기 설정과 앱 표시 둘 다 바로 끝 상태로 */
+@media (prefers-reduced-motion:reduce){
+  button,.press,.press::after,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,
+  .kr-more,.kr-more .kr-mdim,.kr-more .kr-msheet,.bcj,#bcpt{ transition:none !important; }
+  .m-swap,.m-swap-slow,.m-cross,.m-cross-up,.m-cross-fast,.m-count,.m-in,.m-in-220,.m-in-fade,.voice-review.m-panel-in,
+  .m-coach-card,.m-coach-hole.m-hole-in,.m-tip.on,.sheet .fb-chip.m-in,.vr-queue.m-in,.sheet.bc67-swap > *,.kr-p > *,.kr-res .kr-row,
+  .kr-more .kr-mdim,.kr-more .kr-msheet,.bci-dim,.bci-sheet,.bcj,#bcpt,.bcmic-toast,.bcmic-hint{ animation:none !important; }
+}
+html[data-reduced="1"] .press::after,
+html[data-reduced="1"] :is(button,.press,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,.kr-more,.kr-mdim,.kr-msheet,.bcj,#bcpt){ transition:none !important; }
+html[data-reduced="1"] :is(.m-swap,.m-swap-slow,.m-cross,.m-cross-up,.m-cross-fast,.m-count,.m-in,.m-in-220,.m-in-fade,.m-panel-in,.m-coach-card,.m-coach-hole.m-hole-in,.m-tip.on,.sheet.bc67-swap > *,.kr-p > *,.kr-row,.kr-mdim,.kr-msheet,.bci-dim,.bci-sheet,.bcj,#bcpt,.bcmic-toast,.bcmic-hint){ animation:none !important; }
+/* ===== 3차(12-23) 기기·접근성: 작은 화면 조건 안에서만. 360×750 모습은 그대로 ===== */
+/* D1. 폭 340 이하: 노래방 아래 재생 막대가 창보다 넓어 '끝내기'가 잘리던 것 */
+@media (max-width:340px){
+  .kr-scr .kr-sing .kr-tp{ grid-template-columns:auto auto auto; justify-content:center; column-gap:4px; }
+  .kr-scr .kr-sing .kr-tps{ gap:4px; }
+  .kr-scr .kr-sing .kr-pp{ width:60px; height:60px; min-width:60px; }
+  .kr-scr:has(.kr-sing) .kr-tp #krEnd.kr-endb{ padding:0 8px; }
+}
+/* D4. 곡 고르기(휴대폰 가로): 파트 칩이 찾기 칸에 막혀 일부만 보이던 것 → 칩 한 줄, 찾기 한 줄. 좁은 가로는 곡 카드 한 칸(곡 이름이 다 보이게) */
+@media (orientation:landscape) and (max-height:500px){
+  .bsx .bsx-prow{ flex:1 1 100%; gap:4px; }
+  .bsx .bsx-pchip{ flex:1 1 auto; padding:0 6px; }
+  .bsx .bsx-search{ flex:1 1 100%; }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:767px){ .bsx .bsx-list{ grid-template-columns:minmax(0,1fr); } }
+/* D5. 처음 소개(높이 600 이하): 큰 단추가 첫 화면 아래로 걸치던 것 — 그림은 비율 그대로 작게 */
+@media (orientation:portrait) and (max-height:600px){
+  .v13ob-fig{ width:80%; margin-left:auto; margin-right:auto; }
+  .v13ob-h{ margin-top:12px; }
+  .v13ob-live{ margin-top:12px; }
+  .v13ob-k{ margin-top:4px; }
+  .v13ob-note{ margin-bottom:6px; }
+}
+/* D6. 노래 연습(휴대폰 가로): 뒤로 단추의 빈 넓이가 위 줄을 다 차지해 '사용법'이 악보 위로 밀리던 것 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .phone #view-song.on > .back-btn{ justify-self:start; } }
+/* D7. 준비 상세(휴대폰 세로, 모든 높이 — 360×750도 12px 어긋났음): '다음'이 다른 화면의 큰 단추와 12~18px 어긋나고 320×568에서는 탭바에 가리던 것 → 같은 자리 */
+@media (orientation:portrait) and (max-width:699px){ #bcPrep .bcp-fig{ height:max(140px, calc(100dvh - 406px - var(--bcsa))); } }
+/* D8. 부르기 결과를 밀었을 때(높이 740 이하): 떠 있는 '연습'·'사용법' 뒤로 글이 비치던 것 — 윗줄에 화면과 같은 바탕 띠(안 밀었을 때는 안 보임) */
+@media (orientation:portrait) and (max-width:699px) and (max-height:740px){
+  .phone.fb6v #view-voice.reviewing::before{ content:""; display:block; position:sticky; top:0; z-index:4; height:calc(62px + env(safe-area-inset-top,0px)); margin:calc(-10px - env(safe-area-inset-top,0px)) -20px -52px; background:var(--vf); pointer-events:none; }
+}
+/* D9. 부르면서 확인하기(위 노치가 있는 폰): '‹ 연습'이 성대 그림을 덮던 것 — 노치만큼 그림도 내림(높이 계산에는 이미 들어 있음). 노치가 없으면 0 */
+@media (orientation:portrait) and (max-width:699px){ html body .phone.fb6v #view-voice.on:not(#_){ padding-top:calc(14px + env(safe-area-inset-top,0px)) !important; } html body .phone.fb6v #view-voice.on.reviewing:not(#_){ padding-top:calc(10px + env(safe-area-inset-top,0px)) !important; } }
+/* D10. 오늘(낮은 세로 화면): 오늘 동그라미가 위아래 날짜를 덮던 것 */
+@media (orientation:portrait) and (max-height:720px){ .v13t-c.today::after{ width:28px; height:22px; margin:-11px 0 0 -14px; border-radius:11px; } }
+/* D12. 준비 상세(좁은 휴대폰 가로): 장면 번호가 자리를 다 차지해 글이 세 줄로 그림 위에 겹치고 끝이 잘리던 것 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:767px){
+  #bcPrep .bcp-cap.bcp-scene{ gap:6px; padding:0 6px; font-size:16px; line-height:20px; }
+  #bcPrep .bcp-ns{ gap:2px; align-items:center; }
+  #bcPrep .bcp-ns b{ width:20px; height:20px; font-size:14px; line-height:20px; }
+  #bcPrep .bcp-ns b.on{ width:28px; height:28px; margin-top:0; font-size:17px; line-height:28px; }
+}
+/* D14. 부르기 결과 '자세히' 누르는 폭 44(보이는 글은 그대로) */
+#voiceCard .bcs-more summary{ min-width:44px; }
+/* D15. 이론 카드 위 진행 칸: 누르는 폭을 칸 사이까지(보이는 막대는 그대로) */
+.v13-les-seg::after{ left:-3px; right:-3px; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ #v13Les .v13-les-top{ gap:0; } }
+/* D16. 모음 연습 결과(지금은 목록에서 숨긴 화면): 흰 카드 위 흰 글 */
+html body .phone #view-vowel .dx-result, html body .phone #view-vowel .dx-result h3{ color:#191F28 !important; }
+html body .phone #view-vowel .dx-result p{ color:#333D4B !important; }
+html body .phone #view-vowel .dx-result button{ min-height:44px; }
+@media (max-width:340px){ #view-vowel .drill-row,#view-vowel .dx-vrow{ gap:4px !important; } }
+/* 준비·이론 상세는 마이크를 쓰지 않음 — 알림 띠가 운동·주제 이름을 덮던 것: 이 두 화면에서만 숨김(부르는 화면에서는 그대로) */
+html:is([data-v13x="neck"],[data-v13x="theory-detail"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ display:none !important; }

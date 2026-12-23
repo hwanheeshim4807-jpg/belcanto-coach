@@ -36,8 +36,8 @@
      lb: 부위 이름표 { p: 그림 안 부위 선택자, n: 이름, l: 움직임 한 줄 } — v13label.js(BCPartLabel)로 그 부위만 빛나고 나머지 흐림 ---------- */
   var LES = [
     [ /* 0 숨과 지지 */
-      { t:'g', lb:{ p:'diaph', n:'횡격막', l:'숨 쉴 때 내려가요' }, f:{ k:'an', m:'breath', pre:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'good', v:'a', d:2.4, pre:1.6 }, s:'숨 들이쉬면 배와 갈비뼈 옆이 넓어져요' },
-      { t:'b', lb:{ p:'shoulder', n:'어깨·쇄골', l:'숨 쉴 때 올라가요' }, f:{ k:'an', m:'breath', pre:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'collapse', v:'a', d:2.4, pre:1.6 }, s:'어깨는 올리지 않아요' },
+      { t:'g', lb:{ p:'diaph', n:'횡격막', l:'숨 쉴 때 내려가요' }, f:{ k:'an', m:'breath', pre:1, shal:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'good', v:'a', d:2.4, pre:1.6 }, s:'숨 들이쉬면 배와 갈비뼈 옆이 넓어져요' },
+      { t:'b', lb:{ p:'shoulder', n:'어깨·쇄골', l:'숨 쉴 때 올라가요' }, f:{ k:'an', m:'breath', pre:1, shal:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'collapse', v:'a', d:2.4, pre:1.6 }, s:'어깨는 올리지 않아요' },
       { t:'g', lb:{ p:'ribs', n:'갈비뼈', l:'넓게 버텨요' }, f:{ k:'an', m:'breath', st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'good', v:'a', d:3.2 }, s:'내쉴 때도 갈비뼈는 넓게 지켜요' },
       { t:'b', lb:{ p:'diaph', n:'횡격막', l:'한 번에 올라와요' }, f:{ k:'an', m:'breath', fast:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'collapse', v:'o', d:3.2 }, s:'숨이 한 번에 빠지면 소리가 꺼져요' },
       { t:'g', lb:{ p:'diaph', n:'횡격막', l:'천천히 올라와요' }, f:{ k:'an', m:'breath', pre:1, st:{ r:'breath_front_rest', i:'breath_front_inhale', x:'breath_front_exhale' } }, x:{ k:'sus', kind:'good', v:'o', d:3.4, pre:1.6 }, s:'숨은 천천히, 고르게 내보내요' }
@@ -56,22 +56,22 @@
       { t:'g', lb:{ p:'.fl', n:'성대', l:'편하게 닫혀요' }, f:{ k:'folds', w:20, amp:12, hz:1.4 }, x:{ k:'sus', kind:'good', v:'o', d:2.6 }, s:'그 가운데, 편하게 닫힌 소리예요' }
     ],
     [ /* 3 울림 맞추기 */
-      { t:'n', lb:{ p:'oral', n:'입 안', l:'소리가 울려요' }, f:{ k:'an', m:'still', st:{ a:'oral_cavity_section' } }, x:{ k:'sus', kind:'good', v:'a', d:2.6 }, s:'목과 입 안은 소리의 울림통이에요' },
+      { t:'n', lb:{ p:'oral', n:'입 안', l:'소리가 울려요' }, f:{ k:'an', m:'still', hear:1, st:{ a:'oral_cavity_section' } }, x:{ k:'sus', kind:'good', v:'a', d:2.6 }, s:'목과 입 안은 소리의 울림통이에요' },
       { t:'g', lb:{ p:'oral', n:'입 안·목 안', l:'울림이 커져요' }, f:{ k:'an', m:'seq', st:{ s0:'oral_side_hum', s1:'oral_side_ma' } }, x:{ k:'hum' }, s:'울림이 맞으면 입술 앞이 간질간질해요' },
       { t:'g', lb:{ p:'jaw', n:'아래턱', l:'세로로 내려가요' }, f:{ k:'an', m:'up', st:{ a:'oral_side_basic', b:'oral_side_ma' } }, x:{ k:'scale', v:'a' }, s:'높은 음일수록 턱을 세로로 열어요' },
-      { t:'b', lb:{ p:'jaw', n:'아래턱', l:'닫힌 채 있어요' }, f:{ k:'an', m:'still', st:{ a:'oral_side_basic' } }, x:{ k:'scale', v:'a', flat:1 }, s:'턱을 닫은 채 올라가면 소리가 납작해요' }
+      { t:'b', lb:{ p:'jaw', n:'아래턱', l:'닫힌 채 있어요' }, f:{ k:'an', m:'up', rest:1, hear:1, st:{ a:'oral_side_basic', b:'oral_side_ma' } }, x:{ k:'scale', v:'a', flat:1 }, s:'턱을 닫은 채 올라가면 소리가 납작해요' }
     ],
     [ /* 4 후두 위치 — 머리·목 단면 */
-      { t:'g', lb:{ p:'lar', n:'후두', l:'편한 자리에 있어요' }, f:{ k:'an', m:'still', crop:'neck', st:{ a:'oral_side_larynx_stable' } }, x:{ k:'scale', v:'a' }, s:'목울대(후두)는 편한 자리에 그대로' },
-      { t:'b', lb:{ p:'lar', n:'후두', l:'음 따라 올라가요' }, f:{ k:'an', m:'up', crop:'neck', st:{ a:'oral_side_larynx_stable', b:'oral_side_larynx_wrong' } }, x:{ k:'scale', v:'a', lar:1 }, s:'음 따라 올라가면 목이 조여요' },
-      { t:'g', lb:{ p:'lar', n:'후두', l:'하품 시작처럼 조금 낮게' }, f:{ k:'an', m:'still', st:{ a:'oral_side_larynx_stable' } }, x:{ k:'sus', kind:'good', v:'o', m:-2, d:2.6 }, s:'하품 시작처럼 조금 낮게 두면 소리가 깊어져요' },
-      { t:'b', lb:{ p:'tongue', n:'혀뿌리', l:'눌려 내려가요' }, f:{ k:'an', m:'still', st:{ a:'oral_side_larynx_stable' } }, /* bc-63(사용자): 머리 단면 대신 다른 카드와 같은 해부도 */ x:{ k:'sus', kind:'good', v:'a', d:2.2, pmod:{ lar:0.82, tilt:2600 } }, s:'억지로 누르지는 않아요' }
+      { t:'g', lb:{ p:'lar', n:'후두', l:'편한 자리에 있어요' }, f:{ k:'an', m:'up', by:'lar', rest:1, hear:1, crop:'neck', st:{ a:'oral_side_larynx_stable', b:'oral_side_larynx_wrong' } }, x:{ k:'scale', v:'a' }, s:'목울대(후두)는 편한 자리에 그대로' },
+      { t:'b', lb:{ p:'lar', n:'후두', l:'음 따라 올라가요' }, f:{ k:'an', m:'up', by:'lar', crop:'neck', st:{ a:'oral_side_larynx_stable', b:'oral_side_larynx_wrong' } }, x:{ k:'scale', v:'a', lar:1 }, s:'음 따라 올라가면 목이 조여요' },
+      { t:'g', lb:{ p:'lar', n:'후두', l:'하품 시작처럼 조금 낮게' }, f:{ k:'an', m:'still', hear:1, st:{ a:'oral_side_larynx_stable' } }, x:{ k:'sus', kind:'good', v:'o', m:-2, d:2.6 }, s:'하품 시작처럼 조금 낮게 두면 소리가 깊어져요' },
+      { t:'b', lb:{ p:'tongue', n:'혀뿌리', l:'눌려 내려가요' }, f:{ k:'an', m:'still', hear:1, st:{ a:'oral_side_larynx_stable' } }, /* bc-63(사용자): 머리 단면 대신 다른 카드와 같은 해부도 */ x:{ k:'sus', kind:'good', v:'a', d:2.2, pmod:{ lar:0.82, tilt:2600 } }, s:'억지로 누르지는 않아요' }
     ],
     [ /* 5 모음과 딕션 — 머리·목 단면 */
       { t:'n', lb:{ p:'tongue', n:'혀', l:'모음마다 바뀌어요' }, f:{ k:'an', m:'vow', st:{ A:'tongue_vowels#A', I:'tongue_vowels#I', U:'tongue_vowels#U' } }, x:{ k:'vowels' }, s:'모음마다 혀와 입 모양이 달라요' },
-      { t:'b', lb:{ p:'tongue', n:'혀', l:'가운데 음에서 너무 내려가요' }, f:{ k:'an', m:'still', st:{ I:'tongue_vowels#I' } }, /* bc-63(사용자) */ x:{ k:'sus', kind:'good', v:'e', d:2.0 }, s:'혀가 너무 내려가면 “이”가 “에”처럼 들려요' },
+      { t:'b', lb:{ p:'tongue', n:'혀', l:'가운데 음에서 너무 내려가요' }, f:{ k:'an', m:'still', hear:1, st:{ I:'tongue_vowels#I' } }, /* bc-63(사용자) */ x:{ k:'sus', kind:'good', v:'e', d:2.0 }, s:'혀가 너무 내려가면 “이”가 “에”처럼 들려요' },
       { t:'g', lb:{ p:'jaw', n:'아래턱', l:'조금 더 열려요' }, f:{ k:'an', m:'up', st:{ a:'oral_side_basic', b:'oral_side_ma' } }, x:{ k:'scale', v:'a' }, s:'높은 음에선 모음이 조금 열려요' },
-      { t:'g', lb:{ p:'tongue', n:'혀', l:'높은 음에서 조금 내려가요' }, f:{ k:'an', m:'still', st:{ I:'tongue_vowels#I' } }, x:{ k:'sus', kind:'good', v:'i', m:5, d:2.2 }, s:'높은 음에서는 혀가 조금 내려가도 괜찮아요' },
+      { t:'g', lb:{ p:'tongue', n:'혀', l:'높은 음에서 조금 내려가요' }, f:{ k:'an', m:'still', hear:1, st:{ I:'tongue_vowels#I' } }, x:{ k:'sus', kind:'good', v:'i', m:5, d:2.2 }, s:'높은 음에서는 혀가 조금 내려가도 괜찮아요' },
       { t:'g', f:{ k:'cv' }, x:{ k:'cv' }, s:'자음은 짧게, 모음은 길게' }
     ]
   ];
@@ -107,6 +107,9 @@
       [ { s:'가사를 부를 때 자음은 짧고 또렷하게, 모음은 길게 이어 불러요. 들어 봐요.', x:{ k:'cv' } } ] ]
   ];
   (function(){ for (var t = 0; t < LES.length; t++) for (var i = 0; i < LES[t].length; i++) if (QSEQ[t] && QSEQ[t][i]) LES[t][i].q = QSEQ[t][i]; })();
+  /* bc-67: 견줌 소리(카드의 표와 다른 쪽) 표시 — 보통은 마지막 소리가 카드 본래 소리, 0-1·1-3만 첫 소리가 본래 소리 */
+  var OWN_FIRST = { '0-1':1, '1-3':1 };
+  (function(){ for (var t = 0; t < LES.length; t++) for (var i = 0; i < LES[t].length; i++){ var q = LES[t][i].q || [], own = OWN_FIRST[t + '-' + i] ? 0 : q.length - 1; for (var k = 0; k < q.length; k++) q[k].con = k === own ? 0 : 1; } })();
   window.BCLesson13 = { list:LES, tone:TONE_LABEL };
 
   /* ---------- 완료 기록 ---------- */
@@ -148,6 +151,7 @@
   function fitList(){
     var v = document.getElementById('view-theory'), list = v && v.querySelector('.sess-list');
     if (!list || !v.classList.contains('on')) return;
+    if (list.querySelector('.bcard')) return; /* 12-23: 그림 카드 높이는 js/bc-card.js가 정함 */
     list.style.height = '';
     var top = list.getBoundingClientRect().top, tb = document.querySelector('.tabbar'), bottom = innerHeight;
     if (tb){ var r = tb.getBoundingClientRect(); if (r.height > 0 && r.top > top && getComputedStyle(tb).display !== 'none') bottom = r.top; }
@@ -160,6 +164,9 @@
   /* 이론 목록을 처음 열 때 새 해부도 그림을 미리 불러 둠 */
   setTimeout(function(){ try { anPreload(); } catch(e){} }, 1500);
 
+  /* 2차(12-23): 다시 듣기 스피커 그림 하나 — 이론·준비(js/bc-prep.js)가 같이 쓰고, 턱 설명(js/bc-jaw.js)과 같은 그림 */
+  var SPK = window.BC_SPK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 010 6"/></svg>';
+
   /* ---------- 화면 틀 ---------- */
   var box = document.createElement('section');
   box.className = 'v13-les'; box.id = 'v13Les'; box.setAttribute('aria-label','이론 레슨');
@@ -169,7 +176,7 @@
       '<svg class="v13-les-leader" aria-hidden="true"><line class="v13-les-leadline" x1="0" y1="0" x2="0" y2="0"></line><circle class="v13-les-leaddot" r="4" cx="0" cy="0"></circle></svg>' +
       '<span class="v13-les-char" aria-hidden="true"></span></div>' +
     '<div class="v13-les-say"><p class="v13-les-line" aria-live="polite"></p>' +
-      '<button type="button" class="v13-les-snd press" aria-label="다시 듣기"><span aria-hidden="true">🔊</span></button></div>' +
+      '<button type="button" class="v13-les-snd press" aria-label="다시 듣기">' + SPK + '</button></div>' +
     '<div class="v13-les-acts">' +
       '<button type="button" class="v13-les-go press">연습하러 가기</button>' +
       '<div class="v13-les-nav"><button type="button" class="v13-les-prev press">‹ 이전</button>' +
@@ -183,7 +190,7 @@
   var charHost = Q('.v13-les-char'), leader = Q('.v13-les-leader'), line = Q('.v13-les-line'), btnNext = Q('.v13-les-next'), btnGo = Q('.v13-les-go'), btnLater = Q('.v13-les-later'), btnSnd = Q('.v13-les-snd'), btnPrev = Q('.v13-les-prev');
 
   var topic = 0, idx = 0, raf = 0, t0 = 0, drawFn = null, curColor = '', spreadT = 0;
-  var MOT = { go:false, fb:0 }, LBL = null, PEND = null; /* 그림은 예시 소리(움직임)가 시작될 때 움직이고 이름표도 그때 나타남 */
+  var MOT = { go:false, hold:false, fb:0, fb0:0 }, FIG = { sig:'', draw:null, at:0 }, LBL = null, PEND = null; /* 그림은 예시 소리(움직임)가 시작될 때 움직이고 이름표도 그때 나타남 */
 
   function cardsOf(i){ return LES[i] || LES[0]; }
   function total(){ return cardsOf(topic).length + 1; }
@@ -216,17 +223,17 @@
   }
   function setChar(pose){
     if (!charHost) return;
+    CH.pose = pose; CH.fresh = true;
     if (window.BCChar){
-      if (!charHost.querySelector('.bc-char')) BCChar.mount(charHost, { pose:pose });
-      else BCChar.setPose(charHost, pose);
+      if (!charHost.querySelector('.bc-char')){ BCChar.mount(charHost, { pose:pose }); CH.spot = null; CH.first = true; }
     } else {
       charHost.innerHTML = '<img class="v13-les-charimg" alt="" src="' + faceSrc() + '">';
     }
-    requestAnimationFrame(charLeader);
   }
   /* bc-59(사용자): 지휘봉으로 가리키는 그림(img/char/{누구}_point_{ul,ur,dl,dr}.webp). 값 = 그림 안 지휘봉 끝 자리(가로·세로 비율) */
   var PT_TIP = {"ef_ul": [0.008, 0.07], "ef_ur": [0.975, 0.06], "ef_dl": [0.008, 0.717], "ef_dr": [0.998, 0.658], "em_ul": [0.015, 0.028], "em_ur": [0.992, 0.04], "em_dl": [0.013, 0.717], "em_dr": [0.998, 0.835], "bf_ul": [0.003, 0.117], "bf_ur": [0.985, 0.112], "bf_dl": [0.013, 0.801], "bf_dr": [0.998, 0.812], "bm_ul": [0.003, 0.16], "bm_ur": [0.99, 0.095], "bm_dl": [0.0, 0.725], "bm_dr": [0.998, 0.697]};
   var PT_BAD = false;
+  /* 예전 방식(매 프레임 방향 고르기) — bc-67부터 pickSpot·putSpot이 대신함. 지금은 부르지 않음 */
   function pointPose(dir){
     try {
       if (PT_BAD) return null;
@@ -243,48 +250,94 @@
       return tip;
     } catch(e){ return null; }
   }
-  /* 지휘봉 끝(캐릭터 왼위) → 부위 이름표 점까지 점선 */
+  /* bc-67: 자리(구석)·지휘봉 방향은 카드마다 한 번만 고르고, 그 뒤에는 점선 끝만 부위를 따라감.
+     자리나 그림이 달라지면 0.12초 사라졌다가 새 자리에서 0.2초 나타남(날아가지 않음). 그다음 점선이 지휘봉 끝에서 부위까지 그려짐 */
+  var CH = { pose:'explain', fresh:false, first:false, spot:null, pend:0, wait:0, t:0, fw:0, fh:0 };
+  function charImg(){ return charHost.querySelector('img.bc-char-img'); }
+  function charWho(){
+    try { if (window.BCChar && BCChar.who) return BCChar.who(); } catch(e){}
+    var im = charImg(), m = im && /img\/char\/(ef|em|bf|bm)_/.exec(im.getAttribute('src') || ''); return m ? m[1] : '';
+  }
+  var PT_PRE = {};
+  function pointPreload(){ var w = charWho(); if (!w || PT_PRE[w]) return; PT_PRE[w] = ['ul','ur','dl','dr'].map(function(d){ var im = new Image(); im.decoding = 'async'; im.src = 'img/char/' + w + '_point_' + d + '.webp'; return im; }); }
+  /* 이 카드에서 설 자리: 네 구석 중 이름표·부위(그림이 바뀌며 옮겨 가는 자리까지)와 덜 겹치는 곳. 부위가 없으면 원래 자리(오른쪽 아래) */
+  function pickSpot(dot, F){
+    var w = charWho(), im = charImg();
+    if (!dot) return { corner:-1, src:im && window.BCChar && BCChar.src ? BCChar.src(CH.pose) : '', tip:null, flip:false };
+    var D = dot.getBoundingClientRect(), C = charHost.getBoundingClientRect(), ch = C.height || Math.min(F.height * 0.34, 170), cw = C.width || ch * 0.54;
+    var dx = D.left - F.left + D.width / 2, dy = D.top - F.top + D.height / 2, pad = 6, A = art.getBoundingClientRect();
+    var obs = [[dx - 46, dy - 46, dx + 46, dy + 46, 3]];
+    if (drawFn && drawFn.spots && LBL && LBL.pid) drawFn.spots(LBL.pid).forEach(function(p){ var x0 = p.x + A.left - F.left, y0 = p.y + A.top - F.top; obs.push([x0 - 46, y0 - 46, x0 + 46, y0 + 46, 3]);
+      /* 이름표도 부위를 따라 오르내리므로 그 자리까지 */
+      var cp = art.querySelector('.bcpl-chip'), q = cp && cp.getBoundingClientRect(); if (q && q.width){ var qy = Math.max(56, Math.min(A.height - q.height - 12, p.y - q.height / 2)) + A.top - F.top; obs.push([q.left - F.left - 4, qy - 4, q.right - F.left + 4, qy + q.height + 4, 3]); } });
+    [].forEach.call(fig.querySelectorAll('.bcpl-chip,.v13-les-tag,.bc-folds'), function(e){ var r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - F.left - 4, r.top - F.top - 4, r.right - F.left + 4, r.bottom - F.top + 4]); });
+    var tn = fig.getAttribute('data-tone'); if (tn === 'g' || tn === 'b') obs.push([F.width - 112, 6, F.width - 6, 46, 6]);/* 오른쪽 위 '바른 것·틀린 것' 표 */
+    var ax = A.left - F.left + A.width / 2, ay = A.top - F.top + A.height / 2;
+    obs.push([ax - A.width * 0.2, ay - A.height * 0.28, ax + A.width * 0.2, ay + A.height * 0.28]);
+    var cand = [[pad, pad], [F.width - cw - pad, pad], [pad, F.height - ch - pad], [F.width - cw - pad, F.height - ch - pad]], best = 3, bs = 1e12, i, j, o, x, y, ov, ww, hh, sc;
+    for (i = 0; i < 4; i++){ x = cand[i][0]; y = cand[i][1]; ov = 0;
+      for (j = 0; j < obs.length; j++){ o = obs[j]; ww = Math.min(x + cw, o[2]) - Math.max(x, o[0]); hh = Math.min(y + ch, o[3]) - Math.max(y, o[1]); if (ww > 0 && hh > 0) ov += ww * hh * (o[4] || 1); }
+      sc = ov - 0.6 * Math.sqrt((x + cw / 2 - dx) * (x + cw / 2 - dx) + (y + ch / 2 - dy) * (y + ch / 2 - dy)) - (i === 3 ? 20 : 0) - (CH.spot && CH.spot.corner === i ? 60 : 0);/* 앞 카드에서 선 자리가 괜찮으면 그대로 */
+      if (sc < bs){ bs = sc; best = i; } }
+    var key = w + '_' + (dy < cand[best][1] + ch / 2 ? 'u' : 'd') + (dx < cand[best][0] + cw / 2 ? 'l' : 'r'), tip = !PT_BAD && im && PT_TIP[key] ? PT_TIP[key] : null;
+    return { corner:best, tip:tip, flip:!tip && (best === 0 || best === 2), src:tip ? 'img/char/' + key.replace('_', '_point_') + '.webp' : (im && window.BCChar && BCChar.src ? BCChar.src(CH.pose) : '') };
+  }
+  function putSpot(sp){
+    var h = charHost.style, im = charImg(), c = sp.corner;
+    CH.spot = sp;
+    if (c < 0){ h.left = h.top = h.right = h.bottom = ''; charHost.removeAttribute('data-corner'); }
+    else {
+      h.left = c === 0 || c === 2 ? '6px' : 'auto'; h.right = c === 1 || c === 3 ? '6px' : 'auto';
+      h.top = c < 2 ? '6px' : 'auto'; h.bottom = c > 1 ? '6px' : 'auto';
+      charHost.setAttribute('data-corner', ['ul','ur','dl','dr'][c]);
+    }
+    h.transform = sp.flip ? 'scaleX(-1)' : '';
+    try { var bc = charHost.querySelector('.bc-char'); if (bc) bc.setAttribute('data-pose', CH.pose); } catch(e){}
+    if (im && sp.src && im.getAttribute('src') !== sp.src){
+      im.onerror = sp.tip ? function(){ im.onerror = null; PT_BAD = true; CH.fresh = true; if (!raf) charLeader(); } : null;
+      /* 그림이 늦게 뜨면 크기가 바뀌므로 점선을 한 번 다시 맞춤(움직임 줄이기에는 매 프레임 고리가 없음) */
+      im.onload = function(){ im.onload = null; if (!raf) charLeader(); };
+      im.setAttribute('src', sp.src);
+    }
+  }
+  function charShow(){ CH.pend = 0; CH.wait = performance.now(); charHost.style.opacity = '1'; CH.t = performance.now(); if (!raf) charLeader(); }
+  function charMove(sp, now){
+    clearTimeout(CH.pend); CH.pend = 0;
+    var old = CH.spot, same = old && old.corner === sp.corner && old.src === sp.src;
+    if (same || now || !old || reduced()){ putSpot(sp); charShow(); return; }
+    charHost.style.opacity = '0';
+    CH.pend = setTimeout(function(){
+      putSpot(sp);
+      var im = charImg(), n = 0;
+      /* 새 그림이 다 불러와진 뒤에 나타남(최대 0.6초 기다림) */
+      (function look(){ if (!im || (im.complete && im.naturalWidth) || ++n > 12){ charShow(); return; } CH.pend = setTimeout(look, 50); })();
+    }, 120);
+  }
+  /* 지휘봉 끝 → 부위 이름표 점까지 점선 */
+  function setA(e, k, v){ v = String(v); if (e.getAttribute(k) !== v) e.setAttribute(k, v); }/* 같은 값은 다시 넣지 않음(다시 넣으면 배치를 새로 함) */
   function charLeader(){
     if (!leader || !fig || !charHost) return;
-    var dot = art.querySelector('circle.bcpl-lead');
+    var F = fig.getBoundingClientRect(); if (!F.width) return;
+    var dot = art.querySelector('circle.bcpl-lead'), im = charImg();
+    if (dot && !dot.getAttribute('cx')) dot = null;
+    if (CH.fresh || Math.abs(F.width - CH.fw) > 1 || Math.abs(F.height - CH.fh) > 1){
+      var now = !CH.fresh || CH.first; CH.fresh = CH.first = false; CH.fw = F.width; CH.fh = F.height;
+      charMove(pickSpot(dot, F), now);
+    } else if (!CH.pend && im && CH.spot && CH.spot.src && im.getAttribute('src') !== CH.spot.src){ charMove(pickSpot(dot, F), true); }/* 파트가 바뀌어 그림이 다시 칠해졌을 때 */
     var ln = leader.querySelector('.v13-les-leadline'), cd = leader.querySelector('.v13-les-leaddot');
-    if (!dot || !ln || !cd){ leader.style.opacity = '0'; charHost.style.left = ''; charHost.style.top = ''; charHost.style.right = ''; charHost.style.bottom = ''; charHost.style.transform = ''; charHost.removeAttribute('data-corner'); return; }
-    var F = fig.getBoundingClientRect(), C = charHost.getBoundingClientRect(), D = dot.getBoundingClientRect();
-    if (!F.width || !C.width || (!D.width && !D.height)){ leader.style.opacity = '0'; return; }
-    /* bc-58(사용자): 캐릭터는 작게, 가리키는 부위 반대쪽 빈 구석에(네 구석 중 이름표·부위와 덜 겹치는 곳). 왼쪽에 서면 좌우를 뒤집어 지휘봉이 안쪽을 향함 */
-    var flip = false;
-    try {
-      var cw = C.width, ch = C.height, dx = D.left - F.left + D.width / 2, dy = D.top - F.top + D.height / 2, pad = 6;
-      var obs = [[dx - 46, dy - 46, dx + 46, dy + 46]];
-      [].forEach.call(fig.querySelectorAll('.bcpl-chip,.v13-les-tag,.bc-folds'), function(e){ var r = e.getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - F.left - 4, r.top - F.top - 4, r.right - F.left + 4, r.bottom - F.top + 4]); });
-      var tn = fig.getAttribute('data-tone'); if (tn === 'g' || tn === 'b') obs.push([F.width - 112, 6, F.width - 6, 46, 6]);/* 오른쪽 위 '바른 것·틀린 것' 표 */
-      var A = art.getBoundingClientRect(), ax = A.left - F.left + A.width / 2, ay = A.top - F.top + A.height / 2;
-      obs.push([ax - A.width * 0.2, ay - A.height * 0.28, ax + A.width * 0.2, ay + A.height * 0.28]);
-      var cand = [[pad, pad], [F.width - cw - pad, pad], [pad, F.height - ch - pad], [F.width - cw - pad, F.height - ch - pad]], best = 3, bs = 1e12, i, j, o, x, y, ov, w, h, sc;
-      for (i = 0; i < 4; i++){ x = cand[i][0]; y = cand[i][1]; ov = 0;
-        for (j = 0; j < obs.length; j++){ o = obs[j]; w = Math.min(x + cw, o[2]) - Math.max(x, o[0]); h = Math.min(y + ch, o[3]) - Math.max(y, o[1]); if (w > 0 && h > 0) ov += w * h * (j === 0 ? 3 : (o[4] || 1)); }
-        sc = ov - 0.6 * Math.sqrt((x + cw / 2 - dx) * (x + cw / 2 - dx) + (y + ch / 2 - dy) * (y + ch / 2 - dy)) - (i === 3 ? 20 : 0);
-        if (sc < bs){ bs = sc; best = i; } }
-      flip = best === 0 || best === 2;
-      charHost.style.right = 'auto'; charHost.style.bottom = 'auto';
-      charHost.style.left = cand[best][0].toFixed(1) + 'px'; charHost.style.top = cand[best][1].toFixed(1) + 'px';
-      charHost.style.transform = flip ? 'scaleX(-1)' : '';
-      charHost.setAttribute('data-corner', ['ul','ur','dl','dr'][best]);
-      C = charHost.getBoundingClientRect();
-    } catch(e){}
-    var tipP = null;
-    try {
-      var ccx = C.left - F.left + C.width / 2, ccy = C.top - F.top + C.height / 2, ddx = D.left - F.left + D.width / 2, ddy = D.top - F.top + D.height / 2;
-      tipP = pointPose((ddy < ccy ? 'u' : 'd') + (ddx < ccx ? 'l' : 'r'));
-      if (tipP){ charHost.style.transform = ''; flip = false; C = charHost.getBoundingClientRect(); }
-    } catch(e){}
-    var x1 = C.left - F.left + C.width * (tipP ? tipP[0] : (flip ? 0.84 : 0.16)), y1 = C.top - F.top + C.height * (tipP ? tipP[1] : 0.34);
+    if (!dot || !ln || !cd || CH.pend || !CH.spot || CH.spot.corner < 0){ leader.style.opacity = '0'; return; }
+    var C = charHost.getBoundingClientRect(), D = dot.getBoundingClientRect(), sp = CH.spot;
+    if (!C.width || (!D.width && !D.height)){ leader.style.opacity = '0'; return; }
+    var x1 = C.left - F.left + C.width * (sp.tip ? sp.tip[0] : (sp.flip ? 0.84 : 0.16)), y1 = C.top - F.top + C.height * (sp.tip ? sp.tip[1] : 0.34);
     var x2 = D.left - F.left + D.width / 2, y2 = D.top - F.top + D.height / 2;
-    leader.setAttribute('viewBox', '0 0 ' + F.width + ' ' + F.height);
-    ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
-    ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
-    cd.setAttribute('cx', x2); cd.setAttribute('cy', y2);
-    leader.style.opacity = '1';
+    /* 0.35초 동안 지휘봉 끝에서 부위까지 그려지고, 닿으면 점이 0.15초에 커짐 */
+    var ms = reduced() ? 9999 : performance.now() - CH.t, u = Math.max(0, Math.min(1, ms / 350)), v = Math.max(0, Math.min(1, (ms - 350) / 150)); u = u * u * (3 - 2 * u);
+    setA(leader, 'viewBox', '0 0 ' + F.width + ' ' + F.height);
+    setA(ln, 'x1', x1); setA(ln, 'y1', y1);
+    setA(ln, 'x2', x1 + (x2 - x1) * u); setA(ln, 'y2', y1 + (y2 - y1) * u);
+    setA(cd, 'cx', x2); setA(cd, 'cy', y2);
+    setA(cd, 'r', (4 * (0.6 + 0.4 * v)).toFixed(2)); setA(cd, 'opacity', u >= 1 ? 1 : 0);
+    if (leader.style.opacity !== '1') leader.style.opacity = '1';
   }
 
   /* ---------- 그림들 ---------- */
@@ -345,13 +398,33 @@
     };
   }
   function svgEl(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  /* bc-67: 보이는 값이 목표를 조금씩 따라감(한 프레임에 튀지 않게). tau 0.07 ≈ 0.2초에 거의 다 옮김. 움직임 줄이기면 바로 */
+  function follow(){ var last = 0; return function(tau){ var n = performance.now(), dt = last ? Math.min(0.1, (n - last) / 1000) : 0; last = n; return reduced() ? 1 : 1 - Math.exp(-dt / tau); }; }
+  function moving(){ return MOT.go && !MOT.hold; }
+  /* 지금 들리는 소리(견줌 포함)에 맞는 성대: 조임 · 샘 · 두껍게(낮은 음) · 얇게(높은 음) · 편하게. 소리가 없으면 카드 그대로 */
+  function foldsFor(f, x){
+    if (!x) return f;
+    if (x.kind === 'pressed') return { w:22, amp:4, hz:2.6, mode:'pressed' };
+    if (x.kind === 'breathy') return { w:18, amp:10, hz:1.6, mode:'leak' };
+    if ((x.m || 0) <= -5) return { w:32, amp:16, hz:1.1 };
+    if ((x.m || 0) >= 4) return { w:11, amp:9, hz:2.2 };
+    return f.mode ? { w:20, amp:12, hz:1.6 } : f;
+  }
   /* 위에서 본 성대: 두껍게/얇게 닿으며 열리고 닫힘 */
   function figFolds(f){
     /* 12-13: 성대 그림은 공용 BCFolds(xrayfig.js) 하나로 — 다른 화면의 성대 원과 같은 그림. f.mode: pressed(꽉 닫힘) · leak(뒤쪽 틈) */
     if (window.BCFolds){
       var bf = BCFolds.create(art, { w:f.w, amp:f.amp, hz:f.hz, mode:f.mode || 'good' });
       bf.svg.setAttribute('class', 'bc-folds v13-les-svg');
-      return function(t, s){ bf.draw(t, s >= 0 ? sndOn(s) : true); };
+      var cw = null, fk = follow();
+      var dr = function(t, s){
+        var o = foldsFor(f, s >= 0 ? SND.x : null), on = s >= 0 ? sndOn(s) : true, md = o.mode || 'good', add = md === 'pressed' && on ? 9 : 0;/* BCFolds가 조일 때 두께에 9를 더하므로 그만큼 빼서 이어지게 */
+        var k = fk(performance.now() - FIG.at < 800 ? 0.17 : 0.07); if (cw == null) cw = o.w + add; else cw += (o.w + add - cw) * k;
+        bf.set({ w:cw - add, amp:o.amp, hz:o.hz, mode:md });
+        bf.draw(t, on);
+      };
+      dr.setF = function(nf){ f = nf; };
+      return dr;
     }
     var svg = svgEl('svg', { viewBox:'0 0 200 200', 'class':'v13-les-svg', 'aria-hidden':'true' });
     svgEl('circle', { cx:100, cy:100, r:92, fill:'#09131F' }, svg);
@@ -383,14 +456,19 @@
     art.appendChild(svg);
     var smooth = f.mode === 'smooth', brk = f.mode === 'break';
     function rung(i){ return [27 + i * 31, 166 - i * 18]; }
+    var gx = null, gy = 0, gl = 0;
+    /* bc-67: 점이 멀리 갈 때(처음으로 돌아갈 때)는 빠르기를 막아 약 0.25초에 미끄러짐. 한 칸씩 오르는 것은 그대로 */
+    function glide(x, y){ var n = performance.now(), mx = Math.min(100, n - gl), dx = x - gx, dy = y - gy, d = Math.sqrt(dx * dx + dy * dy); gl = n; if (gx == null || reduced() || d <= mx * 1.15){ gx = x; gy = y; } else { gx += dx / d * mx * 1.15; gy += dy / d * mx * 1.15; } }
     return function(t, ss){
       var e = ss >= 0 ? sndAt(ss) : null;
+      brk = ss >= 0 && SND.x ? !!SND.x.brk : f.mode === 'break'; smooth = ss >= 0 && SND.x ? !brk && f.mode !== 'band' : f.mode === 'smooth';/* bc-67: 지금 들리는 소리대로 */
       if (ss >= 0){
         /* 예시 소리의 몇째 음인지에 맞춰 점이 그 계단에 */
         var ix = e ? e.i : (ss < 0.1 ? 0 : 8), k = e ? Math.min(1, (ss - e.a) / 0.12) : 1, pv = rung(Math.max(0, ix - 1)), nx = rung(ix);
         var px = e && ix > 0 ? pv[0] + (nx[0] - pv[0]) * k : nx[0], py = e && ix > 0 ? pv[1] + (nx[1] - pv[1]) * k : nx[1];
         if (brk && e && ix === 5 && ss - e.a < 0.35){ py += Math.sin(t * 16) * 5; }
         var rr = 12 - 6 * Math.max(0, Math.min(1, (px - 128) / 60));
+        glide(px, py); px = gx; py = gy; rr = 12 - 6 * Math.max(0, Math.min(1, (px - 128) / 60));
         dot.setAttribute('cx', px.toFixed(1)); dot.setAttribute('cy', py.toFixed(1)); dot.setAttribute('r', rr.toFixed(1));
         dot.setAttribute('fill', brk && ix >= 5 ? '#E5484D' : '#09131F');
         band.setAttribute('opacity', brk ? 0.22 : 0.12);
@@ -403,6 +481,7 @@
       var x = 27 + s1 * 248, y = 168 - s1 * 144;
       var inBand = x > 128 && x < 188;
       if (brk && inBand){ y += Math.sin(t * 16) * 5; }
+      glide(x, y); x = gx; y = gy;
       dot.setAttribute('fill', brk && x > 160 ? '#E5484D' : '#09131F');
       band.setAttribute('fill', brk ? '#E5484D' : '#09131F');
       var r = 12 - 6 * Math.max(0, Math.min(1, (x - 128) / 60));
@@ -480,7 +559,7 @@
       var o = { id:id, file:pn[0], panel:pn[1] || '', img:im, crop:anCrop(pn[0], pn[1], f), w:0, n:order++ };
       S.push(o); byId[id] = o;
     }
-    var lastW = 0, lastH = 0, lastT = -1;
+    var lastW = 0, lastH = 0, lastT = -1, SW = null, fk = follow();
     function layout(){
       var W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
       if (W === lastW && H === lastH) return; lastW = W; lastH = H;
@@ -495,7 +574,7 @@
         try { var ci = 'inset(0px ' + ((1 - c[2]) * nw * k).toFixed(1) + 'px 0px ' + (c[0] * nw * k).toFixed(1) + 'px)'; /* 옆만 자름(위아래·폰 세로 모습은 그대로) */ o.img.style.clipPath = ci; o.img.style.webkitClipPath = ci; } catch(eC){}
       });
     }
-    S.forEach(function(o){ o.img.addEventListener('load', function(){ lastW = 0; layout(); if (LBL) LBL.update(); }); });
+    S.forEach(function(o){ o.img.addEventListener('load', function(){ lastW = 0; layout(); if (LBL) LBL.update(); if (!raf) charLeader(); }); });
     function sm(u){ u = u < 0 ? 0 : u > 1 ? 1 : u; return u * u * (3 - 2 * u); }
     function two(a, b, u){ var T = {}; T[a] = 1 - u; T[b] = (T[b] || 0) + u; return T; }
     /* 상태별 목표 무게 */
@@ -504,11 +583,12 @@
       if (m === 'still'){ var T0 = {}; T0[S[0].id] = 1; return T0; }
       if (m === 'breath'){
         var base = f.pre ? 'r' : 'i';
-        if (!MOT.go) { k = {}; k[base] = 1; return k; }
+        if (!moving()) { k = {}; k[base] = 1; return k; }
         if (s >= 0 && SND.x){
           var pre = SND.x.pre || 0, dur = SND.dur || 2.4;
           if (s < pre) return two('r', 'i', sm(s / pre));
-          if (s < pre + dur){ var u = (s - pre) / dur; if (f.fast) u = Math.min(1, u / 0.3); return two('i', 'x', sm(u)); }
+          var low = SND.x.kind === 'collapse';/* bc-67: 꺼지는 소리 = 숨이 한 번에, 좋은 소리 = 천천히. shal: 거의 안 쉬고 낸 소리는 넓어지지 않은 채 */
+          if (s < pre + dur){ var u = (s - pre) / dur; if (low) u = Math.min(1, u / 0.3); return two(low && f.shal ? 'r' : 'i', 'x', sm(u)); }
           return two('x', 'r', sm((s - pre - dur) / 1.2));
         }
         var c = t % 5.2;
@@ -516,21 +596,22 @@
       }
       if (m === 'folds'){
         var open = f.leak ? 'o' : 'c';
-        if (!MOT.go) return { o:1 };
+        if (!moving()) return { o:1 };
         var on = s >= 0 ? sndOn(s) : ((t % 3.2) > 1.2);
         if (!on) return { o:1 };
         var v = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 5);
         return two(open, 'v', v);
       }
       if (m === 'up'){
-        if (!MOT.go) return { a:1 };
+        if (!moving()) return { a:1 };
         var up = e ? e.up : (s >= 0 ? 1 : 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 4.4));
         if (s >= 0 && !e) up = 0;
+        if (s >= 0 && SND.x ? (f.by === 'lar' ? !SND.x.lar : !!SND.x.flat) : f.rest) up = 0;/* bc-67: 턱을 닫은 소리·후두가 가만한 소리에는 그대로 */
         return two('a', 'b', sm(up));
       }
       if (m === 'seq' || m === 'vow'){
         var tl = s >= 0 ? SND.tl : DRY.tl, ss = s;
-        if (!MOT.go || !tl || !tl.length){ var T1 = {}; T1[S[0].id] = 1; return T1; }
+        if (!moving() || !tl || !tl.length){ var T1 = {}; T1[S[0].id] = 1; return T1; }
         if (s < 0){ ss = t % (DRY.end + 1.4); }
         var cur = null, prev = null;
         for (var i = 0; i < tl.length; i++){ if (ss >= tl[i].a){ prev = cur; cur = tl[i]; } }
@@ -542,16 +623,27 @@
     }
     function apply(T){
       S.forEach(function(o){ o.w = T[o.id] || 0; });
-      var vis = S.filter(function(o){ return o.w > 0.001; }).sort(function(a, b){ return b.w - a.w; }).slice(0, 2);
+      /* bc-67: 세 장이 겹치는 순간(쉼·들숨·날숨)에도 무게대로 섞이게 — 아래부터 차례로 덮음 */
+      var vis = S.filter(function(o){ return o.w > 0.001; }), sum = 0;
       if (!vis.length) vis = [S[0]];
-      var lo = vis.length > 1 ? (vis[0].n < vis[1].n ? vis[0] : vis[1]) : vis[0], hi = vis.length > 1 ? (lo === vis[0] ? vis[1] : vis[0]) : null;
       S.forEach(function(o){
-        var op = o === lo ? 1 : o === hi ? (hi.w / (hi.w + lo.w)) : 0;
-        o.img.style.opacity = op.toFixed(3); o.img.style.zIndex = o === lo ? 1 : o === hi ? 2 : 0;
+        var n = vis.indexOf(o), op = 0;
+        if (n >= 0){ sum += o.w; op = n === 0 ? 1 : o.w / sum; }
+        var os = op.toFixed(3), zs = n < 0 ? 0 : n === 0 ? 1 : 2;/* 같은 값은 다시 넣지 않음 */
+        if (o.os !== os){ o.os = os; o.img.style.opacity = os; } if (o.zs !== zs){ o.zs = zs; o.img.style.zIndex = zs; }
       });
       draw.vis = vis;
     }
-    var draw = function(t, s){ layout(); apply(target(t, s)); };
+    function ease(T){ var k = fk(f.m === 'breath' ? 0.12 : 0.07), j, o; if (!SW){ SW = {}; for (j = 0; j < S.length; j++) SW[S[j].id] = T[S[j].id] || 0; }
+      for (j = 0; j < S.length; j++){ o = S[j].id; SW[o] += ((T[o] || 0) - SW[o]) * k; if (Math.abs((T[o] || 0) - SW[o]) < 0.002) SW[o] = T[o] || 0; } return SW; }
+    var draw = function(t, s){ layout(); apply(ease(target(t, s))); };
+    draw.setF = function(nf){ f = nf; };
+    /* 그림이 바뀔 때마다 부위가 가는 자리 모두(캐릭터가 설 구석 고르기용) */
+    draw.spots = function(pid){
+      var MP = window.BCPartLabel && BCPartLabel.MAP, out = [];
+      S.forEach(function(o){ var mm = MP && MP[o.file], q = mm && (mm[pid + o.panel] || mm[pid]); if (q) out.push(BCPartLabel.imgPoint(o.img, q[0], q[1], art)); });
+      return out;
+    };
     draw.an = { states:S, wrap:wrap, layout:layout };
     /* 이름표 자리: 보이는 두 장의 부위 좌표를 무게로 섞음(그림이 바뀌면 이름표도 따라감) */
     draw.where = function(pid){
@@ -564,7 +656,7 @@
       });
       return sw ? { x:sx / sw, y:sy / sw, r:sr / sw } : null;
     };
-    layout(); apply(target(0, -1));
+    apply(target(0, -1));/* 크기 맞추기(layout)는 첫 장을 그릴 때 한 번 — 여기서 재면 화면을 여는 동안 배치가 한 번 더 일어남 */
     return draw;
   }
 
@@ -610,7 +702,7 @@
   var LOG = [];
   function logEv(k, extra){ var o = { k:k, ms:Math.round(performance.now()) }; if (extra) for (var q in extra) o[q] = extra[q]; LOG.push(o); if (LOG.length > 200) LOG.shift(); }
   function actx(){ try { return typeof window.ensureCtx === 'function' ? window.ensureCtx() : null; } catch(e){ return null; } }
-  function sndT(){ if (!SND.on && !SND.tl) return -1; var c = actx(); if (!c || !SND.tl) return -1; var s = c.currentTime - SND.t0; return s; }
+  function sndT(){ if (!SND.on && !SND.tl) return -1; var c = actx(); if (!c || !SND.tl) return -1; var s = c.currentTime - SND.t0; return s < 0 && c.state === 'running' ? 0 : s; }/* bc-67: 소리 직전 0.12초에 되풀이 장면이 비치지 않게 */
   function sndOn(s){ var tl = SND.tl; if (!tl) return false; for (var i = 0; i < tl.length; i++){ if (s >= tl[i].a && s < tl[i].a + tl[i].d) return true; } return false; }
   function sndAt(s){ var tl = SND.tl, e = null; if (!tl) return null; for (var i = 0; i < tl.length; i++){ if (s >= tl[i].a) e = tl[i]; } return e; }
   function voiceId(){ try { var v = window.BCPrefs && BCPrefs.voice ? BCPrefs.voice() : 'tenor'; return (typeof VOICES !== 'undefined' && VOICES[v]) ? v : 'tenor'; } catch(e){ return 'tenor'; } }
@@ -725,9 +817,16 @@
     if (AU.playing){ try { if (window.BCSound && BCSound.stop) BCSound.stop(); } catch(e2){} }
     try { if (AU.lp){ AU.lp.disconnect(); AU.lp = null; } } catch(e3){}
     AU.playing = false; SND.on = false; SND.tl = null; SND.x = null;
+    MOT.hold = false; if (MOT.go) t0 = performance.now(); setHear(null);
     box.classList.remove('talk'); btnSnd.classList.remove('on');
     if (window.BCChar) BCChar.talk(false, box);
   }
+  /* bc-67: st = 지금 나는 소리(없으면 null). 견줌 소리면 표·고리·점·선을 옅게(css/bc-67-les.css), 그림이 멈춘 카드는 짚은 고리에서 물결이 퍼짐 */
+  var HEAR = null;
+  function setHear(st){ HEAR = st || null; paintHear(); }
+  /* 소리 장치가 잠겨 실제로는 소리가 안 나면 옅게 하거나 물결을 내지 않음. 풀리면 다음 프레임에 */
+  function paintHear(){ var c = HEAR ? actx() : null, on = !!(c && c.state === 'running'); fig.classList.toggle('v13-les-con', !!(on && HEAR.con)); fig.classList.toggle('v13-les-hear', on); }
+  function sndRest(){ SND.tl = null; SND.x = null; t0 = performance.now(); }
   function endText(){ var q = box.querySelector('.v13-les-endq'); var t = q ? (q.innerText || q.textContent || '') : ''; return t.replace(/\s+/g, ' ').trim() || '이걸 실전에서 연습해 볼까요?'; }
   function needTap(on){ btnSnd.classList.toggle('need', !!on); }
   /* 카드 하나 들려주기: 한 줄 읽기 → 예시 소리 */
@@ -759,7 +858,7 @@
         if (tok !== AU.tok) return;
         logEv('exEnd'); AU.playing = false; SND.on = false; btnSnd.classList.remove('on');
         /* 끝난 뒤 1.4초는 마지막 자세 유지, 그다음 조용한 되풀이로 */
-        AU.timers.push(setTimeout(function(){ if (tok === AU.tok){ SND.tl = null; SND.x = null; } }, 1400));
+        AU.timers.push(setTimeout(function(){ if (tok === AU.tok) sndRest(); }, 1400));
       }, Math.max(300, (r.end + 0.15) * 1000)));
     });
   }
@@ -770,7 +869,8 @@
     var tok = AU.tok, k = 0, c = actx();
     try { if (c && c.state === 'suspended') c.resume(); } catch(e){}
     btnSnd.classList.add('on');
-    function fin(){ btnSnd.classList.remove('on'); goMotion(); AU.timers.push(setTimeout(function(){ if (tok === AU.tok){ SND.tl = null; SND.x = null; } }, 1400)); }
+    if (MOT.go) MOT.hold = true; /* 다시 듣기도 처음과 같은 순서: 말하는 동안은 첫 자세 */
+    function fin(){ btnSnd.classList.remove('on'); goMotion(); AU.timers.push(setTimeout(function(){ if (tok === AU.tok) sndRest(); }, 1400)); }
     function next(){
       if (tok !== AU.tok) return;
       if (k >= card.q.length){ fin(); return; }
@@ -786,12 +886,16 @@
         try { if (AU.lp){ AU.lp.disconnect(); AU.lp = null; } } catch(e3){}
         var at = cc.currentTime + 0.12, r = buildEx(st.x, at, false, cc);
         AU.playing = true; SND.on = true; SND.t0 = at; SND.tl = r.tl; SND.x = st.x; SND.end = r.end;
+        SND.dur = r.tl.length ? r.tl[r.tl.length - 1].a + r.tl[r.tl.length - 1].d - (st.x.pre || 0) : 0;/* 실제 소리 길이(숨 그림이 이 길이로 내쉼) */
         logEv('ex', { x:st.x.k, step:k, end:+r.end.toFixed(2) });
-        goMotion();
+        goMotion(); setHear(st);
+        if (reduced()){ drawStill(card.f, st.x); AU.timers.push(setTimeout(paintHear, 250)); }
         if (!raf && drawFn && !reduced()){ raf = requestAnimationFrame(loop); }
         AU.timers.push(setTimeout(function(){
           if (tok !== AU.tok) return;
-          AU.playing = false; SND.on = false;
+          AU.playing = false; SND.on = false; setHear(null);
+          if (k < card.q.length){ SND.tl = null; SND.x = null; MOT.hold = true; }/* 다음 말을 하는 동안 첫 자세로 돌아가 기다림 */
+          if (reduced()) drawStill(card.f);
           AU.timers.push(setTimeout(next, 450));
         }, Math.max(300, (r.end + 0.15) * 1000)));
       });
@@ -808,18 +912,27 @@
     if (typeof current !== 'undefined' && current !== 'theory-detail'){ return; }
     if (!drawFn) return;
     /* 한 줄을 읽는 동안은 첫 자세로 멈춤 → 예시 소리와 같이 움직이기 시작 */
-    if (MOT.go) drawFn((now - t0) / 1000, sndT()); else drawFn(0, -1);
+    if (moving()) drawFn((now - t0) / 1000, sndT()); else drawFn(0, -1);
     if (LBL) LBL.update();
+    if (HEAR) paintHear();
     charLeader();
     raf = requestAnimationFrame(loop);
   }
+  /* 소리가 끝내 안 나도 7초 뒤엔 움직임 시작. 단, 목소리 파일을 읽는 중이면 끝날 때까지 기다림(최대 12초) */
+  function fbMotion(){
+    var say = false; try { var l = BCTTS.last(); say = box.classList.contains('talk') && !!l && l.via === 'file'; } catch(e){}
+    if (say && performance.now() - MOT.fb0 < 12000){ MOT.fb = setTimeout(fbMotion, 200); return; }
+    goMotion();
+  }
   function goMotion(){
-    clearTimeout(MOT.fb);
+    clearTimeout(MOT.fb); MOT.hold = false;
     if (MOT.go) return;
     MOT.go = true; t0 = performance.now();
     if (LBL) LBL.reveal();
     logEv('move');
   }
+  /* 짚은 고리에서 퍼지는 물결(그림이 멈춘 카드, 소리가 나는 동안만 — css/bc-67-les.css) */
+  function addWave(t){ var r = art.querySelector('.bcpl-ring'); if (!r) return; var w = document.createElement('i'); w.className = 'v13-les-wave'; w.style.borderColor = r.style.borderTopColor || ''; r.appendChild(w); }
   /* 부위 이름표: 카드의 lb { p, n, l } — 바른 카드 초록, 틀린 카드 빨강, 설명 카드 네이비 */
   function addLabel(card){
     if (LBL){ try { LBL.remove(); } catch(e){} LBL = null; }
@@ -828,14 +941,15 @@
       /* 새 해부도 그림: 부위 좌표표(BCPartLabel.MAP)로 그림 위 층에 */
       var pid = card.lb.p, dfn = drawFn;
       try {
-        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
+        LBL = BCPartLabel.show(dfn.an.states[0].img, function(){ return dfn.where(pid); }, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, defer:!reduced(), dimColor:C[card.t] || C.n, top:56, side:'left', avoid:true });
+        LBL.pid = pid; if (card.f.hear) addWave(card.t);
       } catch(e0){ LBL = null; if (window.console) console.warn(e0); }
       return;
     }
     var svg = drawFn && drawFn.hf ? drawFn.hf.svg : art.querySelector('svg');
     if (!svg) return;
     try {
-      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, dimColor:C[card.t] || C.n, top:56, side:'left' });
+      LBL = BCPartLabel.show(svg, card.lb.p, card.lb.n, card.lb.l, card.t === 'g' ? 'good' : card.t === 'b' ? 'bad' : 'info', { box:art, defer:!reduced(), dimColor:C[card.t] || C.n, top:56, side:'left', at:card.lb.p === '.fl' ? [0.25, 0.5] : null });/* 성대 점은 틈이 아니라 왼쪽 성대 위에 */
     } catch(e){ LBL = null; if (window.console) console.warn(e); }
   }
   /* 진행 막대 = 카드 칸들. 칸을 누르면 그 카드로 */
@@ -865,11 +979,15 @@
     start(t);
   }
 
+  function figSig(f){ if (f.k === 'folds') return window.BCFolds ? 'folds' : ''; if (f.k !== 'an') return ''; var a = [], k; for (k in f.st) a.push(k + '=' + f.st[k]); return 'an|' + (f.crop || '') + '|' + a.join(','); }
   function render(){
-    stopLoop(); drawFn = null; stopAudio();
+    stopLoop(); var keep = drawFn; drawFn = null; stopAudio();
     var list = cardsOf(topic), n = total(), last = idx >= list.length;
     if (LBL){ try { LBL.remove(); } catch(e0){} LBL = null; }
     MOT.go = false; clearTimeout(MOT.fb);
+    /* bc-67: 앞 카드와 같은 그림이면 지우지 않고 그대로 이어 씀(새로 뜨는 움직임 없음) */
+    var fsig = last ? '' : figSig(list[idx].f), same = !!(fsig && fsig === FIG.sig && keep && keep === FIG.draw && keep.setF && art.firstChild);
+    FIG.sig = fsig; FIG.at = same ? performance.now() : 0;
     paintBar(n);
     num.textContent = (idx + 1) + '/' + n;
     box.classList.toggle('is-last', last);
@@ -879,13 +997,16 @@
     btnPrev.textContent = idx === 0 && topic > 0 ? '‹ 앞 주제' : '‹ 이전';
     btnNext.textContent = last ? '다음 주제 ›' : '다음 ›';
     btnNext.hidden = last && !LES[topic + 1];
-    art.innerHTML = '';
-    art.classList.remove('in'); void art.offsetWidth; art.classList.add('in');
+    if (!same){
+      art.innerHTML = '';
+      /* 속도(12-23): 이름만 다른 같은 움직임을 번갈아 붙여 처음부터 다시 나오게(강제 배치 없이) */
+      var inC = art.classList.contains('in') ? 'in2' : 'in'; art.classList.remove('in', 'in2'); art.classList.add(inC);
+    }
     if (last){
       setColor(C.sand);
       box.removeAttribute('data-tone'); fig.removeAttribute('data-tone');
       var T = (typeof THEORY !== 'undefined' && THEORY[topic]) ? THEORY[topic] : null;
-      setChar('praise');
+      setChar('praise'); requestAnimationFrame(charLeader);
       art.innerHTML = '<div class="v13-les-end">' +
         '<p class="v13-les-endq">이걸 실전에서<br>연습해 볼까요?</p>' +
         (T && T.goLabel ? '<p class="v13-les-endsub">' + T.goLabel + '</p>' : '') + '</div>';
@@ -905,38 +1026,50 @@
     DRY = card.x ? buildEx(card.x, 0, true) : { tl:null, end:0 };
     setChar(poseFor(card));
     var f = card.f;
-    if (f.k === 'xr') drawFn = figXR(f);
+    if (same){ drawFn = keep; drawFn.setF(f); }
+    else if (f.k === 'xr') drawFn = figXR(f);
     else if (f.k === 'folds') drawFn = figFolds(f);
     else if (f.k === 'ladder') drawFn = figLadder(f);
     else if (f.k === 'cv') drawFn = figCV(f);
     else if (f.k === 'hf') drawFn = figHF(f);
     else if (f.k === 'an') drawFn = figAN(f);
     else drawFn = figImg(f);
+    FIG.draw = drawFn;
     if (drawFn){
       t0 = performance.now();
       addLabel(card);
-      if (reduced()){ drawStill(f); if (LBL){ LBL.reveal(); requestAnimationFrame(function(){ if (LBL) LBL.update(); }); } }
+      if (reduced()){ drawStill(f); if (LBL){ LBL.reveal(); requestAnimationFrame(function(){ if (LBL) LBL.update(); charLeader(); }); }
+        else requestAnimationFrame(charLeader); }/* 이름표 없는 카드에서도 앞 카드의 점선·캐릭터를 치움 */
       else raf = requestAnimationFrame(loop);
     }
     /* 소리가 끝내 안 나도(목소리·소리 장치 없음) 7초 뒤엔 움직임 시작 */
-    MOT.fb = setTimeout(goMotion, 7000);
+    MOT.fb0 = performance.now(); MOT.fb = setTimeout(fbMotion, 7000);
     /* 한 줄 읽기 → 예시 소리 (움직임 줄이기여도 소리는 남) */
     playCard(card);
   }
-  /* 움직임 줄이기: 한 장면만(예시의 마지막 음 자세) */
-  function drawStill(f){
+  /* 움직임 줄이기: 한 장면만. bc-67: 되풀이 중간이 아니라 끝 자세를 또렷하게. x = 지금 나는 소리(없으면 카드 본래 소리) */
+  function drawStill(f, x){
     if (!drawFn) return;
-    if (f.k === 'an'){ var g0 = MOT.go; MOT.go = true; drawFn(f.m === 'breath' ? 2.1 : 1.3, -1); MOT.go = g0; return; }
-    var tl = DRY.tl, e = tl && tl.length ? tl[tl.length - 1] : null;
-    if (f.k === 'hf' && e){ SND.tl = tl; drawFn(1.3, e.a + 0.3); SND.tl = null; return; }
-    drawFn(f.mode === 'in' ? 2.6 : 1.3, -1);
+    var g0 = MOT.go, h0 = MOT.hold, x0 = SND.x, tl0 = SND.tl, r, e;
+    MOT.go = true; MOT.hold = false;
+    if (f.k === 'an' || f.k === 'ladder' || f.k === 'folds'){
+      r = x || cardsOf(topic)[idx].x; SND.x = r; SND.tl = buildEx(r, 0, true).tl; e = SND.tl[SND.tl.length - 1];
+      if (f.m === 'breath'){ if (!x) SND.x = { k:'sus', kind:'good' }; else SND.tl = [{ a:0, d:x.d || 2.4, i:0, up:0 }]; drawFn(0, x && x.kind === 'collapse' ? (SND.dur || 2.4) * 0.9 : 0); }
+      else if (f.m === 'seq' || f.m === 'vow') drawFn(1.3, 0.9);
+      else drawFn(1.3, e ? e.a + e.d * 0.9 : 0);
+    } else if (f.k === 'hf' && DRY.tl && DRY.tl.length){ e = DRY.tl[DRY.tl.length - 1]; SND.tl = DRY.tl; drawFn(1.3, e.a + 0.3); }
+    else drawFn(f.mode === 'in' ? 2.6 : 1.3, -1);
+    MOT.go = g0; MOT.hold = h0; SND.x = x0; SND.tl = tl0;
+    if (LBL){ LBL.update(); charLeader(); }
   }
 
   function start(i){
     topic = (typeof i === 'number' && LES[i]) ? i : 0;
     idx = 0; curColor = '';
     if (PEND != null){ idx = Math.max(0, Math.min(PEND, cardsOf(topic).length)); PEND = null; }
-    view.classList.add('v13-les-on');
+    view.classList.add('v13-les-on'); pointPreload();
+    needTap(false);/* 앞 주제에서 깜박이던 🔊는 끔(이 주제에서 또 막히면 다시 깜박임) */
+    CH.spot = null; CH.first = true; FIG.sig = '';/* 화면을 새로 열 때는 캐릭터가 바로 제자리에 */
     render();
   }
 
@@ -971,6 +1104,14 @@
     var b = el('thBack'); if (b) b.click();
   });
 
+  /* bc-67: 말하는 도중 앱을 떠나면 설명을 깨끗이 멈추고, 돌아오면 🔊가 깜박여 다시 들을 수 있음(저절로 말하지 않음) */
+  var LEFT = false;
+  document.addEventListener('visibilitychange', function(){
+    if (typeof current !== 'undefined' && current !== 'theory-detail'){ LEFT = false; return; }
+    if (document.hidden){ if (btnSnd.classList.contains('on')){ LEFT = true; stopAudio(); if (reduced() && drawFn && cardsOf(topic)[idx]) drawStill(cardsOf(topic)[idx].f); } }
+    else if (LEFT){ LEFT = false; if (!btnSnd.classList.contains('on')) needTap(true); }
+  });
+
   /* show 감싸기: 이론 상세를 열면 레슨 처음부터, 떠나면 그림 멈춤 */
   var _show = window.show;
   if (typeof _show === 'function'){
@@ -978,7 +1119,7 @@
       var r = _show.apply(this, arguments);
       try {
         if (name === 'theory-detail') start(typeof thIdx === 'number' ? thIdx : 0);
-        else { stopLoop(); stopAudio(); }
+        else { stopLoop(); stopAudio(); clearTimeout(MOT.fb); clearTimeout(CH.pend); CH.pend = 0; }
         if (name === 'theory' || name === 'today') paintDone();
         if (name === 'theory'){ listIcons(); fitList(); setTimeout(fitList, 60); }
       } catch(e){ if (window.console) console.warn(e); }
@@ -1009,8 +1150,9 @@
     '.v13-les-spread.on{animation:v13LesSpread .4s ease-out forwards}' +
     '@keyframes v13LesSpread{from{clip-path:circle(0% at 50% 55%)}to{clip-path:circle(75% at 50% 55%)}}' +
     '.v13-les-art{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}' +
-    '.v13-les-art.in{animation:v13LesIn .4s ease-out}' +
+    '.v13-les-art.in{animation:v13LesIn .4s ease-out}.v13-les-art.in2{animation:v13LesIn2 .4s ease-out}' +
     '@keyframes v13LesIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}' +
+    '@keyframes v13LesIn2{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}' +
     /* 해부도: 이름표·안내 글은 숨기고 그림만 */
     '.v13-les-xrw{height:100%;display:flex;align-items:center;justify-content:center}' +
     '.v13-les .xr-host.v13-les-xr{width:auto !important;max-width:none !important;height:100%;margin:0;cursor:default}' +
@@ -1067,9 +1209,10 @@
     '.v13-les-line{position:relative;flex:1;margin:0;padding:14px 16px;border-radius:18px;background:#fff;font-size:18px;line-height:26px;font-weight:700;color:#09131F;word-break:keep-all;box-shadow:0 2px 10px rgba(9,19,31,.10)}' +
     '.v13-les-line::before{content:"";position:absolute;right:64px;top:-7px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}' +
     '.v13-les.talk .v13-les-line{box-shadow:inset 0 0 0 2px #09131F}' +
+    '.v13-les.talk .v13-les-line::before{display:none}' +/* 말꼬리가 말하는 동안의 테두리를 지우던 것 */
     /* 🔊 다시 듣기 */
-    '.v13-les-snd{flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
-    '.v13-les-snd.on{background:#09131F}' +
+    '.v13-les-snd{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:9999px;background:#F5F7F8;color:#09131F;font-size:20px;line-height:44px;padding:0;cursor:pointer;position:relative}' +
+    '.v13-les-snd.on{background:#09131F;color:#fff}' +
     '.v13-les-snd:active{transform:scale(.97)}' +
     '.v13-les-snd.need::after{content:"";position:absolute;inset:-4px;border-radius:9999px;border:3px solid #09131F;animation:v13LesNeed 1.2s ease-in-out infinite}' +
     '@keyframes v13LesNeed{0%,100%{opacity:.25}50%{opacity:1}}' +
