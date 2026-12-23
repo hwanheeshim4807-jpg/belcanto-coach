@@ -337,6 +337,7 @@
     view.classList.toggle('bcp-detail-on', m === 'detail'); view.classList.toggle('bcp-know', m === 'know');
     $('bcpList').hidden = m !== 'list'; $('bcpDetail').hidden = m !== 'detail'; $('bcpKnow').hidden = m !== 'know';
     var ph = document.querySelector('.phone'); if (ph) ph.classList.toggle('bcp-nocta', m !== 'list');
+    if (m === 'list') try { if (window.BCCard) BCCard.fit(); } catch(e1){} /* 상세를 보는 동안 화면이 돌아갔을 수 있음 */
     try { window.scrollTo(0, 0); } catch(e){} }
   function open(i, all){ ST.ex = i; ST.step = 0; ST.all = !!all; mode('detail'); render(); }
   function close(finished){

@@ -151,6 +151,7 @@
   function fitList(){
     var v = document.getElementById('view-theory'), list = v && v.querySelector('.sess-list');
     if (!list || !v.classList.contains('on')) return;
+    if (list.querySelector('.bcard')) return; /* 12-23: 그림 카드 높이는 js/bc-card.js가 정함 */
     list.style.height = '';
     var top = list.getBoundingClientRect().top, tb = document.querySelector('.tabbar'), bottom = innerHeight;
     if (tb){ var r = tb.getBoundingClientRect(); if (r.height > 0 && r.top > top && getComputedStyle(tb).display !== 'none') bottom = r.top; }
