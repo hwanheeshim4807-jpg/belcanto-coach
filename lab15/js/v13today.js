@@ -192,8 +192,8 @@
     }
     week.setAttribute('aria-label', '이번 주 ' + cnt + '일 연습, ' + n + '일 연속');
     calRender(s, n, all, days);
-    var src = teacherSrc(); if (chr.getAttribute('src') !== src) chr.setAttribute('src', src);
-    if (!window.BCChar){ setTimeout(function(){ var s2 = teacherSrc(); if (chr.getAttribute('src') !== s2) chr.setAttribute('src', s2); }, 400); } /* bc-60: 캐릭터 파일이 늦게 읽혀도 확정 얼굴로 */
+    var src = teacherSrc(); if ((window.BCChar || window.BC_TODAY_OLDFACE) && chr.getAttribute('src') !== src) chr.setAttribute('src', src); /* bc-67: 캐릭터 파일이 아직이면 옛 사진 대신 비워 둠 */
+    if (!window.BCChar){ setTimeout(function(){ if (!window.BCChar) return; var s2 = teacherSrc(); if (chr.getAttribute('src') !== s2) chr.setAttribute('src', s2); }, 400); } /* bc-60: 캐릭터 파일이 늦게 읽혀도 확정 얼굴로 */
     syncLabel();
   }
   var ROWSEL = { find:'#sessFindRow', warm:'#sessWarmRow', lesson:'.sess-row[data-go="lesson"]', sound:'.sess-row[data-go="sound"]', song:'#sessSongRow' };

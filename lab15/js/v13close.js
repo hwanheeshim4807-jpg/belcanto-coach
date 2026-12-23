@@ -81,6 +81,8 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPr
   var ly=layer();if(ly){ly();return;}
   if(sheetOpen()){var d=$('sheetDim');if(d)d.click();else if(typeof window.closeSheet==='function')closeSheet();return;}
   if(krOpen()||otherLayer())return;
+  /* bc-67: 아래 '준비' 탭으로 들어온 때(✕ 없음) — 열린 운동이나 '알아 두기'를 닫고 목록으로. 기기 뒤로가기와 같음 */
+  if(cur()==='neck'&&!want()&&window.BCPrep&&BCPrep.isOpen&&BCPrep.isOpen()){BCPrep.close();return;}
   var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
   if(want())go();});
 /* 공용 시트가 열려 있는 동안: 초점을 시트 안으로, 뒤 화면은 Tab이 못 가게(inert). 닫히면 원래 자리로 */

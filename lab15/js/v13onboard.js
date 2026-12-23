@@ -145,15 +145,28 @@ function go(step){
 }
 
 var R = {};
-/* 1. 성별 */
+/* 1. 성별 — bc-67: 옛 사진 없이 처음부터 캐릭터. 자리(.v13ob-ph)는 그림과 같은 크기로 비워 두고, 두 장이 다 오면 함께 나타남.
+   한 장을 못 받거나 8초가 넘으면 온 것만 보임. 그림이 없어도 이름과 칸은 바로 눌림. 모양은 css/bc-67-day.css, 미리 받기는 v3.html 머리말 */
+function sexPic(w){ return '<span class="v13ob-ph ' + w + '" aria-hidden="true"><img class="bc-full" src="img/char/' + w + '_hello.webp" alt=""></span>'; }
+function sexShow(){
+  var box = body.querySelector('.v13ob-sex'), im = box.querySelectorAll('img'), left = im.length, i;
+  function on(){ box.classList.add('pic-on'); }
+  function one(){ if (--left <= 0) on(); }
+  for (i = 0; i < im.length; i++){
+    if (im[i].complete && im[i].naturalWidth) left--;
+    else { im[i].addEventListener('load', one, { once:true }); im[i].addEventListener('error', one, { once:true }); }
+  }
+  if (left <= 0) on(); else setTimeout(on, 8000);
+}
 R.sex = function(){
   body.innerHTML =
     '<h1 class="v13ob-h">어느 쪽이세요?</h1>' +
     '<p class="v13ob-sub">남자·여자에 맞춰 파트와 안내 목소리를 준비해요</p>' +
     '<div class="v13ob-sex">' +
-      '<button type="button" class="v13ob-sexc" data-act="sex" data-v="m"><img src="' + teacherImg('테너') + '" alt="" aria-hidden="true"><b>남자예요</b></button>' +
-      '<button type="button" class="v13ob-sexc" data-act="sex" data-v="f"><img src="' + teacherImg('소프라노') + '" alt="" aria-hidden="true"><b>여자예요</b></button>' +
+      '<button type="button" class="v13ob-sexc" data-act="sex" data-v="m">' + sexPic('bm') + '<b>남자예요</b></button>' +
+      '<button type="button" class="v13ob-sexc" data-act="sex" data-v="f">' + sexPic('bf') + '<b>여자예요</b></button>' +
     '</div>';
+  sexShow();
 };
 /* 2. 파트 */
 R.part = function(){

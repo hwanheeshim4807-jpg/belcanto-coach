@@ -69,3 +69,31 @@ html[data-reduced="1"] .v13t-prog i.bc67-new::before{ animation:none !important;
 html[data-reduced="1"] .brf{ transition:none; }
 /* 숨 쉬기 결과의 '다음'도 다른 큰 단추처럼 알약·700 */
 .brf .brf-btn{ border-radius:9999px; font-weight:700; }
+
+/* ---------- 첫 화면 남·여 그림: 자리를 먼저 비워 두고 두 장이 함께 나타남(js/v13onboard.js sexShow) ---------- */
+.v13ob-ph{ display:block; flex:none; height:190px; width:99px; }
+.v13ob-ph.bf{ width:102px; }
+.v13ob-sex .v13ob-ph img.bc-full{ display:block; width:100%; height:100%; max-width:none; opacity:0; transition:opacity .2s ease; }
+.v13ob-sex.pic-on .v13ob-ph img.bc-full{ opacity:1; }
+
+@media (orientation:landscape){
+  /* 가로 소리 진단: 탭이 없는 첫 화면에서는 왼쪽 탭 자리에 판정 색이 띠로 남지 않게 */
+  html body .phone[data-onboard="1"][data-bcq]:not(#_){ background:#fff !important; }
+}
+/* 가로 파트 테스트: 아래 단추 두 개가 한 화면에 다 들어오게 사이를 좁힘 */
+@media (orientation:landscape) and (max-height:399px) and (max-width:1023px){
+  .v13ob[data-step^="test"] .v13ob-k{ margin-top:0; }
+  .v13ob[data-step^="test"] .v13ob-live{ margin-top:4px; }
+  .v13ob[data-step^="test"] .v13ob-note{ margin-bottom:6px; }
+  .v13ob[data-step^="test"] .v13ob-bar{ margin-top:8px; }
+  .v13ob[data-step^="test"] .v13ob-hint{ margin-top:4px; }
+}
+@media (orientation:landscape) and (max-height:355px) and (max-width:1023px){
+  .v13ob[data-step^="test"] .v13ob-note b{ font-size:32px; line-height:34px; }
+  .v13ob[data-step^="test"] .v13ob-note{ min-height:0; }
+  .v13ob[data-step^="test"] .v13ob-acts{ padding-top:4px; }
+}
+@media (orientation:landscape) and (max-height:335px) and (max-width:1023px){
+  .v13ob[data-step^="test"]{ padding-bottom:6px; }
+  .v13ob[data-step^="test"] .v13ob-live .v13ob-keys{ height:36px; }
+}

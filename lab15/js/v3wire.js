@@ -602,7 +602,7 @@ window.finishSinging=function(){
     BCTake.save(take).catch(function(){});
     voiceStart=Date.now()-take.dur*1000;V3.analyzing=false;
     if(unk){/* 1차 리뷰 A1: 목소리를 못 잡았으면 결과 화면 대신 한 줄 */V3.real=false;try{window.stopVoice();}catch(e){}setQuality('none','소리가 안 들려요','',false);voiceSay('소리가 안 들려요');return;}
-    _dFinishSinging();vrPaint();
+    _dFinishSinging();vrPaint();try{$('voiceReview').scrollTop=0;}catch(e){}/* 3차: 앞 결과에서 밀어 둔 자리가 남지 않게 맨 위부터 */
     if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
     var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 좋은 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 나쁜 소리 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});});};
