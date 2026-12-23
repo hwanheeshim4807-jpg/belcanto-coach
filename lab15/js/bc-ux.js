@@ -620,3 +620,8 @@ function bcFeedbackUrl(){
     return r;
   };
 })();
+/* bc-67: 다 뜬 뒤부터 시트 움직임을 켬(css/bc-67.css) */
+(function(){
+  function on(){ setTimeout(function(){ document.documentElement.classList.add('bc67-on'); }, 120); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', on); else on();
+})();

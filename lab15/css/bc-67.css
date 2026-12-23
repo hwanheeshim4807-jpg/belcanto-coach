@@ -14,6 +14,9 @@
 .sheet-dim,.v13t-dim,.v13me-dim{ transition:opacity var(--m-base) var(--m-out); }
 .sheet-dim.on,.v13t-dim.on,.v13me-dim.on{ transition:opacity var(--m-slow) var(--m-in); }
 
+/* 켜질 때: 꾸미기가 스크립트보다 늦게 읽혀 숨은 시트가 '닫히는 움직임'을 한 번 하던 것 막음(js/bc-ux.js가 다 뜬 뒤 bc67-on을 붙임) */
+html:not(.bc67-on) :is(.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,.kr-more,.kr-mdim,.kr-msheet,.bcj,#bcpt){ transition:none !important; }
+
 /* A4. 누름: 어느 단추나 0.97로 바로 눌리고, .press와 같은 180ms에 돌아옴.
    :where는 우선순위가 0이라 자기 전환이 있는 단추·건반은 그대로 */
 :where(button){ transition:transform .18s ease; }
