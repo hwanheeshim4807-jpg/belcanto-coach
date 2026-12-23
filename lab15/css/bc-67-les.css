@@ -1,0 +1,27 @@
+/* bc-67 이론 카드 (js/v13les.js) — 움직이는 것은 transform·opacity만 */
+
+/* 캐릭터: 자리가 바뀔 때 0.12초 사라지고 0.2초 나타남(자리 옮김 자체는 움직이지 않음) */
+#v13Les .v13-les-char{ transition:opacity .2s ease; }
+#v13Les .v13-les-char[style*="opacity: 0"]{ transition-duration:.12s; }
+
+/* 견줌 소리(카드의 표와 다른 쪽)가 나는 동안: 표·고리·점·선만 옅게 */
+#v13Les .v13-les-fig::after{ transition:opacity .2s ease; }
+#v13Les .v13-les-fig.v13-les-con::after{ opacity:.25; }
+#v13Les .v13-les-con .bcpl-ring,
+#v13Les .v13-les-con .bcpl-top .bcpl-glow,
+#v13Les .v13-les-con .bcpl-on .bcpl-lead,
+#v13Les .v13-les-con .v13-les-leadline,
+#v13Les .v13-les-con .v13-les-leaddot{ opacity:.25; }
+#v13Les .v13-les-leadline,#v13Les .v13-les-leaddot{ transition:opacity .2s ease; }
+
+/* 그림이 멈춘 카드: 소리가 나는 동안 짚은 고리에서 옅은 고리가 천천히 퍼짐 */
+#v13Les .v13-les-wave{ position:absolute; inset:-3px; border-radius:50%; border:2px solid #09131F; opacity:0; pointer-events:none; }
+#v13Les .v13-les-hear .v13-les-wave{ animation:v13LesWave 1.6s ease-out infinite; }
+@keyframes v13LesWave{ from{ transform:scale(1); opacity:.5; } to{ transform:scale(1.25); opacity:0; } }
+
+@media (prefers-reduced-motion:reduce){
+  #v13Les .v13-les-char,#v13Les .v13-les-fig::after{ transition:none; }
+  #v13Les .v13-les-wave{ display:none; }
+}
+html[data-reduced="1"] #v13Les .v13-les-char,html[data-reduced="1"] #v13Les .v13-les-fig::after{ transition:none; }
+html[data-reduced="1"] #v13Les .v13-les-wave{ display:none; }

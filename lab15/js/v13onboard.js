@@ -124,7 +124,7 @@ function micOn(cb){
     MC.cb = function(f){ if (tok !== MC.tok) return; try { cb(f); } catch(e){ if (window.console) console.warn(e); } };
     /* 1차 리뷰 A3: 마이크는 먼저 켜 두고, 3·2·1이 끝난 뒤부터 소리를 봄 */
     /* 2차 리뷰 C5: 안내 음성이 시작된 뒤에 세기 시작(BCCount가 음성이 끝날 때까지 기다림) — 음성과 3·2·1이 겹치지 않게 */
-    if (window.BCCount && BCCount.run){ setTimeout(function(){ if (tok !== MC.tok) return; BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); }, 1900); return true; }
+    if (window.BCCount && BCCount.run){ setTimeout(function(){ if (tok !== MC.tok) return; BCCount.run({ beat:0.7, alive:function(){ return tok === MC.tok; } }, function(){ T.start = D.start = Date.now(); /* bc-67: '안 들려요'는 세기가 끝난 때부터 잼 */ if (tok === MC.tok && MC.cb && M.cbs.indexOf(MC.cb) < 0) M.cbs.push(MC.cb); }); }, 1900); return true; }
     M.cbs.push(MC.cb);
     return true;
   }, function(){ return false; });

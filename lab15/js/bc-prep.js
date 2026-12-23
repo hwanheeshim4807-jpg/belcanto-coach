@@ -188,9 +188,23 @@
   function clearFx(){ var st = $('bcpStage'); st.removeAttribute('data-ph'); st.classList.remove('bcp-sync'); sceneClear();
     each('.bc-fx2 g, .bc-fx2 text, .bc-fx2 path', function(e){ e.style.transform = ''; e.style.opacity = ''; e.style.strokeDashoffset = ''; }); }
 
+  /* bc-67: 세던 숫자를 바로 거둠. 장면을 바꾸거나 떠날 때만 부름 — 장면이 시작될 때(playScene)는 부르지 않아 '부르세요'가 끝까지 보임 */
+  function countOff(){ try { if (window.BCCount && BCCount.cancel) BCCount.cancel(); } catch(e){} }
+  /* bc-67: 위 막대의 지금 칸이 동작 시간만큼 차오름(소리 시계와 같음). 다 차도 넘어가지 않음 */
+  function segFill(p){ var f = root.querySelector('.bcp-fill'); if (f) f.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(3) + ')'; }
+  /* bc-67: 이 운동에서 쓸 자세 그림을 미리 풀어 둠(자세가 바뀔 때 캐릭터가 비지 않게) */
+  var POSE = {};
+  function warmPose(x){
+    if (!x || !window.BCChar || !BCChar.src) return;
+    var a = [x.pose, 'praise'], i;
+    for (i = 0; i < x.ph.length; i++) if (x.ph[i][3] && x.ph[i][3].p) a.push(x.ph[i][3].p);
+    for (i = 0; i < a.length; i++) (function(u){ if (POSE[u]) return; var im = new Image(); POSE[u] = im; im.src = u;
+      if (im.decode) im.decode().then(null, function(){ delete POSE[u]; }); })(BCChar.src(a[i]));
+  }
+
   /* ---------- 같이 해 보기: 소리 + 그림 한 시간표 ---------- */
   function stopRun(){
-    var r = ST.run; ST.run = null;
+    var r = ST.run; ST.run = null; segFill(0);
     if (r){ if (r.raf) cancelAnimationFrame(r.raf); if (r.tm) clearTimeout(r.tm); }
     stopNodes(); clearFx();
     $('bcpSec').textContent = ''; $('bcpFig').classList.remove('running');
@@ -238,7 +252,7 @@
   /* bc-59(사용자, 가장 중요): 장면은 사용자가 '다음'을 눌러야만 넘어감. 스스로 넘어가는 것 없음.
      한 장면 = 안내 한 문장 + 그 장면의 동작(소리) 한 번 → 마지막 자세로 멈춤. 단계 = 장면 1..N, 그 다음 '잘했어요' */
   function nSc(x){ return x.ph.length; }
-  function bar(){ var x = EX[ST.ex], n = x ? nSc(x) : 3, h = ''; for (var i = 0; i < n; i++) h += '<span class="v13-les-seg' + (i <= ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i></i></span>';
+  function bar(){ var x = EX[ST.ex], n = x ? nSc(x) : 3, h = ''; for (var i = 0; i < n; i++) h += '<span class="v13-les-seg' + (i < ST.step ? ' done' : '') + '"' + (i === ST.step ? ' aria-current="step"' : '') + '><i>' + (i === ST.step ? '<em class="bcp-fill"></em>' : '') + '</i></span>';
     $('bcpBar').innerHTML = h; $('bcpNum').textContent = ST.step < n ? (ST.step + 1) + '/' + n : '끝'; }
   function markWarm(){ try { if (window.BCToday && BCToday.setWarm){ BCToday.setWarm(); return; } } catch(e0){} try { if (typeof LS !== 'undefined' && typeof dayKey === 'function') LS.set('bc3_warm', dayKey()); } catch(e){} }
   /* 장면 하나의 소리·동작을 한 번만 재생하고 마지막 모습으로 멈춤 */
@@ -253,16 +267,17 @@
     function frame(){
       if (ST.run !== r) return;
       var t = now(); LOG.lastT = t; LOG.frames++;
-      if (t >= dur){ drawFx(x, kind, 1, dur); ST.run = null; stopNodes(); $('bcpFig').classList.remove('running'); return; }/* 멈춤: 다음으로 넘어가지 않음 */
+      if (t >= dur){ drawFx(x, kind, 1, dur); segFill(1); ST.played = true; ST.run = null; stopNodes(); $('bcpFig').classList.remove('running'); return; }/* 멈춤: 다음으로 넘어가지 않음 */
       if (t < 0) t = 0;
-      drawFx(x, kind, t / dur, t);
+      drawFx(x, kind, t / dur, t); segFill(reduced() ? 1 : t / dur);
       if (document.hidden) r.tm = setTimeout(frame, 250); else r.raf = requestAnimationFrame(frame);
     }
     frame();
   }
   function render(){
     var x = EX[ST.ex]; if (!x) return;
-    stopRun(); hush(); ST.tok++;
+    stopRun(); countOff(); hush(); ST.tok++; ST.played = false;
+    warmPose(x); if (ST.all) warmPose(EX[ST.ex + 1]);
     var n = nSc(x);
     $('bcpTitle').textContent = x.t + (ST.all ? ' · ' + (ST.ex + 1) + '/' + EX.length : '');
     bar(); $('bcpCap').textContent = ''; $('bcpSec').textContent = '';
@@ -296,7 +311,7 @@
   function open(i, all){ ST.ex = i; ST.step = 0; ST.all = !!all; mode('detail'); render(); }
   function close(finished){
     var was = ST.ex >= 0 || view.classList.contains('bcp-know');
-    stopRun(); hush(); ST.tok++; ST.ex = -1; ST.all = false; mode('list'); ctaLabel();
+    stopRun(); countOff(); hush(); ST.tok++; ST.ex = -1; ST.all = false; mode('list'); ctaLabel();
     /* 노래 탭 흐름이면 큰 단추를 '다음: …'으로 */
     try { if (finished && was && window.BCTodayV13 && BCTodayV13.flow && BCTodayV13.flow() && window.BCToday && BCToday.goWarm && typeof current !== 'undefined' && current === 'neck') BCToday.goWarm(); } catch(e){}
   }
@@ -318,7 +333,7 @@
   var ALL_T = '준비 시작하기'; /* 1차 리뷰 B2: 큰 단추 이름은 bc-57 그대로 */
   function ctaLabel(){ try { var b = $('ctaBtn'); if (!b || typeof current === 'undefined' || current !== 'neck') return;
     var tx = b.textContent; if (tx === '준비 시작하기' || tx === '풀기 시작하기' || tx === '연습으로 돌아가기') b.textContent = ALL_T; } catch(e){} }
-  setInterval(ctaLabel, 400);
+  setInterval(function(){ if (!document.hidden) ctaLabel(); }, 400);
   /* 예전 '첫 카드 시작' 길(큰 단추·노래 탭 흐름)은 모두 '전부 이어서 하기'로 */
   document.addEventListener('click', function(e){
     var t = e.target; if (!t || !t.closest) return;
@@ -349,7 +364,8 @@
     var _sa = window.stopAll;
     window.stopAll = function(){ try { if (ST.run){ stopRun(); hush(); ST.tok++; } } catch(e){} return _sa.apply(this, arguments); };
   }
-  document.addEventListener('visibilitychange', function(){ if (document.hidden && ST.run){ stopRun(); hush(); ST.tok++; if (ST.ex >= 0){ $('bcpCap').textContent = '다시 듣기를 누르면 이어서 해요'; } } });
+  document.addEventListener('visibilitychange', function(){ /* bc-67: 동작 중뿐 아니라 말하는 중·세는 중에 떠나도 멈춤(끝난 장면은 그대로 둠) */
+    if (document.hidden && ST.ex >= 0 && ST.step < nSc(EX[ST.ex]) && !ST.played){ stopRun(); countOff(); hush(); ST.tok++; $('bcpCap').textContent = '다시 듣기를 누르면 이어서 해요'; } });
   mode('list'); stagger();
   window.BCPrep = { open:open, close:close, runAll:runAll, isOpen:isOpen, state:ST, log:LOG, list:EX };
 })();

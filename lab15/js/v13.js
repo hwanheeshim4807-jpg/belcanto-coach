@@ -62,6 +62,7 @@
   new MutationObserver(syncGlow).observe(phone, { attributes:true, attributeFilter:['data-q'] });
   new MutationObserver(function(){ syncStage(); }).observe(document.body, { childList:true, subtree:false, attributes:false });
   setInterval(function(){
+    if (document.hidden) return;
     var sing = (typeof voicePlaying !== 'undefined' && voicePlaying && current === 'voice') || (typeof soundPlaying !== 'undefined' && soundPlaying && current === 'sound');
     if (sing !== phone.classList.contains('v13-singing')) phone.classList.toggle('v13-singing', sing);
     var d = krOpen(); if (d !== document.body.classList.contains('v13-kr')){ document.body.classList.toggle('v13-kr', d); syncStage(); } else if (d) syncGlow(); }, 300);

@@ -206,7 +206,8 @@ function micStop(){var was=S.on||S.want;S.on=false;S.want=false;cancelAnimationF
   if(S.an){try{S.src&&S.src.disconnect(S.an);}catch(e){}try{BCMic.src&&BCMic.src!==S.src&&BCMic.src.disconnect(S.an);}catch(e){}try{S.an.disconnect();}catch(e){}S.an=null;}
   if(was&&(BCMic.on||BCMic.pending))BCMic.stop();return was;}
 /* 멈춘 뒤: 마지막 파형·판정을 그대로 남겨 둠(없으면 대기 그림) */
-function afterStop(){try{vb8End();}catch(e){}if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});}
+function afterStop(){try{vb8End();}catch(e){}if(S.lastD&&S.shown){path.setAttribute('d',S.lastD);stroke(COL[S.shown.q]);render({q:S.shown.q,t:'마지막 판정: '+S.shown.t,s:S.shown.w+'\n'+S.shown.f,n:S.lastRead||'—'});
+    if(VB.last&&VB.res&&!VB.res.hidden)setCard(VB.last.q);/* bc-67: 바탕색을 결과 카드와 같은 색으로(마지막 순간 판정이 남아 '빨간 바탕 + 초록 결과'가 되던 것) */}
   else{setCard('');drawIdle();setT(E('vibRead'),'—');}}
 
 var _dc=window.drillCta;

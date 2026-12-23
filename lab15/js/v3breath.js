@@ -113,7 +113,7 @@ if(_finish)window.finishRun=function(){stopSounds();BR.key='';BR.cur=null;var re
 var _show=window.show;
 if(_show)window.show=function(v){var cur=typeof current!=='undefined'?current:null;
   if(cur==='lesson'&&v!=='lesson'){if(lessonOn()&&window.stopLesson)window.stopLesson();if(v==='done'){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();}else stopSounds();try{fbStop(true);fbClose();}catch(e){}}/* 결과 화면으로 갈 때는 "끝났어요. 수고했어요."가 끝까지 들리게 */
-  if(v==='lesson'){prefetch();try{stageFix();}catch(e){}}
+  if(v==='lesson'){if(cur!=='lesson'&&!lessonOn())fbDots();prefetch();try{stageFix();}catch(e){}}
   var r=_show.apply(this,arguments);try{stageSync();}catch(e){}return r;};
 document.addEventListener('visibilitychange',function(){if(document.hidden){stopSounds();BR.key=BR.key?'x':'';stopCards();if(window.BCCards&&BCCards.stop)try{BCCards.stop();}catch(e){}try{if(FB.on&&FB.listen&&lessonOn()){fbCut();FB.away=true;}fbStop(false);}catch(e){}}});
 
@@ -440,6 +440,8 @@ document.addEventListener('visibilitychange',fbBack);window.addEventListener('pa
 function fbStart(){fbClose();FB.cuts={};FB.away=false;var dots=document.querySelectorAll('#progDots i');for(var i=0;i<dots.length;i++)dots[i].removeAttribute('data-brq');
   FB.on=true;FB.listen=false;FB.mic='wait';FB.base=null;FB.baseF=[];FB.R=[];FB.judged={};FB.lost=false;FB.res=null;FB.busyUntil=0;
   fbJoin();}
+/* bc-67: 새로 들어오면 지난번 결과 색을 지우고 시작 */
+function fbDots(){var d=document.querySelectorAll('#progDots i');for(var i=0;i<d.length;i++)d[i].removeAttribute('data-brq');}
 function fbNoSheet(){}
 function fbJoin(){var tok=FB.tok=(FB.tok||0)+1,M=window.BCMic;if(!M||!M.start){FB.mic='none';return;}
   var go=function(){if(!FB.on||tok!==FB.tok)return;var was=!!M.on,G=window.BCMicGate,keep=G&&(G.autoSheet===fbNoSheet?G._fbKeep:G.autoSheet);if(G){G._fbKeep=keep;G.autoSheet=fbNoSheet;}/* 레슨 중에는 거부 안내 시트를 띄우지 않음(시트의 '다시' 단추가 레슨을 멈추게 됨) — 질문만으로 판정 */
@@ -525,6 +527,13 @@ var QS=[
   {id:'wide',q:'배와 갈비뼈 옆이 넓어졌나요?',a:[{t:'예',ic:'wide',lv:'good',k:'ok',good:'배와 옆이 넓어졌어요'},{t:'아니요',ic:'narrow',lv:'warn',k:'narrow',why:'배와 옆이 안 넓어졌어요',next:'다음엔 손을 옆구리에 얹고 들이쉬어요'}]},
   {id:'left',q:'끝에 숨이 남았나요?',a:[{t:'남았어요',ic:'left',lv:'good',k:'ok',good:'끝까지 숨이 남았어요'},{t:'모자랐어요',ic:'empty',lv:'warn',k:'short',why:'끝에 숨이 모자랐어요',next:'다음엔 처음을 더 약하게'}]}];
 var OV=null;
+/* bc-67: 결과를 닫을 때 뒤에 깔린 시트가 드러나 내려가던 것 — 시트는 움직임 없이 치우고 완료 화면을 연 뒤, 결과 층만 옅어지며 사라짐 */
+function fbLeave(sb){var ov=OV,dim=$('sheetDim');OV=null;/* 화면을 옮길 때 fbClose가 먼저 지우지 않게 */
+  sb.classList.add('bc67-cut');if(dim)dim.classList.add('bc67-cut');
+  try{$('sheetBtn').click();}catch(e){if(window.console)console.warn(e);}
+  void sb.offsetWidth;setTimeout(function(){sb.classList.remove('bc67-cut');if(dim)dim.classList.remove('bc67-cut');},60);
+  function off(){if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);}
+  if(!ov)return;if(reducedM()){off();return;}ov.classList.add('bc67-out');setTimeout(off,200);}
 function fbClose(){if(OV&&OV.parentNode)OV.parentNode.removeChild(OV);OV=null;}
 function fbAsk(res){fbClose();var qi=(+LS.get('bc3_br_qi',0)||0)%QS.length,Q=QS[qi];LS.set('bc3_br_qi',(qi+1)%QS.length);
   OV=document.createElement('div');OV.className='brf';OV.setAttribute('role','dialog');OV.setAttribute('aria-modal','true');OV.setAttribute('aria-label','숨 쉬기 판정');
@@ -563,7 +572,7 @@ function fbShow(res,Q,A){var M=fbMerge(res,Q,A),rec={t:Date.now(),v:M.v,why:M.wh
   OV.innerHTML='<div class="brf-in"><div class="brf-res"><div class="brf-face '+M.v+'" role="status">'+IC[M.v]+'<div class="brf-big">'+M.big+'</div><div class="brf-why">'+M.why+'</div>'+(M.sub?'<div class="brf-sub">'+M.sub+'</div>':'')+micLine+'</div>'+
     '<div style="display:flex;flex-direction:column;gap:14px"><div class="brf-next">'+IC.next+'<span>'+M.next+'</span></div>'+(dots?'<div class="brf-dots" aria-label="판마다 결과">'+dots+'</div>':'')+
     '<button type="button" class="brf-btn" id="brfGo">다음</button></div></div></div>';
-  var go=OV.querySelector('#brfGo');go.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}fbClose();var sb=$('sheet');if(sb&&sb.classList.contains('on')&&$('sheetBtn'))$('sheetBtn').click();});
+  var go=OV.querySelector('#brfGo');go.addEventListener('click',function(){if(window.buzz)try{buzz();}catch(x){}var sb=$('sheet');if(sb&&sb.classList.contains('on')&&$('sheetBtn'))fbLeave(sb);else fbClose();});
   try{go.focus();}catch(e){}}
 try{stageSync();}catch(e){}
 

@@ -1,0 +1,70 @@
+/* =====================================================================
+   bc-67(12-23) 공통 움직임 — 앞의 css를 덮어씀(bc-ux.css 뒤에 불러옴)
+   기준: 누르는 순간 0 · 돌아오기 180 · 닫기와 내용 바뀜 180 · 열기 240. 튕김 없음.
+   transform·opacity만. 큰 단추·탭바는 움직이지 않음. 화면 전환 움직임은 넣지 않음(1차 리뷰 A12).
+   ===================================================================== */
+:root{ --m-base:180ms; --m-slow:240ms; }
+
+/* A1. 큰 단추: 글이 바뀔 때 단추 전체가 사라졌다 나타나던 것 없앰 */
+#ctaBtn.m-cross-fast{ animation:none !important; }
+
+/* A3. 아래에서 올라오는 시트 셋을 같은 움직임으로(닫을 때도 내려감) */
+.sheet,.v13t-sheet,.v13me-sheet{ pointer-events:none; transition:transform var(--m-base) var(--m-out), visibility 0s linear var(--m-base); }
+.sheet.on,.v13t-sheet.on,.v13me-sheet.on{ pointer-events:auto; transition:transform var(--m-slow) var(--m-in), visibility 0s; }
+.sheet-dim,.v13t-dim,.v13me-dim{ transition:opacity var(--m-base) var(--m-out); }
+.sheet-dim.on,.v13t-dim.on,.v13me-dim.on{ transition:opacity var(--m-slow) var(--m-in); }
+
+/* A4. 누름: 어느 단추나 0.97로 바로 눌리고, .press와 같은 180ms에 돌아옴.
+   :where는 우선순위가 0이라 자기 전환이 있는 단추·건반은 그대로 */
+:where(button){ transition:transform .18s ease; }
+button:where(:active){ transition-duration:0s; }
+.tab{ transition:color 150ms ease, transform .18s ease; }
+.tab:active{ transition-duration:0s; }
+.kr-scr.kr-scr :is(.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-bt,.kr-bw,.kr-chip,.kr-row,.kr-exbtn,.kr-shc,.kr-fn,.kr-tx,.kr-gate-b),.bsx-close,#krPvFirst{ transition-duration:.18s; }
+.kr-scr.kr-scr :is(.kr-ib,.kr-pp,.kr-endb,.kr-mrow,.kr-bt,.kr-bw,.kr-chip,.kr-row,.kr-exbtn,.kr-shc,.kr-fn,.kr-tx,.kr-gate-b):active,.bsx-close:active,#krPvFirst:active{ transition-duration:0s; }
+.v13x:active{ transform:scale(.97); filter:none; }
+.bc-song-row:active,.v13t-c.on:active svg{ transform:scale(.97); }
+
+/* A5. 설정 '피드백 보내기'만 늦게 떠오르던 것 없앰 */
+.bcfb-big{ animation:none; }
+
+/* A6. 노래방: 카드가 60ms씩 차례로 올라오는 움직임(kr-motion)은 정해진 디자인이라 그대로. 뒤로·아래 단추 띠만 가만히 */
+.kr-p > .kr-foot,.kr-p > .kr-back{ animation:none; }
+
+/* A7. 갑자기 나타나던 창 — 아래에 붙는 판은 시트처럼, 나머지는 투명도만.
+   닫기는 display를 잠깐 남길 수 있는 브라우저에서만 움직이고, 아니면 전처럼 바로 사라짐 */
+@keyframes bc67Up{ from{ transform:translateY(100%); } to{ transform:translateY(0); } }
+.kr-more:not([hidden]) .kr-mdim,.bci-dim,.bcj:not([hidden]),#bcpt:not([hidden]),.bcmic-toast.on,.bcmic-hint.on{ animation:mFade var(--m-base) var(--m-in); }
+.kr-more:not([hidden]) .kr-msheet,.bci-sheet{ animation:bc67Up var(--m-slow) var(--m-in); }
+@supports (transition-behavior:allow-discrete){
+  .kr-more[hidden]{ pointer-events:none; transition:display var(--m-base) allow-discrete; }
+  .kr-more .kr-mdim,.kr-more .kr-msheet{ transition:opacity var(--m-base) var(--m-out), transform var(--m-base) var(--m-out); }
+  .kr-more[hidden] .kr-mdim{ opacity:0; }
+  .kr-more[hidden] .kr-msheet{ transform:translateY(100%); }
+  .bcj[hidden],#bcpt[hidden]{ pointer-events:none; opacity:0; transition:opacity var(--m-base) var(--m-out), display var(--m-base) allow-discrete; }
+}
+
+/* A8. 이미 열린 시트의 내용이 바뀔 때(js/bc-ux.js가 표시) — 큰 단추는 빼고 새 내용만 */
+.sheet.bc67-swap > *:not(#sheetBtn):not(#sheetBtn2){ animation:mFade var(--m-base) var(--m-in); }
+
+/* D-10. 앱 안내: 구멍은 자리를 미끄러지지 않고 새 자리에서 나타남(어두운 막이 구멍의 그림자라 0부터 켜면 화면이 번쩍여서 반쯤부터).
+   안내 카드 단추는 어두운 연습 화면 위에서도 늘 남색 */
+.m-coach-hole{ transition:none; }
+.m-coach-hole.m-hole-in{ animation:bc67Hole var(--m-base) var(--m-in); }
+@keyframes bc67Hole{ from{ opacity:.5; } to{ opacity:1; } }
+.m-coach #mCoachNext{ background:#09131F !important; color:#fff !important; }
+
+/* 초점 이동(v3.html show): 제목이 초점을 받아도 테두리를 그리지 않음 */
+.view h1[tabindex="-1"]:focus,.view[tabindex="-1"]:focus{ outline:none; }
+
+/* A10. 움직임 줄이기: 기기 설정과 앱 표시 둘 다 바로 끝 상태로 */
+@media (prefers-reduced-motion:reduce){
+  button,.press,.press::after,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,
+  .kr-more,.kr-more .kr-mdim,.kr-more .kr-msheet,.bcj,#bcpt{ transition:none !important; }
+  .m-swap,.m-swap-slow,.m-cross,.m-cross-up,.m-cross-fast,.m-count,.m-in,.m-in-220,.m-in-fade,.voice-review.m-panel-in,
+  .m-coach-card,.m-coach-hole.m-hole-in,.m-tip.on,.sheet .fb-chip.m-in,.vr-queue.m-in,.sheet.bc67-swap > *,.kr-p > *,.kr-res .kr-row,
+  .kr-more .kr-mdim,.kr-more .kr-msheet,.bci-dim,.bci-sheet,.bcj,#bcpt,.bcmic-toast,.bcmic-hint{ animation:none !important; }
+}
+html[data-reduced="1"] .press::after,
+html[data-reduced="1"] :is(button,.press,.tab,.tab svg,.sheet,.sheet-dim,.v13t-sheet,.v13t-dim,.v13me-sheet,.v13me-dim,.kr-more,.kr-mdim,.kr-msheet,.bcj,#bcpt){ transition:none !important; }
+html[data-reduced="1"] :is(.m-swap,.m-swap-slow,.m-cross,.m-cross-up,.m-cross-fast,.m-count,.m-in,.m-in-220,.m-in-fade,.m-panel-in,.m-coach-card,.m-coach-hole.m-hole-in,.m-tip.on,.sheet.bc67-swap > *,.kr-p > *,.kr-row,.kr-mdim,.kr-msheet,.bci-dim,.bci-sheet,.bcj,#bcpt,.bcmic-toast,.bcmic-hint){ animation:none !important; }

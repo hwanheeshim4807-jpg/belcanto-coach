@@ -12,6 +12,7 @@
      opts  : { box: 이름표를 올릴 상자(기본 svg.parentNode, position:relative가 됨),
                dim: 나머지 흐리게(기본 true), dimColor: 흐림 막 색(기본 그 상자 바탕색, 없으면 흰색), dimAlpha: 0.45,
                side: 'left'|'right'(기본 = 부위 반대쪽 빈 곳), top: 칩을 놓지 않을 위쪽 여백 px(기본 52 — 카드 '바른 것' 표 자리),
+               avoid: true면 칩이 빛 고리를 덮지 않게 위아래로 비킴(그림만),
                at: [x0~1, y0~1] 지시선 끝(부위 상자 안 비율, 기본 [0.5,0.5]), revealed: true면 바로 보임 }
      · 빛 = 부위 요소를 <use>로 흐림 막 위에 다시 그리고 색 번짐 필터. <use>는 원본과 이어져 있어 원본이 움직이면 같이 움직임.
      · 그림이 움직이면 그리는 고리에서 손잡이.update()를 불러 이름표·지시선 자리를 따라가게.
@@ -134,18 +135,28 @@
     chip.querySelector('i').style.background = col;
     chip.setAttribute('role', 'note');
     lay.appendChild(chip); box.appendChild(lay);
+    var av = 0, avK = '';
     function place(px, py, bw, bh, edge){
       var cw = chip.offsetWidth, ch = chip.offsetHeight, pad = 12, topM = opts.top == null ? 52 : opts.top;
       var side = opts.side || (px > bw / 2 ? 'left' : 'right');
       var cx = side === 'left' ? pad : bw - cw - pad;
       var cy = Math.max(topM, Math.min(bh - ch - pad, py - ch / 2));
+      /* bc-67: opts.avoid(이론 카드만) — 칩이 고리를 덮으면 고리 아래(자리가 없으면 위)로 비켜 놓음. 한 번 비키면 상자 크기가 바뀔 때까지 그쪽에 */
+      if (opts.avoid && edge > 0){
+        if (avK !== bw + 'x' + bh){ avK = bw + 'x' + bh; av = 0; }
+        var hit = px + edge + 4 > cx && px - edge - 4 < cx + cw && py + edge + 4 > cy && py - edge - 4 < cy + ch, dn = py + edge + 8, up = py - edge - 8 - ch;
+        if (!av && hit) av = dn <= bh - ch - 6 ? 1 : up >= 6 ? 2 : 0;
+        if (av) cy = av === 1 ? Math.min(dn, bh - ch - 6) : Math.max(up, 6);
+      }
       chip.style.left = cx + 'px'; chip.style.top = cy + 'px';
       chip.classList.toggle('l', side === 'left');
       var ex = side === 'left' ? cx + cw : cx;
       /* 지시선 끝은 빛 고리 가장자리(그림) 또는 부위 점(svg) */
       var tx = px, ty = py;
       if (edge > 0){ var dx = ex - px, dy = cy + ch / 2 - py, dd = Math.sqrt(dx * dx + dy * dy) || 1; if (dd > edge){ tx = px + dx / dd * edge; ty = py + dy / dd * edge; } }
-      ln.setAttribute('x1', ex); ln.setAttribute('y1', cy + ch / 2); ln.setAttribute('x2', tx); ln.setAttribute('y2', ty);
+      var ey = cy + ch / 2;
+      if (av){ ex = Math.max(cx + 14, Math.min(cx + cw - 14, px)); ey = av === 1 ? cy : cy + ch; var ax = ex - px, ay = ey - py, ad = Math.sqrt(ax * ax + ay * ay) || 1; tx = px + ax / ad * Math.min(edge, ad); ty = py + ay / ad * Math.min(edge, ad); }
+      ln.setAttribute('x1', ex); ln.setAttribute('y1', ey); ln.setAttribute('x2', tx); ln.setAttribute('y2', ty);
       dot.setAttribute('cx', tx); dot.setAttribute('cy', ty);
     }
     return { lay:lay, chip:chip, place:place };

@@ -39,7 +39,9 @@ if(prof&&prof.part){
 lessonTeacher();
 
 /* ---------- 스플래시: 두 번째부터 짧게 ---------- */
-if(LS.get('bc3_opened',false))setTimeout(function(){if(typeof mDismissSplash==='function')mDismissSplash();},700);
+/* bc-67: 0.7초와 앱 파일(js·css) 준비가 둘 다 된 뒤에 걷음. 그림이 늦는 것은 기다리지 않아(load 대신 DOMContentLoaded) js가 덜 온 때만 전보다 늦음. 최대 6초는 v3.html mInitSplash가 지킴 */
+if(LS.get('bc3_opened',false))setTimeout(function(){function go(){if(typeof mDismissSplash==='function')mDismissSplash();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();},700);
 LS.set('bc3_opened',true);
 
 /* ---------- 튜토리얼·맥락 팁 저장 ---------- */

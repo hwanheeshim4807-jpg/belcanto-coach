@@ -518,7 +518,7 @@ function bcFeedbackUrl(){
     clear: function(){ judgePaint(''); },
     get: function(){ return lastQ || ''; }
   };
-  setInterval(function(){ try { judgePaint(judgeQ()); soundGuideTick(); } catch(e){} }, 250);
+  setInterval(function(){ if (document.hidden) return; try { judgePaint(judgeQ()); soundGuideTick(); } catch(e){} }, 250);
 
   /* ---------- 화면이 바뀔 때: 이름·캐릭터·끄덕임 ---------- */
   var TALK_VIEWS = { today:1, lesson:1, voice:1, song:1, neck:1 };
@@ -581,7 +581,7 @@ function bcFeedbackUrl(){
       if (vis(b) && bar && getComputedStyle(bar).position === 'fixed' && !v.contains(b)){ q = b.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top + (q.top < H ? 0 : 0)); }
       if (vis(t)){ q = t.getBoundingClientRect(); if (q.top > H * 0.5 && q.width > innerWidth * 0.5) lim = Math.min(lim, q.top); }
       var fit = bottom <= lim + 3;
-      if (fit !== last){ last = fit; document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
+      if (fit !== last){ last = fit; lock(fit); document.documentElement.classList.toggle('bc-fit', fit); if (fit) window.scrollTo(0, 0); }
       else if (fit && sy > 0) window.scrollTo(0, 0);
     } catch(e){}
   }
@@ -590,10 +590,33 @@ function bcFeedbackUrl(){
       /* 2차 리뷰 C2: 옆으로 밀리는 칸(건반 등)도 손가락 끌기를 막지 않음 */
       if (e.scrollWidth > e.clientWidth + 4){ var ox = getComputedStyle(e).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; }
   function hold(e){ if (!last) return; if (e.touches && e.touches.length > 1) return; if (inScroller(e.target)) return; if (e.target && e.target.closest && e.target.closest('input,select,textarea')) return; if (e.cancelable) e.preventDefault(); }
-  try { document.addEventListener('touchmove', hold, { passive:false }); document.addEventListener('wheel', hold, { passive:false }); } catch(e){}
+  /* bc-67: 손가락 끌기 감시는 잠글 때만 붙임(밀리는 화면에서는 브라우저가 기다리지 않고 바로 밂) */
+  function lock(on){ try { var f = on ? 'addEventListener' : 'removeEventListener'; document[f]('touchmove', hold, { passive:false }); document[f]('wheel', hold, { passive:false }); } catch(e){} }
   window.addEventListener('scroll', function(){ if (last && (window.scrollY || 0) > 0) window.scrollTo(0, 0); }, { passive:true });
   window.BCFit = { check: check, on: function(){ return !!last; } };
   window.addEventListener('resize', function(){ setTimeout(check, 60); });
-  setInterval(check, 700);
+  /* bc-67: 화면이 바뀌면 0.7초를 기다리지 않고 바로 다시 잼(앞 화면의 잠금이 남아 안 밀리던 것) */
+  if (typeof window.show === 'function'){
+    var _show = window.show;
+    window.show = function(){ var r = _show.apply(this, arguments); setTimeout(check, 0); setTimeout(check, 120); return r; };
+  }
+  setInterval(function(){ if (!document.hidden) check(); }, 700);
   setTimeout(check, 300);
+})();
+
+/* ---------- bc-67: 이미 열린 시트의 내용이 바뀔 때만(곡 고르기 → 확인 등) 새 내용이 제자리에서 나타남 ----------
+   처음 열 때는 시트가 올라오는 움직임만. 시트 단추를 눌러 닫자마자 같은 순간에 다시 여는 경우도 '바뀜'으로 봄.
+   제목이 같으면(빠르기 숫자만 고침 등) 움직이지 않음. 큰 단추는 가만히 둠(css/bc-67.css) */
+(function(){
+  var s = document.getElementById('sheet'), t = document.getElementById('sheetTitle'), off = 0;
+  if (!s || !t || typeof window.openSheet !== 'function' || typeof window.closeSheet !== 'function') return;
+  var _open = window.openSheet, _close = window.closeSheet;
+  window.closeSheet = function(){ if (s.classList.contains('on')) off = Date.now(); return _close.apply(this, arguments); };
+  window.openSheet = function(){
+    var was = s.classList.contains('on') || Date.now() - off < 40, old = t.textContent;
+    var r = _open.apply(this, arguments);
+    s.classList.remove('bc67-swap');
+    if (was && s.classList.contains('on') && t.textContent !== old){ void s.offsetWidth; s.classList.add('bc67-swap'); }
+    return r;
+  };
 })();

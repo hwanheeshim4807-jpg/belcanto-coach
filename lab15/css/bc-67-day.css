@@ -1,0 +1,40 @@
+/* =====================================================================
+   bc-67(12-23) 오늘 · 준비 · 처음 소개 — 앞의 css를 덮어씀(맨 뒤에 불러옴)
+   transform·opacity만 움직임. 움직임 줄이기면 바로 끝 모습.
+   ===================================================================== */
+
+/* ---------- 처음 소개: 빛을 코드 해부도의 후두 자리로(옛 그림 자리가 남아 목 뒤에 떴음) ---------- */
+.v13ob-fig .v13ob-code.v13ob-side ~ .v13ob-glow,
+.v13ob-fig.m .v13ob-code.v13ob-side ~ .v13ob-glow{ left:52%; top:66%; }
+
+/* 음역 테스트 소개: 훑는 막대를 left 대신 translateX로(띠가 자기 폭만큼 움직이고, 보이는 막대는 띠의 왼쪽 끝) */
+.v13ob-sweep{ left:12%; width:74%; border-radius:0; background:none; animation-name:bc67Sweep; }
+.v13ob-sweep::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; border-radius:9999px; background:#FF8369; }
+@keyframes bc67Sweep{ from{ transform:translateX(0); } to{ transform:translateX(100%); } }
+
+/* ---------- 오늘: 단계가 늘었을 때만 막대 칸 → 달력 오늘 불꽃 → 큰 불꽃 차례로 ---------- */
+.v13t-prog i{ position:relative; overflow:hidden; transition:none; }
+.v13t-prog i.on.bc67-new{ background:#E5E8EB; }
+.v13t-prog i.bc67-new::before{ content:""; position:absolute; inset:0; border-radius:inherit; background:#9CBFE9; transform-origin:0 50%; animation:bc67Fill .35s cubic-bezier(.2,0,0,1) both; }
+@keyframes bc67Fill{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+.v13t-c.on.bc67-new svg{ transform-origin:50% 100%; animation:bc67Lit .25s cubic-bezier(.2,0,0,1) .35s both; }
+@keyframes bc67Lit{ from{ opacity:0; transform:scale(.3); } to{ opacity:1; transform:scale(1); } }
+.v13t-flame.pop svg{ animation:bc67Pop .4s ease-in-out .6s both; }
+@keyframes bc67Pop{ 0%,100%{ transform:scale(1); } 45%{ transform:scale(1.25); } }
+
+/* ---------- 준비: 지금 칸이 동작 시간만큼 차오름(js/bc-prep.js segFill). 다 차도 넘어가지 않음 ---------- */
+#bcPrep .v13-les-seg i{ overflow:hidden; }
+#bcPrep .bcp-fill{ display:block; width:100%; height:100%; border-radius:inherit; background:#09131F; transform:scaleX(0); transform-origin:0 50%; }
+
+/* ---------- 숨 쉬기 결과를 닫을 때: 뒤의 시트는 바로 치우고 결과 층만 옅어짐(js/v3breath.js fbLeave) ---------- */
+.sheet.bc67-cut,.sheet-dim.bc67-cut{ transition:none !important; }
+.brf{ transition:opacity .18s ease; }
+.brf.bc67-out{ opacity:0; pointer-events:none; }
+
+@media (prefers-reduced-motion:reduce){
+  .v13t-prog i.bc67-new::before,.v13t-c.on.bc67-new svg,.v13t-flame.pop svg,.v13ob-sweep{ animation:none !important; }
+  .brf{ transition:none; }
+}
+html[data-reduced="1"] :is(.v13t-c.on.bc67-new svg,.v13t-flame.pop svg,.v13ob-sweep){ animation:none !important; }
+html[data-reduced="1"] .v13t-prog i.bc67-new::before{ animation:none !important; }
+html[data-reduced="1"] .brf{ transition:none; }

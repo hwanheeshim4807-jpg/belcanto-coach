@@ -28,7 +28,7 @@
   /* ---------- 오늘 3단계: 풀기 → 레슨(숨 쉬기) → 노래(노래 연습 줄이 있으면) / 소리 내기 ---------- */
   var STEP = {
     find:   { t:'내 파트 찾기', d:function(){ return '편한 음 두 개, 1분'; }, done:function(){ return !DAYf('unknown'); }, go:function(){ if (T().rfStart) T().rfStart(); } },
-    warm:   { t:'노래 전 풀기', d:function(){ return '“스—” · 사이렌 · 허밍, 3분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
+    warm:   { t:'노래 전 준비', d:function(){ return '“스—” · 사이렌 · 허밍, 3분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
     lesson: { t:'숨 쉬기', d:function(){ return '“스—” 4·3·8, 세 번'; }, log:'breath', go:function(){ window._bcLessonGo = Date.now(); if (typeof startLesson === 'function') startLesson(); } },
     sound:  { t:'소리 내기', d:function(){ return DAYf('light') ? '낮은 음으로 짧게' : '한 음 길게, 음계 한 번'; }, log:'sound', go:goView('sound') },
     song:   { t:'노래 연습', d:function(){ return '내 파트로 한 곡'; }, log:'song', go:goView('song') }
@@ -144,9 +144,20 @@
   function teacherSrc(){ try { if (window.BCChar && BCChar.who && !window.BC_TODAY_OLDFACE) return 'img/char/' + BCChar.who() + '_face.webp'; } catch(e0){} /* bc-60(사용자): 오늘 오른쪽 위는 확정 캐릭터 얼굴 */ var t = el('lessonTeacher') || el('songTeacher'); return t ? t.getAttribute('src') : 'img/v3/9329512eb9.webp'; }
   function streakN(){ try { return window.BCStreak ? BCStreak.streak() : 0; } catch(e){ return 0; } }
   function label(){ var s = state(); return s.next < 0 ? '한 번 더 하기' : '시작'; }
+  /* bc-67: 단계가 새로 늘었을 때만 막대 칸 → 달력 오늘 불꽃 → 큰 불꽃이 차례로(1초 안). 움직임은 css/bc-67-day.css의 .bc67-new가 맡음.
+     다시 그리면(render) 표시를 지워 바로 끝 모습이 됨. 오늘 화면에서 보여 준 값만 기억 */
+  var SHOWN = null, GREW = null;
+  function grew(s){
+    var on = typeof current !== 'undefined' && current === 'today' && !document.hidden, k = dk();
+    GREW = null; if (!on) return;
+    var lit = !!logDays()[k], all = s.next < 0, was = SHOWN;
+    SHOWN = { day:k, n:s.n, lit:lit, all:all, plan:s.plan.join() };
+    if (was && was.day === k && was.plan === SHOWN.plan && s.n > was.n) GREW = { from:was.n, lit:lit && !was.lit, all:all && !was.all };
+  }
   function render(){
     var s = state(), total = s.plan.length, all = s.next < 0, n = streakN();
-    for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('on', i < s.n);
+    grew(s);
+    for (var i = 0; i < segs.length; i++){ segs[i].classList.toggle('on', i < s.n); segs[i].classList.toggle('bc67-new', !!GREW && i >= GREW.from && i < s.n); }
     progN.textContent = s.n + '/' + total;
     prog.setAttribute('aria-label', '오늘 ' + total + '단계 중 ' + s.n + '단계 끝');
     card.classList.toggle('done', all);
@@ -258,7 +269,7 @@
     try { stopAll(); } catch(x){}
     show('today');
   }, true);
-  setInterval(flowCheck, 500);
+  setInterval(function(){ if (!document.hidden) flowCheck(); }, 500);
 
   var _show = window.show;
   window.show = function(name){
@@ -335,7 +346,8 @@
     else { fireH.innerHTML = '<b>' + n + '</b>일 연속 연습했어요!'; fireS.textContent = all ? '내일 하면 ' + (n + 1) + '일!' : '오늘 3단계까지 해 봐요'; }
     fire.setAttribute('aria-label', fireH.textContent + '. ' + fireS.textContent);
     /* 3단계를 다 끝낸 순간 불꽃이 한 번 커짐 */
-    if (calAll === false && all){ flame.classList.remove('pop'); void flame.offsetWidth; flame.classList.add('pop'); setTimeout(function(){ flame.classList.remove('pop'); }, 1200); }
+    flame.classList.remove('pop'); /* bc-67: 큰 불꽃은 오늘 첫 기록이 생겼거나 3단계를 다 끝냈을 때만 */
+    if (GREW && (GREW.lit || GREW.all)){ void flame.offsetWidth; flame.classList.add('pop'); setTimeout(function(){ flame.classList.remove('pop'); }, 1200); }
     calAll = all;
     /* 달력 */
     var base = new Date(now.getFullYear(), now.getMonth() + calOff, 1), y = base.getFullYear(), m = base.getMonth();
@@ -350,7 +362,7 @@
       var pv = new Date(y, m, dd - 1), nx = new Date(y, m, dd + 1);
       var l = on && col > 0 && !!calDays[dk(pv)], r = on && col < 6 && !!calDays[dk(nx)];
       var later = d > now && key !== todayK, isT = key === todayK;
-      var cls = 'v13t-c' + (on ? ' on' : '') + (l ? ' l' : '') + (r ? ' r' : '') + (isT ? ' today' : '') + (later ? ' later' : '');
+      var cls = 'v13t-c' + (on ? ' on' : '') + (l ? ' l' : '') + (r ? ' r' : '') + (isT ? ' today' : '') + (isT && GREW && GREW.lit ? ' bc67-new' : '') + (later ? ' later' : '');
       var lab = (m + 1) + '월 ' + dd + '일' + (isT ? ', 오늘' : '') + (on ? ', 연습함' : '');
       if (on){ cnt++; h += '<button type="button" class="' + cls + '" data-k="' + key + '" aria-label="' + lab + '"><i class="v13t-c-band" aria-hidden="true"></i>' + flameSvg('url(#v13tFg)') + '<span>' + dd + '</span></button>'; }
       else h += '<span class="' + cls + '" aria-label="' + lab + '"><span>' + dd + '</span></span>';

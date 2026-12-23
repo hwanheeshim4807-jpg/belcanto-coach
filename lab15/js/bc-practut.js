@@ -79,21 +79,47 @@
     if (nav && vis(nav)){ var r = nav.getBoundingClientRect(); if (r.height > r.width) left = Math.round(r.right + 12); else bottom = Math.max(bottom, Math.round(H - r.top + 8)); }
     var bar = $('ctaBar');
     if (bar && vis(bar)){ var c = bar.getBoundingClientRect(); if (c.left < left + 120) bottom = Math.max(bottom, Math.round(H - c.top + 6)); }
-    var bw = btn.offsetWidth || 76, bh = btn.offsetHeight || 36, x, y, RB = rects(view, false), RT = rects(view, true);
+    var bw = btn.offsetWidth || 76, bh = btn.offsetHeight || 36, x, y;
+    var X = $('v13X'), xr = (X && vis(X)) ? X.getBoundingClientRect() : { left:W - 8, top:10, height:44 };
+    /* bc-67: 부르기 결과에서만 — ✕ 왼쪽 위 줄을 먼저 고르고, 화면 모양이 그대로면 밀어도 다시 안 고름(맨 위까지 올렸을 때의 내용으로 잼).
+       밀어서 누를 것과 겹치는 동안은 veil()이 숨김. 다른 화면은 예전 그대로 */
+    var stay = stayView(v, view), sy = stay ? (window.scrollY || 0) : 0, key = '';
+    var RT = rects(view, true, sy);
+    if (stay){ key = [v, W, H, view.scrollHeight, Math.round(xr.left)].join(); if (key === KEEP && !hit(RT, parseFloat(btn.style.left) || 0, parseFloat(btn.style.top) || 0, bw, bh)){ veil(); return; } }
+    KEEP = key;
+    var RB = rects(view, false, sy);
+    if (stay && topRow()) return;
     /* 1) 아래 줄: 왼쪽부터 오른쪽으로 옮겨 가며 아무것도 안 가리는 첫 자리 */
     y = H - bottom - bh;
     for (x = left; x <= W - bw - 8; x += 8){ if (!hit(RB, x, y, bw, bh)){ put(x, y); return; } }
     /* 2) 위 줄: 오른쪽 위 ✕ 왼쪽부터 왼쪽으로 */
-    var X = $('v13X'), xr = (X && vis(X)) ? X.getBoundingClientRect() : { left:W - 8, top:10, height:44 };
-    y = Math.round(xr.top + (xr.height - bh) / 2);
-    for (x = Math.round(xr.left - bw - 8); x >= 8; x -= 8){ if (!hit(RT, x, y, bw, bh)){ put(x, y); return; } }
+    if (!stay && topRow()) return;
     put(left, H - bottom - bh); /* 자리가 전혀 없으면 왼쪽 아래 */
+    function topRow(){ var y = Math.round(xr.top + (xr.height - bh) / 2), x;
+      for (x = Math.round(xr.left - bw - 8); x >= (left > 12 ? left : 8) /* bc-67: 가로에서 왼쪽 탭을 덮지 않게 */; x -= 8){ if (!hit(RT, x, y, bw, bh)){ put(x, y); return true; } }
+      return false; }
   }
-  function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; }
+  var KEEP = '';
+  function stayView(v, view){ return v === 'voice' && view.classList.contains('reviewing'); }
+  /* bc-67: 부르기 결과와, 밀린 연습 화면 — 지금 자리가 누를 것(연습 화면은 결과 글도)과 겹치는 동안 숨김(눌리지도 않음). 안 겹치면 다시 보임.
+     연습 화면은 1초마다 빈자리를 다시 고르고(place), 안 민 상태에서는 늘 보임 */
+  function veil(){
+    if (!btn) return;
+    var v = cur(), view = TUT[v] ? $('view-' + v) : null, on = false, rev = !!view && stayView(v, view);
+    if (view && !isOpen() && (rev || (window.scrollY || 0) > 0)){
+      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res')), R = [];
+      for (var i = 0; i < L.length; i++) if (vis(L[i])) R.push(L[i].getBoundingClientRect());
+      on = hit(R, r.left, r.top, r.width, r.height);
+    }
+    var to = on ? 'hidden' : ''; if (btn.style.visibility !== to) btn.style.visibility = to;
+  }
+  var veilT = 0;
+  window.addEventListener('scroll', function(){ if (!veilT && TUT[cur()]) veilT = requestAnimationFrame(function(){ veilT = 0; if ((window.scrollY || 0) > 0) veil(); else place(); /* 맨 위로 돌아오면 1초를 기다리지 않고 제자리로 */ }); }, { passive:true });
+  function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; veil(); }
   /* 겹침 검사: 큰 단추·✕·단추·글·건반(아래 줄은 그림도). 자리를 한 번 재 두고 비교 */
-  function rects(view, top){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
+  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res' /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
     for (k = 0; k < list.length; k++) a.push(list[k]);
-    for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; out.push(e.getBoundingClientRect()); } return out; }
+    for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; var q = e.getBoundingClientRect(); if (sy && k > 1) q = { left:q.left, right:q.right, top:q.top + sy, bottom:q.bottom + sy }; out.push(q); } return out; }
   function hit(R, x, y, w, h){ for (var k = 0; k < R.length; k++){ var r = R[k]; if (r.right > x - 6 && r.left < x + w + 6 && r.bottom > y + 1 && r.top < y + h - 1) return true;/* bc-65: 옆 단추와 6px 띄움 */ } return false; }
   function target(s){
     if (s.sel === CTA) return $('ctaBtn');
@@ -139,18 +165,21 @@
     if (!TUT[v]) return;
     css(); makeBtn(); place(); build();
     ST.v = v; ST.steps = TUT[v].concat([LAST]);
-    box.hidden = false; document.documentElement.classList.add('bcpt-on'); go(0);
+    box.hidden = false; document.documentElement.classList.add('bcpt-on'); veil(); go(0);
   }
   function close(){
     clearHl(); if (ST.v){ try { localStorage.setItem('bc_tut_' + ST.v, '1'); } catch(e){} }
-    ST.i = -1; ST.v = null; if (box) box.hidden = true; document.documentElement.classList.remove('bcpt-on');
+    ST.i = -1; ST.v = null; if (box) box.hidden = true; document.documentElement.classList.remove('bcpt-on'); veil();
   }
   function isOpen(){ return !!(box && !box.hidden); }
   function seen(v){ try { return localStorage.getItem('bc_tut_' + v) === '1'; } catch(e){ return true; } }
+  /* bc-67: '오늘'의 시작으로 들어와 숨 쉬기가 이미 돌고 있으면 덮지 않음(봤다고 치지 않아서 다음에 멈춘 채 들어올 때 나옴) */
+  function lessonRun(v){ try { return v === 'lesson' && typeof running !== 'undefined' && !!running; } catch(e){ return false; } }
   function enter(v){
     place();
+    setTimeout(place, 150); setTimeout(place, 500); /* bc-67: 화면이 자리 잡은 뒤 다시 잼(들어온 순간에는 크기가 덜 정해져 있을 수 있음) */
     if (!TUT[v] || seen(v) || isOpen() || window.BC_TUT_OFF) return;
-    setTimeout(function(){ if (cur() === v && !seen(v) && !isOpen()){ place(); open(v); } }, 450);
+    setTimeout(function(){ if (cur() === v && !seen(v) && !isOpen() && !lessonRun(v)){ place(); open(v); } }, 450);
   }
   if (typeof window.show === 'function'){
     var _s = window.show;
@@ -159,7 +188,7 @@
   /* 연습을 시작하면(큰 단추) 단추를 가리지 않게 안내를 닫음 */
   document.addEventListener('click', function(e){ var t = e.target; if (!t || !t.closest) return; if (t.closest('#ctaBtn') && isOpen() && !t.closest('#bcpt')) close(); }, true);
   window.addEventListener('resize', function(){ place(); if (isOpen()) go(ST.i); });
-  setInterval(place, 1000);
+  setInterval(function(){ if (!document.hidden) place(); }, 1000);
   css(); makeBtn(); setTimeout(place, 300);
   window.BCPracTut = { open:open, close:close, isOpen:isOpen, state:ST, tut:TUT, place:place };
 })();
