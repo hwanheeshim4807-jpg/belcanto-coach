@@ -435,8 +435,8 @@ function scan(txt){var x=new DOMParser().parseFromString(txt,'application/xml');
   if(!x.querySelector('part'))throw new Error('MusicXML 악보가 아니에요');
   var names={};x.querySelectorAll('score-part').forEach(function(sp){names[sp.getAttribute('id')]=((sp.querySelector('part-name')||{}).textContent||'').trim();});
   var bpm=null,beats=4,bt=4,notes=[],parts=[],odd=[],nMeas=0,title=((x.querySelector('movement-title')||x.querySelector('work-title')||{}).textContent||'').trim();/* F4: 곡 이름(movement-title) 먼저 */
-  x.querySelectorAll('part').forEach(function(part,pi){var pid=part.getAttribute('id'),pn=names[pid]||('파트 '+(pi+1)),piano=/piano|pianoforte|klavier|organ|keyboard|피아노|반주/i.test(pn);
-    var div=1,beat=0,tr=0,meas=0,cnt=0,lastB=0;
+  x.querySelectorAll('part').forEach(function(part,pi){var pid=part.getAttribute('id'),pn=names[pid]||('파트 '+(pi+1)),piano=/piano|pianoforte|klavier|organ|keyboard|harpsichord|cembalo|clavecin|하프시코드|피아노|반주/i.test(pn);
+    var div=1,beat=0,tr=0,meas=0,cnt=0,lastB=0,ce=part.querySelector('clef'),cs=ce&&ce.querySelector('sign'),co=ce&&ce.querySelector('clef-octave-change'),low=!!ce&&(!(cs&&cs.textContent.trim()==='G')||(co&&+co.textContent===-1));/* bc-70: 낮은음자리표·8 낮은 높은음자리표는 이미 남자 높이(노래방과 같은 규칙) */
     part.querySelectorAll(':scope > measure').forEach(function(me){meas++;var ms=beat,mx=beat;
       Array.prototype.forEach.call(me.children,function(el){var tg=el.tagName;
         if(tg==='attributes'){var dv=el.querySelector('divisions');if(dv)div=+dv.textContent||1;var b1=el.querySelector('time > beats'),b2=el.querySelector('time > beat-type');if(b1)beats=parseInt(b1.textContent)||4;if(b2)bt=parseInt(b2.textContent)||4;var tp=el.querySelector('transpose chromatic');if(tp)tr=+tp.textContent||0;}
@@ -448,7 +448,7 @@ function scan(txt){var x=new DOMParser().parseFromString(txt,'application/xml');
           var pt=el.querySelector('pitch');
           if(pt&&!el.querySelector('grace')){var m=(+pt.querySelector('octave').textContent+1)*12+STEP[pt.querySelector('step').textContent.trim()]+(+((pt.querySelector('alter')||{}).textContent||0))+tr;
             /* bc-65: 붙임줄로 이어진 음은 앞 음 길이에 더함 */var pvT=null;if(el.querySelector('tie[type="stop"]'))for(var qi=notes.length-1;qi>=0;qi--){var qn=notes[qi];if(qn.part!==pi)break;if(qn.m===m&&Math.abs(qn.b+qn.d-st)<0.02){pvT=qn;break;}}
-            if(pvT)pvT.d+=d;else{notes.push({m:m,b:st,d:d,meas:meas,piano:piano,part:pi,oss:/ossia/i.test(pn)});cnt++;}}
+            if(pvT)pvT.d+=d;else{notes.push({m:m,b:st,d:d,meas:meas,piano:piano,part:pi,oss:/ossia/i.test(pn),low:low});cnt++;}}
           if(!ch){lastB=beat;beat+=d;mx=Math.max(mx,beat);}}});
       var len=mx-ms,want=beats*4/bt;
       if(meas>1&&Math.abs(len-want)>0.02&&!(len<want&&me===part.querySelector(':scope > measure:last-of-type')))odd.push({part:pn,meas:meas,got:len,want:want});
@@ -550,14 +550,14 @@ function staffSVG(o,n){var parts=o.check.o.parts,W=300,rowH=46,h=parts.length*ro
 function dia(q){return q.oct*7+'CDEFGAB'.indexOf(q.step);}
 function midiOf(q){return(q.oct+1)*12+STEP[q.step]+q.alter;}
 
-function preview(sc){var c=ctx();if(!c||!window.BCSound)return;if(typeof window.stopSong==='function')window.stopSong();var btn=$('bsxPrev');X.prev.on=true;if(btn)btn.textContent='불러오는 중…';
-  var sh=(X.cur&&X.cur.scan===sc&&+X.cur.shift)||0;var go=function(){if(!X.prev.on)return;var spb=60/sc.bpm,first=Math.min.apply(null,sc.notes.map(function(n){return n.meas;})),lim=first+3;
+function preview(sc){var c=ctx();if(!c||!window.BCSound)return;if(typeof window.stopSong==='function')window.stopSong();var btn=$('bsxPrev');X.prev.on=true;var g=X.prev.g=(X.prev.g||0)+1;/* bc-70: 불러오는 중에 여러 번 눌러도 마지막 것만 */if(btn)btn.textContent='불러오는 중…';
+  var sh=(X.cur&&X.cur.scan===sc&&+X.cur.shift)||0;var go=function(){if(!X.prev.on||g!==X.prev.g)return;var spb=60/sc.bpm,first=Math.min.apply(null,sc.notes.map(function(n){return n.meas;})),lim=first+3;
     var ns=sc.notes.filter(function(n){return n.meas<=lim;});if(!ns.length)return stopPreview();
     var b0=Math.min.apply(null,ns.map(function(n){return n.b;})),t0=c.currentTime+0.25,end=0;
     /* 12-11 F15: 내 파트는 목소리(합성 예시 목소리) + 큰 피아노, 나머지 파트·반주는 작게 */
     var my=myPartOf(sc),pk=PK[curPart()]||'',oct=0,nv=0;
     if(my!=null&&pk){var mm=ns.filter(function(n){return n.part===my;}),av=mm.length?mm.reduce(function(a,n){return a+n.m;},0)/mm.length:60,aw=sc.notes.filter(function(n){return n.part===my;}),avw=aw.length?aw.reduce(function(a,n){return a+n.m;},0)/aw.length:60;/* bc-70: 여자 파트 옥타브는 곡 전체 평균으로(노래방과 같게) */
-      oct=MALE[pk]&&av>=62&&!sc.choirLike?-12:(!MALE[pk]&&avw<57&&!sc.choirLike?12:0);}
+      oct=MALE[pk]&&avw>=57&&!(aw.length&&aw[0].low)&&!sc.choirLike?-12:(!MALE[pk]&&avw<57&&!sc.choirLike?12:0);}
     ns.forEach(function(n){var at=t0+(n.b-b0)*spb,d=Math.max(0.15,n.d*spb*0.95),me=my!=null&&n.part===my;end=Math.max(end,at+d);
       BCSound.piano.note(n.m+sh+(me?oct:0),{at:at,dur:d,vel:me?0.7:(n.piano?0.2:0.24)});
       if(me&&pk&&BCSound.voice&&typeof BCSound.voice.example==='function'&&nv<32){nv++;try{BCSound.voice.example(pk,{midi:n.m+sh+oct,dur:Math.max(0.25,d),at:at,gain:0.42});}catch(e){}}});
@@ -700,7 +700,8 @@ function runUnits(units,key,ac,prog,mine){var merged=null,i=0;
 function maxN(o){var m=0;o.parts.forEach(function(p){normMeasures(p.measures).forEach(function(x){m=Math.max(m,x.n);});});return m;}
 function pkey(p){var s=String(p.name||'').toLowerCase().replace(/\s+/g,''),v=/2$/.test(s)?'2':'';if(/rh|right|오른|treble/.test(s)&&p.piano!==false)return'rh'+v;if(/lh|left|왼|bass/.test(s)&&(p.piano||/piano|피아노/.test(s)))return'lh'+v;return s;}
 function mergeSong(a,b,lastN){var bt=a.check||{},bc=b.check||{};a.check={pages:(bt.pages||0)+(bc.pages||0),systems:(bt.systems||0)+(bc.systems||0),measures:(bt.measures||0)+(bc.measures||0),staves:bt.staves||bc.staves};
-  a.unsure=(a.unsure||[]).concat(b.unsure||[]);
+  var f=1e9;(b.parts||[]).forEach(function(p){normMeasures(p.measures).forEach(function(m){f=Math.min(f,m.n);});});var sh=f<=lastN?lastN+1-f:0;/* bc-70: 마디 번호를 민 만큼 '읽기 어려웠던 마디'도 밂 */
+  a.unsure=(a.unsure||[]).concat((b.unsure||[]).map(function(n){return +n+sh;}));
   (b.parts||[]).forEach(function(p){var k=pkey(p),q=null;a.parts.forEach(function(x){if(!q&&pkey(x)===k)q=x;});
     var ms=normMeasures(p.measures),first=ms.length?ms[0].n:1,shift=first<=lastN?lastN+1-first:0;/* 번호를 처음부터 다시 셌으면 이어 붙임 */
     ms.forEach(function(m){m.n+=shift;});
@@ -725,7 +726,7 @@ function reRead(o){var list=badList(o.check).slice(0,40),key=o.key||getKey();if(
       var e=$('bsxEd');if(e)e.innerHTML='<p class="bsx-stat ok">'+fixed+'곳을 다시 읽어 바꿨어요. 남은 표시: '+badList(ck).length+'곳</p>';})
     .catch(function(e){if(!mine()||(e&&e.name==='AbortError'))return;X.abort=null;closeSheet();confirmScore(o);var b=$('bsxEd');if(b)b.innerHTML='<p class="bsx-stat bad">다시 읽기 실패: '+esc(e.message)+'</p>';});}
 /* 진행 창 바깥을 눌러 닫아도 요청을 멈춤(요금 두 번 방지) */
-(function(){var d=$('sheetDim');if(d)d.addEventListener('click',function(){var t=($('sheetTitle')||{}).textContent||'';if(X.abort&&/읽는 중/.test(t)){try{X.abort.abort();}catch(e){}X.abort=null;say('읽기를 그만뒀어요');if(/^틀린/.test(t)&&X.reO){var ro=X.reO;setTimeout(function(){confirmScore(ro);},60);}}});})();
+(function(){var d=$('sheetDim');if(d)d.addEventListener('click',function(){stopPreview();/* bc-70: 바깥을 눌러 닫아도 미리 듣기를 멈춤 */var t=($('sheetTitle')||{}).textContent||'';if(X.abort&&/읽는 중/.test(t)){try{X.abort.abort();}catch(e){}X.abort=null;say('읽기를 그만뒀어요');if(/^틀린/.test(t)&&X.reO){var ro=X.reO;setTimeout(function(){confirmScore(ro);},60);}}});})();
 
 /* 스트리밍으로 받기(긴 악보도 시간 초과 없이). 거절되면 server-side fallback("default")으로 다른 모델이 이어받게 함 — 그 옵션을 못 받는 경우엔 빼고 한 번 더 */
 function plainBlock(b){var c={};for(var k in b)c[k]=b[k];return c;}/* _fid(열거 안 됨) 없는 사본 */

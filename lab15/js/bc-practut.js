@@ -113,6 +113,20 @@
     }
     var to = on ? 'hidden' : ''; if (btn.style.visibility !== to) btn.style.visibility = to;
   }
+  /* bc-70: 낮은 세로 화면에서 밀면 떠 있는 ✕·‘사용법’ 뒤로 글·그림이 겹치던 것 — 윗줄에 화면과 같은 바탕 띠(안 밀었을 때는 없음). 부르기 화면은 css D8 */
+  function band(){
+    var el = $('bcptBand'), v = cur(), view = v ? $('view-' + v) : null, X = $('v13X');
+    var on = !!view && v !== 'voice' && window.innerHeight > window.innerWidth && (window.scrollY || 0) > 4 && !!X && vis(X);
+    var root = document.documentElement; root.classList.toggle('bc70-band', on);
+    if (!on){ if (el) el.style.display = 'none'; return; }
+    if (!el){ el = document.createElement('div'); el.id = 'bcptBand'; el.setAttribute('aria-hidden', 'true');
+      el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:30;pointer-events:none;height:calc(58px + env(safe-area-inset-top,0px))'; document.body.appendChild(el); }
+    var c = '#fff';
+    for (var e = view; e; e = e.parentElement){ var b = getComputedStyle(e).backgroundColor; if (b && b !== 'transparent' && !/,\s*0\)$/.test(b)){ c = b; break; } }
+    if (el.style.backgroundColor !== c) el.style.backgroundColor = c; el.style.display = 'block';
+  }
+  window.addEventListener('scroll', band, { passive:true });
+  window.addEventListener('resize', band);
   var veilT = 0;
   window.addEventListener('scroll', function(){ if (!veilT && TUT[cur()]) veilT = requestAnimationFrame(function(){ veilT = 0; if ((window.scrollY || 0) > 0) veil(); else place(); /* 맨 위로 돌아오면 1초를 기다리지 않고 제자리로 */ }); }, { passive:true });
   function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; veil(); }
@@ -195,7 +209,7 @@
   /* 연습을 시작하면(큰 단추) 단추를 가리지 않게 안내를 닫음 */
   document.addEventListener('click', function(e){ var t = e.target; if (!t || !t.closest) return; if (t.closest('#ctaBtn') && isOpen() && !t.closest('#bcpt')) close(); }, true);
   window.addEventListener('resize', function(){ place(); if (isOpen()) go(ST.i); });
-  setInterval(function(){ if (!document.hidden) place(); }, 1000);
+  setInterval(function(){ if (!document.hidden){ place(); band(); } }, 1000);
   /* bc-67: 부르는 동안 숨었던 단추(bc-65.css .v13-singing)가 다시 나타날 때 — 화면이 그려지기 전에 자리부터 다시 재서, 부르는 동안의 자리에 잠깐 보이지 않게.
      부르기 결과가 열리고 닫힐 때도 같음. 부르는 동안에는 아무것도 안 함 */
   (function(){

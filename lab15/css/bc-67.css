@@ -266,3 +266,18 @@ html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-s{ font-siz
 }
 /* bc-70: 성대 이름표 지시선 층이 그림 크기 규칙(.anat-wrap svg)에 걸려 옆으로 밀리던 것 — 점이 목에 붙게(모든 화면) */
 html body .phone.fb6v #view-voice #voiceBody .anat-wrap svg.fb6-pl-ln{ width:100% !important; height:100% !important; max-width:none !important; margin:0 !important; }
+/* bc-70: 윗줄 바탕 띠(js/bc-practut.js band)가 있을 때 '‹ 뒤로'는 띠 위에 그대로 보이고 눌리게 */
+html.bc70-band .phone .view.on > .back-btn{ position:relative; z-index:31; }
+/* bc-70: PC·태블릿 가로(높이 850 이하) 소리 내기 — 건반이 커서 '시작음·반음·이어 부르기' 줄이 큰 단추에 잘리던 것 */
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px) and (max-height:850px){
+  html body .phone #view-sound #pianoKeys:not(#_):not(#__){ height:clamp(100px, calc(100dvh - 630px), 260px) !important; }
+  html body .phone #view-sound[data-pat="long"] #pianoKeys:not(#_):not(#__){ height:clamp(130px, calc(100dvh - 586px), 340px) !important; }
+}
+
+/* bc-70: 곡 목록의 "반음 n 낮춰 불러요 · 녹음과 반음 n 차이" 안내가 좁은 화면에서 …로 잘리던 것 — 잘릴 때만 두 줄로 */
+html body .bsx-card .bsx-cm.bsx-shl:not(#_){ white-space:normal !important; }
+
+/* bc-70: 320 폭 노래방 윗줄에서 원어 제목이 글자 조각(6px)만 남던 것 — 이 폭에서는 숨김(악보 확인 화면에는 그대로 있음) */
+@media (max-width:340px) and (orientation:portrait){.kr-scr .kr-top>.kr-orig{display:none!important}}
+/* bc-70: 가로에서 '곡 고르기'(48)와 '다시 부르기'(56)가 윗선만 맞아 어긋나 보이던 것 */
+@media (orientation:landscape) and (max-height:639px){.kr-scr .kr-foot{align-items:center}}

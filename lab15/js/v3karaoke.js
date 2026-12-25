@@ -469,13 +469,20 @@ function accName(a){return a===0?'natural':a===1?'sharp':a===-1?'flat':a===2?'do
 function keyAlter(fifths,step){var sh='FCGDAEB',fl='BEADGCF';if(fifths>0)return sh.indexOf(step)>=0&&sh.indexOf(step)<fifths?1:0;if(fifths<0)return fl.indexOf(step)>=0&&fl.indexOf(step)< -fifths?-1:0;return 0;}
 
 /* 도돌이표 펼치기: |: … :| (times), 1·2번 괄호(ending). 반환 [{mi, pass}] */
-function unfold(meas){var out=[],i=0,start=0,pass=1,done={},jumped=false,guard=0;
+function unfold(meas){var out=[],i=0,start=0,pass=1,keep=0,done={},jumped=false,guard=0;
+  /* 되풀이가 끝난 뒤 더 되풀이가 없으면 가사 절은 마지막 절 그대로(예전과 같음) */
+  function again(k){for(;k<meas.length;k++){if(meas[k].fwd)return false;if(meas[k].bwd)return true;}return false;}
   while(i<meas.length&&guard++<5000){var m=meas[i];
-    if(m.fwd&&!jumped){start=i;pass=1;}
+    if(m.fwd&&!jumped){start=i;pass=1;keep=0;}
+    if(!jumped&&!m.fwd&&!m.ending&&i&&meas[i-1].ending){start=i;keep=again(i)?0:pass;pass=1;}/* bc-70: 괄호가 끝나면 새 도막 */
     jumped=false;
     if(m.ending&&m.ending.indexOf(pass)<0){i++;continue;}
-    out.push({mi:i,pass:pass});
-    if(m.bwd){var c=done[i]||1;if(c<m.times){done[i]=c+1;pass=c+1;i=start;jumped=true;continue;}done[i]=0;start=i+1;}
+    out.push({mi:i,pass:keep||pass});
+    if(m.bwd){var c=m.ending?pass:done[i]||1,lim=m.times;
+      /* bc-70: 괄호가 있으면 되풀이 횟수는 이어진 괄호들의 가장 큰 번호 — 셋째 괄호가 빠지고 2절이 두 번 나오던 것 */
+      if(m.ending){lim=1;for(var q=i;q<meas.length&&meas[q].ending;q++)lim=Math.max(lim,Math.max.apply(null,meas[q].ending));if(pass===1)lim=Math.max(lim,2);}
+      if(c<lim){done[i]=c+1;pass=c+1;i=start;jumped=true;continue;}
+      done[i]=0;start=i+1;if(!m.ending){keep=again(i+1)?0:pass;pass=1;}}
     i++;}
   return out;}
 
@@ -686,7 +693,7 @@ function isOld(e){return !!(e&&String(e.credit||'').indexOf('년 녹음이라 �
 
 /* index.json 의 shift(파트별 반음) */
 var IDXP=null;
-function loadIdx(){if(IDXP)return IDXP;IDXP=fetch('audio/scores/index.json').then(function(r){return r.ok?r.json():[];}).then(function(a){var o={};(Array.isArray(a)?a:[]).forEach(function(x){if(!x)return;var id=String(x.id||String(x.file||'').replace(/^.*\//,'').replace(/\.[^.]+$/,''));o[id]=x;});K.idx=o;return o;},function(){K.idx={};return {};});return IDXP;}
+function loadIdx(){if(IDXP)return IDXP;IDXP=fetch('audio/scores/index.json').then(function(r){if(!r.ok)throw new Error('index '+r.status);return r.json();}).then(function(a){var o={};(Array.isArray(a)?a:[]).forEach(function(x){if(!x)return;var id=String(x.id||String(x.file||'').replace(/^.*\//,'').replace(/\.[^.]+$/,''));o[id]=x;});K.idx=o;return o;},function(){IDXP=null;K.idx=null;return {};});return IDXP;}/* bc-70: 못 받으면 다음에 다시 받음 */
 function autoShift(){var x=K.idx&&K.M&&K.idx[K.M.id],sh=x&&x.shift,v=sh&&+sh[PART_V[partNow()]||''];return isFinite(v)&&v?Math.max(-6,Math.min(6,Math.round(v))):0;}
 function shiftText(){var n=K.shift,t=n?('반음 '+Math.abs(n)+' '+(n<0?'내림':'올림')):'';if(K.oct8)t=(t?t+' · ':'')+(K.oct8==='up'?'한 옥타브 위':'한 옥타브 아래');return t;}
 
@@ -1547,6 +1554,7 @@ function fb4Dom(d){var sg=d.querySelector('.kr-sing');if(!sg||sg.getAttribute('d
     b.addEventListener('pointerdown',function(){clearTimeout(tm);tm=setTimeout(function(){K.lpSup=true;showTag(b,1600);},450);});
     ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(tm);});});
     b.addEventListener('contextmenu',function(e){e.preventDefault();});});
+  d.addEventListener('pointerdown',function(){K.lpSup=false;},true);/* bc-70: 단추 밖에서 손을 떼면 다음 한 번이 안 먹던 것 */
   d.addEventListener('click',function(e){if(K.lpSup){K.lpSup=false;e.stopPropagation();e.preventDefault();}},true);
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mv.hidden){e.stopImmediatePropagation();moreOpen(false);}},true);
   rateLab();setBtns();}

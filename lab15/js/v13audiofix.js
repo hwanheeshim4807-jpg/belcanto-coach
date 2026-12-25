@@ -10,6 +10,7 @@
   function rebuild(){
     var old = ctx(); if (!old) return;
     try { if (window.SoundGuard) SoundGuard.stopAll('rebuild'); } catch(e){}
+    try { var kb = window.BCKaraoke; if (kb && kb.state && /^(play|load)$/.test(kb.state.st)) kb.pause(); } catch(e){}/* bc-70: 새 소리 장치는 시각이 0부터라 재생 중이던 노래방이 멎어 보임 — 그 자리에서 멈춰 둠 */
     S.ctx = null; S.master = null; S.vol = null; S.voiceBus = null;
     try { if (old.state !== 'closed') { var q = old.close(); if (q && q.catch) q.catch(function(){}); } } catch(e){}
     try { if (typeof window.ensureCtx === 'function') window.ensureCtx(); } catch(e){}

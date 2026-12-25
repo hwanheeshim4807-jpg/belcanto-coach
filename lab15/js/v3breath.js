@@ -48,8 +48,8 @@ function stopSounds(){BR.timers.forEach(clearTimeout);BR.timers=[];stopNoise();h
 
 /* 녹음 안내 목소리: 옛 앱 TR_CLIP과 같은 문장 → 이 레슨에 맞는 4개만 씀(br_r1~3은 "n초, 화면을 눌러요"라 이 흐름과 안 맞음) */
 var CLIP={count:'br_count'/* 셋 세고 들이쉬어요 */,'in':'br_in'/* 코로 들이쉬세요 */,hold:'br_hold'/* 멈추고, 삑 하면 내쉬어요. */,end:'br_end'/* 끝났어요. 수고했어요. */};
-function prefetch(){for(var k in CLIP){(function(n){if(BR.raw[n])return;BR.raw[n]=fetch('audio/guide/'+n+'.mp3').then(function(r){return r.ok?r.arrayBuffer():null;}).catch(function(){return null;});})(CLIP[k]);}}
-function decodeAll(){var c=ctx();if(!c)return;prefetch();for(var k in CLIP){(function(n){if(BR.buf[n])return;BR.buf[n]='loading';
+function prefetch(){for(var k in CLIP){(function(n){if(BR.raw[n])return;var p=BR.raw[n]=fetch('audio/guide/'+n+'.mp3').then(function(r){return r.ok?r.arrayBuffer():null;}).catch(function(){return null;});p.then(function(a){if(!a&&BR.raw[n]===p)delete BR.raw[n];});/* bc-70: 못 받은 것은 기억하지 않음 */})(CLIP[k]);}}
+function decodeAll(){var c=ctx();if(!c)return;prefetch();for(var k in CLIP){(function(n){if(BR.buf[n]&&BR.buf[n]!=='fail')return;BR.buf[n]='loading';
   BR.raw[n].then(function(a){if(!a){BR.buf[n]='fail';return;}return c.decodeAudioData(a.slice(0)).then(function(b){BR.buf[n]=b;});}).catch(function(){BR.buf[n]='fail';});})(CLIP[k]);}}
 /* 13차(12-12) 사용자: "테너 선생님도 목소리가 여자. 남자/여자 파트에 맞게 구분해 줘."
    녹음(Sohee)은 여자 목소리뿐이고 남자 녹음은 없음 → 남자 파트(테너·바리톤·베이스)일 때만 같은 문장을

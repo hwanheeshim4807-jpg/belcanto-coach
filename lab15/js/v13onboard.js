@@ -113,7 +113,7 @@ function micOn(cb){
   var tok = ++MC.tok;
   var p = (M.on ? Promise.resolve(true) : M.start());
   return Promise.resolve(p).then(function(ok){
-    if (tok !== MC.tok) return false;
+    if (tok !== MC.tok) return null;/* bc-70: 앱을 가렸다 돌아와 새로 시작했으면 앞 요청은 실패가 아님 */
     if (!ok) return false;
     S.mic = true;
     if (MC.cb){ var i = M.cbs.indexOf(MC.cb); if (i >= 0) M.cbs.splice(i, 1); }
@@ -235,6 +235,7 @@ function testRun(which){
       if (hn && hn.textContent !== tx) hn.textContent = tx;
     }
   }).then(function(ok){
+    if (ok === null) return;
     if (!ok){ var hn = $('v13obHint'); if (hn) hn.textContent = (window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요';
       var a = body.querySelector('.v13ob-acts'); if (a && !a.querySelector('[data-act="toPart"]')) a.insertAdjacentHTML('beforeend', '<button type="button" class="v13ob-link" data-act="toPart">그냥 고를게요</button>'); }
   });
@@ -345,7 +346,7 @@ R.diagRun = function(){
       var lb = $('v13obLater'); if (lb) lb.classList.add('strong');
     }
   }).then(function(ok){
-    if (ok) return;
+    if (ok || ok === null) return;
     /* 2차 리뷰 C11: 거부 안내는 한 줄만(제목) — 띠·아래 줄은 겹치지 않게 */
     var den = !!(window.BCMic && BCMic.denied); if (den){ try { if (window.BCNav && BCNav.micBand) BCNav.micBand(false); } catch(e){} }
     var h3 = $('v13obDHint'); if (h3) h3.textContent = den ? '' : ((window.BCMic && BCMic.errShort) || '마이크를 켤 수 없어요');

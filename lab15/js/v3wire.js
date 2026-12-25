@@ -107,7 +107,7 @@ MIC.gen=0;MIC.nst=0;MIC.start=function(opts){var want=micNorm(opts);MIC.nst++;/*
   if(MIC.on){if(micLive()&&(!opts||micKey(want)===MIC.optKey))return Promise.resolve(true);
     /* 트랙이 끊겼거나 다른 제약(예: 노래방 echoCancellation)을 원함: 끄고 다시 켬. 듣던 콜백은 그대로 이어 줌 */
     var keep=MIC.cbs.slice();MIC.stop();return MIC.start(opts).then(function(ok){if(ok)keep.forEach(function(cb){if(MIC.cbs.indexOf(cb)<0)MIC.cbs.push(cb);});return ok;});}
-  if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */return MIC.pending.then(function(){return MIC.start(opts);});}
+  if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */var g1=MIC.gen;return MIC.pending.then(function(){return g1===MIC.gen?MIC.start(opts):false;});/* bc-70: 기다리는 사이 또 멈췄으면(화면을 떠남) 켜지 않음 — 마이크가 켜진 채 남던 것 */}
   MIC.pgen=MIC.gen;MIC.pending=MIC._start(opts).then(function(r){MIC.pending=null;return r;},function(e){MIC.pending=null;console.warn(e);return false;});return MIC.pending;};
 /* 고침 12-22: 분석 연결(소스·분석기·원본 모으기)을 한 곳에서 만듦 — 켤 때(_start)와 오디오를 새로 만들었을 때(regraph) 같이 씀 */
 function micGraph(c){if(MIC.sp){MIC.sp.stop();try{MIC.src.disconnect();}catch(e){}}
@@ -1207,7 +1207,7 @@ function parseXML(txt,name){var x=new DOMParser().parseFromString(txt,'applicati
           if(!chord){last[v]=beat;beat+=d;}}});
       if(beat<mStart)beat=mStart;});
     Object.keys(by).forEach(function(k){var a=by[k];if(!a.length)return;var avg=a.reduce(function(s,n){return s+n.m;},0)/a.length;
-      tracks.push({id:k,name:pname,notes:a,avg:avg,piano:/piano|pianoforte|klavier|organ|keyboard|피아노|반주/i.test(pname),lyr:a.some(function(n){return n.lyr;})});});});
+      tracks.push({id:k,name:pname,notes:a,avg:avg,piano:/piano|pianoforte|klavier|organ|keyboard|harpsichord|cembalo|clavecin|하프시코드|피아노|반주/i.test(pname),lyr:a.some(function(n){return n.lyr;})});});});
   if(!tracks.length)throw new Error('악보에 음표가 없어요');
   var vocal=tracks.filter(function(t){return !t.piano;}).sort(function(a,b){return b.avg-a.avg;});
   var parts={};
