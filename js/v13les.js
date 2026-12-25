@@ -107,8 +107,28 @@
       [ { s:'가사를 부를 때 자음은 짧고 또렷하게, 모음은 길게 이어 불러요. 들어 봐요.', x:{ k:'cv' } } ] ]
   ];
   (function(){ for (var t = 0; t < LES.length; t++) for (var i = 0; i < LES[t].length; i++) if (QSEQ[t] && QSEQ[t][i]) LES[t][i].q = QSEQ[t][i]; })();
+  /* bc-69(사용자 12-25 "연습에 맞춰"): 남성 파트는 전환(파사지오) 위에서 턱을 더 여는 대신 '아'를 '어' 쪽으로 살짝 닫음 — '높은 음에서 턱 열기' 연습(v3drills coverFrom)과 같은 말.
+     여성·파트 모름은 위의 원래 카드. 바뀌는 카드는 3-2(울림 맞추기), 5-2(모음과 딕션) 둘뿐 */
+  var MLES = {};
+  (function(){
+    function sw(t, i, o){ var L = MLES[t] || (MLES[t] = LES[t].slice()), c = {}, k; for (k in LES[t][i]) c[k] = LES[t][i][k]; for (k in o) c[k] = o[k]; L[i] = c; }
+    sw(3, 2, { s:'낮은 음은 세로로, 전환 위는 살짝 닫아요',
+      q:[ { s:'낮은 음은 턱을 세로로 열고, 전환 위에서는 ‘아’ 소리를 ‘어’ 쪽으로 살짝 닫아요. 먼저 턱을 닫고 올라간 소리예요.', x:{ k:'scale', v:'a', flat:1 } }, { s:'이번엔 턱을 세로로 열며 올라간 소리예요.', x:{ k:'scale', v:'a' } } ] });
+    sw(5, 2, { s:'높은 음에선 ‘아’를 ‘어’ 쪽으로 살짝', lb:{ p:'jaw', n:'아래턱', l:'더 벌리지 않아요' }, f:{ k:'an', m:'still', hear:1, st:{ a:'oral_side_ma' } }, x:{ k:'scale', v:'a', cov:1 },
+      q:[ { s:'전환 위의 높은 음에서는 ‘아’ 소리를 ‘어’ 쪽으로 살짝 닫으면 편하게 이어져요. 들어 볼게요.', x:{ k:'scale', v:'a', cov:1 } } ] });
+  })();
+  /* 남성이면 전환이 시작되는 음(미디 번호), 여성·모름이면 null — v13res.js coverLo와 같은 기준 */
+  function maleHigh(){
+    try {
+      var D = window.BCDrills, v = voiceId();
+      if (D && D.partUnknown && D.partUnknown()){ if (!D.guess || D.guess() !== 'm') return null; v = 'baritone'; }
+      if (!VOICES[v] || VOICES[v].female || !window.BCPass) return null;
+      var b = BCPass.band(v); return b ? b.lo : null;
+    } catch(e){ return null; }
+  }
   /* bc-67: 견줌 소리(카드의 표와 다른 쪽) 표시 — 보통은 마지막 소리가 카드 본래 소리, 0-1·1-3만 첫 소리가 본래 소리 */
   var OWN_FIRST = { '0-1':1, '1-3':1 };
+  MLES[3][2].q[0].con = 1;
   (function(){ for (var t = 0; t < LES.length; t++) for (var i = 0; i < LES[t].length; i++){ var q = LES[t][i].q || [], own = OWN_FIRST[t + '-' + i] ? 0 : q.length - 1; for (var k = 0; k < q.length; k++) q[k].con = k === own ? 0 : 1; } })();
   window.BCLesson13 = { list:LES, tone:TONE_LABEL };
 
@@ -192,7 +212,7 @@
   var topic = 0, idx = 0, raf = 0, t0 = 0, drawFn = null, curColor = '', spreadT = 0;
   var MOT = { go:false, hold:false, fb:0, fb0:0 }, FIG = { sig:'', draw:null, at:0 }, LBL = null, PEND = null; /* 그림은 예시 소리(움직임)가 시작될 때 움직이고 이름표도 그때 나타남 */
 
-  function cardsOf(i){ return LES[i] || LES[0]; }
+  function cardsOf(i){ return (maleHigh() != null && MLES[i]) || LES[i] || LES[0]; }
   function total(){ return cardsOf(topic).length + 1; }
 
   function setColor(col, instant){
@@ -769,13 +789,14 @@
       if (x.pmod) o.pmod = x.pmod;
       play(o); tl.push({ a:pre, d:o.dur, i:0, up:0, v:o.vowel }); t = pre + o.dur;
     } else if (x.k === 'scale'){
-      var R = def - 5, st = [0, 2, 4, 5, 7];
+      var mh = x.cov ? maleHigh() : null, R = mh != null ? mh - 5 : def - 5, st = [0, 2, 4, 5, 7];/* bc-69: cov = 끝 두 음이 남성 전환 위에 오게 */
       for (var i = 0; i < st.length; i++){
         var d = i === st.length - 1 ? 1.1 : 0.6, up = i / (st.length - 1);
         var so = { kind:'good', vowel:x.v || 'a', midi:R + st[i], dur:d, at:at + t };
         if (x.lar) so.pmod = { lar:+(1 + 0.2 * up).toFixed(3) };
         if (x.flat){ so.pmod = { flatF1:+(1 - 0.18 * up).toFixed(3) }; if (up >= 0.7) so.kind = 'pressed'; }
         if (x.flat && !dry){ (function(oo, uu){ withVow(oo.vowel, 1 - 0.18 * uu, 1 + 0.35 * uu, function(){ return vex(oo); }); })(so, up); }
+        else if (mh != null && !dry && st[i] >= 5){ (function(oo, w){ withVow(oo.vowel, 1 - 0.14 * w, 1 - 0.11 * w, function(){ return vex(oo); }); })(so, st[i] === 5 ? 0.6 : 1); }/* '아' → '어' 쪽(첫·둘째 울림을 조금 낮춤) */
         else play(so);
         if (!dry) pNote(R + st[i], at + t, d * 0.9);
         tl.push({ a:t, d:d, i:i, up:up, v:so.vowel }); t += d;

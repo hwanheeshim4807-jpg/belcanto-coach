@@ -9,7 +9,7 @@
    ===================================================================== */
 var BC_FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdHl-RgaHQiD6zcQ4PUwgnjln4OitYTsa6UyPLSQGKDLhjivw/viewform'; /* 12-13 사용자 구글 폼 */
 var BC_FEEDBACK_PREFILL = {
-  version: 'bc-68',
+  version: 'bc-69',
   entry: { info: 'entry.275268658' } /* 폼의 '앱 정보' 칸 하나에 판·파트·기기를 함께 */
 };
 function bcFeedbackUrl(){
