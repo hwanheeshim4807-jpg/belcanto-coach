@@ -138,7 +138,7 @@ function judge(mode,M){var r=M.rate,x=Math.round(M.ext),xr=Math.round(M.xr),cv=M
   if(r==null||r<3)return{q:'bad',k:'drift',t:'음이 출렁여요',w:'떨림이 아니라 음 자체가 천천히 오르내려요',f:'한 음에 머물며 숨을 고르게 받쳐요'};
   if(cv!=null&&cv>CR.cvBad)return{q:'bad',k:'uneven',t:'흔들림이 불규칙해요',w:'빠르기가 들쭉날쭉해요 (고르기 '+g+'%)',f:'소리를 조금 작게, 숨을 일정하게 내보내요'};
   if(r>CR.bleat)return{q:'bad',k:'bleat',t:'떨림이 너무 빨라요',w:'잘고 빠르게 떨려요 (염소 떨림 · 1초에 '+f1(r)+'번)',f:'목·턱 힘을 빼고 숨을 편하게 흘려요'};
-  if((r<CR.wobRate&&M.ext>CR.wobExt)||M.ext>CR.wide)return{q:'bad',k:'wobble',t:'워블이에요',w:'너무 느리고 넓게 흔들려요 (1초에 '+f1(r)+'번)',f:'숨을 더 받쳐 주고 소리를 조금 작게 내 봐요'};
+  if((r<CR.wobRate&&M.ext>CR.wobExt)||M.ext>CR.wide)return{q:'bad',k:'wobble',t:'워블이에요',w:(r<CR.wobRate?'너무 느리고 넓게':'너무 넓게')/* bc-68: 빠르기가 정상이면 '느리고'를 뺌 */+' 흔들려요 (1초에 '+f1(r)+'번)',f:'숨을 더 받쳐 주고 소리를 조금 작게 내 봐요'};
   if(r<CR.rate[0])return{q:'warn',k:'slow',t:'조금 느려요',w:'1초에 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'숨 받침을 조금 더 단단히 해 봐요'};
   if(r>CR.rate[1])return{q:'warn',k:'fast',t:'조금 빨라요',w:'1초에 '+f1(r)+'번이에요 (좋은 빠르기 '+good+')',f:'목·턱 힘을 살짝 빼 봐요'};
   if(M.ext<CR.ext[0])return{q:'warn',k:'narrow',t:'폭이 좁아요',w:'작게 흔들려요 (좋은 폭은 '+gx+')',f:'소리를 풀고 숨을 조금 더 흘려요'};

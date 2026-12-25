@@ -144,7 +144,7 @@ function loadList(){if(X.list)return Promise.resolve(X.list);
 
 /* ---------- 파트 맞춤 추천 (12-11) ----------
    index.json의 voice(맞는 성부)·range(원래 조 MIDI, 적힌 높이)·partRange(합창곡 파트별)·measures·tempo로 고름. 옮김이 필요한 곡은 고를 때 BCKaraoke.setShift로 넘김.
-   남자 파트는 높은음자리표 곡(range 아래 끝 ≥ 55)을 한 옥타브 아래로 부르고, 여자 파트는 낮은음자리표 곡을 한 옥타브 위로 부른다고 봄.
+   남자 파트는 높은음자리표 곡(range 아래 끝 ≥ 55)을 한 옥타브 아래로 부르고, 여자 파트는 적힌 높이로 부름(노래방과 같게).
    편한 높이 = v3.html PART_RANGES(파트별 연습 음역), 부를 수 있는 끝 = engine.js VOICES lo·hi(±1반음 여유). */
 var PK={'소프라노':'soprano','메조소프라노':'mezzo','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};
 var COMF0={mezzo:[57,77],soprano:[60,79],alto:[55,74],tenor:[48,67],baritone:[45,64],bass:[41,60]};
@@ -169,7 +169,7 @@ function curPart(){var b=document.querySelector('.part-row .part-btn.sel'),p=b&&
   return PK[p]?p:'';}
 /* 합창곡: index.json partRange{soprano,alto,tenor,bass}가 있으면 그 파트 음역을 옥타브 옮김 없이 씀(바리톤=bass, 메조=alto) */
 function prOf(o,k){var p=o&&o.partRange;if(!p)return null;var v=p[k==='baritone'?'bass':k==='mezzo'?'alto':k];if(k==='mezzo'&&!(v&&v.length>=2))v=p.soprano;/* 메조: 알토 줄, 없으면 소프라노 줄 */return(v&&v.length>=2&&isFinite(v[0])&&isFinite(v[1]))?[+v[0],+v[1]]:null;}
-function singRange(o,k){var pr=prOf(o,k);if(pr)return pr;var l=o.range[0],h=o.range[1];if(MALE[k]&&l>=55){l-=12;h-=12;}else if(!MALE[k]&&l<55){l+=12;h+=12;}return[l,h];}
+function singRange(o,k){var pr=prOf(o,k);if(pr)return pr;var l=o.range[0],h=o.range[1];if(MALE[k]&&l>=55){l-=12;h-=12;}/* bc-68: 노래방은 여자 파트를 적힌 높이로 냄 — 카드만 한 옥타브 올려 셈해 음역 글이 달랐음(투우사의 노래) */return[l,h];}
 function diffOf(o,span){var meas=+o.measures||60,tp=+o.tempo||80;return Math.max(0,meas-30)/25+Math.max(0,span-14)/3+(tp>=130?1:0)+(tp<40?0.5:0);}
 function hardOf(o,span){return (+o.measures||0)>80||(+o.tempo||0)>=130||span>=19;}
 /* 성별이 맞는 곡: voice에 이 파트가 있고 다른 성별 성부가 하나도 없음(예: 테너 → ['tenor','baritone']) */

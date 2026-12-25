@@ -266,6 +266,11 @@ class Analyzer{
         const odd=Math.max(pk(1.5*f0),pk(2.5*f0)),even=Math.max(pk(f0),pk(2*f0));
         /* bc-final E6: 문턱 −20 → −12 dB. 알토 A3(220 Hz) 비브라토 소리가 한 번 110 Hz로 내려가면 옥타브 이어 붙이기 때문에 계속 110으로 남아 '판정 쉼'이 났다 */
         if(odd>even-12){f0=f0/2;tau=tau*2;out.lowFix=1;}}}
+    /* bc-68: 여성 높은 음(도♯5~)의 눌린 소리는 둘째 배음이 세어 한 옥타브 위(1000~1500 Hz)로 읽혔음 — 두 배 주기의 봉우리가 더 높고(+0.025),
+       반 음높이의 기본음이 스펙트럼에 실제로 보일 때(−24 dB 안)만 내린다. 진짜 높은 음은 그 자리가 −40 dB 아래(합성 시험) */
+    if(clar>=0.6&&f0>=1000&&f0<=1500&&2.1*tau<tMax){let T=Math.round(2*tau),w=Math.ceil(0.06*tau);for(let k=Math.round(2*tau)-w;k<=2*tau+w;k++)if(ns[k]>ns[T])T=k;const [t2,c2]=refine(T);
+      if(c2>clar+0.025){const bh=this.binHz,pk=f=>{const b=Math.round(f/bh);let v=-200;for(let k=Math.max(1,b-1);k<=Math.min(N/2-1,b+1);k++)if(mag[k]>v)v=mag[k];return v;};
+        if(pk(sr/t2)>pk(f0)-24){tau=t2;clar=c2;f0=sr/tau;out.hiFix=1;}}}
     if(clar<0.6||f0<55||f0>1500)return out;
     out.voiced=true;out.f0=f0;out.clarity=clar;out.hnr=10*Math.log10(clar/(1-clar));
     // 배음

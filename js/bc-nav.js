@@ -75,7 +75,9 @@
       var ts = document.querySelector('.v13t-sheet.on');
       if (ts) return function(){ var d = document.querySelector('.v13t-dim.on') || document.querySelector('.v13t-dim'); if (d) d.click(); };
       if (window.BCPrep && BCPrep.isOpen && BCPrep.isOpen()) return function(){ BCPrep.close(); };
+      if (cur() === 'onboard' && window.BCOnboard13 && BCOnboard13.back && BCOnboard13.back(false)) return function(){ BCOnboard13.back(true); }; // bc-68: 첫 화면에서 폰 뒤로 = 앞 단계
       if (cur() === 'me' && ME.open) return meClose;
+      if (cur() === 'done' && window.bcLessonTab === 'practice') return function(){ if (typeof window.show === 'function') window.show('practice'); }; // bc-68: 연습에서 연 숨 쉬기의 완료 화면에서 뒤로 = 연습
       if (window.BCClose13 && BCClose13.want && BCClose13.want()) return function(){ BCClose13.go(); };
     } catch(e){}
     return null;
@@ -117,11 +119,12 @@
     MF.busy = true; MF.tried++; MF.quiet = true;
     try { var G = window.BCMicGate; if (G && G.autoSheet && !G._bcq){ var _as = G.autoSheet; G._bcq = 1; G.autoSheet = function(){ if (MF.quiet) return; return _as.apply(this, arguments); }; } } catch(e0){}
     var p; try { if (byUser) M.userAsk = true; p = M.start(); M.userAsk = false; } catch(e){ M.userAsk = false; MF.busy = false; return; } /* 3차 리뷰 E5 */
+    var n0 = M.nst; /* bc-68: 묻는 사이 다른 화면이 마이크를 켰는지(MIC.start 횟수) */
     Promise.resolve(p).then(function(ok){
       MF.busy = false; setTimeout(function(){ MF.quiet = false; }, 400);
       if (ok){ MF.ok = true; mfBand(false);
         /* 그 사이 다른 화면이 마이크를 쓰기 시작했으면(듣는 곳이 있으면) 끄지 않음 */
-        try { if (M.on && !(M.cbs && M.cbs.length)) M.stop(); } catch(e1){}
+        try { if (M.on && M.nst === n0 && !(M.cbs && M.cbs.length)) M.stop(); /* bc-68: 소리 내기처럼 콜백 없이 쓰는 곳도 있어 횟수로 봄 */ } catch(e1){}
       } else if (byUser || MF.gesture) mfBand(true);
     }, function(){ MF.busy = false; MF.quiet = false; if (byUser || MF.gesture) mfBand(true); });
   }
@@ -184,12 +187,13 @@
     function alive(){ try { return tok === CNT.tok && (!o.alive || o.alive()); } catch(e){ return false; } }
     function wait(fn){ /* 안내 목소리가 끝난 뒤에 시작(겹치지 않게) */
       var t0 = Date.now(); (function w(){ if (!alive()){ cntHide(); return; } var sp = false; try { sp = !!(window.BCTTS && BCTTS.speaking && BCTTS.speaking()) || !!(window.speechSynthesis && speechSynthesis.speaking); } catch(e){}
-        if (sp && Date.now() - t0 < 8000){ CNT.tm = setTimeout(w, 150); return; } fn(); })(); }
+        if (document.hidden || (sp && Date.now() - t0 < 8000)){ CNT.tm = setTimeout(w, 150); return; } fn(); })(); }
     CNT.on = true;
     wait(function(){
       el.classList.add('on');
       if (o.midi != null) try { if (typeof ensureCtx === 'function') ensureCtx(); BCSound.piano.note(o.midi, { dur:beat * 2.6, vel:0.7 }); } catch(e){}
       (function step(){ if (!alive()){ cntHide(); return; }
+        if (document.hidden){ n = 3; b.className = ''; b.textContent = ''; CNT.tm = setTimeout(step, 300); return; } /* bc-68: 세는 중에 앱을 가리면 기다렸다가, 돌아오면 3부터 다시(숨은 채 마이크가 켜지고 녹음되던 것) */
         if (n > 0){ b.textContent = String(n); b.className = ''; void b.offsetWidth; b.className = 'tick'; n--; CNT.tm = setTimeout(step, beat * 1000); return; }
         b.textContent = o.go || '부르세요'; b.className = 'go'; CNT.on = false;
         CNT.tm = setTimeout(function(){ if (tok === CNT.tok && CNT.el) CNT.el.classList.remove('on'); }, 600);

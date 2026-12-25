@@ -131,9 +131,17 @@ function levelText(){ try { var L = window.BCMic && BCMic.level ? BCMic.level() 
 function setTop(){
   var k = ORDER[S.step] || 0;
   for (var i = 0; i < dots.length; i++){ dots[i].classList.toggle('on', i === k); dots[i].classList.toggle('done', i < k); }
-  backB.style.visibility = (S.step === 'sex' || S.step === 'diagRun' || S.step === 'diagLoad' || S.step === 'diagDone') ? 'hidden' : 'visible';
+  backB.style.visibility = ((S.step === 'sex' && !hasProf()) || /* bc-68: 처음 설정 다시 하기에서는 뒤로(설정) */ S.step === 'diagRun' || S.step === 'diagLoad' || S.step === 'diagDone') ? 'hidden' : 'visible';
   skipB.style.visibility = S.step === 'sex' ? 'visible' : 'hidden';
   root.setAttribute('data-step', S.step);
+}
+function hasProf(){ try { return !!localStorage.getItem('bc3_profile'); } catch(e){ return false; } }
+/* bc-68: 화면의 뒤로 단추와 폰 뒤로 가기(js/bc-nav.js)가 같이 씀. 첫 설정의 첫 화면에서는 false */
+function goBack(run){
+  var st = S.step, to = st === 'part' || st === 'diagIntro' ? 'sex' : st === 'testIntro' || st === 'result' ? 'part' : st === 'testLo' ? 'testIntro' : st === 'testHi' ? 'testLo' : st === 'sex' ? (hasProf() ? 'me' : '') : 'diagIntro';
+  if (!to) return false;
+  if (run){ if (to === 'me') show('me'); else go(to); }
+  return true;
 }
 function go(step){
   clearTimers(); hush();
@@ -207,7 +215,7 @@ function testRun(which){
     if (f && f.voiced && f.f0 && !f.weak){
       var m = midiOf(f.f0); if (m < 30 || m > 96) return;
       if (T.skip < 8){ T.skip++; return; }
-      T[which].push(m); T.voiced += 0.05; T.last = now;
+      T[which].push(m); T.voiced += T.last && now - T.last < 250 ? Math.max(0.05, (now - T.last) / 1000) : 0.05; /* bc-68: 느린 휴대폰은 조각이 드물게 와서 실제 지난 시간으로 */ T.last = now;
       if (T.min == null || m < T.min) T.min = m; if (T.max == null || m > T.max) T.max = m;
       var n = $('v13obNote'), hz = $('v13obHz'), mk = $('v13obMark'), sp = $('v13obSpan'), bar = $('v13obBar');
       if (n) n.textContent = nmS(m);
@@ -232,7 +240,7 @@ function testRun(which){
   });
 }
 function pct(a, p){ if (!a.length) return null; var b = a.slice().sort(function(x, y){ return x - y; }); return b[Math.min(b.length - 1, Math.max(0, Math.round((b.length - 1) * p)))]; }
-R.testLo = function(){ T.lo = []; T.doneAuto = false; body.innerHTML = liveHtml('편한 낮은 음으로 “아—”', '피아노 음에서 시작해 천천히 내려가요. 다 내려가서 멈추면 넘어가요', 1); testRun('lo'); };
+R.testLo = function(){ T.lo = []; T.doneAuto = false; body.innerHTML = liveHtml('편한 낮은 음으로 <span style="white-space:nowrap">“아—”</span>', /* bc-68: 320 폭에서 “아 / —” 로 쪼개지던 것 */ '피아노 음에서 시작해 천천히 내려가요. 다 내려가서 멈추면 넘어가요', 1); testRun('lo'); };
 R.testHi = function(){ T.hi = []; T.doneAuto = false; body.innerHTML = liveHtml('이번엔 사이렌처럼 쭉 올라가요', '소리 지르지 말고, 편한 높은 음까지. 멈추면 결과가 나와요', 2); testRun('hi'); };
 function testNext(){
   if (S.step === 'testLo'){ go('testHi'); return; }
@@ -321,7 +329,7 @@ R.diagRun = function(){
     var on = !!(f && f.voiced && f.f0 && !f.weak);
     if (fig) fig.classList.toggle('sing', on);
     if (on){
-      D.voiced += 0.05; D.last = now;
+      D.voiced += D.last && now - D.last < 250 ? Math.max(0.05, (now - D.last) / 1000) : 0.05; D.last = now;/* bc-68 */
       var m = midiOf(f.f0), dn = $('v13obDNote'); if (dn) dn.textContent = showHz() ? nm(m) + ' · ' + Math.round(f.f0) + ' Hz' : ko(m);
       var hn = $('v13obDHint'); if (hn && hn.textContent) hn.textContent = '';
       if (ring) ring.style.strokeDashoffset = (C * (1 - Math.min(1, D.voiced / 5))).toFixed(1);
@@ -412,13 +420,7 @@ root.addEventListener('click', function(e){
   else if (a === 'testNext'){ testNext(); }
   else if (a === 'diagGo'){ go('diagRun'); }
   else if (a === 'finish'){ finish(); }
-  else if (a === 'back'){
-    var st = S.step;
-    if (st === 'part' || st === 'diagIntro') go('sex');
-    else if (st === 'testIntro' || st === 'result') go('part');
-    else if (st === 'testLo') go('testIntro');
-    else if (st === 'testHi') go('testLo');
-  }
+  else if (a === 'back'){ goBack(true); }
 });
 
 /* ---------- 화면 바뀔 때 ---------- */
@@ -438,7 +440,7 @@ document.addEventListener('visibilitychange', function(){ if (document.hidden &&
   /* bc-65: 돌아오면 멈춘 단계를 처음부터 다시 */ else if (!document.hidden && S.away){ var aw = S.away; S.away = ''; if (S.step === aw && typeof current !== 'undefined' && current === 'onboard') go(aw); } });
 
 go('sex');
-window.BCOnboard13 = { go:go, state:function(){ return S; }, classify:classify, finish:finish };
+window.BCOnboard13 = { go:go, back:goBack, /* bc-68 */ state:function(){ return S; }, classify:classify, finish:finish };
 })();
 
 /* =====================================================================
@@ -467,7 +469,7 @@ if (lvSec && lvSec.parentNode) lvSec.parentNode.insertBefore(sec, lvSec.nextSibl
 var dim = document.createElement('div'); dim.className = 'v13me-dim'; dim.setAttribute('aria-hidden', 'true');
 var sh = document.createElement('div'); sh.className = 'v13me-sheet'; sh.id = 'v13meSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', '내 연습 정보');
 sh.innerHTML = '<div class="v13me-grab" aria-hidden="true"></div><h2 class="v13me-h">주로 어디서 불러요?</h2><div class="v13me-g1"></div>' +
-  '<h2 class="v13me-h">신경 쓰이는 건 뭐예요?</h2><p class="v13me-sub">고르면 오늘 화면에 맞춤 레슨이 생겨요</p><div class="v13me-g2"></div>' +
+  '<h2 class="v13me-h">신경 쓰이는 건 뭐예요?</h2><p class="v13me-sub">고르면 ‘연습 더 보기’에 맞춤 레슨이 생겨요</p><div class="v13me-g2"></div>' +
   '<button type="button" class="v13me-done">다 골랐어요</button>';
 phone.appendChild(dim); phone.appendChild(sh);
 sh.querySelector('.v13me-g1').appendChild(groups[0]);

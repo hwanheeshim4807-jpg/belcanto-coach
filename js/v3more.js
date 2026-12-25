@@ -94,7 +94,7 @@ var BCTake={
     REC.sp.on(src);REC.src=src;REC.on=true;REC.t0=Date.now();return true;},
   /* 녹음 끝(재생 멈춤 stop과 이름이 겹쳐 덮이던 것을 finish로 나눔) */
   finish:function(){if(!REC.on)return null;REC.on=false;REC.sp.stop();
-    if(REC.stream)REC.stream.getTracks().forEach(function(t){t.stop();});REC.stream=null;
+    if(REC.stream)REC.stream.getTracks().forEach(function(t){t.stop();});REC.stream=null;REC.own=null;/* bc-68: 남아 있으면 다음 녹음이 다시 켠 마이크에 안 이어짐 */
     var n=REC.chunks.reduce(function(a,b){return a+b.length;},0),d=new Float32Array(n),o=0;REC.chunks.forEach(function(b){d.set(b,o);o+=b.length;});REC.chunks=null;
     return{id:'t'+REC.t0,t:REC.t0,sr:REC.sr,data:d,dur:n/REC.sr};},
   /* bc-67: 아직 오는 중인 소리까지 모두 받은 뒤 끝냄(끝부분이 잘리지 않게). 기다리는 사이 finish가 먼저 불렸으면 null.

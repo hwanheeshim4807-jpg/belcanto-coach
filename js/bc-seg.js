@@ -41,7 +41,7 @@
     absorb(S,function(s){return s.q==='bad'?MIN_BAD:MIN;},JOIN);sameQ(S,JOIN);
     return S.map(function(g,j){var I=issues(g),top=I[0],f=g.W.filter(function(w){return w.f0;})[0],k=g.q==='good'||!top?'good':top.k;
       var o={i:j+1,a:Math.round(g.a*10)/10,b:Math.round(g.b*10)/10,q:g.q,k:k,kind:KIND?KIND[k][1]:k,word:k==='good'?'좋은 소리':NAME[k],n:g.W.length,f0:f?f.f0:null,why:top?top.why:[],
-        marks:I.map(function(m){return{k:m.k,q:m.q,name:m.name,deg:m.deg,why:m.why,fix:FIX?FIX[m.k]:''};})};
+        marks:I.map(function(m){var x=FIX?FIX[m.k]:'';return{k:m.k,q:m.q,name:m.name,deg:m.deg,why:m.why,fix:typeof x==='function'?x(m.why):x};})};/* bc-68: 처방이 까닭에 따라 갈리는 종류(음 흔들림)는 함수 */
       o.title=o.word;o.fb=(g.q==='good'?(I.length?'대체로 좋아요 · ':'목 열림 · 고른 떨림'):'')+(I.length?I.map(function(m){return m.name+' '+m.deg;}).join(', '):'');
       o.label=o.a.toFixed(1)+'–'+o.b.toFixed(1)+'초';return o;});}
   /* ---------- 결과 화면: 소제목(좋은·애매한·나쁜 소리) 아래 짧은 카드 ---------- */

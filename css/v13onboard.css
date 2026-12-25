@@ -12,7 +12,7 @@
 .v13ob-dots i{ width:8px; height:8px; border-radius:9999px; background:#D1D6DB; transition:width .25s ease, background-color .25s ease; }
 .v13ob-dots i.done{ background:#09131F; }
 .v13ob-dots i.on{ width:24px; background:#09131F; }
-.v13ob-skip{ min-width:44px; min-height:44px; padding:0 4px; border:0; background:transparent; color:#8B95A1; font-size:15px; font-weight:600; margin-right:-4px; }
+.v13ob-skip{ min-width:44px; min-height:44px; padding:0 4px; border:0; background:transparent; color:#6B7280; font-size:15px; font-weight:600; margin-right:-4px; }/* bc-68 흰 바탕 글자 대비 */
 .v13ob-body{ flex:1; display:flex; flex-direction:column; min-height:0; }
 .v13ob-h{ margin:20px 0 0; font-size:28px; line-height:36px; font-weight:800; letter-spacing:-0.03em; color:#09131F; }
 .v13ob-h:focus{ outline:none; }
@@ -21,7 +21,7 @@
 .v13ob-k + .v13ob-h{ margin-top:4px; }
 .v13ob-acts{ margin-top:auto; padding-top:16px; display:flex; flex-direction:column; gap:8px; }
 .v13ob-main{ min-height:56px; border:0; border-radius:9999px; background:#09131F; color:#fff; font-size:18px; font-weight:700; }
-.v13ob-main:disabled{ background:#D1D6DB; color:#fff; }
+.v13ob-main:disabled{ background:#D1D6DB; color:#4E5968; } /* bc-68: 흰 글이 안 보이던 것 */
 .v13ob-sec{ min-height:48px; border:0; border-radius:9999px; background:#F2F4F6; color:#09131F; font-size:16px; font-weight:700; }
 .v13ob-link{ min-height:44px; border:0; background:transparent; color:#4E5968; font-size:16px; font-weight:600; }
 .v13ob-link.strong{ background:#09131F; color:#fff; border-radius:9999px; min-height:56px; font-size:18px; font-weight:700; }
@@ -43,7 +43,7 @@
 .v13ob-keys{ position:relative; display:flex; height:64px; border-radius:10px; overflow:hidden; box-shadow:inset 0 0 0 1px #D1D6DB; background:#fff; }
 .v13ob-keys i.w{ flex:1; position:relative; border-right:1px solid #E5E8EB; }
 .v13ob-keys i.w:last-of-type{ border-right:0; }
-.v13ob-keys i.w b{ position:absolute; left:2px; bottom:2px; font-size:14px; line-height:16px; font-weight:600; color:#8B95A1; font-style:normal; }
+.v13ob-keys i.w b{ position:absolute; left:2px; bottom:2px; font-size:14px; line-height:16px; font-weight:600; color:#6B7280; font-style:normal; }/* bc-68 대비 */
 .v13ob-keys .bk{ position:absolute; top:0; width:1.3%; height:58%; transform:translateX(-50%); background:#333D4B; border-radius:0 0 2px 2px; z-index:1; }
 .v13ob-mark{ position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px; border-radius:9999px; background:#FF8369; box-shadow:0 0 0 2px #fff; z-index:3; opacity:0; transition:left .08s linear; }
 .v13ob-mark.on{ opacity:1; }
@@ -194,3 +194,6 @@
 .v13ob-fig.m::before{ content:""; position:absolute; left:-4%; top:9%; width:27%; height:36%; z-index:1; pointer-events:none;
   background:radial-gradient(ellipse 62% 56% at 22% 50%, #EFE3D8 0%, #EFE3D8 62%, rgba(239,227,216,0) 100%); }
 .v13ob-fig .v13ob-load{ z-index:2; }
+
+/* bc-68: 건반 오른쪽 끝 ‘도6’ 글자가 잘리던 것 */
+.v13ob-keys i.w:nth-child(29) b{ left:auto; right:2px; }

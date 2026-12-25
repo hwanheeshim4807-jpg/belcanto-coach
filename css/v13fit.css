@@ -137,3 +137,9 @@ html[data-v13x]:not([data-v13x=""]) body .bcmic-toast.on:not(#_){
   #view-neck .pose-card .pose-sec{ font-size:26px !important; line-height:32px; }
   #view-neck .pose-card .pose-btn{ min-width:84px; }
 }
+
+/* bc-68: 낮은 가로(360 높이)에서 건반 아랫부분이 '부르기 시작' 밑으로 들어가 예시 듣기 줄·카드 위 여백만 줄임(건반 높이는 그대로) */
+@media (orientation:landscape) and (max-height:400px) and (max-width:1023px){
+  html body .phone #view-sound #toneCard:not(#_){ margin-top:2px !important; }
+  html body .phone #view-sound #toneCard .sr-exrow:not(#_){ margin:0 !important; }
+}
