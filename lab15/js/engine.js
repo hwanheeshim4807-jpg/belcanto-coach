@@ -356,6 +356,10 @@ function fillGaps(arr){ // null 보간
 }
 function medOf(fr,key){const v=fr.map(f=>f[key]).filter(v=>v!=null&&isFinite(v));return v.length?median(v):null}
 
+/* bc-70(사용자 12-25): 음을 크게 뛰었나 — 0.18초 이동 중앙값(떨림·한두 조각 튐을 눌러 줌)이 0.3초 안에 3반음 넘게 바뀌면 true.
+   뛴 앞뒤는 음높이가 달라 H1−H2가 저절로 바뀌므로 '음 끝에서 눌림'을 목 조임 근거로 쓰지 않는다(다른 조임 근거는 그대로). 떨림 섞인 3반음과 갈리게 문턱은 3.5 */
+function leapIn(fr,hop){const m=fr.map(f=>hzToMidi(f.f0)),W=Math.max(1,Math.round(0.08/hop)),L=Math.max(1,Math.round(0.3/hop));
+  const q=m.map((_,i)=>median(m.slice(Math.max(0,i-W),i+W+1)));for(let i=L;i<q.length;i++)if(Math.abs(q[i]-q[i-L])>3.5)return true;return false;}
 function summarize(frames,opt){
   const hop=opt.hop||0.02;
   const vIdx=[];frames.forEach((f,i)=>{if(f.voiced)vIdx.push(i)});
@@ -394,7 +398,7 @@ function summarize(frames,opt){
     const qd=Math.floor(dbs.length/4);if(qd>=5)s.levelDrop=mean(dbs.slice(3*qd))-mean(dbs.slice(qd,2*qd));
     /* bc-final H15 (적용안 F-2): 끝 1/3 대 앞 2/3 — H1−H2·크기·울림 변화(숨이 모자라 누르는 경로 찾기) */
     {const n3=Math.floor(sus.length/3);if(n3>=10){const A=sus.slice(0,2*n3),Z=sus.slice(2*n3),d=k=>{const a=medOf(A,k),z=medOf(Z,k);return a!=null&&z!=null?z-a:null;};
-      s.endH12=d('h1h2');s.endDb=d('db');s.endRing=d('ring');}}
+      s.endH12=d('h1h2');s.endDb=d('db');s.endRing=d('ring');s.leap=leapIn(sus,hop);}}
     const q=Math.floor(cents.length/4);
     if(q>=5){const mid=mean(cents.slice(q,3*q)),end=mean(cents.slice(3*q));s.endDrift=end-mid;}
     // 시작음
@@ -555,7 +559,7 @@ function diagnose(s,opt){
   {
     const ind=[];
     if(phon==='pressed')ind.push(PV&&PV.k==='pressed'?'조임 흔적 (알파비·맑기, 참고)':'눌린 발성 (H1−H2 음수)');
-    if(ev.endPress)ind.push('음 끝에서 눌림 (끝 1/3 H1−H2 하락)');
+    if(ev.endPress&&!s.leap)ind.push('음 끝에서 눌림 (끝 1/3 H1−H2 하락)');
     if(hardOnset)ind.push('딱딱한 시작음');
     if(vibState==='bleat')ind.push('빠르고 잘게 떨림');
     if(vibState==='straight')ind.push('비브라토 없음 (후두 고정)');
