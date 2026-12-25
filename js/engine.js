@@ -224,7 +224,7 @@ class Analyzer{
     // 음정은 짧은 창(N/2 ≈ 43ms)으로: 빠른 비브라토가 뭉개지지 않도록
     const P=N/2,off=N-P,re=this.re,im=this.im;re.fill(0);im.fill(0);let ep=0;
     for(let i=0;i<P;i++){re[i]=x[off+i];ep+=re[i]*re[i];}
-    fft(re,im);for(let k=0;k<2*N;k++){re[k]=re[k]*re[k]+im[k]*im[k];im[k]=0;}fft(re,im);
+    const pw=this.pw||(this.pw=new Float64Array(2*N));fft(re,im);for(let k=0;k<2*N;k++){pw[k]=re[k]=re[k]*re[k]+im[k]*im[k];im[k]=0;}fft(re,im);
     const tMax=this.tMax,ns=this.nsdf;let m=2*ep;
     for(let t=0;t<=tMax+1;t++){if(t>0)m-=x[off+t-1]**2+x[off+P-t]**2;ns[t]=m>0?(re[t]/(2*N))*2/m:0;}
     const tMin=Math.floor(sr/1500);const peaks=[];let pos=false,cT=-1,cV=-1;
@@ -234,14 +234,33 @@ class Analyzer{
     if(pos&&cT>=tMin&&cT<tMax)peaks.push([cT,cV]);
     if(!peaks.length)return out;
     const mx=Math.max(...peaks.map(p=>p[1]));let pk=peaks.find(p=>p[1]>=0.88*mx);
+    /* bc-70(12-25): '이·에'처럼 F1이 낮고 울림대(2~4 kHz) 배음 하나가 아주 센 소리는, 그 배음의 잔물결 때문에 진짜 주기의 3/4·4/5·2/3 자리(4~8반음 위)가 먼저 잡힌다.
+       진짜 음이면 그 높이에 기본음이 있어야 한다. 고른 높이에는 배음이 없고(20 dB 넘게 약함), 비슷하게 잘 맞는 더 긴 주기에는 뚜렷한 기본음이 있으면 그쪽을 쓴다.
+       잰 값: 틀리게 읽은 자리 −55~−90 dB, 진짜 기본음 −16~−29 dB. 200 Hz 아래(전기 웅웅 소리·배음이 촘촘한 낮은 음)는 건드리지 않음 */
+    if(pk[1]>=0.6){const bh=this.binHz,at=f=>{const b=Math.round(f/bh);return b+1<N/2?Math.max(mag[b-1],mag[b],mag[b+1]):-200;};
+      const fc=sr/pk[0],v0=pk[1],cs=[];let bv=at(fc)+20,bf=0;for(const p of peaks){const fp=sr/p[0];if(fp<150)break;if(p[1]>=0.6){cs.push(p);if(fp>=200&&p[1]>=v0-0.03){const v=at(fp);if(v>bv){bv=v;bf=fp;}}}}
+      /* 잔물결이 촘촘하면 옆 봉우리도 같은 배음 자락에 걸리므로, 스펙트럼에서 잰 기본음 높이에 가장 가까운 봉우리로 고른다 */
+      if(bf){let k=Math.round(bf/bh);for(let n=0;n<6&&k>1&&k<N/2-2;n++){if(mag[k+1]>mag[k])k++;else if(mag[k-1]>mag[k])k--;else break;}
+        const a=mag[k-1],b=mag[k],c=mag[k+1],dn=a-2*b+c,f1=(k+(dn?(a-c)/(2*dn):0))*bh;let bd=9,q=null;for(const p of cs){const d=Math.abs(Math.log(sr/p[0]/f1));if(d<bd){bd=d;q=p;}}
+        /* 그 2·3배 주기가 더 뚜렷하면(기본음이 약하고 둘째·셋째 배음이 센 낮은 소리 — 옛 녹음·휴대폰) 고른 것이 배음이므로 여기서는 손대지 않음 */
+        if(!peaks.some(p=>{const r=p[0]/q[0],n=Math.round(r);return (n===2||n===3)&&Math.abs(r-n)<0.05*n&&p[1]>q[1]+0.02;}))pk=q;}}
+    /* bc-70(12-25) 낮은 소리의 '이·에': 떨림이 있으면 3 kHz 배음이 한 주기 뒤에 어긋나 진짜 주기의 봉우리가 낮아지고, 700 Hz 위의 엉뚱한 잔물결이 잡힌다.
+       그 높이에 배음이 없으면(1 kHz 아래 가장 센 배음보다 25 dB 넘게 약함) 1 kHz 아래 배음만으로 자기상관을 다시 재서 주기를 고른다. 맑기 값은 원래 것을 그대로 둔다. 70 Hz 아래로 나오면 전기 웅웅거림이라 하지 않는다 */
+    let clar0=0;if(pk[1]>=0.6&&sr/pk[0]>700){const bh=this.binHz,b0=Math.round(sr/pk[0]/bh);let lm=-200;for(let k=Math.ceil(60/bh);k*bh<1000;k++)if(mag[k]>lm)lm=mag[k];
+      if(Math.max(mag[b0-1],mag[b0],mag[b0+1])<lm-25){const bw=sr/(2*N);for(let k=0;k<=N;k++){const f=k*bw,w=f<=900?1:f>=1300?0:0.5+0.5*Math.cos(Math.PI*(f-900)/400),v=pw[k]*w;re[k]=v;if(k&&k<N)re[2*N-k]=v;}im.fill(0);fft(re,im);
+        const r0=re[0],L=[];if(r0>0){const n2=t=>re[t]/r0/(1-t/P);let up=false,bT=-1,bV=-1;for(let t=1;t<=tMax;t++){const v=n2(t);if(!up&&v>0&&n2(t-1)<=0){up=true;bT=bV=-1;}if(up){if(v>bV){bV=v;bT=t;}if(v<=0){if(bT>=tMin)L.push([bT,bV]);up=false;}}}if(up&&bT>=tMin&&bT<tMax)L.push([bT,bV]);
+          if(L.length){const lx=Math.max(...L.map(p=>p[1])),q=L.find(p=>p[1]>=0.88*lx);if(q[1]>=0.6&&q[0]>1.3*pk[0]&&sr/q[0]>=70){clar0=pk[1];pk=q;for(let t=1;t<=tMax+1;t++)ns[t]=n2(t);}}}}}
     // (아래 두 바로잡기는 원래 '소리 있음'으로 판정될 프레임(0.6 이상)에만: 소리 없던 프레임을 새로 살리지 않음)
     // 높은 포먼트(에·이의 2~3 kHz)가 강하면 주기 봉우리가 잔물결로 쪼개져, 진짜 주기보다 조금 앞의 잔봉우리가 먼저 잡힘(1~3반음 높게).
     // 1) 잔물결: 800 Hz 아래에서, 고른 것보다 조금 긴 주기(1.3배까지: 4도 아래와 겹치지 않게) 잔봉우리 중 뚜렷하게(0.06 넘게) 더 높은 것이 있으면 그것을 씀
-    {const t0=pk[0];if(sr/t0<800&&pk[1]>=0.6)for(const p of peaks){const q=p[0]/t0;if(q>1&&q<=1.3&&p[1]>pk[1]+0.06)pk=p;}}
+    if(!clar0){const t0=pk[0];if(sr/t0<800&&pk[1]>=0.6){for(const p of peaks){const q=p[0]/t0;if(q>1&&q<=1.3&&p[1]>pk[1]+0.06)pk=p;}
+      /* bc-70: 차이가 작아도(0.015) 스펙트럼에서 잰 기본음에 더 가까운 옆 봉우리면 그것 — 낮은 '이'가 1~2반음 높게 읽히던 것 */
+      const bh=this.binHz;const k0=Math.round(sr/pk[0]/bh),kw=Math.min(4,Math.floor(0.25*k0));let k=k0;for(let j=Math.max(2,k0-kw);j<=k0+kw;j++)if(mag[j]>mag[k])k=j;
+      const a=mag[k-1],b=mag[k],c=mag[k+1],dn=a-2*b+c,f1=(k+(dn?(a-c)/(2*dn):0))*bh,ds=p=>Math.abs(Math.log(sr/p[0]/f1));const t1=pk[0];for(const p of peaks){const q=p[0]/t1;if(q>0.77&&q<=1.3&&p[1]>pk[1]+0.015&&ds(p)<ds(pk))pk=p;}}}
     // 2) 비브라토가 섞여 진짜 주기 봉우리가 낮아지면 포먼트 잔봉우리(아주 짧은 주기)가 대신 잡히기도 함. 처음 잡은 높이가 1300~1500 Hz라
     //    노래 음높이일 수 없을 때만, 3.5배 이상 긴 주기의 쓸 만한 봉우리(0.6 이상)를 스펙트럼 배음 6개가 30% 넘게 더 잘 맞으면 그것으로 바꿈.
     //    1500 Hz를 넘으면 원래대로 '소리 없음' 처리. 5도·옥타브 아래는 아래의 옥타브 바로잡기에 맡김
-    {const t0=pk[0];if(sr/t0>1300&&sr/t0<=1500&&pk[1]>=0.6){const cand=peaks.filter(p=>p[0]>=3.5*t0&&p[1]>=0.6&&p[1]>=0.6*mx);
+    {const t0=pk[0];if(!clar0&&sr/t0>1300&&sr/t0<=1500&&pk[1]>=0.6){const cand=peaks.filter(p=>p[0]>=3.5*t0&&p[1]>=0.6&&p[1]>=0.6*mx);
       if(cand.length){const bh=this.binHz,hs=f=>{let s=0;for(let h=1;h<=6;h++){const b=Math.round(h*f/bh);if(b+1>=N/2)break;s+=Math.pow(10,Math.max(mag[b-1],mag[b],mag[b+1])/20)/Math.sqrt(h);}return s;};
         const s0=hs(sr/t0)*1.3;let best=s0,bp=null;for(const p of cand){const v=hs(sr/p[0]);if(v>best){best=v;bp=p;}}if(bp)pk=bp;}}}
     const refine=t0=>{let t=Math.round(t0);for(let k=Math.max(2,t-2);k<=Math.min(tMax,t+2);k++)if(ns[k]>ns[t])t=k;
@@ -253,7 +272,9 @@ class Analyzer{
          같은 쪽 튐이 4프레임까지만 '튐'으로 고치고, 5프레임째도 이어지면 진짜 도약으로 받아들인다(octN = 이어서 고친 횟수).
          단 다른 옥타브의 주기 증거가 지금 것보다 뚜렷하게 더 세면(위로 튐: 2τ가 +0.02 넘게 높음 = 홀수 배음이 있는 진짜 낮은 음 / 아래로 튐: τ/2가 −0.02 안쪽 = 반 주기로도 똑같이 되풀이) 계속 고친다 */
       let fx=0;
-      if(Math.abs(jump-1200)<90&&tau*2<=tMax){const [t2,c2]=refine(tau*2);if(c2>0.8*clar){fx=-1;if(c2>clar+0.02||(this.octD===-1?this.octN:0)<4){tau=t2;clar=c2;f0=sr/tau;out.octFix=-1;}}}
+      /* bc-70: 한 옥타브 아래로 되돌리려면 그 낮은 음의 배음(½·1½ 자리)이 조금이라도 보여야 한다(30 dB 안) — 숨 섞인 시작에서 한 번 낮게 읽히면 0.1초쯤 끌려가던 것. 200 Hz 아래는 배음이 촘촘해 예전대로 */
+      const half=f=>{if(f<200)return true;const bh=this.binHz,g=x=>{const b=Math.round(x/bh);return Math.max(mag[b-1],mag[b],mag[b+1]);};return Math.max(g(f/2),g(1.5*f))>g(f)-30;};
+      if(Math.abs(jump-1200)<90&&tau*2<=tMax){const [t2,c2]=refine(tau*2);if(c2>0.8*clar&&half(f0)){fx=-1;if(c2>clar+0.02||(this.octD===-1?this.octN:0)<4){tau=t2;clar=c2;f0=sr/tau;out.octFix=-1;}}}
       else if(Math.abs(jump+1200)<90&&tau/2>=tMin){const [t2,c2]=refine(tau/2);if(c2>0.8*clar){fx=1;if(c2>=clar-0.02||(this.octD===1?this.octN:0)<4){tau=t2;clar=c2;f0=sr/tau;out.octFix=1;}}}
       if(fx&&out.octFix){this.octN=(this.octD===fx?(this.octN||0):0)+1;this.octD=fx;}else{this.octN=0;this.octD=0;}}
     else{this.octN=0;this.octD=0;}
@@ -266,11 +287,14 @@ class Analyzer{
         const odd=Math.max(pk(1.5*f0),pk(2.5*f0)),even=Math.max(pk(f0),pk(2*f0));
         /* bc-final E6: 문턱 −20 → −12 dB. 알토 A3(220 Hz) 비브라토 소리가 한 번 110 Hz로 내려가면 옥타브 이어 붙이기 때문에 계속 110으로 남아 '판정 쉼'이 났다 */
         if(odd>even-12){f0=f0/2;tau=tau*2;out.lowFix=1;}}}
+    /* bc-70: 260~1000 Hz에도 같은 일(조인 '에·오' 59~61, 둘째 배음이 센 낮은 음) — 여기서는 더 뚜렷할 때(+0.05)와 1½ 자리 배음까지 보일 때만, 그리고 바로 앞 음이 이미 그 높이로 이어지고 있지 않을 때만(노래 도중 오르내리면 음 이탈로 보임) */
     /* bc-68: 여성 높은 음(도♯5~)의 눌린 소리는 둘째 배음이 세어 한 옥타브 위(1000~1500 Hz)로 읽혔음 — 두 배 주기의 봉우리가 더 높고(+0.025),
        반 음높이의 기본음이 스펙트럼에 실제로 보일 때(−24 dB 안)만 내린다. 진짜 높은 음은 그 자리가 −40 dB 아래(합성 시험) */
-    if(clar>=0.6&&f0>=1000&&f0<=1500&&2.1*tau<tMax){let T=Math.round(2*tau),w=Math.ceil(0.06*tau);for(let k=Math.round(2*tau)-w;k<=2*tau+w;k++)if(ns[k]>ns[T])T=k;const [t2,c2]=refine(T);
-      if(c2>clar+0.025){const bh=this.binHz,pk=f=>{const b=Math.round(f/bh);let v=-200;for(let k=Math.max(1,b-1);k<=Math.min(N/2-1,b+1);k++)if(mag[k]>v)v=mag[k];return v;};
-        if(pk(sr/t2)>pk(f0)-24){tau=t2;clar=c2;f0=sr/tau;out.hiFix=1;}}}
+    if(clar>=0.6&&f0>=260&&f0<=1500&&2.1*tau<tMax){let T=Math.round(2*tau),w=Math.ceil(0.06*tau);for(let k=Math.round(2*tau)-w;k<=2*tau+w;k++)if(ns[k]>ns[T])T=k;const [t2,c2]=refine(T);
+      /* tooth: 그 자리에 진짜 배음 봉우리가 있나(곁의 반주·잡음 언덕이 아니라) */
+      if(c2>clar+(f0<1000?0.05:0.025)){const bh=this.binHz,tooth=f=>{const c=f/bh,w=Math.max(1.2,0.025*c);for(let k=Math.max(2,Math.ceil(c-w));k<=c+w&&k<N/2-1;k++)if(mag[k]>=mag[k-1]&&mag[k]>=mag[k+1]&&mag[k]>pk(f0)-24)return true;return false;},pk=f=>{const b=Math.round(f/bh);let v=-200;for(let k=Math.max(1,b-1);k<=Math.min(N/2-1,b+1);k++)if(mag[k]>v)v=mag[k];return v;};
+        if(pk(sr/t2)>pk(f0)-24&&(f0>=1000||(!out.lowFix&&!(this.pf&&Math.abs(1200*Math.log2(f0/this.pf))<150)&&tooth(f0/2)&&tooth(1.5*f0)))){tau=t2;clar=c2;f0=sr/tau;out.hiFix=1;}}}
+    if(clar0)clar=clar0;
     if(clar<0.6||f0<55||f0>1500)return out;
     out.voiced=true;out.f0=f0;out.clarity=clar;out.hnr=10*Math.log10(clar/(1-clar));
     // 배음
@@ -356,6 +380,10 @@ function fillGaps(arr){ // null 보간
 }
 function medOf(fr,key){const v=fr.map(f=>f[key]).filter(v=>v!=null&&isFinite(v));return v.length?median(v):null}
 
+/* bc-70(사용자 12-25): 음을 크게 뛰었나 — 0.18초 이동 중앙값(떨림·한두 조각 튐을 눌러 줌)이 0.3초 안에 3반음 넘게 바뀌면 true.
+   뛴 앞뒤는 음높이가 달라 H1−H2가 저절로 바뀌므로 '음 끝에서 눌림'을 목 조임 근거로 쓰지 않는다(다른 조임 근거는 그대로). 떨림 섞인 3반음과 갈리게 문턱은 3.5 */
+function leapIn(fr,hop){const m=fr.map(f=>hzToMidi(f.f0)),W=Math.max(1,Math.round(0.08/hop)),L=Math.max(1,Math.round(0.3/hop));
+  const q=m.map((_,i)=>median(m.slice(Math.max(0,i-W),i+W+1)));for(let i=L;i<q.length;i++)if(Math.abs(q[i]-q[i-L])>3.5)return true;return false;}
 function summarize(frames,opt){
   const hop=opt.hop||0.02;
   const vIdx=[];frames.forEach((f,i)=>{if(f.voiced)vIdx.push(i)});
@@ -394,7 +422,7 @@ function summarize(frames,opt){
     const qd=Math.floor(dbs.length/4);if(qd>=5)s.levelDrop=mean(dbs.slice(3*qd))-mean(dbs.slice(qd,2*qd));
     /* bc-final H15 (적용안 F-2): 끝 1/3 대 앞 2/3 — H1−H2·크기·울림 변화(숨이 모자라 누르는 경로 찾기) */
     {const n3=Math.floor(sus.length/3);if(n3>=10){const A=sus.slice(0,2*n3),Z=sus.slice(2*n3),d=k=>{const a=medOf(A,k),z=medOf(Z,k);return a!=null&&z!=null?z-a:null;};
-      s.endH12=d('h1h2');s.endDb=d('db');s.endRing=d('ring');}}
+      s.endH12=d('h1h2');s.endDb=d('db');s.endRing=d('ring');s.leap=leapIn(sus,hop);}}
     const q=Math.floor(cents.length/4);
     if(q>=5){const mid=mean(cents.slice(q,3*q)),end=mean(cents.slice(3*q));s.endDrift=end-mid;}
     // 시작음
@@ -555,7 +583,7 @@ function diagnose(s,opt){
   {
     const ind=[];
     if(phon==='pressed')ind.push(PV&&PV.k==='pressed'?'조임 흔적 (알파비·맑기, 참고)':'눌린 발성 (H1−H2 음수)');
-    if(ev.endPress)ind.push('음 끝에서 눌림 (끝 1/3 H1−H2 하락)');
+    if(ev.endPress&&!s.leap)ind.push('음 끝에서 눌림 (끝 1/3 H1−H2 하락)');
     if(hardOnset)ind.push('딱딱한 시작음');
     if(vibState==='bleat')ind.push('빠르고 잘게 떨림');
     if(vibState==='straight')ind.push('비브라토 없음 (후두 고정)');

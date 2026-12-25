@@ -107,7 +107,7 @@ MIC.gen=0;MIC.nst=0;MIC.start=function(opts){var want=micNorm(opts);MIC.nst++;/*
   if(MIC.on){if(micLive()&&(!opts||micKey(want)===MIC.optKey))return Promise.resolve(true);
     /* 트랙이 끊겼거나 다른 제약(예: 노래방 echoCancellation)을 원함: 끄고 다시 켬. 듣던 콜백은 그대로 이어 줌 */
     var keep=MIC.cbs.slice();MIC.stop();return MIC.start(opts).then(function(ok){if(ok)keep.forEach(function(cb){if(MIC.cbs.indexOf(cb)<0)MIC.cbs.push(cb);});return ok;});}
-  if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */return MIC.pending.then(function(){return MIC.start(opts);});}
+  if(MIC.pending){if(MIC.pgen===MIC.gen)return MIC.pending;/* 켜는 중에 멈췄다가 다시 켬: 앞 요청이 끝난 뒤 새로 켬 */var g1=MIC.gen;return MIC.pending.then(function(){return g1===MIC.gen?MIC.start(opts):false;});/* bc-70: 기다리는 사이 또 멈췄으면(화면을 떠남) 켜지 않음 — 마이크가 켜진 채 남던 것 */}
   MIC.pgen=MIC.gen;MIC.pending=MIC._start(opts).then(function(r){MIC.pending=null;return r;},function(e){MIC.pending=null;console.warn(e);return false;});return MIC.pending;};
 /* 고침 12-22: 분석 연결(소스·분석기·원본 모으기)을 한 곳에서 만듦 — 켤 때(_start)와 오디오를 새로 만들었을 때(regraph) 같이 씀 */
 function micGraph(c){if(MIC.sp){MIC.sp.stop();try{MIC.src.disconnect();}catch(e){}}
@@ -1207,7 +1207,7 @@ function parseXML(txt,name){var x=new DOMParser().parseFromString(txt,'applicati
           if(!chord){last[v]=beat;beat+=d;}}});
       if(beat<mStart)beat=mStart;});
     Object.keys(by).forEach(function(k){var a=by[k];if(!a.length)return;var avg=a.reduce(function(s,n){return s+n.m;},0)/a.length;
-      tracks.push({id:k,name:pname,notes:a,avg:avg,piano:/piano|pianoforte|klavier|organ|keyboard|피아노|반주/i.test(pname),lyr:a.some(function(n){return n.lyr;})});});});
+      tracks.push({id:k,name:pname,notes:a,avg:avg,piano:/piano|pianoforte|klavier|organ|keyboard|harpsichord|cembalo|clavecin|하프시코드|피아노|반주/i.test(pname),lyr:a.some(function(n){return n.lyr;})});});});
   if(!tracks.length)throw new Error('악보에 음표가 없어요');
   var vocal=tracks.filter(function(t){return !t.piano;}).sort(function(a,b){return b.avg-a.avg;});
   var parts={};
@@ -1219,6 +1219,8 @@ function parseXML(txt,name){var x=new DOMParser().parseFromString(txt,'applicati
   return{title:title,bpm:bpm||80,beats:beats,tracks:tracks,parts:parts,dyns:dyns,end:end,hasPiano:tracks.some(function(t){return t.piano;})};}
 
 /* 마스터 팁: 악보에서 읽은 것(셈여림·가장 높은 음·긴 음·큰 도약)으로 부분마다 — 거장 녹음은 쓰지 않음(저작권) */
+/* bc-70: 노래 줄이 하나뿐인 곡인가(몇 음짜리 덧음·Ossia 줄은 세지 않음 — v3karaoke parse와 같게) */
+function oneVoice(sc){var v=sc.tracks.filter(function(t){return !t.piano&&!/ossia/i.test(t.name);}),mx=v.reduce(function(a,t){return Math.max(a,t.notes.length);},0);return v.filter(function(t){return t.notes.length>=mx*0.3;}).length===1;}
 function sectionsOf(sc,partName){var tr=sc.parts[partName]||sc.tracks[0],per=sc.beats*4,n=Math.max(1,Math.ceil(sc.end/per)),out=[];
   var hi=Math.max.apply(null,tr.notes.map(function(x){return x.m;}));
   for(var i=0;i<n;i++){var a=i*per,b=a+per,ns=tr.notes.filter(function(x){return x.b>=a&&x.b<b;}),dy=sc.dyns.filter(function(d){return d.b>=a&&d.b<b;}).map(function(d){return d.k;});
@@ -1261,7 +1263,7 @@ document.querySelectorAll('.part-btn').forEach(function(b){b.addEventListener('c
 var _startSongDemo=window.startSong,_stopSong=window.stopSong;
 window.startSong=function(){if(!SONG.score){pickScore();return;}window.stopSong();resetSongFeedback();
   var sc=SONG.score,mine=sc.parts[partVal]||sc.tracks[0],voice=PART_V[partVal]||'tenor',spb=60/sc.bpm,secs=sectionsOf(sc,partVal);
-  SONG.on=true;SONG.oct8=!!({'테너':1,'바리톤':1,'베이스':1}[partVal]&&mine.avg>=57);var tok=SONG.tok=(SONG.tok||0)+1;SONG.secs=secs;SONG.mine=mine;SONG.idx=-1;SONG.hits=secs.map(function(){return{n:0,ok:0,press:0};});SONG.tot=sc.end*spb;
+  SONG.on=true;SONG.oct8={'테너':1,'바리톤':1,'베이스':1}[partVal]?(mine.avg>=57?-12:0):(mine.avg<57&&oneVoice(sc)?12:0);/* bc-70: 여자 파트의 남자 독창곡은 한 옥타브 위(v3karaoke pickPart와 같은 규칙) */var tok=SONG.tok=(SONG.tok||0)+1;SONG.secs=secs;SONG.mine=mine;SONG.idx=-1;SONG.hits=secs.map(function(){return{n:0,ok:0,press:0};});SONG.tot=sc.end*spb;
   ctaBtn.textContent='반주 멈추기';ctaBtn.classList.add('weak');$('songSay').textContent=partVal+' 파트를 따라 불러요. 팁을 보면서요.';
   var c=ensureCtx(),go=function(){if(!SONG.on||tok!==SONG.tok)return;/* 불러오는 사이 멈췄거나 다시 시작했으면 무시 */clearInterval(SONG.iv);var t0=c.currentTime+0.4;SONG.t0=t0;SONG.ctxT0=t0;
     /* 반주: 피아노 파트가 있으면 그것, 없으면 내 파트를 뺀 다른 파트 — 내 파트는 피아노로 작게 + 원하면 목소리 */
@@ -1284,7 +1286,7 @@ function songFrame(){if(!SONG.on)return;var c=S.ctx,el=c.currentTime-SONG.t0,sc=
       if(n&&f&&f.voiced&&(!SONG.lastF||SONG.lastF!==f)){SONG.lastF=f;
         /* 리뷰 F3(노래방과 같게, 12-11): 옥타브를 접지 않음. 내 파트가 실제로 부를 높이(남자 파트가 높은음자리로 적혀 있으면 한 옥타브 아래)와의 실제 반음 차이.
            ±0.5반음 = 맞음, ±3반음 넘으면(옥타브 위·아래 포함) '다른 음'으로 따로 세어 높다·낮다 평균에서 뺌 */
-        var d=69+12*Math.log2(f.f0/440)-(n.m+(SONG.oct8?-12:0)),H=SONG.hits[i];H.n++;if(Math.abs(d)<=0.5)H.ok++;
+        var d=69+12*Math.log2(f.f0/440)-(n.m+(SONG.oct8||0)),H=SONG.hits[i];H.n++;if(Math.abs(d)<=0.5)H.ok++;
         if(Math.abs(d)>3)H.far=(H.far||0)+1;else{H.near=(H.near||0)+1;H.dev=(H.dev||0)+d;}}}}
   SONG.raf=requestAnimationFrame(songFrame);}
 function songEnd(){var sc=SONG.score;SONG.on=false;clearInterval(SONG.iv);cancelAnimationFrame(SONG.raf);var mic=SONG.mic;MIC.stop();

@@ -58,6 +58,10 @@ html body .phone #view-neck #bcPrep .bcp-list .bcp-knowrow.bcp-knowrow{ backgrou
   .phone.fb6v #view-voice #voiceCard .anat-wrap{ width:calc(100% + 24px) !important; max-width:none !important; margin-left:-12px !important; margin-right:-12px !important; }
   .phone.fb6v #view-voice:not(.reviewing) .xr-host{ height:min(max(230px, calc(100dvh - 374px - var(--bcsa))), calc((100vw - 16px) * 1.265)); }
 }
+/* bc-70: 낮은 세로 화면(320×568·360×560 등)은 위의 230px 바닥값 때문에 음 이름·막대가 '그만 부르기' 밑으로 숨었음 — 그림을 남는 높이만큼만 */
+@media (orientation:portrait) and (max-width:699px) and (max-height:603px){
+  .phone.fb6v #view-voice:not(.reviewing) .xr-host{ height:min(max(140px, calc(100dvh - 374px - var(--bcsa))), calc((100vw - 16px) * 1.265)); }
+}
 /* 부르는 동안에는 음 이름을 가리던 '사용법' 단추를 숨김(부르기 전에는 그대로) */
 body:has(.phone.fb6v.v13-singing) #bcptBtn.on{ display:none; }
 /* 준비: 동작 하나를 열면 고르기 타일은 숨김(타일로 바꾼 뒤 위에 남아 그림을 밀어내던 것) */

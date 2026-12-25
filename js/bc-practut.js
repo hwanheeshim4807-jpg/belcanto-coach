@@ -107,17 +107,33 @@
     if (!btn) return;
     var v = cur(), view = TUT[v] ? $('view-' + v) : null, on = false, rev = !!view && stayView(v, view);
     if (view && !isOpen() && (rev || (window.scrollY || 0) > 0)){
-      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res,.lx-res')), R = []; /* bc-68 */
+      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res,.lx-res' + pvSel())), R = []; /* bc-68 */
       for (var i = 0; i < L.length; i++) if (vis(L[i])){ var q = inPane(L[i], view, L[i].getBoundingClientRect()); if (q) R.push(q); }
       on = hit(R, r.left, r.top, r.width, r.height);
     }
     var to = on ? 'hidden' : ''; if (btn.style.visibility !== to) btn.style.visibility = to;
   }
+  /* bc-70: 낮은 세로 화면에서 밀면 떠 있는 ✕·‘사용법’ 뒤로 글·그림이 겹치던 것 — 윗줄에 화면과 같은 바탕 띠(안 밀었을 때는 없음). 부르기 화면은 css D8 */
+  function band(){
+    var el = $('bcptBand'), v = cur(), view = v ? $('view-' + v) : null, X = $('v13X');
+    var on = !!view && v !== 'voice' && window.innerHeight > window.innerWidth && (window.scrollY || 0) > 4 && !!X && vis(X);
+    var root = document.documentElement; root.classList.toggle('bc70-band', on);
+    if (!on){ if (el) el.style.display = 'none'; return; }
+    if (!el){ el = document.createElement('div'); el.id = 'bcptBand'; el.setAttribute('aria-hidden', 'true');
+      el.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:30;pointer-events:none;height:calc(58px + env(safe-area-inset-top,0px))'; document.body.appendChild(el); }
+    var c = '#fff';
+    for (var e = view; e; e = e.parentElement){ var b = getComputedStyle(e).backgroundColor; if (b && b !== 'transparent' && !/,\s*0\)$/.test(b)){ c = b; break; } }
+    if (el.style.backgroundColor !== c) el.style.backgroundColor = c; el.style.display = 'block';
+  }
+  window.addEventListener('scroll', band, { passive:true });
+  window.addEventListener('resize', band);
   var veilT = 0;
   window.addEventListener('scroll', function(){ if (!veilT && TUT[cur()]) veilT = requestAnimationFrame(function(){ veilT = 0; if ((window.scrollY || 0) > 0) veil(); else place(); /* 맨 위로 돌아오면 1초를 기다리지 않고 제자리로 */ }); }, { passive:true });
   function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; veil(); }
   /* 겹침 검사: 큰 단추·✕·단추·글·건반(아래 줄은 그림도). 자리를 한 번 재 두고 비교 */
-  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,.lx-res,#keyName,#krPv .kr-sm' /* bc-68: 후두 결과 카드도 덮지 않음 */ /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
+  /* bc-70: 좁은 세로 화면의 곡 화면 — ‘사용법’이 내 파트 악보 상자(#krPv)를 덮지 않게 그 상자도 겹침 검사에 넣음 */
+  function pvSel(){ return (window.innerWidth < 700 && window.innerHeight > window.innerWidth) ? ',#krPv' : ''; }
+  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,.lx-res,#keyName,#krPv .kr-sm' /* bc-68: 후두 결과 카드도 덮지 않음 */ /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas') + pvSel(), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
     for (k = 0; k < list.length; k++) a.push(list[k]);
     for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; var q = e.getBoundingClientRect(); if (k > 1 && !(q = inPane(e, view, q))) continue; if (sy && k > 1) q = { left:q.left, right:q.right, top:q.top + sy, bottom:q.bottom + sy }; out.push(q); } return out; }
   /* 3차: 위아래로 밀리는 판(가로의 녹음 결과) 안에서는 판에 보이는 만큼만 셈. 밀려 나가 안 보이면 null */
@@ -193,7 +209,7 @@
   /* 연습을 시작하면(큰 단추) 단추를 가리지 않게 안내를 닫음 */
   document.addEventListener('click', function(e){ var t = e.target; if (!t || !t.closest) return; if (t.closest('#ctaBtn') && isOpen() && !t.closest('#bcpt')) close(); }, true);
   window.addEventListener('resize', function(){ place(); if (isOpen()) go(ST.i); });
-  setInterval(function(){ if (!document.hidden) place(); }, 1000);
+  setInterval(function(){ if (!document.hidden){ place(); band(); } }, 1000);
   /* bc-67: 부르는 동안 숨었던 단추(bc-65.css .v13-singing)가 다시 나타날 때 — 화면이 그려지기 전에 자리부터 다시 재서, 부르는 동안의 자리에 잠깐 보이지 않게.
      부르기 결과가 열리고 닫힐 때도 같음. 부르는 동안에는 아무것도 안 함 */
   (function(){

@@ -64,3 +64,8 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
 @media (orientation:landscape) and (max-height:380px) and (max-width:1023px){
   html body .phone #view-theory .th-card[data-th] .bcard-th img{ object-position:50% 22% !important; }
 }
+/* bc-70: 태블릿 세로 — 이론 카드 두 열(세 줄)로 화면을 고르게 채움. 그림은 자르지 않고 정사각 통째로, 양옆은 카드 바탕색으로 */
+@media (orientation:portrait) and (min-width:700px){
+  html body .phone #view-theory .sess-list.bchas:not(#_):not(#__){ grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-template-rows:none !important; }
+  html body .phone #view-theory .bcard .bcard-im img{ inset:0 auto auto 50%; height:100%; width:auto; max-width:none; aspect-ratio:1; transform:translateX(-50%); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%); }
+}

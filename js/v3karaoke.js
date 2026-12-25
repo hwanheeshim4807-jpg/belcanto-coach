@@ -405,7 +405,7 @@ function parse(xmlText,name){
           var rest=!!el.querySelector('rest'),ev;
           if(chord&&arr.length&&Math.abs(arr[arr.length-1].pos-st)<1e-6&&!arr[arr.length-1].rest)ev=arr[arr.length-1];
           else{ev={pos:st,d:d,type:tx(el,'type'),dots:el.querySelectorAll('dot').length,rest:rest,mrest:rest&&(el.querySelector('rest').getAttribute('measure')==='yes'||!tx(el,'type')),heads:[],beam:'',beam2:'',lyr:{}};arr.push(ev);
-            var bm=el.querySelector('beam[number="1"]')||el.querySelector('beam');if(bm)ev.beam=bm.textContent.trim();var b2=el.querySelector('beam[number="2"]');if(b2)ev.beam2=b2.textContent.trim();
+            if(el.querySelector('cue')||el.querySelector('type[size="cue"]'))ev.cue=true;var bm=el.querySelector('beam[number="1"]')||el.querySelector('beam');if(bm)ev.beam=bm.textContent.trim();var b2=el.querySelector('beam[number="2"]');if(b2)ev.beam2=b2.textContent.trim();
             el.querySelectorAll('lyric').forEach(function(ly){var n=ly.getAttribute('number')||'1',t=Array.prototype.map.call(ly.querySelectorAll('text'),function(e){return e.textContent;}).join('');
               var ex=ly.querySelector('extend');if(!t&&!ex)return;ev.lyr[n]={t:t,syl:tx(ly,'syllabic')||'single',ext:!!(ex&&ex.getAttribute('type')!=='stop')};if(t)T.lyrN[n]=1;});}
           if(!rest){var pt=el.querySelector('pitch');if(pt){var step=tx(pt,'step'),oct=+tx(pt,'octave'),alt=+(tx(pt,'alter')||0),m=(oct+1)*12+STEP[step]+alt+tr;
@@ -422,7 +422,9 @@ function parse(xmlText,name){
   var open=null;meas.forEach(function(m){if(m.endNums)open=m.endNums;if(open)m.ending=open;if(m.endStop)open=null;});
   var list=order.map(function(k){return tracks[k];}).filter(function(T){return T.n>0;});
   if(!list.length)throw new Error('악보에 음표가 없어요');
+  if(list.some(function(T){return !T.piano&&!/ossia/i.test(T.name);}))list=list.filter(function(T){return !/ossia/i.test(T.name);});/* bc-70: 이름이 Ossia인 줄(피아노 쉬운 대체 악보 — 리스트)이 노래 파트로 잡히던 것 */
   list=joinSplitVoices(list);/* bc-68: 한 가수의 성부가 몇 마디만 voice 2·3으로 나뉜 악보 — 그 조각이 다른 파트(베이스 음 3개 등)로 잡히던 것 */
+  list=dropDivisi(list);
   list.forEach(function(T){T.avg=T.sum/T.n;T.verses=Object.keys(T.lyrN).sort(function(a,b){return (parseInt(a,10)||0)-(parseInt(b,10)||0)||(a<b?-1:1);});T.lyr=T.verses.length>0;});
   /* 파트 정하기: v3wire parseXML과 같은 규칙(평균 음높이 순) */
   var mxN=list.reduce(function(a,t){return t.piano?a:Math.max(a,t.n);},0);
@@ -435,26 +437,52 @@ function parse(xmlText,name){
   return M;}
 /* bc-68: 같은 파트·같은 보표의 아주 작은 voice(으뜸 voice 음 수의 30% 미만)는 으뜸 voice에 시간 순으로 합침. 겹치는 시간은 으뜸 voice를 씀. 합창처럼 음 수가 비슷한 두 voice는 그대로 */
 function joinSplitVoices(list){var top={};list.forEach(function(T){var g=T.pid+'|'+T.staff;if(!top[g]||T.n>top[g].n)top[g]=T;});
-  return list.filter(function(T){var P=top[T.pid+'|'+T.staff];if(T===P||P.piano||T.n>=P.n*0.3)return true;
+  return list.filter(function(T){var P=top[T.pid+'|'+T.staff];if(T===P||P.piano)return true;if(realSecond(T,P)){if(T.n<P.n*0.3)T.div={P:P,own:T.byM};T.byM=Object.assign({},T.byM);fillUnison(T,P);return true;}if(T.n>=P.n*0.3)return true;
+    mergeVoice(T,P);return false;});}
+function mergeVoice(T,P){
     Object.keys(T.byM).forEach(function(mi){var base=P.byM[mi]||[];
       var hit=function(x,y){return x.pos<y.pos+y.d-1e-6&&y.pos<x.pos+x.d-1e-6;};
       var add=T.byM[mi].filter(function(e){return !e.rest&&e.heads.length&&!base.some(function(b){return !b.rest&&b.heads.length&&hit(b,e);});});
       if(!add.length)return;
       P.byM[mi]=base.filter(function(b){return !(b.rest&&add.some(function(e){return hit(b,e);}));}).concat(add).sort(function(a,b){return a.pos-b.pos;});
       if(!P.clefM[mi])P.clefM[mi]=T.clefM[mi];if(P.keyM[mi]==null)P.keyM[mi]=T.keyM[mi];
-      add.forEach(function(e){e.heads.forEach(function(h){P.sum+=h.m;P.n++;});for(var v in e.lyr)if(e.lyr[v].t)P.lyrN[v]=1;});});
-    return false;});}
+      add.forEach(function(e){e.heads.forEach(function(h){P.sum+=h.m;P.n++;});for(var v in e.lyr)if(e.lyr[v].t)P.lyrN[v]=1;});});}
+/* bc-70: 곡의 일부에서만 갈라지는 진짜 둘째 성부(올린 합창 악보) — 음 수가 적어도 으뜸 voice와 동시에 다른 음을 여러 마디 부르면 파트로 남김. 몇 음짜리 덧음은 예전처럼 합침 */
+function evHit(x,y){return x.pos<y.pos+y.d-1e-6&&y.pos<x.pos+x.d-1e-6;}
+function realSecond(T,P){var n=0,ov=0,ms=0;Object.keys(T.byM).forEach(function(mi){var base=P.byM[mi]||[],o=0;
+    T.byM[mi].forEach(function(e){if(e.rest||e.cue||!e.heads.length)return;/* 작은 음표(ossia, 대신 부르는 음)는 둘째 성부가 아님 */n++;if(base.some(function(b){return !b.rest&&b.heads.length&&evHit(b,e)&&b.heads[0].m!==e.heads[0].m;}))o++;});ov+=o;if(o)ms++;});
+  return ov>=8&&ms>=4&&ov>=n*0.5;}
+/* 이미 파트 줄이 따로 다 있는 합창(SATB·SAB)에서 한 파트가 잠깐 갈라지면, 갈라진 줄을 파트로 세면 아래 파트가 한 칸씩 밀림 → 예전처럼 으뜸 줄에 합침.
+   여자·남자 두 보표나 '소프라노+알토 한 보표, 테너, 베이스'처럼 줄이 모자란 악보에서는 남김 */
+function dropDivisi(list){var main=list.filter(function(T){return !T.piano&&!T.div;}).map(function(T){return T.sum/T.n;}).sort(function(a,b){return b-a;});
+  if(!(main.length>=4||(main.length===3&&main[1]>=60)))return list;
+  return list.filter(function(T){if(!T.div)return true;T.byM=T.div.own;mergeVoice(T,T.div.P);return false;});}
+/* 갈라지지 않은 곳(둘째 voice가 비어 있는 시간)은 두 성부가 같은 음을 부르는 자리 — 으뜸 voice를 그대로 받음. 쉼표가 적힌 곳은 쉼 */
+function fillUnison(T,P){Object.keys(P.byM).forEach(function(mi){var own=T.byM[mi]||[],part=own.length>0;
+    /* 리듬이 같으면 가사를 첫 성부에만 적는 악보가 많음 — 둘째 성부 마디에 가사가 하나도 없으면 같은 자리의 가사를 받음 */
+    if(part&&!own.some(function(e){return Object.keys(e.lyr).length;}))own=T.byM[mi]=own.map(function(e){var b=!e.rest&&P.byM[mi].filter(function(x){return !x.rest&&Math.abs(x.pos-e.pos)<1e-6;})[0];if(!b||!Object.keys(b.lyr).length)return e;var c={},q;for(q in e)c[q]=e[q];c.lyr=b.lyr;for(var v in b.lyr)if(b.lyr[v].t)T.lyrN[v]=1;return c;});
+    var add=P.byM[mi].filter(function(b){return !own.some(function(e){return evHit(b,e);});}).map(function(b){var c={},q;for(q in b)c[q]=b[q];if(part){c.beam='';c.beam2='';}return c;});
+    if(!add.length)return;T.byM[mi]=own.concat(add).sort(function(a,b){return a.pos-b.pos;});
+    if(!T.clefM[mi])T.clefM[mi]=P.clefM[mi];if(T.keyM[mi]==null)T.keyM[mi]=P.keyM[mi];
+    add.forEach(function(e){e.heads.forEach(function(h){T.sum+=h.m;T.n++;});for(var v in e.lyr)if(e.lyr[v].t)T.lyrN[v]=1;});});}
 function accName(a){return a===0?'natural':a===1?'sharp':a===-1?'flat':a===2?'double-sharp':a===-2?'flat-flat':'';}
 function keyAlter(fifths,step){var sh='FCGDAEB',fl='BEADGCF';if(fifths>0)return sh.indexOf(step)>=0&&sh.indexOf(step)<fifths?1:0;if(fifths<0)return fl.indexOf(step)>=0&&fl.indexOf(step)< -fifths?-1:0;return 0;}
 
 /* 도돌이표 펼치기: |: … :| (times), 1·2번 괄호(ending). 반환 [{mi, pass}] */
-function unfold(meas){var out=[],i=0,start=0,pass=1,done={},jumped=false,guard=0;
+function unfold(meas){var out=[],i=0,start=0,pass=1,keep=0,done={},jumped=false,guard=0;
+  /* 되풀이가 끝난 뒤 더 되풀이가 없으면 가사 절은 마지막 절 그대로(예전과 같음) */
+  function again(k){for(;k<meas.length;k++){if(meas[k].fwd)return false;if(meas[k].bwd)return true;}return false;}
   while(i<meas.length&&guard++<5000){var m=meas[i];
-    if(m.fwd&&!jumped){start=i;pass=1;}
+    if(m.fwd&&!jumped){start=i;pass=1;keep=0;}
+    if(!jumped&&!m.fwd&&!m.ending&&i&&meas[i-1].ending){start=i;keep=again(i)?0:pass;pass=1;}/* bc-70: 괄호가 끝나면 새 도막 */
     jumped=false;
     if(m.ending&&m.ending.indexOf(pass)<0){i++;continue;}
-    out.push({mi:i,pass:pass});
-    if(m.bwd){var c=done[i]||1;if(c<m.times){done[i]=c+1;pass=c+1;i=start;jumped=true;continue;}done[i]=0;start=i+1;}
+    out.push({mi:i,pass:keep||pass});
+    if(m.bwd){var c=m.ending?pass:done[i]||1,lim=m.times;
+      /* bc-70: 괄호가 있으면 되풀이 횟수는 이어진 괄호들의 가장 큰 번호 — 셋째 괄호가 빠지고 2절이 두 번 나오던 것 */
+      if(m.ending){lim=1;for(var q=i;q<meas.length&&meas[q].ending;q++)lim=Math.max(lim,Math.max.apply(null,meas[q].ending));if(pass===1)lim=Math.max(lim,2);}
+      if(c<lim){done[i]=c+1;pass=c+1;i=start;jumped=true;continue;}
+      done[i]=0;start=i+1;if(!m.ending){keep=again(i+1)?0:pass;pass=1;}}
     i++;}
   return out;}
 
@@ -463,16 +491,16 @@ function unfold(meas){var out=[],i=0,start=0,pass=1,done={},jumped=false,guard=0
    ========================================================= */
 function letI(f){return ((4*f)%7+7)%7;}
 function newKey(f,n){var g=((f+7*n)%12+12)%12;if(g>6)g-=12;return g;}
-function xform(T,n,oct8){if(!n&&!oct8)return T;var C={},k;for(k in T)C[k]=T[k];C.byM={};C.keyM={};C.clefM={};
+function xform(T,n,oct8){if(!n&&!oct8)return T;var ov=oct8==='up'?1:oct8?-1:0,C={},k;/* bc-70: 'up' = 여자 파트가 낮은 독창곡을 한 옥타브 위로 */for(k in T)C[k]=T[k];C.byM={};C.keyM={};C.clefM={};
   for(k in T.keyM)C.keyM[k]=n?newKey(T.keyM[k],n):T.keyM[k];
-  for(k in T.clefM)C.clefM[k]=oct8?{sign:'G',oct:-1}:T.clefM[k];
+  for(k in T.clefM)C.clefM[k]=oct8?{sign:'G',oct:oct8==='up'?0:-1}:T.clefM[k];
   Object.keys(T.byM).forEach(function(mi){var f=keyNear(T,+mi),f2=n?newKey(f,n):f,dd=0,mem={};
     if(n){var dl=letI(f2)-letI(f),want=n*7/12,best=dl,bd=99;for(var j=-2;j<=2;j++){var c=dl+7*j;if(Math.abs(c-want)<bd){bd=Math.abs(c-want);best=c;}}dd=best;}
     C.byM[mi]=T.byM[mi].map(function(e){var e2={},q;for(q in e)e2[q]=e[q];
-      e2.heads=e.heads.map(function(h){var dia=h.oct*7+DIA[h.step]+dd-(oct8?7:0),oc=Math.floor(dia/7),st=LET.charAt(((dia%7)+7)%7),m2=h.m+n-(oct8?12:0),alt=m2-((oc+1)*12+STEP[st]),ac=h.acc;
+      e2.heads=e.heads.map(function(h){var dia=h.oct*7+DIA[h.step]+dd+7*ov,oc=Math.floor(dia/7),st=LET.charAt(((dia%7)+7)%7),m2=h.m+n+12*ov,alt=m2-((oc+1)*12+STEP[st]),ac=h.acc;
         if(n){var mk=st+oc,ka=keyAlter(f2,st),pv=mem[mk]!=null?mem[mk]:ka;ac=(alt!==pv&&!h.tE)?accName(alt):'';mem[mk]=alt;}
         return{step:st,oct:oc,alt:alt,m:m2,acc:ac,tS:h.tS,tE:h.tE};});return e2;});});
-  C.avg=T.avg+n-(oct8?12:0);return C;}
+  C.avg=T.avg+n+12*ov;return C;}
 
 /* =========================================================
    3. 내 파트 → 노래방 줄(음·가사·절)
@@ -665,9 +693,9 @@ function isOld(e){return !!(e&&String(e.credit||'').indexOf('년 녹음이라 �
 
 /* index.json 의 shift(파트별 반음) */
 var IDXP=null;
-function loadIdx(){if(IDXP)return IDXP;IDXP=fetch('audio/scores/index.json').then(function(r){return r.ok?r.json():[];}).then(function(a){var o={};(Array.isArray(a)?a:[]).forEach(function(x){if(!x)return;var id=String(x.id||String(x.file||'').replace(/^.*\//,'').replace(/\.[^.]+$/,''));o[id]=x;});K.idx=o;return o;},function(){K.idx={};return {};});return IDXP;}
+function loadIdx(){if(IDXP)return IDXP;IDXP=fetch('audio/scores/index.json').then(function(r){if(!r.ok)throw new Error('index '+r.status);return r.json();}).then(function(a){var o={};(Array.isArray(a)?a:[]).forEach(function(x){if(!x)return;var id=String(x.id||String(x.file||'').replace(/^.*\//,'').replace(/\.[^.]+$/,''));o[id]=x;});K.idx=o;return o;},function(){IDXP=null;K.idx=null;return {};});return IDXP;}/* bc-70: 못 받으면 다음에 다시 받음 */
 function autoShift(){var x=K.idx&&K.M&&K.idx[K.M.id],sh=x&&x.shift,v=sh&&+sh[PART_V[partNow()]||''];return isFinite(v)&&v?Math.max(-6,Math.min(6,Math.round(v))):0;}
-function shiftText(){var n=K.shift,t=n?('반음 '+Math.abs(n)+' '+(n<0?'내림':'올림')):'';if(K.oct8)t=(t?t+' · ':'')+'한 옥타브 아래';return t;}
+function shiftText(){var n=K.shift,t=n?('반음 '+Math.abs(n)+' '+(n<0?'내림':'올림')):'';if(K.oct8)t=(t?t+' · ':'')+(K.oct8==='up'?'한 옥타브 위':'한 옥타브 아래');return t;}
 
 /* =========================================================
    6. 화면 만들기 — 덮는 화면(악보 확인 · 노래방 · 결과) + 노래 연습 화면 미리보기
@@ -788,7 +816,7 @@ function srcNow(){var X=window.BCScoreX,c=X&&X.cur;if(c&&c.src&&K.name&&c.name==
   return K.idx&&K.M&&K.idx[K.M.id]?'builtin':'file';}
 function fitAdvice(){var X=window.BCScoreX,raw=K.idx&&K.M&&K.idx[K.M.id],pk=PART_V[partNow()];if(!X||!raw||!pk||K.shift||typeof X.rateSong!=='function'||typeof X.bestFit!=='function')return null;
   try{if(X.rateSong(raw,pk))return null;var r=X.bestFit(raw,pk,true),n=r&&r.shift?Math.max(-6,Math.min(6,r.shift)):0;
-    if(!MALE[partNow()]&&!raw.partRange&&raw.range&&raw.range[0]<55)n=0;/* 여자 파트로 낮은음자리표 곡: 추천은 한 옥타브 위를 셈하지만 노래방은 적힌 높이로 내므로 옮김 칩은 안 냄 */
+    if(K.oct8==='up'&&r&&!n&&!r.over)return null;/* bc-70: 여자 파트가 한 옥타브 위로 부르는 남자 독창곡 — 그 높이가 편하면 안내 없음 */
     if(!n)return{t:'음역이 안 맞아요. 따라 부르기 어려울 수 있어요',n:0};
     return{t:'음역이 안 맞아요. 반음 '+Math.abs(n)+(n<0?' 내리면':' 올리면')+' 편해요',n:n,chip:'반음 '+Math.abs(n)+(n<0?' 내려서':' 올려서')+' 부르기'};}catch(e){return null;}}
 function checkExtras(){if(!K.idx){loadIdx().then(function(){if(K.mode==='check'&&K.idx)checkExtras();});}/* 곡 목록(index.json)이 늦게 오면 받은 뒤 다시 */
@@ -890,6 +918,7 @@ function load(xmlText,name){var M=parse(xmlText,name);stopAllMine(true);vClear()
 function pickPart(){var M=K.M,p=partNow();K.T0=M.parts[p]||(p==='메조소프라노'?(M.parts['알토']||M.parts['소프라노']):null)||M.tracks.filter(function(t){return !t.piano;})[0]||M.tracks[0];
   K.shiftAuto=autoShift();K.shift=K.shiftUser!=null?K.shiftUser:K.shiftAuto;
   var c=firstClef(K.T0,0);K.oct8=!!(MALE[p]&&(!c||(c.sign==='G'&&c.oct!==-1))&&K.T0.avg>=57);
+  if(!MALE[p]&&K.T0.avg<57&&M.parts['소프라노']&&M.parts['소프라노']===M.parts['베이스'])K.oct8='up';/* bc-70: 남자 독창곡(투우사의 노래 등)을 여자 파트로 부르면 한 옥타브 위 — 적힌 높이는 여자 음역보다 낮음. v3score singRange와 같은 규칙. 합창은 파트 줄이 따로 있어 그대로 */
   K.T=xform(K.T0,K.shift,K.oct8);K.mine=buildMine(M,K.T);K.firstM=K.mine.notes.length?K.mine.notes[0].m:null;K.hits={};K.tips=measTips();}
 function refresh(){paintPv();if(K.mode==='sing')layoutSing(K.st==='play'?null:K.pauseB);else if(K.mode==='check')openScr('check');}
 
@@ -1525,6 +1554,7 @@ function fb4Dom(d){var sg=d.querySelector('.kr-sing');if(!sg||sg.getAttribute('d
     b.addEventListener('pointerdown',function(){clearTimeout(tm);tm=setTimeout(function(){K.lpSup=true;showTag(b,1600);},450);});
     ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(tm);});});
     b.addEventListener('contextmenu',function(e){e.preventDefault();});});
+  d.addEventListener('pointerdown',function(){K.lpSup=false;},true);/* bc-70: 단추 밖에서 손을 떼면 다음 한 번이 안 먹던 것 */
   d.addEventListener('click',function(e){if(K.lpSup){K.lpSup=false;e.stopPropagation();e.preventDefault();}},true);
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mv.hidden){e.stopImmediatePropagation();moreOpen(false);}},true);
   rateLab();setBtns();}

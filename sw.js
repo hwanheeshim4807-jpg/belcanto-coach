@@ -7,7 +7,7 @@
    - 다른 사이트(글꼴, Claude)는 건드리지 않음
    - 보안 12-11: 저장은 200 응답만(206 조각은 저장하지 않음). 소리 파일을 조각으로 달라는 요청(Range)은
      통째로 받아 저장해 두고, 저장본에서 그 조각을 잘라 206으로 돌려줌(오프라인에서도 성악가 녹음이 나옴) */
-var CACHE='bc-69';
+var CACHE='bc-70';
 var CORE=['./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 var NAV_WAIT=3000;/* 화면을 여는 인터넷 답을 기다리는 시간. 넘으면 저장본(있을 때만) */
 var BASE=new URL('./',self.location.href).pathname;
