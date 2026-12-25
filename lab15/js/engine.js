@@ -234,6 +234,16 @@ class Analyzer{
     if(pos&&cT>=tMin&&cT<tMax)peaks.push([cT,cV]);
     if(!peaks.length)return out;
     const mx=Math.max(...peaks.map(p=>p[1]));let pk=peaks.find(p=>p[1]>=0.88*mx);
+    /* bc-70(12-25): '이·에'처럼 F1이 낮고 울림대(2~4 kHz) 배음 하나가 아주 센 소리는, 그 배음의 잔물결 때문에 진짜 주기의 3/4·4/5·2/3 자리(4~8반음 위)가 먼저 잡힌다.
+       진짜 음이면 그 높이에 기본음이 있어야 한다. 고른 높이에는 배음이 없고(20 dB 넘게 약함), 비슷하게 잘 맞는 더 긴 주기에는 뚜렷한 기본음이 있으면 그쪽을 쓴다.
+       잰 값: 틀리게 읽은 자리 −55~−90 dB, 진짜 기본음 −16~−29 dB. 200 Hz 아래(전기 웅웅 소리·배음이 촘촘한 낮은 음)는 건드리지 않음 */
+    if(pk[1]>=0.6){const bh=this.binHz,at=f=>{const b=Math.round(f/bh);return b+1<N/2?Math.max(mag[b-1],mag[b],mag[b+1]):-200;};
+      const fc=sr/pk[0],v0=pk[1],cs=[];let bv=at(fc)+20,bf=0;for(const p of peaks){const fp=sr/p[0];if(fp<150)break;if(p[1]>=0.6){cs.push(p);if(fp>=200&&p[1]>=v0-0.03){const v=at(fp);if(v>bv){bv=v;bf=fp;}}}}
+      /* 잔물결이 촘촘하면 옆 봉우리도 같은 배음 자락에 걸리므로, 스펙트럼에서 잰 기본음 높이에 가장 가까운 봉우리로 고른다 */
+      if(bf){let k=Math.round(bf/bh);for(let n=0;n<6&&k>1&&k<N/2-2;n++){if(mag[k+1]>mag[k])k++;else if(mag[k-1]>mag[k])k--;else break;}
+        const a=mag[k-1],b=mag[k],c=mag[k+1],dn=a-2*b+c,f1=(k+(dn?(a-c)/(2*dn):0))*bh;let bd=9,q=null;for(const p of cs){const d=Math.abs(Math.log(sr/p[0]/f1));if(d<bd){bd=d;q=p;}}
+        /* 그 2·3배 주기가 더 뚜렷하면(기본음이 약하고 둘째·셋째 배음이 센 낮은 소리 — 옛 녹음·휴대폰) 고른 것이 배음이므로 여기서는 손대지 않음 */
+        if(!peaks.some(p=>{const r=p[0]/q[0],n=Math.round(r);return (n===2||n===3)&&Math.abs(r-n)<0.05*n&&p[1]>q[1]+0.02;}))pk=q;}}
     // (아래 두 바로잡기는 원래 '소리 있음'으로 판정될 프레임(0.6 이상)에만: 소리 없던 프레임을 새로 살리지 않음)
     // 높은 포먼트(에·이의 2~3 kHz)가 강하면 주기 봉우리가 잔물결로 쪼개져, 진짜 주기보다 조금 앞의 잔봉우리가 먼저 잡힘(1~3반음 높게).
     // 1) 잔물결: 800 Hz 아래에서, 고른 것보다 조금 긴 주기(1.3배까지: 4도 아래와 겹치지 않게) 잔봉우리 중 뚜렷하게(0.06 넘게) 더 높은 것이 있으면 그것을 씀

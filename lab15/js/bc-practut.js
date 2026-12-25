@@ -107,7 +107,7 @@
     if (!btn) return;
     var v = cur(), view = TUT[v] ? $('view-' + v) : null, on = false, rev = !!view && stayView(v, view);
     if (view && !isOpen() && (rev || (window.scrollY || 0) > 0)){
-      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res,.lx-res')), R = []; /* bc-68 */
+      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res,.lx-res' + pvSel())), R = []; /* bc-68 */
       for (var i = 0; i < L.length; i++) if (vis(L[i])){ var q = inPane(L[i], view, L[i].getBoundingClientRect()); if (q) R.push(q); }
       on = hit(R, r.left, r.top, r.width, r.height);
     }
@@ -117,7 +117,9 @@
   window.addEventListener('scroll', function(){ if (!veilT && TUT[cur()]) veilT = requestAnimationFrame(function(){ veilT = 0; if ((window.scrollY || 0) > 0) veil(); else place(); /* 맨 위로 돌아오면 1초를 기다리지 않고 제자리로 */ }); }, { passive:true });
   function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; veil(); }
   /* 겹침 검사: 큰 단추·✕·단추·글·건반(아래 줄은 그림도). 자리를 한 번 재 두고 비교 */
-  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,.lx-res,#keyName,#krPv .kr-sm' /* bc-68: 후두 결과 카드도 덮지 않음 */ /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
+  /* bc-70: 좁은 세로 화면의 곡 화면 — ‘사용법’이 내 파트 악보 상자(#krPv)를 덮지 않게 그 상자도 겹침 검사에 넣음 */
+  function pvSel(){ return (window.innerWidth < 700 && window.innerHeight > window.innerWidth) ? ',#krPv' : ''; }
+  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,.lx-res,#keyName,#krPv .kr-sm' /* bc-68: 후두 결과 카드도 덮지 않음 */ /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas') + pvSel(), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
     for (k = 0; k < list.length; k++) a.push(list[k]);
     for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; var q = e.getBoundingClientRect(); if (k > 1 && !(q = inPane(e, view, q))) continue; if (sy && k > 1) q = { left:q.left, right:q.right, top:q.top + sy, bottom:q.bottom + sy }; out.push(q); } return out; }
   /* 3차: 위아래로 밀리는 판(가로의 녹음 결과) 안에서는 판에 보이는 만큼만 셈. 밀려 나가 안 보이면 null */

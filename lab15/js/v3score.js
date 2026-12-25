@@ -144,7 +144,7 @@ function loadList(){if(X.list)return Promise.resolve(X.list);
 
 /* ---------- 파트 맞춤 추천 (12-11) ----------
    index.json의 voice(맞는 성부)·range(원래 조 MIDI, 적힌 높이)·partRange(합창곡 파트별)·measures·tempo로 고름. 옮김이 필요한 곡은 고를 때 BCKaraoke.setShift로 넘김.
-   남자 파트는 높은음자리표 곡(range 아래 끝 ≥ 55)을 한 옥타브 아래로 부르고, 여자 파트는 적힌 높이로 부름(노래방과 같게).
+   남자 파트는 높은음자리표 곡(range 아래 끝 ≥ 55)을 한 옥타브 아래로, 여자 파트는 남자 독창곡(아래 끝 < 55)을 한 옥타브 위로 부름(노래방과 같게).
    편한 높이 = v3.html PART_RANGES(파트별 연습 음역), 부를 수 있는 끝 = engine.js VOICES lo·hi(±1반음 여유). */
 var PK={'소프라노':'soprano','메조소프라노':'mezzo','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};
 var COMF0={mezzo:[57,77],soprano:[60,79],alto:[55,74],tenor:[48,67],baritone:[45,64],bass:[41,60]};
@@ -169,7 +169,9 @@ function curPart(){var b=document.querySelector('.part-row .part-btn.sel'),p=b&&
   return PK[p]?p:'';}
 /* 합창곡: index.json partRange{soprano,alto,tenor,bass}가 있으면 그 파트 음역을 옥타브 옮김 없이 씀(바리톤=bass, 메조=alto) */
 function prOf(o,k){var p=o&&o.partRange;if(!p)return null;var v=p[k==='baritone'?'bass':k==='mezzo'?'alto':k];if(k==='mezzo'&&!(v&&v.length>=2))v=p.soprano;/* 메조: 알토 줄, 없으면 소프라노 줄 */return(v&&v.length>=2&&isFinite(v[0])&&isFinite(v[1]))?[+v[0],+v[1]]:null;}
-function singRange(o,k){var pr=prOf(o,k);if(pr)return pr;var l=o.range[0],h=o.range[1];if(MALE[k]&&l>=55){l-=12;h-=12;}/* bc-68: 노래방은 여자 파트를 적힌 높이로 냄 — 카드만 한 옥타브 올려 셈해 음역 글이 달랐음(투우사의 노래) */return[l,h];}
+function singRange(o,k){var pr=prOf(o,k);if(pr)return pr;var l=o.range[0],h=o.range[1];if(MALE[k]&&l>=55){l-=12;h-=12;}else if(!MALE[k]&&l<55&&h<=67){l+=12;h+=12;}/* bc-70: 여자 파트가 남자 독창곡(투우사의 노래)을 고르면 노래방도 카드도 한 옥타브 위(v3karaoke pickPart와 같은 규칙) */return[l,h];}
+/* bc-70: 여자 파트가 한 옥타브 위로 부르는 남자 독창곡이 옮기지 않아도 편한가 */
+function lowOk(o,k){if(MALE[k]||prOf(o,k)||!(o.range[0]<55))return false;var f=bestFit(o,k,true);return !!(f&&!f.shift&&!f.over);}
 function diffOf(o,span){var meas=+o.measures||60,tp=+o.tempo||80;return Math.max(0,meas-30)/25+Math.max(0,span-14)/3+(tp>=130?1:0)+(tp<40?0.5:0);}
 function hardOf(o,span){return (+o.measures||0)>80||(+o.tempo||0)>=130||span>=19;}
 /* 성별이 맞는 곡: voice에 이 파트가 있고 다른 성별 성부가 하나도 없음(예: 테너 → ['tenor','baritone']) */
@@ -202,10 +204,11 @@ function rateSong(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
 function rateShift(o,k){if(!o||!o.range||o.range.length<2||!o.voice)return null;
   var r=singRange(o,k),C=comfOf(k),lw=lowAllow(o,k),fit=function(s){return r[0]+s>=C[0]-lw&&r[1]+s<=C[1];},s=null,pref=o.shift&&o.shift[k];
   if(typeof pref==='number'&&pref!==0&&Math.abs(pref)<=6&&fit(pref))s=pref;
+  else if(fit(0))s=0;/* bc-70: 성부 목록에 없는 곡도 적힌(또는 옥타브 옮긴) 높이가 편하면 반음을 옮기지 않음 */
   else for(var d=1;d<=6&&s==null;d++){if(fit(-d))s=-d;else if(fit(d))s=d;}
   if(s==null)return null;var l=r[0]+s,h=r[1]+s,spec=specOf(o,k),listed=o.voice.indexOf(k)>=0;
   var score=Math.abs(s)*0.3+diffOf(o,h-l)-(spec?3:0)+(listed?0:0.5)+adjOf(o)+lvPen(o,h-l)+sexPen(o,k);
-  return{score:score,over:0,spec:spec,shift:s,why:shiftKo(s)+' · '+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
+  return{score:score,over:0,spec:spec,shift:s,why:(s?shiftKo(s)+' · ':'')+koN(l)+'~'+koN(h)+tail(o,l,h),l:l,h:h};}
 /* '반음 2 낮춰 불러요' */
 function shiftKo(s){s=+s||0;return s?'반음 '+Math.abs(s)+(s<0?' 낮춰':' 높여')+' 불러요':'';}
 /* 12-11 F6·F12: 이 파트로 부를 때 가장 알맞은 조 — ① 원래 조로 편함 ② 옮기면 편함(rateShift) ③ 옮겨도 편한 높이에 다 못 들면, 부를 수 있는 끝(VOICES) 안에서
@@ -445,7 +448,7 @@ function scan(txt){var x=new DOMParser().parseFromString(txt,'application/xml');
           var pt=el.querySelector('pitch');
           if(pt&&!el.querySelector('grace')){var m=(+pt.querySelector('octave').textContent+1)*12+STEP[pt.querySelector('step').textContent.trim()]+(+((pt.querySelector('alter')||{}).textContent||0))+tr;
             /* bc-65: 붙임줄로 이어진 음은 앞 음 길이에 더함 */var pvT=null;if(el.querySelector('tie[type="stop"]'))for(var qi=notes.length-1;qi>=0;qi--){var qn=notes[qi];if(qn.part!==pi)break;if(qn.m===m&&Math.abs(qn.b+qn.d-st)<0.02){pvT=qn;break;}}
-            if(pvT)pvT.d+=d;else{notes.push({m:m,b:st,d:d,meas:meas,piano:piano,part:pi});cnt++;}}
+            if(pvT)pvT.d+=d;else{notes.push({m:m,b:st,d:d,meas:meas,piano:piano,part:pi,oss:/ossia/i.test(pn)});cnt++;}}
           if(!ch){lastB=beat;beat+=d;mx=Math.max(mx,beat);}}});
       var len=mx-ms,want=beats*4/bt;
       if(meas>1&&Math.abs(len-want)>0.02&&!(len<want&&me===part.querySelector(':scope > measure:last-of-type')))odd.push({part:pn,meas:meas,got:len,want:want});
@@ -459,7 +462,7 @@ function scan(txt){var x=new DOMParser().parseFromString(txt,'application/xml');
 function confirmScore(o){var sc;try{sc=scan(o.xml);}catch(e){say(e.message);openSheet('악보를 못 읽었어요',e.message,'','다시 고르기',openPicker);return;}
   o.scan=sc;X.cur=o;say('악보를 확인해 주세요');
   var vp=sc.parts.filter(function(p){return!p.piano;}).map(function(p){return partKo(p.name);}),pp=sc.parts.filter(function(p){return p.piano;}).length;
-  var fitWarn='';try{var cp=curPart(),pk=PK[cp],ent=null;if(pk&&X.list)X.list.forEach(function(e){if(e.file===o.name)ent=e;});if(ent&&ent.raw&&(o.shift?!bestFit(ent.raw,pk,true):!rateSong(ent.raw,pk)))fitWarn='<div class="bsx-warn">이 곡은 '+cp+' 파트에 안 맞는 음역이에요. 따라 부르기 어려울 수 있어요.</div>';}catch(e){}/* 10차 A08 */
+  var fitWarn='';try{var cp=curPart(),pk=PK[cp],ent=null;if(pk&&X.list)X.list.forEach(function(e){if(e.file===o.name)ent=e;});if(ent&&ent.raw&&(o.shift?!bestFit(ent.raw,pk,true):!rateSong(ent.raw,pk)&&!lowOk(ent.raw,pk)))fitWarn='<div class="bsx-warn">이 곡은 '+cp+' 파트에 안 맞는 음역이에요. 따라 부르기 어려울 수 있어요.</div>';}catch(e){}/* 10차 A08 */
   var ent0=null;if(X.list)X.list.forEach(function(e){if(e.file===o.name)ent0=e;});var rn0=ent0&&o.src==='builtin'?recNote(ent0,curPart(),o.shift):'';
   var info=((o.shift||rn0)?(o.shift?shiftKo(o.shift):'')+(rn0?(o.shift?' · ':'')+esc(rn0):'')+'<br>':'')+numsOf(o,sc).join(' · ')+'<br>'+(vp.length?'노래 파트: '+esc(vp.slice(0,5).join(', '))+(vp.length>5?' 외':''):'노래 파트 없음')+' · '+(pp?'피아노 반주 있음':'반주는 다른 파트 음으로');
   var warn=fitWarn,tools='';
@@ -553,8 +556,8 @@ function preview(sc){var c=ctx();if(!c||!window.BCSound)return;if(typeof window.
     var b0=Math.min.apply(null,ns.map(function(n){return n.b;})),t0=c.currentTime+0.25,end=0;
     /* 12-11 F15: 내 파트는 목소리(합성 예시 목소리) + 큰 피아노, 나머지 파트·반주는 작게 */
     var my=myPartOf(sc),pk=PK[curPart()]||'',oct=0,nv=0;
-    if(my!=null&&pk){var mm=ns.filter(function(n){return n.part===my;}),av=mm.length?mm.reduce(function(a,n){return a+n.m;},0)/mm.length:60;
-      oct=MALE[pk]&&av>=62&&!sc.choirLike?-12:(!MALE[pk]&&av<55&&!sc.choirLike?12:0);}
+    if(my!=null&&pk){var mm=ns.filter(function(n){return n.part===my;}),av=mm.length?mm.reduce(function(a,n){return a+n.m;},0)/mm.length:60,aw=sc.notes.filter(function(n){return n.part===my;}),avw=aw.length?aw.reduce(function(a,n){return a+n.m;},0)/aw.length:60;/* bc-70: 여자 파트 옥타브는 곡 전체 평균으로(노래방과 같게) */
+      oct=MALE[pk]&&av>=62&&!sc.choirLike?-12:(!MALE[pk]&&avw<57&&!sc.choirLike?12:0);}
     ns.forEach(function(n){var at=t0+(n.b-b0)*spb,d=Math.max(0.15,n.d*spb*0.95),me=my!=null&&n.part===my;end=Math.max(end,at+d);
       BCSound.piano.note(n.m+sh+(me?oct:0),{at:at,dur:d,vel:me?0.7:(n.piano?0.2:0.24)});
       if(me&&pk&&BCSound.voice&&typeof BCSound.voice.example==='function'&&nv<32){nv++;try{BCSound.voice.example(pk,{midi:n.m+sh+oct,dur:Math.max(0.25,d),at:at,gain:0.42});}catch(e){}}});
@@ -562,7 +565,7 @@ function preview(sc){var c=ctx();if(!c||!window.BCSound)return;if(typeof window.
   BCSound.piano.ready().then(go,go);}
 /* 내 파트 줄(scan의 part 번호): 노래방·v3wire와 같은 규칙 — 노래 파트를 평균 높이 순으로 4개 이상이면 소프라노·알토·테너·베이스(바리톤=베이스), 하나면 그 줄 */
 function myPartOf(sc){var p=curPart();if(!PK[p])return null;var by={};
-  sc.notes.forEach(function(n){if(n.piano)return;var b=by[n.part]||(by[n.part]={i:n.part,s:0,c:0});b.s+=n.m;b.c++;});
+  sc.notes.forEach(function(n){if(n.piano||n.oss)return;/* bc-70: 대체 악보(Ossia) 줄은 내 파트 후보가 아님 */var b=by[n.part]||(by[n.part]={i:n.part,s:0,c:0});b.s+=n.m;b.c++;});
   var V=Object.keys(by).map(function(k){var b=by[k];b.avg=b.s/b.c;return b;}).sort(function(a,b){return b.avg-a.avg;});
   sc.choirLike=V.length>=2;if(!V.length)return null;if(V.length===1)return V[0].i;
   if(V.length>=4){var m4={'소프라노':0,'메조소프라노':1,'알토':1,'테너':2,'바리톤':3,'베이스':3},vi=m4[p];if(vi==null)return null;return V[Math.min(vi,V.length-1)].i;}/* 12-11 재리뷰 기능2: 메조=알토 줄 */

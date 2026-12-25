@@ -64,3 +64,9 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
 @media (orientation:landscape) and (max-height:380px) and (max-width:1023px){
   html body .phone #view-theory .th-card[data-th] .bcard-th img{ object-position:50% 22% !important; }
 }
+/* bc-70: 태블릿 세로 — 이론 카드가 길쭉해져 정사각 그림의 양옆이 잘리던 것. 그림 칸을 정사각으로(남는 높이는 아래 빈 곳) */
+@media (orientation:portrait) and (min-width:700px){
+  html body .phone #view-theory .sess-list.bchas:not(#_):not(#__):not(#___){ grid-template-rows:none !important; grid-auto-rows:max-content !important; align-content:start !important; }
+  html body .phone #view-theory .bcard.bcard.bcard:not(#_):not(#__){ height:auto; }
+  html body .phone #view-theory .bcard .bcard-im{ flex:none; aspect-ratio:1; }
+}
