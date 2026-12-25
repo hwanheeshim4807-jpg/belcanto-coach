@@ -717,7 +717,7 @@ function start(key){var D=DS[key],st=drillState[key],u=UI[key];exStop();
     D.micOk=true;var c=actx();D.lastFT=(BCMic.frames&&BCMic.frames.length)?BCMic.frames[BCMic.frames.length-1].t:-1;
     D.tEnd=c?c.currentTime+0.1:0;startRound(D,key==='larynx'?0:1);
     D.iv=setInterval(function(){tick(key);},50);},function(){if(tok!==D.tok)return;D.run=false;st.running=false;guideShow(key,true);ctaReset(key);exButtons();});}
-function ctaReset(key){if(typeof current!=='undefined'&&current===key){ctaBtn.textContent=({larynx:'후두 안정 연습 시작하기',resonance:'세로로 내는 소리 연습 시작하기',vowel:'모음 연습 시작하기'})[key];ctaBtn.classList.remove('weak');}}
+function ctaReset(key){if(typeof current!=='undefined'&&current===key){ctaBtn.textContent=({larynx:'후두 안정 연습 시작하기',resonance:'부르기 시작',vowel:'모음 연습 시작하기'})[key];ctaBtn.classList.remove('weak');}}/* bc-68 마이크 오류 뒤 옛 이름이 남던 것(v13res ctaLabel과 같게) */
 /* 조용히 멈춤(소리·마이크·타이머·판정 대기 모두). 결과를 보일지는 부르는 쪽이 정함 */
 function halt(key){var D=DS[key],was=D.run;D.tok++;D.run=false;D.engBusy=false;
   for(var i=0;i<D.timers.length;i++)clearTimeout(D.timers[i]);D.timers=[];if(D.iv){clearInterval(D.iv);D.iv=0;}

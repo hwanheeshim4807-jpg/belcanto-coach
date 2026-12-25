@@ -56,7 +56,7 @@ var _tip=window.mTipOnce;window.mTipOnce=function(key){_tip.apply(this,arguments
     '@media (prefers-reduced-motion:reduce){.m-tip.m-inline.on{animation:none}}';document.head.appendChild(st);
   /* 고침 재리뷰 design6·D5: 풀기(neck) 안내는 말풍선 아래, 숨 쉬기(lesson) 안내는 그림 아래(보기 단추 뒤) 흐름 안에 — 설명·시작하기·해부도를 가리지 않게 */
   var TIP_AT={song:'#view-song .bella-row',neck:'#view-neck .bella-row',lesson:'#view-lesson .seg-wrap'};
-  var _t2=window.mTipOnce;window.mTipOnce=function(key){if(!mTipSeen[key]){var row=TIP_AT[key]&&document.querySelector(TIP_AT[key]);
+  var _t2=window.mTipOnce;window.mTipOnce=function(key){var P=window.BCPracTut;if(P&&(P.isOpen()||(P.will&&typeof current!=='undefined'&&P.will(current))))return;/* bc-68: 사용법 안내와 겹치지 않게(다음에 들어올 때 나옴) */if(!mTipSeen[key]){var row=TIP_AT[key]&&document.querySelector(TIP_AT[key]);
       if(row){row.parentNode.insertBefore(t,row.nextSibling);t.classList.add('m-inline');}
       else if(t.classList.contains('m-inline')){t.classList.remove('m-inline');home.insertBefore(t,next&&next.parentNode===home?next:null);}}
     return _t2.apply(this,arguments);};})();
@@ -203,7 +203,7 @@ function focusPat(){var fl=$('focusList');if(!fl)return;fl.querySelectorAll('.fo
 /* ---------- F18·D11: '성구와 파사지오' 이론 — 고른 파트의 전환 위치 ---------- */
 var PV={'소프라노':'soprano','메조소프라노':'mezzo','알토':'alto','테너':'tenor','바리톤':'baritone','베이스':'bass'};/* 더함(디자인 11차 D8) */
 function passLine(){var head='전환 위치는 성부마다 달라요. ',p=typeof profilePart!=='undefined'?profilePart:'',v=PV[p];
-  if(!v||!window.PartCfg)return head+'여성은 첫 전환(가슴 소리→머리 소리)이 미4~솔4, 둘째 전환이 레5~파♯5 근처예요. 남성은 레4~솔4 근처이고, 그 위로는 가성이 아니라 모음을 조금 덮어 이어요.';/* 고침 재리뷰 function6 *//* 더함(디자인 11차 D2): M1·M2 대신 쉬운 말 */
+  if(!v||!window.PartCfg)return head+'여성은 첫 전환(가슴 소리→머리 소리)이 미4~솔4, 둘째 전환이 레5~파♯5 근처예요. 남성은 파트마다 달라 라3~솔4 사이이고, 그 위로는 가성이 아니라 모음을 조금 덮어 이어요.';/* bc-68: 레4~솔4는 테너만의 값(parts.js 표) *//* 고침 재리뷰 function6 *//* 더함(디자인 11차 D2): M1·M2 대신 쉬운 말 */
   var P=PartCfg.pass(v),fem=!!(VOICES[v]&&VOICES[v].female),nm=function(b){return b.lo===b.hi?ko(b.lo):ko(b.lo)+'~'+ko(b.hi);};
   if(!P.length)return head;
   if(fem)return head+p+josa(p)+' 첫 전환(가슴 소리→머리 소리)이 '+nm(P[0])+(P[1]?', 둘째 전환(머리 소리 안)이 '+nm(P[1]):'')+' 근처예요.';
@@ -331,7 +331,7 @@ var _da=dayApply;dayApply=function(){var r=_da.apply(this,arguments);lightIntro(
 (function(){var KO={C:'도',D:'레',E:'미',F:'파',G:'솔',A:'라',B:'시'};
   function plain(s){return s.replace(/\s*·?\s*-?\d+(?:\.\d+)?\s*Hz(?:\s*근처)?/g,'').replace(/([도레미파솔라시][#♯]?)\s+[A-G][#♯b]?(-?\d)/g,'$1$2').replace(/\b([A-G])([#♯]?)(\d)\b/g,function(m,l,a,o){return KO[l]+(a?'♯':'')+o;});}
   function fix(el){if(typeof level!=='undefined'&&level==='expert')return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false),n;while((n=w.nextNode())){var v=n.nodeValue,p=plain(v);if(p!==v)n.nodeValue=p;}}
-  ['keyName','soundNoteName','soundTarget','soundBarMin','soundBarMid','soundBarMax','soundRangeInfo','soundHzNote','voiceNoteName','voiceBarMin','voiceBarMid','voiceBarMax','voiceHzNote'].forEach(function(id){var el=$(id);if(!el)return;fix(el);
+  ['keyName','soundNoteName','soundTarget','soundBarMin','soundBarMid','soundBarMax','soundRangeInfo','soundHzNote','voiceNoteName','voiceBarMin','voiceBarMid','voiceBarMax','voiceHzNote','toneStatus','toneFix','soundSay'/* bc-68: 이어 부르기 안내도 '도4' 표기로 */].forEach(function(id){var el=$(id);if(!el)return;fix(el);
     if(window.MutationObserver)new MutationObserver(function(){fix(el);}).observe(el,{childList:true,characterData:true,subtree:true});});})();
 dayApply();neckApply();todayLabel();
 window.BCToday={setWarm:setWarm,/* 3차 리뷰: 준비를 끝까지 하면 오늘 1단계 완료로(bc-prep이 씀) */warmDone:warmDone,goWarm:goWarm,dayApply:dayApply,rfStart:rfStart,passLine:passLine,rf:RF,next:function(){return nextStep(false);},nextLine:nextLine,syncTop:syncTop};/* 고침 재리뷰 design1: next·nextLine(나 탭·알림이 씀) */

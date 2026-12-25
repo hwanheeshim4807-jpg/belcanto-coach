@@ -44,7 +44,10 @@ function ctx(){ try { return typeof window.ensureCtx === 'function' ? window.ens
 
 function fetchRaw(url, low){
   if (!ST.raw[url]){
-    var p = ST.raw[url] = fetch(url, { priority:low ? 'low' : 'high' }).then(function(r){ return r.ok ? r.arrayBuffer() : null; }).catch(function(){ return null; });
+    /* bc-68: 답이 끝내 안 오면 10초(미리 받기 40초) 뒤 그만 기다림 → 기기 음성으로 넘어감 */
+    var ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(function(){ ac.abort(); }, low ? 40000 : 10000) : 0;
+    var p = ST.raw[url] = fetch(url, { priority:low ? 'low' : 'high', signal:ac ? ac.signal : undefined }).then(function(r){ return r.ok ? r.arrayBuffer() : null; }).catch(function(){ return null; });
+    p.then(function(){ clearTimeout(tm); });
     /* bc-67: 못 받은 것은 기억하지 않음 → 인터넷이 돌아오면 다시 받음 */
     p.then(function(a){ if (!a && ST.raw[url] === p) delete ST.raw[url]; });
   }

@@ -236,7 +236,7 @@
       /* 결과용 기록(한 프레임 한 번) */
       if (f._v13r !== Dd.tok){ f._v13r = Dd.tok; var sg = segAt(Dd, ft);
         if (sg && sg.kind === 'open' && f.F1 != null){ var hi = sg.midi > (Dd.r1 != null && sg.r === 1 ? Dd.r1 : Dd.root0) + 1, nd = needF1(v, f.f0, hi), cv = covered(v, sg.midi);
-          LIVE.hist.push({ hi:hi, cov:cv, ok:cv || f.F1 >= nd*0.97, bad:!cv && nd > 0 && f.F1 < nd*0.88, midi:sg.midi, i:sg.i, f0:f.f0 }); } }
+          LIVE.hist.push({ hi:hi, cov:cv, ok:cv || f.F1 >= nd*0.97, bad:!cv && nd > 0 && f.F1 < nd*0.88, midi:sg.midi, i:sg.i, f0:f.f0, t:ft }); } }
     }
     var o = { seg:seg, f0:med(f0), F1:F1.length >= 2 ? med(F1) : null, F2:F2.length >= 2 ? med(F2) : null };
     return o;
@@ -289,9 +289,11 @@
     var TL = { good:15, big:40 }; try { if (typeof window.srTol === 'function') TL = window.srTol(); } catch(eT){} /* 1차 리뷰 A8: 음높이 기준은 소리 내기와 같은 srTol(초보 15/40, 전문가 10/30) */
     var NS = { bad:0, warn:0, pit:0, lo:0, hi:0 }; LIVE.nrSum = NS;
     for (i = 0; i < 9; i++) S.push({ n:0, j:0, bad:0, c:[], M:{} });
-    for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; S[h.i].n++; if (!h.cov) S[h.i].j++; if (h.hi && h.bad) S[h.i].bad++;
-      var mm = S[h.i].M[h.midi] || (S[h.i].M[h.midi] = { n:0, bad:0, c:[] }); mm.n++; if (h.hi && h.bad) mm.bad++; if (h.f0 > 0) mm.c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2);
-      if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(h.f0 / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
+    /* bc-68: 음높이는 앞뒤 0.23초의 중심음(소리 내기와 같은 srCenter)으로 — 비브라토가 있으면 가운데값이 한쪽 끝으로 쏠려 바른 음도 어긋났다고 나왔음 */
+    var HT = LIVE.hist.slice().sort(function(a, b){ return a.t - b.t; }), cf = function(h){ if (!window.srCenter || h.t == null) return h.f0; var w = HT.filter(function(x){ return x.f0 > 0 && x.i === h.i && x.midi === h.midi && Math.abs(x.t - h.t) <= 0.23; }); return w.length ? window.srCenter(w) : h.f0; };
+    for (k = 0; k < LIVE.hist.length; k++){ h = LIVE.hist[k]; if (h.i == null || !S[h.i]) continue; var hc = h.f0 > 0 ? cf(h) : 0; S[h.i].n++; if (!h.cov) S[h.i].j++; if (h.hi && h.bad) S[h.i].bad++;
+      var mm = S[h.i].M[h.midi] || (S[h.i].M[h.midi] = { n:0, bad:0, c:[] }); mm.n++; if (h.hi && h.bad) mm.bad++; if (h.f0 > 0) mm.c.push(1200 * Math.log(hc / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2);
+      if (h.f0 > 0) S[h.i].c.push(1200 * Math.log(hc / (440 * Math.pow(2, (h.midi - 69) / 12))) / Math.LN2); }
     for (i = 0; i < 9; i++){ var s = S[i], q = 'none', nm = NSH[(((root + STEPS9[i]) % 12) + 12) % 12], cm = s.c.length ? med(s.c) : null, open = s.j ? s.bad / s.j : 0;
       
       /* bc-65: 판마다 반음씩 올라가므로 이름은 실제로 문제가 난 음 높이로 */
@@ -303,7 +305,7 @@
       if (s.n >= 3 && cm != null && Math.abs(cm) > TL.good){ NS.pit++; if (cm < 0) NS.lo++; else NS.hi++; }
       html += '<i data-q="' + q + '">' + nm + '</i>'; }
     prob.sort(function(a, b){ return b.w - a.w; });
-    html += '</div><div class="v13r-np">' + prob.slice(0, 2).map(function(p){ return '<span>' + p.t + '</span>'; }).join('') + '</div>' +
+    html += '</div><div class="v13r-np">' + prob.filter(function(p, x){ for (var y = 0; y < x; y++) if (prob[y].t === p.t) return false; return true; })/* bc-68: 같은 문장은 한 번만 */.slice(0, 2).map(function(p){ return '<span>' + p.t + '</span>'; }).join('') + '</div>' +
       '<div class="v13r-nb"><button type="button" class="press" data-a="re">다시 하기</button><button type="button" class="press" data-a="next">다음</button></div>';
     box.innerHTML = html;
   }

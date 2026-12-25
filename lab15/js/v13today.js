@@ -396,7 +396,7 @@
       var n0 = logs().length, r = _fs.apply(this, arguments);
       try {
         var L = logs(), x = L[L.length - 1], d = x && x.d, i, heard = false;
-        if (!x || x.k !== 'sound' || !d || Date.now() - x.t > 3000 || (L.length === n0 && n0 < 500)) return r;
+        if (!x || x.k !== 'sound' || !d || Date.now() - x.t > 3000 || (L.length === n0 && n0 < 5000 /* bc-68: v3wire LOG_MAX와 같게 */)) return r;
         if (d.res){ var hn = 0; for (i = 0; i < d.res.length; i++) if (d.res[i] != null) hn++; heard = hn >= 2; /* 한 음만 잡힌 것은 잡음일 수 있어 부른 것으로 안 침 */ } else heard = !(d.none != null && d.none >= d.n);
         if (!heard){ L.pop(); localStorage.setItem('bc3_log', JSON.stringify(L)); if (window.BCWire && BCWire.renderMe) BCWire.renderMe(); }
         else if (d.pat === 'long' && !d.ok && window.srLongEnd && srLongEnd.short && /흔들렸어요/.test(el('toneStatus').textContent)){ /* 음은 맞았는데 4초를 못 채운 것 — '흔들렸어요'는 사실과 다름 */

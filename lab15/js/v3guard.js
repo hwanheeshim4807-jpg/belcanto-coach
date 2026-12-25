@@ -167,6 +167,8 @@ function wipe(){
   return p.then(function(done){keyP=null;return delDb(KDB).then(function(){refresh();return done;});});
 }
 var rowEl=null,armT=null;
+/* bc-68: 못 지웠으면 못 지웠다고(개수 줄이 덮지 않게 센 다음에 씀) */
+function wipeSay(ok){var put=function(){var d=document.getElementById('bcgSd');if(d)d.textContent=ok?'녹음을 모두 지웠어요.':'녹음을 지우지 못했어요. 다시 눌러 주세요.';};if(ok)put();else count().then(put,put);}
 function css(){
   if(document.getElementById('bcg-style'))return;
   var s=document.createElement('style');s.id='bcg-style';
@@ -198,13 +200,13 @@ function buildRow(){
     if(typeof window.openSheet==='function'){e.stopImmediatePropagation();if(btn.disabled)return;
       window.openSheet('내 녹음을 지울까요?','이 기기에 있는 내 녹음이 모두 지워져요. 되돌릴 수 없어요.','','지우기',function(){
         btn.disabled=true;btn.textContent='지우는 중';
-        wipe().then(function(){btn.disabled=false;btn.textContent='지우기';var d=document.getElementById('bcgSd');if(d)d.textContent='녹음을 모두 지웠어요.';});
+        wipe().then(function(ok){btn.disabled=false;btn.textContent='지우기';wipeSay(ok);},function(){btn.disabled=false;btn.textContent='지우기';wipeSay(false);});
       },{label:'취소',action:function(){}});return;}
   });
   btn.addEventListener('click',function(){
     if(btn.getAttribute('data-arm')!=='1'){btn.setAttribute('data-arm','1');btn.textContent='정말 지우기';clearTimeout(armT);armT=setTimeout(function(){btn.removeAttribute('data-arm');btn.textContent='지우기';},4000);return;}
     clearTimeout(armT);btn.removeAttribute('data-arm');btn.disabled=true;btn.textContent='지우는 중';
-    wipe().then(function(){btn.disabled=false;btn.textContent='지우기';var d=document.getElementById('bcgSd');if(d)d.textContent='녹음을 모두 지웠어요.';});
+    wipe().then(function(ok){btn.disabled=false;btn.textContent='지우기';wipeSay(ok);},function(){btn.disabled=false;btn.textContent='지우기';wipeSay(false);});
   });
   /* 저작권 표시: 나 탭 맨 아래 한 줄 */
   var sec=document.getElementById('view-me')||row.parentNode;

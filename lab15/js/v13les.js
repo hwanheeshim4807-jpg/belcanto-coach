@@ -571,7 +571,10 @@
         o.img.style.left = ((W - cw * k) / 2 - c[0] * nw * k).toFixed(1) + 'px';
         o.img.style.top = ((H - ch * k) / 2 - c[1] * nh * k).toFixed(1) + 'px';
         /* 뮤즈 2차 D9: 넓은 화면에서 옆 칸 그림(다른 얼굴)이 같이 보이지 않게 고른 칸만 보이게 자름 */
-        try { var ci = 'inset(0px ' + ((1 - c[2]) * nw * k).toFixed(1) + 'px 0px ' + (c[0] * nw * k).toFixed(1) + 'px)'; /* 옆만 자름(위아래·폰 세로 모습은 그대로) */ o.img.style.clipPath = ci; o.img.style.webkitClipPath = ci; } catch(eC){}
+        try { var ci = 'inset(0px ' + ((1 - c[2]) * nw * k).toFixed(1) + 'px 0px ' + (c[0] * nw * k).toFixed(1) + 'px)'; /* 옆만 자름(위아래·폰 세로 모습은 그대로) */ o.img.style.clipPath = ci; o.img.style.webkitClipPath = ci;
+          /* bc-68: 양옆에 빈 자리가 있으면 그림의 옆 경계가 네모 선으로 보여, 경계만 바탕색으로 흐리게 */
+          var mL = c[0] * 100, mR = c[2] * 100, mF = (mR - mL) * 0.05, mk = (W - cw * k) > 2 ? 'linear-gradient(to right, transparent ' + mL.toFixed(2) + '%, #000 ' + (mL + mF).toFixed(2) + '%, #000 ' + (mR - mF).toFixed(2) + '%, transparent ' + mR.toFixed(2) + '%)' : '';
+          o.img.style.maskImage = mk; o.img.style.webkitMaskImage = mk; } catch(eC){}
       });
     }
     S.forEach(function(o){ o.img.addEventListener('load', function(){ lastW = 0; layout(); if (LBL) LBL.update(); if (!raf) charLeader(); }); });
@@ -1073,14 +1076,19 @@
     render();
   }
 
+  /* bc-68: 마지막 장·첫 장에 막 닿은 직후 350ms는 같은 자리의 다른 단추(다음 주제·앞 주제·나중에 할게요)가 두 번 누르기로 눌리지 않게 */
+  var EDGE = { last:0, first:0 };
+  function justAt(k){ return performance.now() - EDGE[k] < 350; }
   btnNext.addEventListener('click', function(){
+    if (idx >= cardsOf(topic).length && justAt('last')) return;
     needTap(false);
-    if (idx < cardsOf(topic).length){ idx++; render(); if (typeof buzz === 'function') buzz(); }
+    if (idx < cardsOf(topic).length){ idx++; if (idx >= cardsOf(topic).length) EDGE.last = performance.now(); render(); if (typeof buzz === 'function') buzz(); }
     else if (LES[topic + 1]){ goTopic(topic + 1, 0); }
   });
   btnPrev.addEventListener('click', function(){
+    if (idx === 0 && justAt('first')) return; /* bc-68 */
     needTap(false);
-    if (idx > 0){ idx--; render(); }
+    if (idx > 0){ idx--; if (!idx) EDGE.first = performance.now(); render(); }
     else if (topic > 0){ goTopic(topic - 1, cardsOf(topic - 1).length - 1); }
   });
   bar.addEventListener('click', function(ev){
@@ -1096,10 +1104,12 @@
     if (idx >= list.length) playCard(null, endText()); else playCard(list[idx]);
   });
   btnGo.addEventListener('click', function(){
+    if (justAt('last')) return; /* bc-68 */
     stopLoop(); stopAudio();
     var g = el('thGo'); if (g) g.click();
   });
   btnLater.addEventListener('click', function(){
+    if (justAt('last')) return; /* bc-68 */
     stopLoop(); stopAudio();
     var b = el('thBack'); if (b) b.click();
   });

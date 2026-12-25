@@ -191,7 +191,7 @@ body.v13t-on #v13tMoreBtn{ display:flex; align-items:center; justify-content:cen
 .v13t-cal-nav:not(:disabled):active{ background:#F2F4F6; }
 .v13t-cal-nav:focus-visible{ outline:3px solid #09131F; outline-offset:1px; }
 .v13t-cal-dow,.v13t-cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
-.v13t-cal-dow span{ text-align:center; font-size:14px; line-height:20px; font-weight:600; color:#8B95A1; }
+.v13t-cal-dow span{ text-align:center; font-size:14px; line-height:20px; font-weight:600; color:#6B7280; }/* bc-68 대비 */
 .v13t-cal-dow span:nth-child(7){ color:#E0613F; }
 .v13t-cal-grid{ grid-auto-rows:calc(var(--cal-h) / var(--cal-rows)); }
 .v13t-c{ position:relative; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:18px; font-weight:600; color:#333D4B; font-variant-numeric:tabular-nums; padding:0; border:0; background:transparent; }
@@ -250,9 +250,11 @@ button.v13t-c:focus-visible{ outline:2px solid #09131F; outline-offset:-2px; bor
   html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:16px !important; }
 }
 /* bc-60(사용자): 지나지 않은 날도 흐릿하지 않게(투명해 보이던 연한 회색 → 읽히는 회색) */
-html body .phone #view-today .v13t-cal-grid .v13t-c.later{ color:#8B95A1 !important; }
+html body .phone #view-today .v13t-cal-grid .v13t-c.later{ color:#6B7280 !important; }/* bc-68 대비. 지난 날(#333D4B)보다는 여전히 흐림 */
 /* bc-60(사용자): 오른쪽 위 확정 캐릭터 얼굴(정사각) */
 html body .phone .v13t-char[src*="_face"]{ height:auto !important; aspect-ratio:1/1; object-position:center !important; }
 /* bc-60(사용자): 연습 탭 목록은 소제목만 — 아래 설명 글은 뺌 */
 html body .phone #view-practice .prow .txt .d{ display:none !important; }
 @media (orientation:portrait) and (max-height:720px){ html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:13px !important; } } /* bc-61: 작은 폰 달력 칸 낮아져 글자 맞춤 */
+/* bc-68: 얼굴 그림을 받는 동안 머리줄이 22px 커져 달력이 밀리던 것 — 받기 전에도 얼굴 칸 크기 그대로 */
+html body .phone .v13t-char:not([src]), html body .phone .v13t-char[src=""]{ height:auto; aspect-ratio:1/1; }

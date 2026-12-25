@@ -60,3 +60,7 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
   html body .phone #view-theory .bcard .v13-thdone.v13-thdone:not(#_){ width:20px; height:20px; bottom:6px; }
 }
 @media (orientation:landscape) and (max-height:560px) and (max-width:739px){ html body .phone #view-practice #v13PracSong.bcard.bcard .txt.txt:not(#_):not(#__){ flex-basis:58% !important; width:58% !important; padding-left:12px !important; } html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__){ font-size:calc(16px * var(--tsf,1)) !important; white-space:nowrap !important; } }
+/* bc-68: 이론 카드 캐릭터 얼굴이 잘리던 것(그림은 그대로, 위치·비율만) */
+@media (orientation:landscape) and (max-height:380px) and (max-width:1023px){
+  html body .phone #view-theory .th-card[data-th] .bcard-th img{ object-position:50% 22% !important; }
+}

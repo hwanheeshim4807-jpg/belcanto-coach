@@ -18,7 +18,7 @@
                 { sel:'^.issue-btn', t:'틀리기 쉬운 소리를 미리 들어 봐요.' },
                 { sel:CTA, t:'누르고 노래해요.' } ],
     sound:    [ { sel:'^.pattern-btn', t:'연습 방식을 골라요.' },
-                { sel:'#pianoKeys', t:'건반을 눌러 시작음을 정해요.' },
+                { sel:'#pianoWrap', /* bc-68: 건반 띠는 화면보다 넓어 테두리가 밖에 그려짐 */ t:'건반을 눌러 시작음을 정해요.' },
                 { sel:CTA, t:'피아노를 따라 한 음씩 불러요.' } ],
     vibrato:  [ { sel:'.vb8-ex', t:'성악가 예시를 먼저 들어요.' },
                 { sel:CTA, t:'누르고 한 음을 길게 불러요.' } ],
@@ -107,7 +107,7 @@
     if (!btn) return;
     var v = cur(), view = TUT[v] ? $('view-' + v) : null, on = false, rev = !!view && stayView(v, view);
     if (view && !isOpen() && (rev || (window.scrollY || 0) > 0)){
-      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res')), R = [];
+      var r = btn.getBoundingClientRect(), L = view.querySelectorAll('button,a,input' + (rev ? '' : ',#toneStatus,#toneFix,.vb8-res,.lx-res')), R = []; /* bc-68 */
       for (var i = 0; i < L.length; i++) if (vis(L[i])){ var q = inPane(L[i], view, L[i].getBoundingClientRect()); if (q) R.push(q); }
       on = hit(R, r.left, r.top, r.width, r.height);
     }
@@ -117,7 +117,7 @@
   window.addEventListener('scroll', function(){ if (!veilT && TUT[cur()]) veilT = requestAnimationFrame(function(){ veilT = 0; if ((window.scrollY || 0) > 0) veil(); else place(); /* 맨 위로 돌아오면 1초를 기다리지 않고 제자리로 */ }); }, { passive:true });
   function put(x, y){ btn.style.bottom = 'auto'; btn.style.left = Math.round(x) + 'px'; btn.style.top = Math.round(y) + 'px'; veil(); }
   /* 겹침 검사: 큰 단추·✕·단추·글·건반(아래 줄은 그림도). 자리를 한 번 재 두고 비교 */
-  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,#keyName,#krPv .kr-sm' /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
+  function rects(view, top, sy){ var sel = 'button,label,p,h1,h2,h3,#pianoKeys,.label' + ',#phaseWord,#phaseSec,#view-lesson .prog,#toneStatus,#toneFix,.vb8-res,.lx-res,#keyName,#krPv .kr-sm' /* bc-68: 후두 결과 카드도 덮지 않음 */ /* 3차: 소리 내기 '시작음' 글, 노래 연습 '내 파트 악보' 글도 피함 */ + (window.innerWidth > window.innerHeight ? ',#krPvScore' : '') /* bc-67: 숨 쉬기 단계 글·진행 막대, 결과 글도 피함 */ + (top ? '' : ',.anat-wrap,canvas'), list = view.querySelectorAll(sel), out = [], a = [$('ctaBtn'), $('v13X')], k;
     for (k = 0; k < list.length; k++) a.push(list[k]);
     for (k = 0; k < a.length; k++){ var e = a[k]; if (!e || e === btn || btn.contains(e) || !vis(e)) continue; var q = e.getBoundingClientRect(); if (k > 1 && !(q = inPane(e, view, q))) continue; if (sy && k > 1) q = { left:q.left, right:q.right, top:q.top + sy, bottom:q.bottom + sy }; out.push(q); } return out; }
   /* 3차: 위아래로 밀리는 판(가로의 녹음 결과) 안에서는 판에 보이는 만큼만 셈. 밀려 나가 안 보이면 null */
@@ -205,5 +205,5 @@
     if (vv) mo.observe(vv, { attributes:true, attributeFilter:['class'] });
   })();
   css(); makeBtn(); setTimeout(place, 300);
-  window.BCPracTut = { open:open, close:close, isOpen:isOpen, state:ST, tut:TUT, place:place };
+  window.BCPracTut = { will:function(v){ return !!TUT[v] && !seen(v) && !window.BC_TUT_OFF; }, /* bc-68 */ open:open, close:close, isOpen:isOpen, state:ST, tut:TUT, place:place };
 })();

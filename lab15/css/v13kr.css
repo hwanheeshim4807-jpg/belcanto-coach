@@ -170,3 +170,5 @@
   .kr-scr .kr-lsncs{gap:4px}
   .kr-scr .kr-lsnc{font-size:14px;padding:0 4px}
 }
+/* bc-68: 낮은 가로 — 악보 확인의 듣기 상자가 악보 카드 윗부분을 덮던 것 */
+@media (orientation:landscape) and (max-height:400px){ .kr-scr .kr-check:has(> .kr-lsn:not([hidden])) > .kr-card:not(.kr-excard){ margin-top:40px !important; } }

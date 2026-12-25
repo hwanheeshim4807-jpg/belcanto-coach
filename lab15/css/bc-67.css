@@ -181,3 +181,77 @@ html body .phone #view-vowel .dx-result button{ min-height:44px; }
 @media (max-width:340px){ #view-vowel .drill-row,#view-vowel .dx-vrow{ gap:4px !important; } }
 /* 준비·이론 상세는 마이크를 쓰지 않음 — 알림 띠가 운동·주제 이름을 덮던 것: 이 두 화면에서만 숨김(부르는 화면에서는 그대로) */
 html:is([data-v13x="neck"],[data-v13x="theory-detail"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ display:none !important; }
+/* bc-68 준비 상세: 지금 칸이 아닌 번호(흰 글/#D1D6DB)가 안 읽히던 것 */
+#bcPrep .bcp-ns b:not(.on){ color:#4E5968; }
+
+/* bc-68: 설정의 '글자 크기'가 새 화면에서 안 먹던 것. 보통(data-ts=0)일 때는 아래 규칙이 하나도 안 걸림. 값 = 보통 크기 x --tsf */
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me >h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-practice>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-theory>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-neck>h1{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(40px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .tx>b{ font-size:calc(18px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .tx>i{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .label{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .part-btn{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .sub,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me p.me-line,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .me-streak,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .sd,
+html body[data-ts]:not([data-ts="0"]):not(#_) #v13meSetSum{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #obRedo,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .st,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .v13me-tx>b{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bci-me>span{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bci-me small{ font-size:calc(14px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .lv-t{ font-size:calc(20px * var(--tsf,1)) !important; line-height:calc(26px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .lv-d{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .stepper-val{ font-size:calc(15.5px * var(--tsf,1)) !important; line-height:calc(23px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #volSeg>button{ font-size:calc(14px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .set-btn{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .set-val{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(25px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-sum,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-sum>span,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-stat,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-note,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #bcgCopy{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-head h1{ font-size:calc(40px * var(--tsf,1)) !important; line-height:calc(48px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-prog>b{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-k{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-t{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(40px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-d{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(23px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-h{ font-size:calc(19px * var(--tsf,1)) !important; line-height:calc(26px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-s{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-cal-m{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound>.back-btn{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound #soundTitle{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .pattern-btn .pt{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .bc-bubble{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .transpose-btn,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .key-readout>.kr-main,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound #soundChain{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .sr-exrow>button{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice>.back-btn{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice #voiceStatus{ font-size:calc(30px * var(--tsf,1)) !important; line-height:calc(38px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice #voiceChipTxt{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice .issue-btn{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(19px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-lesson #phaseWord{ font-size:calc(20px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me >h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-practice>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-theory>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-neck>h1{ font-size:calc(24px * var(--tsf,1)) !important; line-height:calc(32px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-head h1{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(38px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-t{ font-size:calc(28px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-h{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-s{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(18px * var(--tsf,1)) !important; }
+}
+/* bc-68: ‘크게·아주 크게’에서 넘치는 칸만 상한 — 오늘 달력 칸을 조금 낮추고, 낮은 폰의 오늘·좁은 폰의 파트·소리 단추는 글을 덜 키움 */
+@media (orientation:portrait) and (min-height:701px){
+  html body[data-ts="1"]:not(#_) .phone #view-today .v13t-cal-grid{ grid-auto-rows:clamp(19px, calc((100dvh - 600px - var(--bcsa,0px)) / var(--cal-rows,5)), 62px) !important; }
+  html body[data-ts="2"]:not(#_) .phone #view-today .v13t-cal-grid{ grid-auto-rows:clamp(20px, calc((100dvh - 622px - var(--bcsa,0px)) / var(--cal-rows,5)), 62px) !important; }
+}
+@media (orientation:portrait) and (max-height:700px){ html body[data-ts="1"] #view-today, html body[data-ts="2"] #view-today{ --tsf:1.03; } }
+@media (max-width:340px){
+  html body[data-ts="1"] #view-me .part-btn, html body[data-ts="2"] #view-me .part-btn{ --tsf:1; }
+  html body[data-ts="1"] #view-voice, html body[data-ts="2"] #view-voice{ --tsf:1; }
+}

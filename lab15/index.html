@@ -308,6 +308,8 @@
       }
       .set-row .st{ font-size:17px; font-weight:600; }
       .set-row .sd{ font-size:14px; color:var(--sub); margin-top:2px; }
+      /* bc-68: 320 폭에서 설명이 좁은 세로 글이 되던 것 — 조절 단추를 아랫줄로 */
+      @media (max-width:359px){ #view-me .set-row{ flex-wrap:wrap; row-gap:8px; } #view-me .set-row > div:first-child{ flex:1 1 170px; } #view-me .set-row > div:first-child + *{ margin-left:auto; }  #view-me .part-btn{ white-space:normal !important; overflow-wrap:anywhere; word-break:break-all; line-height:1.2; min-width:0; } #view-sound #srExPiano, #view-sound #srExSinger{ white-space:normal !important; word-break:keep-all; line-height:1.15; } }
       .switch{ position:relative; display:flex; align-items:center; flex:none; min-height:44px; }
       .switch input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
       .switch .track{
@@ -1700,7 +1702,7 @@
           <div class="m-spark" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
       </div>
-      <link rel="preload" as="script" href="js/engine.js?v=L1223-2303"><link rel="preload" as="script" href="js/parts.js?v=L1223-2303"><link rel="preload" as="script" href="js/voice.js?v=L1223-2303"><link rel="preload" as="script" href="js/choir-sound.js?v=L1223-2303"><link rel="preload" as="script" href="js/soundkit.js?v=L1223-2303"><link rel="preload" as="script" href="js/ear.js?v=L1223-2303"><link rel="preload" as="script" href="js/xrayfig.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-seg.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3wire.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13audiofix.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3more.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3prep.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3final.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3vib.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3drills.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13tts.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3breath.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3score.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3karaoke.js?v=L1223-2303"><link rel="preload" as="script" href="js/feature-keys.js?v=L1223-2303"><link rel="preload" as="script" href="js/feature-streak.js?v=L1223-2303"><link rel="preload" as="script" href="js/feature-share.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3singsync.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3singers.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3install.js?v=L1223-2303"><link rel="preload" as="script" href="js/v3guard.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13headfig.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13label.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13les.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13res.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13today.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13larynx.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13replay.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13close.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13warm.js?v=L1223-2303"><link rel="preload" as="script" href="js/v13onboard.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-char.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-ux.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-prep.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-nav.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-jaw.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-card.js?v=L1223-2303"><link rel="preload" as="script" href="js/bc-practut.js?v=L1223-2303">
+      <link rel="preload" as="script" href="js/engine.js?v=L1225-1249"><link rel="preload" as="script" href="js/parts.js?v=L1225-1249"><link rel="preload" as="script" href="js/voice.js?v=L1225-1249"><link rel="preload" as="script" href="js/choir-sound.js?v=L1225-1249"><link rel="preload" as="script" href="js/soundkit.js?v=L1225-1249"><link rel="preload" as="script" href="js/ear.js?v=L1225-1249"><link rel="preload" as="script" href="js/xrayfig.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-seg.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3wire.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13audiofix.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3more.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3prep.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3final.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3vib.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3drills.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13tts.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3breath.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3score.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3karaoke.js?v=L1225-1249"><link rel="preload" as="script" href="js/feature-keys.js?v=L1225-1249"><link rel="preload" as="script" href="js/feature-streak.js?v=L1225-1249"><link rel="preload" as="script" href="js/feature-share.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3singsync.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3singers.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3install.js?v=L1225-1249"><link rel="preload" as="script" href="js/v3guard.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13headfig.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13label.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13les.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13res.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13today.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13larynx.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13replay.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13close.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13warm.js?v=L1225-1249"><link rel="preload" as="script" href="js/v13onboard.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-char.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-ux.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-prep.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-nav.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-jaw.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-card.js?v=L1225-1249"><link rel="preload" as="script" href="js/bc-practut.js?v=L1225-1249">
 
 
       <!-- ===== 처음 설정 (회원가입처럼, 탭보다 먼저) ===== -->
@@ -2564,7 +2566,7 @@
           <ol class="drill-steps">
             <li>편한 음으로 길게 내요. 입·턱은 편하게 열어 둬요.</li>
             <li>반음씩 올려요. 음이 오를수록 턱을 세로로 조금씩 더 열어요.</li>
-            <li>“이·우”는 낮은 음에서부터, “아”는 더 높은 음부터 턱을 열어요.</li>
+            <li>음이 그 모음의 첫 울림 높이에 가까워지면 턱을 더 열어요.</li>
           </ol>
           <p class="pose-stop">목이 따끔하거나 힘들면 바로 멈춰요.</p>
         </div>
@@ -2926,7 +2928,7 @@
         theory: null,
         today:  { label:'숨 쉬기 시작하기', weak:false, act:function(){ if (typeof level !== 'undefined' && level === 'expert'){ stopAll(); show('song'); } else startLesson(); } },
         lesson: { label:'숨 쉬기 시작하기', weak:false, act:lessonCta },
-        done:   { label:'오늘로 돌아가기', weak:false, act:function(){ show('today'); } },
+        done:   { label:'오늘로 돌아가기', weak:false, act:function(){ show(window.bcLessonTab || 'today'); /* bc-68 */ } },
         voice:  { label:'부르기 시작하기', weak:false, act:voiceCta },
         sound:  { label:'부르기 시작', weak:false, act:soundCta }, /* 고침 fb7 */
         song:   { label:'반주 시작하기', weak:false, act:songCta },
@@ -2954,11 +2956,13 @@
       }
       function show(name){
         var mFrom = document.activeElement;
+        /* bc-68: 연습 탭에서 들어간 숨 쉬기는 탭·나가기도 연습 */
+        if (name === 'lesson' && current !== 'lesson'){ var mOn = document.querySelector('.tab.on'); window.bcLessonTab = mOn && mOn.getAttribute('data-tab') === 'practice' ? 'practice' : 'today'; }
         current = name;
         document.querySelector('.phone').setAttribute('data-onboard', name === 'onboard' ? '1' : '0');
         for (var k in views) views[k].classList.toggle('on', k === name);
         var tabs = document.querySelectorAll('.tab');
-        var tabName = (name === 'lesson' || name === 'done') ? 'today' : ((name === 'song' || name === 'voice' || name === 'sound' || name === 'vibrato' || name === 'resonance' || name === 'larynx' || name === 'vowel') ? 'practice' : ((name === 'theory-detail') ? thFrom : name));
+        var tabName = (name === 'lesson' || name === 'done') ? (window.bcLessonTab || 'today') /* bc-68 */ : ((name === 'song' || name === 'voice' || name === 'sound' || name === 'vibrato' || name === 'resonance' || name === 'larynx' || name === 'vowel') ? 'practice' : ((name === 'theory-detail') ? thFrom : name));
         for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === tabName);
         var c = CTA[name];
         if (c){
@@ -2968,6 +2972,7 @@
           if (!ctaWasOn && typeof mRetrigger === 'function') mRetrigger(ctaBar, 'm-cta-in');
           txtSet('ctaBtn', c.label);
           ctaBtn.classList.toggle('weak', !!c.weak);
+          if (name === 'done' && window.bcLessonTab === 'practice') ctaBtn.textContent = '연습으로 돌아가기'; /* bc-68: 가는 곳과 글을 맞춤 */
           if (name === 'today' && typeof level !== 'undefined' && level === 'expert') ctaBtn.textContent = '노래 연습 시작하기';
         }
         else if (ctaBar.classList.contains('on')){
@@ -3232,6 +3237,15 @@
         tick();
         if (running) rafId = requestAnimationFrame(lessonLoop);
       }
+      /* bc-68: 앱을 가린 시간만큼 뒤로 미룸 — 하지 않은 회차가 '다 했어요'로 세지지 않게(가린 사이 3·2·1이 끝났으면 돌아온 때부터) */
+      var lessonHid = 0;
+      document.addEventListener('visibilitychange', function(){
+        if (document.hidden){ lessonHid = running ? Date.now() : 0; return; }
+        var h = lessonHid, gap = Date.now() - h; lessonHid = 0;
+        if (!h || !running) return;
+        lessonStart += gap;
+        if (startTs >= h) startTs = Date.now(); else if (startTs >= lessonStart - gap) startTs += gap;
+      });
       function tick(){
         if (!running) return;
         var el = (Date.now() - startTs) / 1000;
@@ -3899,6 +3913,8 @@
         }
       }
       function finishReview(){
+        /* bc-68: 구간을 다 듣지 않았으면(하나만·한 색만) '확인 끝났어요'로 넘기지 않음 */
+        if (reviewReturnPhase !== 'done' && reviewQueue.length < voiceSegments.length){ stopSegmentPlayback(); buzz(); return; }
         clearReviewTimers();
         stopReviewTone();
         reviewMode = ''; reviewCurrent = -1; reviewNext = -1; reviewGapUntil = 0; reviewGroupQ = '';
@@ -4021,15 +4037,17 @@
           if (!main) return;
           if (e.button !== undefined && e.button > 0) return;
           var idx = +main.getAttribute('data-seg');
-          reviewPointers[e.pointerId] = { idx:idx, x:e.clientX, y:e.clientY, cancelled:false };
-          segHoldStart(idx);
+          /* bc-68: 화면을 밀려고 댄 손가락이 듣던 소리를 끊지 않게 0.22초 뒤에 누르기로 봄(그 전에 떼면 톡 누르기) */
+          var np = reviewPointers[e.pointerId] = { idx:idx, x:e.clientX, y:e.clientY, cancelled:false, held:false, tm:0, t:Date.now() };
+          np.tm = setTimeout(function(){ if (current !== 'voice' || !$('view-voice').classList.contains('reviewing')){ np.cancelled = true; return; } /* 그 사이 화면을 떠났으면 소리 내지 않음 */
+            np.tm = 0; np.held = true; if (!reviewHoldStart) reviewHoldStart = np.t; /* 톡/꾹 0.5초는 누른 때부터 */ segHoldStart(idx); }, 220);
         });
         box.addEventListener('pointermove', function(e){
           var p = reviewPointers[e.pointerId];
           if (!p || p.cancelled) return;
           if (Math.abs(e.clientY - p.y) > 16 || Math.abs(e.clientX - p.x) > 24){
             p.cancelled = true;
-            segHoldEnd(p.idx, true);
+            clearTimeout(p.tm); if (p.held) segHoldEnd(p.idx, true); /* bc-68 */
           }
         });
         box.addEventListener('contextmenu', function(e){
@@ -4075,13 +4093,13 @@
           var p = reviewPointers[e.pointerId];
           if (!p) return;
           delete reviewPointers[e.pointerId];
-          if (!p.cancelled) segHoldEnd(p.idx, false);
+          if (!p.cancelled){ if (!p.held){ clearTimeout(p.tm); if (current !== 'voice') return; segHoldStart(p.idx); } segHoldEnd(p.idx, false); } /* bc-68 */
         });
         window.addEventListener('pointercancel', function(e){
           var p = reviewPointers[e.pointerId];
           if (!p) return;
           delete reviewPointers[e.pointerId];
-          if (!p.cancelled) segHoldEnd(p.idx, true);
+          clearTimeout(p.tm); if (!p.cancelled && p.held) segHoldEnd(p.idx, true); /* bc-68 */
         });
         $('voicePlayAll').addEventListener('click', function(){
           buzz();
@@ -5186,7 +5204,7 @@
         else if (key === 'resonance'){
           var vn = { a:'아', i:'이', u:'우' }[st.mode];
           $('resStatus').textContent = '“' + vn + '—”로 길게 내며 턱을 열어 봐요';
-          $('resSub').textContent = st.mode === 'a' ? '“아”는 낮은 음에서부터 턱을 열어요.' : '“' + vn + '”는 더 높은 음부터 턱을 열어요.';
+          $('resSub').textContent = '첫 울림 높이에 가까워지면 턱을 더 열어요.';/* bc-68: 네 곳의 설명을 하나로 맞춤 */
         }
         else if (key === 'larynx'){
           $('larStatus').textContent = st.mode === 'hum' ? '허밍하며 음을 올려 봐요' : '스케일로 음을 올려 봐요';
@@ -5276,7 +5294,7 @@
             '횡격막은 들숨 근육이에요. 그래서 “횡격막으로 민다”는 말은 틀린 설명이에요.',
             '벨칸토의 아포지오(들숨 때 넓힌 흉곽을 지키며 천천히 내쉬기)는 이 측정과 맞아요.'
           ],
-          honest:'전문 가수도 같은 프레이즈를 되풀이할 때 배의 움직임이 일정한 사람은 5명 중 2명뿐이었어요. 호흡법이 하나의 정답으로 정해져 있지는 않아요. 지지를 한 소리와 안 한 소리를 듣는 사람이 귀로 구별하기 어려웠다는 결과도 있어요.',
+          honest:'전문 가수도 같은 프레이즈를 되풀이할 때 배의 움직임이 일정한 사람은 5명 중 2명뿐이었어요. 호흡법이 하나의 정답으로 정해져 있지는 않아요. 듣는 사람들이 ‘지지한 소리’와 ‘좋은 소리’를 따로 구별하지 못했다는 결과도 있어요.',
           recap:'',
           link:'숨 쉬기와 갈비뼈 “스—” 연습으로 이어져요. 들숨에 갈비뼈 옆과 배를 함께 넓히고, 그 넓이를 지키며 천천히 내쉬어 봐요.',
           refs:'근거 · Watson & Hixon 1985; Thorpe 외 2001; Thomasson & Sundberg 1999; Sonninen 외 2005; Miller 1986' },
@@ -5308,7 +5326,7 @@
             '남성과 낮은 성부에서는 훈련된 가수가 3 kHz 근처에 소리를 모아요(싱어즈 포먼트). 그래서 오케스트라를 뚫고 나가요.',
             '소프라노 고음에서는 첫 울림을 부르는 음 높이에 맞춰요. 그러려고 입·턱을 더 열어요.',
             '성부마다 맞추는 방식이 달라요. 소프라노·알토는 첫 울림을 부르는 음에, 테너·바리톤은 음 위에 겹쳐 울리는 2배·3배 소리(배음)에 맞추는 경우가 많아요.' /* 고침 재리뷰 D2 */,
-            '턱을 세로로 열면 첫 울림이 올라요. “아”는 낮은 음에서부터, 다른 모음은 더 높은 음부터 턱을 열어요.'
+            '턱을 세로로 열면 첫 울림이 올라요. 음이 그 모음의 첫 울림 높이에 가까워지면 턱을 더 열어요.'
           ],
           honest:'싱어즈 포먼트를 “3 kHz 근처의 봉우리”로만 정의하면 거의 모든 모음에 있게 돼요. 그래서 “집중된 큰 봉우리”라고 설명해야 해요.',
           recap:'',
@@ -5446,8 +5464,8 @@
         syncRemindStep();
         buzz();
       });
-      $('rtPrev').addEventListener('click', function(){ rtIdx = (rtIdx + RT_TIMES.length - 1) % RT_TIMES.length; $('rtVal').textContent = RT_TIMES[rtIdx]; buzz(); });
-      $('rtNext').addEventListener('click', function(){ rtIdx = (rtIdx + 1) % RT_TIMES.length; $('rtVal').textContent = RT_TIMES[rtIdx]; buzz(); });
+      $('rtPrev').addEventListener('click', function(){ rtIdx = Math.max(0, RT_TIMES.indexOf($('rtVal').textContent)); /* bc-68: 저장된 시간에서 이어서 */ rtIdx = (rtIdx + RT_TIMES.length - 1) % RT_TIMES.length; $('rtVal').textContent = RT_TIMES[rtIdx]; buzz(); });
+      $('rtNext').addEventListener('click', function(){ rtIdx = Math.max(0, RT_TIMES.indexOf($('rtVal').textContent)); /* bc-68: 저장된 시간에서 이어서 */ rtIdx = (rtIdx + 1) % RT_TIMES.length; $('rtVal').textContent = RT_TIMES[rtIdx]; buzz(); });
       /* keep screen awake: state only in this demo */
       $('setAwake').addEventListener('change', function(){ buzz(); });
       /* guide volume */
@@ -5681,10 +5699,11 @@
       function mSwapImg(img, src, alt){
         if (!img) return;
         if (alt) img.alt = alt;
+        var tok = img._swT = (img._swT || 0) + 1; /* bc-68: 늦게 온 옛 그림이 새 그림을 덮지 않게 */
         if (img.getAttribute('src') === src) return;
         var pre = new Image();
-        pre.onload = function(){ img.src = src; mRetrigger(img, 'm-cross'); };
-        pre.onerror = function(){ img.src = src; };
+        pre.onload = function(){ if (tok !== img._swT) return; img.src = src; mRetrigger(img, 'm-cross'); };
+        pre.onerror = function(){ if (tok === img._swT) img.src = src; };
         pre.src = src;
       }
       /* text-swap watchers: fade only when the words actually change */
@@ -6658,7 +6677,7 @@ body.v13t-on #v13tMoreBtn{ display:flex; align-items:center; justify-content:cen
 .v13t-cal-nav:not(:disabled):active{ background:#F2F4F6; }
 .v13t-cal-nav:focus-visible{ outline:3px solid #09131F; outline-offset:1px; }
 .v13t-cal-dow,.v13t-cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
-.v13t-cal-dow span{ text-align:center; font-size:14px; line-height:20px; font-weight:600; color:#8B95A1; }
+.v13t-cal-dow span{ text-align:center; font-size:14px; line-height:20px; font-weight:600; color:#6B7280; }/* bc-68 대비 */
 .v13t-cal-dow span:nth-child(7){ color:#E0613F; }
 .v13t-cal-grid{ grid-auto-rows:calc(var(--cal-h) / var(--cal-rows)); }
 .v13t-c{ position:relative; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:18px; font-weight:600; color:#333D4B; font-variant-numeric:tabular-nums; padding:0; border:0; background:transparent; }
@@ -6717,12 +6736,14 @@ button.v13t-c:focus-visible{ outline:2px solid #09131F; outline-offset:-2px; bor
   html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:16px !important; }
 }
 /* bc-60(사용자): 지나지 않은 날도 흐릿하지 않게(투명해 보이던 연한 회색 → 읽히는 회색) */
-html body .phone #view-today .v13t-cal-grid .v13t-c.later{ color:#8B95A1 !important; }
+html body .phone #view-today .v13t-cal-grid .v13t-c.later{ color:#6B7280 !important; }/* bc-68 대비. 지난 날(#333D4B)보다는 여전히 흐림 */
 /* bc-60(사용자): 오른쪽 위 확정 캐릭터 얼굴(정사각) */
 html body .phone .v13t-char[src*="_face"]{ height:auto !important; aspect-ratio:1/1; object-position:center !important; }
 /* bc-60(사용자): 연습 탭 목록은 소제목만 — 아래 설명 글은 뺌 */
 html body .phone #view-practice .prow .txt .d{ display:none !important; }
 @media (orientation:portrait) and (max-height:720px){ html body .phone #view-today .v13t-cal-grid .v13t-c{ font-size:13px !important; } } /* bc-61: 작은 폰 달력 칸 낮아져 글자 맞춤 */
+/* bc-68: 얼굴 그림을 받는 동안 머리줄이 22px 커져 달력이 밀리던 것 — 받기 전에도 얼굴 칸 크기 그대로 */
+html body .phone .v13t-char:not([src]), html body .phone .v13t-char[src=""]{ height:auto; aspect-ratio:1/1; }
 
 </style>
 <style data-css="css/v13kr.css">
@@ -6898,6 +6919,8 @@ html body .phone #view-practice .prow .txt .d{ display:none !important; }
   .kr-scr .kr-lsncs{gap:4px}
   .kr-scr .kr-lsnc{font-size:14px;padding:0 4px}
 }
+/* bc-68: 낮은 가로 — 악보 확인의 듣기 상자가 악보 카드 윗부분을 덮던 것 */
+@media (orientation:landscape) and (max-height:400px){ .kr-scr .kr-check:has(> .kr-lsn:not([hidden])) > .kr-card:not(.kr-excard){ margin-top:40px !important; } }
 
 </style>
 <style data-css="css/v13voice.css">
@@ -7494,7 +7517,7 @@ html[data-v13x="lesson"] #view-lesson .prog{padding-right:52px;box-sizing:border
 .v13ob-dots i{ width:8px; height:8px; border-radius:9999px; background:#D1D6DB; transition:width .25s ease, background-color .25s ease; }
 .v13ob-dots i.done{ background:#09131F; }
 .v13ob-dots i.on{ width:24px; background:#09131F; }
-.v13ob-skip{ min-width:44px; min-height:44px; padding:0 4px; border:0; background:transparent; color:#8B95A1; font-size:15px; font-weight:600; margin-right:-4px; }
+.v13ob-skip{ min-width:44px; min-height:44px; padding:0 4px; border:0; background:transparent; color:#6B7280; font-size:15px; font-weight:600; margin-right:-4px; }/* bc-68 흰 바탕 글자 대비 */
 .v13ob-body{ flex:1; display:flex; flex-direction:column; min-height:0; }
 .v13ob-h{ margin:20px 0 0; font-size:28px; line-height:36px; font-weight:800; letter-spacing:-0.03em; color:#09131F; }
 .v13ob-h:focus{ outline:none; }
@@ -7503,7 +7526,7 @@ html[data-v13x="lesson"] #view-lesson .prog{padding-right:52px;box-sizing:border
 .v13ob-k + .v13ob-h{ margin-top:4px; }
 .v13ob-acts{ margin-top:auto; padding-top:16px; display:flex; flex-direction:column; gap:8px; }
 .v13ob-main{ min-height:56px; border:0; border-radius:9999px; background:#09131F; color:#fff; font-size:18px; font-weight:700; }
-.v13ob-main:disabled{ background:#D1D6DB; color:#fff; }
+.v13ob-main:disabled{ background:#D1D6DB; color:#4E5968; } /* bc-68: 흰 글이 안 보이던 것 */
 .v13ob-sec{ min-height:48px; border:0; border-radius:9999px; background:#F2F4F6; color:#09131F; font-size:16px; font-weight:700; }
 .v13ob-link{ min-height:44px; border:0; background:transparent; color:#4E5968; font-size:16px; font-weight:600; }
 .v13ob-link.strong{ background:#09131F; color:#fff; border-radius:9999px; min-height:56px; font-size:18px; font-weight:700; }
@@ -7525,7 +7548,7 @@ html[data-v13x="lesson"] #view-lesson .prog{padding-right:52px;box-sizing:border
 .v13ob-keys{ position:relative; display:flex; height:64px; border-radius:10px; overflow:hidden; box-shadow:inset 0 0 0 1px #D1D6DB; background:#fff; }
 .v13ob-keys i.w{ flex:1; position:relative; border-right:1px solid #E5E8EB; }
 .v13ob-keys i.w:last-of-type{ border-right:0; }
-.v13ob-keys i.w b{ position:absolute; left:2px; bottom:2px; font-size:14px; line-height:16px; font-weight:600; color:#8B95A1; font-style:normal; }
+.v13ob-keys i.w b{ position:absolute; left:2px; bottom:2px; font-size:14px; line-height:16px; font-weight:600; color:#6B7280; font-style:normal; }/* bc-68 대비 */
 .v13ob-keys .bk{ position:absolute; top:0; width:1.3%; height:58%; transform:translateX(-50%); background:#333D4B; border-radius:0 0 2px 2px; z-index:1; }
 .v13ob-mark{ position:absolute; top:-2px; bottom:-2px; width:6px; margin-left:-3px; border-radius:9999px; background:#FF8369; box-shadow:0 0 0 2px #fff; z-index:3; opacity:0; transition:left .08s linear; }
 .v13ob-mark.on{ opacity:1; }
@@ -7677,6 +7700,9 @@ html[data-v13x="lesson"] #view-lesson .prog{padding-right:52px;box-sizing:border
   background:radial-gradient(ellipse 62% 56% at 22% 50%, #EFE3D8 0%, #EFE3D8 62%, rgba(239,227,216,0) 100%); }
 .v13ob-fig .v13ob-load{ z-index:2; }
 
+/* bc-68: 건반 오른쪽 끝 ‘도6’ 글자가 잘리던 것 */
+.v13ob-keys i.w:nth-child(29) b{ left:auto; right:2px; }
+
 </style>
 <style data-css="css/v13fit.css">
 /* =====================================================================
@@ -7817,6 +7843,12 @@ html[data-v13x]:not([data-v13x=""]) body .bcmic-toast.on:not(#_){
   #view-neck .pose-card .pose-row{ flex-wrap:wrap; row-gap:6px; }
   #view-neck .pose-card .pose-sec{ font-size:26px !important; line-height:32px; }
   #view-neck .pose-card .pose-btn{ min-width:84px; }
+}
+
+/* bc-68: 낮은 가로(360 높이)에서 건반 아랫부분이 '부르기 시작' 밑으로 들어가 예시 듣기 줄·카드 위 여백만 줄임(건반 높이는 그대로) */
+@media (orientation:landscape) and (max-height:400px) and (max-width:1023px){
+  html body .phone #view-sound #toneCard:not(#_){ margin-top:2px !important; }
+  html body .phone #view-sound #toneCard .sr-exrow:not(#_){ margin:0 !important; }
 }
 
 </style>
@@ -8999,6 +9031,80 @@ html body .phone #view-vowel .dx-result button{ min-height:44px; }
 @media (max-width:340px){ #view-vowel .drill-row,#view-vowel .dx-vrow{ gap:4px !important; } }
 /* 준비·이론 상세는 마이크를 쓰지 않음 — 알림 띠가 운동·주제 이름을 덮던 것: 이 두 화면에서만 숨김(부르는 화면에서는 그대로) */
 html:is([data-v13x="neck"],[data-v13x="theory-detail"]) body :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ display:none !important; }
+/* bc-68 준비 상세: 지금 칸이 아닌 번호(흰 글/#D1D6DB)가 안 읽히던 것 */
+#bcPrep .bcp-ns b:not(.on){ color:#4E5968; }
+
+/* bc-68: 설정의 '글자 크기'가 새 화면에서 안 먹던 것. 보통(data-ts=0)일 때는 아래 규칙이 하나도 안 걸림. 값 = 보통 크기 x --tsf */
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me >h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-practice>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-theory>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-neck>h1{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(40px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .tx>b{ font-size:calc(18px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .tx>i{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .label{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .part-btn{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .sub,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me p.me-line,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .me-streak,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .sd,
+html body[data-ts]:not([data-ts="0"]):not(#_) #v13meSetSum{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #obRedo,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .st,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .v13me-tx>b{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bci-me>span{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bci-me small{ font-size:calc(14px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .lv-t{ font-size:calc(20px * var(--tsf,1)) !important; line-height:calc(26px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .lv-d{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .stepper-val{ font-size:calc(15.5px * var(--tsf,1)) !important; line-height:calc(23px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #volSeg>button{ font-size:calc(14px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .set-btn{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .set-val{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(25px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-sum,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-sum>span,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-stat,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me .bsx-note,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me #bcgCopy{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-head h1{ font-size:calc(40px * var(--tsf,1)) !important; line-height:calc(48px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-prog>b{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-k{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-t{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(40px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-d{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(23px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-h{ font-size:calc(19px * var(--tsf,1)) !important; line-height:calc(26px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-s{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-cal-m{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound>.back-btn{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound #soundTitle{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .pattern-btn .pt{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .bc-bubble{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .transpose-btn,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .key-readout>.kr-main,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound #soundChain{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(20px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-sound .sr-exrow>button{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice>.back-btn{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice #voiceStatus{ font-size:calc(30px * var(--tsf,1)) !important; line-height:calc(38px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice #voiceChipTxt{ font-size:calc(17px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-voice .issue-btn{ font-size:calc(15px * var(--tsf,1)) !important; line-height:calc(19px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-lesson #phaseWord{ font-size:calc(20px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-me >h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-practice>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-theory>h1,
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-neck>h1{ font-size:calc(24px * var(--tsf,1)) !important; line-height:calc(32px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-head h1{ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(38px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-t{ font-size:calc(28px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-h{ font-size:calc(16px * var(--tsf,1)) !important; line-height:calc(22px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_) #view-today .v13t-fire-s{ font-size:calc(14px * var(--tsf,1)) !important; line-height:calc(18px * var(--tsf,1)) !important; }
+}
+/* bc-68: ‘크게·아주 크게’에서 넘치는 칸만 상한 — 오늘 달력 칸을 조금 낮추고, 낮은 폰의 오늘·좁은 폰의 파트·소리 단추는 글을 덜 키움 */
+@media (orientation:portrait) and (min-height:701px){
+  html body[data-ts="1"]:not(#_) .phone #view-today .v13t-cal-grid{ grid-auto-rows:clamp(19px, calc((100dvh - 600px - var(--bcsa,0px)) / var(--cal-rows,5)), 62px) !important; }
+  html body[data-ts="2"]:not(#_) .phone #view-today .v13t-cal-grid{ grid-auto-rows:clamp(20px, calc((100dvh - 622px - var(--bcsa,0px)) / var(--cal-rows,5)), 62px) !important; }
+}
+@media (orientation:portrait) and (max-height:700px){ html body[data-ts="1"] #view-today, html body[data-ts="2"] #view-today{ --tsf:1.03; } }
+@media (max-width:340px){
+  html body[data-ts="1"] #view-me .part-btn, html body[data-ts="2"] #view-me .part-btn{ --tsf:1; }
+  html body[data-ts="1"] #view-voice, html body[data-ts="2"] #view-voice{ --tsf:1; }
+}
 
 </style>
 <style data-css="css/bc-67-les.css">
@@ -9029,6 +9135,15 @@ html:is([data-v13x="neck"],[data-v13x="theory-detail"]) body :is(.bcmic-hint,.bc
 }
 html[data-reduced="1"] #v13Les .v13-les-char,html[data-reduced="1"] #v13Les .v13-les-fig::after{ transition:none; }
 html[data-reduced="1"] #v13Les .v13-les-wave{ display:none; }
+
+/* bc-68: 낮은 폰 세로(320x568, 360x600)에서 이론 카드의 '이전·다음'이 아래 탭에 가리지 않게 그림 높이 하한만 낮춤. 높이 620px 넘는 화면은 그대로 */
+@media (orientation:portrait) and (max-width:699px) and (max-height:620px){
+  html body #view-theory-detail .v13-les .v13-les-fig{ height:clamp(140px, calc(100dvh - 430px - max(0px, var(--bcsa) - 20px)), 600px) !important; }
+  html body #view-theory-detail .v13-les.is-last .v13-les-fig{ height:clamp(142px, calc(100dvh - 448px - max(0px, var(--bcsa) - 20px)), 582px) !important; }
+  html body #view-theory-detail .v13-les-endq{ font-size:24px; line-height:30px; }
+  html body #view-theory-detail .v13-les-endsub{ font-size:15px; line-height:20px; }
+  html body #view-theory-detail .v13-les-end{ gap:6px; }
+}
 
 </style>
 <style data-css="css/bc-67-sing.css">
@@ -9241,6 +9356,36 @@ html[data-reduced="1"] .brf{ transition:none; }
   .v13ob[data-step^="test"] .v13ob-live .v13ob-keys{ height:36px; }
 }
 
+/* bc-68: 아주 낮은 세로(320x568)에서 달력의 오늘 날짜·연속 기록이 '연습 더 보기' 밑에 가리지 않게 여백·머리줄만 줄임. 600px 넘는 화면은 그대로 */
+@media (orientation:portrait) and (max-height:600px){
+  html body .phone #view-today.view{ padding-top:10px !important; }
+  html body .phone #view-today h1{ margin-bottom:0 !important; }
+  html body .phone #view-today .v13t-head{ min-height:40px; height:40px; }
+  html body .phone #view-today .v13t-head h1{ font-size:28px; line-height:36px; }
+  html body .phone #view-today .v13t-char{ width:40px; height:40px !important; }
+  html body .phone #view-today .v13t-prog{ margin-top:2px; }
+  html body .phone #view-today .v13t-card{ margin-top:4px; padding-top:6px; padding-bottom:6px; }
+  html body .phone #view-today .v13t-week{ margin-top:4px; padding-top:4px; padding-bottom:0; }
+  html body .phone #view-today .v13t-fire{ min-height:0; }
+  html body .phone #view-today .v13t-cal-nav{ height:30px; min-height:0; }
+  html body .phone #view-today .v13t-cal-dow span{ line-height:16px; }
+  html body .phone #view-today .v13t-cal-grid{ grid-auto-rows:16px !important; }
+  html body .phone #view-voice .issue-row{ margin-top:6px !important; } /* 부르기 전 화면의 알약 아래가 큰 단추에 6px 가리던 것 */
+}
+
+/* bc-68: 여섯 줄짜리 달은 낮은 세로에서 마지막 주가 '연습 더 보기' 밑에 가려 줄 높이만 조금 더 줄임 */
+@media (orientation:portrait) and (max-height:680px){
+  html body .phone #view-today .v13t-week[style*="--cal-rows: 6"] .v13t-cal-grid{ grid-auto-rows:clamp(15px, calc((100dvh - 560px - var(--bcsa,0px)) / 6), 66px) !important; }
+}
+@media (orientation:portrait) and (max-height:600px){
+  html body .phone #view-today .v13t-week[style*="--cal-rows: 6"] .v13t-cal-grid{ grid-auto-rows:14px !important; }
+}
+/* bc-68: 낮아진 달력 줄에 맞춰 불꽃·오늘 동그라미만 작게(요일 글자·윗줄 숫자를 덮지 않게) */
+@media (orientation:portrait) and (max-height:600px){ html body .phone #view-today .v13t-cal-grid .v13t-c.on svg{ width:7px; height:8px; top:calc(50% - 8px); left:calc(50% + 8px); }
+  html body .phone #view-today .v13t-cal-grid .v13t-c.today::after{ width:18px; height:16px; margin:-8px 0 0 -9px; } }
+@media (orientation:portrait) and (min-height:601px) and (max-height:680px){ html body .phone #view-today .v13t-week[style*="--cal-rows: 6"] .v13t-c.on svg{ width:8px; height:9px; top:calc(50% - 9px); left:calc(50% + 8px); }
+  html body .phone #view-today .v13t-week[style*="--cal-rows: 6"] .v13t-c.today::after{ width:20px; height:17px; margin:-9px 0 0 -10px; } }
+
 </style>
 <style data-css="css/bc-67-card.css">
 /* 12-23(사용자): 고르기 카드에 그림 — js/bc-card.js. 그림을 받은 카드(.bcard)에만 걸림 */
@@ -9305,55 +9450,59 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
   html body .phone #view-theory .bcard .v13-thdone.v13-thdone:not(#_){ width:20px; height:20px; bottom:6px; }
 }
 @media (orientation:landscape) and (max-height:560px) and (max-width:739px){ html body .phone #view-practice #v13PracSong.bcard.bcard .txt.txt:not(#_):not(#__){ flex-basis:58% !important; width:58% !important; padding-left:12px !important; } html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__){ font-size:calc(16px * var(--tsf,1)) !important; white-space:nowrap !important; } }
+/* bc-68: 이론 카드 캐릭터 얼굴이 잘리던 것(그림은 그대로, 위치·비율만) */
+@media (orientation:landscape) and (max-height:380px) and (max-width:1023px){
+  html body .phone #view-theory .th-card[data-th] .bcard-th img{ object-position:50% 22% !important; }
+}
 
 </style>
-<link rel="bc-worker" href="js/bc-an-worker.js?v=L1223-2303" />
-<link rel="bc-worker" href="js/bc-cap-worklet.js?v=L1223-2303" />
+<link rel="bc-worker" href="js/bc-an-worker.js?v=L1225-1249" />
+<link rel="bc-worker" href="js/bc-cap-worklet.js?v=L1225-1249" />
 <!-- bc-worker: js 안에서 따로 부르는 파일. 브라우저는 안 읽고, 배포 묶음·오프라인 저장(sw.js)·검사가 이 줄을 봄 -->
-      <script src="js/engine.js?v=L1223-2303"></script>
-    <script src="js/parts.js?v=L1223-2303"></script>
-    <script src="js/voice.js?v=L1223-2303"></script>
-    <script src="js/choir-sound.js?v=L1223-2303"></script>
-    <script src="js/soundkit.js?v=L1223-2303"></script>
-    <script src="js/ear.js?v=L1223-2303"></script>
-    <script src="js/xrayfig.js?v=L1223-2303"></script>
-    <script src="js/bc-seg.js?v=L1223-2303"></script><!-- bc-65: 녹음 구간 묶기 -->
-    <script src="js/v3wire.js?v=L1223-2303"></script>
-    <script src="js/v13audiofix.js?v=L1223-2303"></script>
-    <script src="js/v3more.js?v=L1223-2303"></script>
-    <script src="js/v3prep.js?v=L1223-2303"></script>
-    <script src="js/v3final.js?v=L1223-2303"></script>
-    <script src="js/v3vib.js?v=L1223-2303"></script>
-    <script src="js/v3drills.js?v=L1223-2303"></script>
-    <script src="js/v13tts.js?v=L1223-2303"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
-    <script src="js/v3breath.js?v=L1223-2303"></script>
-    <script src="js/v3score.js?v=L1223-2303"></script>
-    <script src="js/v3karaoke.js?v=L1223-2303"></script>
-    <script src="js/feature-keys.js?v=L1223-2303"></script>
-    <script src="js/feature-streak.js?v=L1223-2303"></script>
-    <script src="js/feature-share.js?v=L1223-2303"></script>
-    <script src="js/v3singsync.js?v=L1223-2303"></script>
-    <script src="js/v3singers.js?v=L1223-2303"></script>
-    <script src="js/v3install.js?v=L1223-2303"></script>
-    <script src="js/v3guard.js?v=L1223-2303"></script>
-    <script src="js/v13.js?v=L1223-2303"></script>
-    <script src="js/v13headfig.js?v=L1223-2303"></script>
-    <script src="js/v13label.js?v=L1223-2303"></script>
-    <script src="js/v13les.js?v=L1223-2303"></script>
-    <script src="js/v13res.js?v=L1223-2303"></script>
-    <script src="js/v13today.js?v=L1223-2303"></script>
-    <script src="js/v13larynx.js?v=L1223-2303"></script>
-    <script src="js/v13replay.js?v=L1223-2303"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
-    <script src="js/v13close.js?v=L1223-2303"></script>
-    <script src="js/v13warm.js?v=L1223-2303"></script>
-    <script src="js/v13onboard.js?v=L1223-2303"></script>
-    <script src="js/bc-char.js?v=L1223-2303"></script>
-    <script src="js/bc-ux.js?v=L1223-2303"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
-    <script src="js/bc-prep.js?v=L1223-2303"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
-    <script src="js/bc-nav.js?v=L1223-2303"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
-    <script src="js/bc-jaw.js?v=L1223-2303"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
-    <script src="js/bc-card.js?v=L1223-2303"></script><!-- 12-23: 고르기 카드 그림 -->
-    <script src="js/bc-practut.js?v=L1223-2303"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
+      <script src="js/engine.js?v=L1225-1249"></script>
+    <script src="js/parts.js?v=L1225-1249"></script>
+    <script src="js/voice.js?v=L1225-1249"></script>
+    <script src="js/choir-sound.js?v=L1225-1249"></script>
+    <script src="js/soundkit.js?v=L1225-1249"></script>
+    <script src="js/ear.js?v=L1225-1249"></script>
+    <script src="js/xrayfig.js?v=L1225-1249"></script>
+    <script src="js/bc-seg.js?v=L1225-1249"></script><!-- bc-65: 녹음 구간 묶기 -->
+    <script src="js/v3wire.js?v=L1225-1249"></script>
+    <script src="js/v13audiofix.js?v=L1225-1249"></script>
+    <script src="js/v3more.js?v=L1225-1249"></script>
+    <script src="js/v3prep.js?v=L1225-1249"></script>
+    <script src="js/v3final.js?v=L1225-1249"></script>
+    <script src="js/v3vib.js?v=L1225-1249"></script>
+    <script src="js/v3drills.js?v=L1225-1249"></script>
+    <script src="js/v13tts.js?v=L1225-1249"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
+    <script src="js/v3breath.js?v=L1225-1249"></script>
+    <script src="js/v3score.js?v=L1225-1249"></script>
+    <script src="js/v3karaoke.js?v=L1225-1249"></script>
+    <script src="js/feature-keys.js?v=L1225-1249"></script>
+    <script src="js/feature-streak.js?v=L1225-1249"></script>
+    <script src="js/feature-share.js?v=L1225-1249"></script>
+    <script src="js/v3singsync.js?v=L1225-1249"></script>
+    <script src="js/v3singers.js?v=L1225-1249"></script>
+    <script src="js/v3install.js?v=L1225-1249"></script>
+    <script src="js/v3guard.js?v=L1225-1249"></script>
+    <script src="js/v13.js?v=L1225-1249"></script>
+    <script src="js/v13headfig.js?v=L1225-1249"></script>
+    <script src="js/v13label.js?v=L1225-1249"></script>
+    <script src="js/v13les.js?v=L1225-1249"></script>
+    <script src="js/v13res.js?v=L1225-1249"></script>
+    <script src="js/v13today.js?v=L1225-1249"></script>
+    <script src="js/v13larynx.js?v=L1225-1249"></script>
+    <script src="js/v13replay.js?v=L1225-1249"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
+    <script src="js/v13close.js?v=L1225-1249"></script>
+    <script src="js/v13warm.js?v=L1225-1249"></script>
+    <script src="js/v13onboard.js?v=L1225-1249"></script>
+    <script src="js/bc-char.js?v=L1225-1249"></script>
+    <script src="js/bc-ux.js?v=L1225-1249"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
+    <script src="js/bc-prep.js?v=L1225-1249"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
+    <script src="js/bc-nav.js?v=L1225-1249"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
+    <script src="js/bc-jaw.js?v=L1225-1249"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
+    <script src="js/bc-card.js?v=L1225-1249"></script><!-- 12-23: 고르기 카드 그림 -->
+    <script src="js/bc-practut.js?v=L1225-1249"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false,_swTouch=false;/* bc-67: 이미 앱을 누른 뒤면 새로 고치지 않음(녹음·연습이 날아가지 않게) — 새 판은 다음에 열 때 */window.addEventListener('pointerdown',function(){_swTouch=true;},{capture:true,once:true,passive:true});navigator.serviceWorker.addEventListener('controllerchange',function(){var ua=navigator.userActivation;if(ua?ua.hasBeenActive:_swTouch)return;if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 <!-- 시험판 전용 검토 도구: 앱 코드에는 없음(labpush.sh가 시험판 index.html에만 넣음) -->
 <style>
@@ -9378,7 +9527,7 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
 </style>
 <button type="button" id="bl-b" aria-haspopup="dialog"></button>
 <div id="bl-p" role="dialog" aria-modal="true" aria-label="시험판 검토 도구"><div id="bl-s">
-<button type="button" id="bl-x">닫기</button><h2>시험판 검토</h2><p>시험판 1223-2303 · 정식 앱은 그대로예요.<br>번호를 누르면 그 화면으로 가요.</p>
+<button type="button" id="bl-x">닫기</button><h2>시험판 검토</h2><p>시험판 1225-1249 · 정식 앱은 그대로예요.<br>번호를 누르면 그 화면으로 가요.</p>
 <h3 id="bl-t"></h3><textarea id="bl-n" aria-label="이 화면 메모" placeholder="이 화면에서 고칠 점을 적어 두세요"></textarea>
 <div class="r"><button type="button" class="m" id="bl-c">메모 모두 복사</button><button type="button" id="bl-d">메모 지우기</button></div><p id="bl-ok" role="status"></p>
 <h3>화면 목록</h3><ol id="bl-l"></ol></div></div>
@@ -9411,7 +9560,7 @@ $('bl-p').addEventListener('click',function(e){if(e.target===this)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('bl-p').classList.contains('on'))close();});
 $('bl-n').addEventListener('input',function(){var N=notes(),i=now(),k=i<0?'x':i;if(this.value.trim())N[k]=this.value;else delete N[k];save(N);});
 $('bl-l').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;close();try{stopAll();}catch(x){}try{L[+b.getAttribute('data-k')][1]();}catch(x){console.warn(x);}window.scrollTo(0,0);badge();});
-function text(){var N=notes(),o=[];L.forEach(function(x,k){if(N[k])o.push('['+(k+1)+'번 '+x[0]+']\n'+N[k].trim());});if(N.x)o.push('[그 밖]\n'+N.x.trim());return o.length?'벨칸토 시험판 피드백 (시험판 1223-2303)\n\n'+o.join('\n\n'):'';}
+function text(){var N=notes(),o=[];L.forEach(function(x,k){if(N[k])o.push('['+(k+1)+'번 '+x[0]+']\n'+N[k].trim());});if(N.x)o.push('[그 밖]\n'+N.x.trim());return o.length?'벨칸토 시험판 피드백 (시험판 1225-1249)\n\n'+o.join('\n\n'):'';}
 $('bl-c').addEventListener('click',function(){var t=text(),ok=function(){$('bl-ok').textContent='복사했어요. 채팅에 붙여 넣어 주세요.';};if(!t){$('bl-ok').textContent='아직 적은 메모가 없어요.';return;}
   var old=function(){var a=document.createElement('textarea');a.value=t;$('bl-s').appendChild(a);a.select();var r=false;try{r=document.execCommand('copy');}catch(e){}a.remove();if(r)ok();else $('bl-ok').textContent='복사가 안 돼요. 메모를 길게 눌러 복사해 주세요.';};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old();});

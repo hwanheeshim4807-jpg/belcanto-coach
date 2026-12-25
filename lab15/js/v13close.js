@@ -56,7 +56,7 @@ function go(){var w=want();if(!w)return;var tab=tabOn(),ft=fromToday();
   if(ft)show('today');
   else if(w==='kr'){/* 노래방 → 곡 목록 */if(cur()!=='song')show('song');setTimeout(function(){var b=$('scoreBtn');if(b)b.click();},60);}
   else if(w==='theory-detail')show('theory');
-  else if(w==='lesson')show(tab&&tab!=='today'?tab:'today');
+  else if(w==='lesson')show(window.bcLessonTab||'today');/* bc-68: show()가 탭을 먼저 바꿔 tab 값은 못 씀 */
   else show('practice');
   sync();}
 btn.addEventListener('click',go);
