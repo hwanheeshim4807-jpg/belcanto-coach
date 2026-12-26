@@ -117,7 +117,7 @@ function migrate(){
   return tdb().then(function(db){return tall(db).then(function(all){
     var plain=all.filter(function(v){return v&&v.pcm&&!v.enc;}),n=0,p=Promise.resolve();
     plain.forEach(function(v){p=p.then(function(){return seal(v.pcm).then(function(s){
-      var rec={id:v.id,t:v.t,dur:v.dur,sr:v.sr,enc:s.enc,iv:s.iv,gv:1,segs:v.segs||null,title:v.title||null};
+      var rec={id:v.id,t:v.t,dur:v.dur,sr:v.sr,enc:s.enc,iv:s.iv,gv:1,segs:v.segs||null,title:v.title||null,keep:!!v.keep};
       return tput(db,rec).then(function(){n++;});});});});
     return p.then(function(){return n;});});}).catch(function(){return 0;});
 }
@@ -134,9 +134,7 @@ function wrapTake(){
     for(var i=0;i<n;i++){var v=take.data[Math.floor(i*k)];pcm[i]=Math.max(-32767,Math.min(32767,v*32767));}
     return seal(pcm.buffer).then(function(s){
       var rec={id:take.id,t:take.t,dur:take.dur,sr:sr,enc:s.enc,iv:s.iv,gv:1,segs:take.segs||null,title:take.title||null};
-      return tdb().then(function(db){return tput(db,rec);}).then(function(){return self.list();}).then(function(L){
-        var p=Promise.resolve();for(var j=20;j<L.length;j++){(function(id){p=p.then(function(){return self.remove(id);});})(L[j].id);}
-        return p;}).then(function(){refresh();return rec.id;});
+      return tdb().then(function(db){return tput(db,rec);}).then(function(){return self.prune();/* 남기는 규칙은 v3more.js BCTake.prune 한 곳 */}).then(function(){refresh();return rec.id;});
     },function(){return oSave.call(self,take).then(function(id){refresh();return id;});});
   };
   /* 읽기: 잠긴 것은 풀어서, 예전 것은 원래대로 */

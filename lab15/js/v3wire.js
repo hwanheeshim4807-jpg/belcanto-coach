@@ -634,6 +634,13 @@ window.finishSinging=function(){
     if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
     var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 좋은 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 나쁜 소리 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});});};
+/* 12-27(사용자): 지난 녹음을 결과 화면 그대로 다시 엶 — 저장해 둔 구간을 쓰고 다시 판정하지 않음(연습 기록에도 더하지 않음). bc-past.js가 부름 */
+window.bcOpenTake=function(take,when){if(!take||!take.data||!take.data.length)return false;
+  if(current!=='voice')show('voice');window.stopVoice();
+  var seg=take.segs||[];V3.real=true;V3.take=take;V3.cnt={good:0,warn:0,bad:0};
+  V3.segs=seg.length?seg.map(toDesignSeg):[{from:0,to:Math.round(take.dur*10)/10,q:'none',hz:'none',f0:null,title:'판정 모름',desc:'소리를 또렷하게 잡지 못했어요. 녹음은 다시 들을 수 있어요.'}];
+  voiceStart=Date.now()-take.dur*1000;_dFinishSinging();vrPaint();try{$('voiceReview').scrollTop=0;}catch(e){}
+  setQuality('none',when||'지난 녹음','지난 녹음이에요',false);voiceSay('지난 녹음이에요. 그때 소리를 색깔별로 다시 들어 봐요.');return true;};
 window.buildSegments=function(el){return V3.real&&V3.segs?V3.segs.map(function(g){return Object.assign({},g);})/* bc-65: 묶기는 bc-seg.js가 이미 함(mergeSegments는 이유 표시를 버림) */:_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
 /* bc-65: 쭉 듣기는 다음 구간 시작까지를 한 구간으로(사이 숨도 그대로 이어 들림), 나머지는 앞 0.15초·뒤 0.25초를 더 들려줌 */
 var RV_PRE=0.15,RV_POST=0.25;
