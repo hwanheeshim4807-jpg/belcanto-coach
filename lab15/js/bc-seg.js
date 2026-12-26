@@ -25,10 +25,16 @@
     if(p&&n){var sp=(p.q===c.q?4:0)+(p.ph===c.ph&&c.ph>=0?2:0),sn=(n.q===c.q?4:0)+(n.ph===c.ph&&c.ph>=0?2:0);toP=sp!==sn?sp>sn:len(p)>=len(n);}
     var g=toP?join(p,c):join(c,n);g.q=qOf(g.W);S.splice(toP?k-1:k,2,g);sameQ(S,0.01);}}
   /* bc-70: 프레이즈 끝에서 숨 받침이 무너진 자리 — 끝 창 하나(조용해지는 창이라 늘 '좋음')를 빼고 숨 받침이 두 창 넘게 이어져 끝까지 갔으면, 1.5초부터 앞에 묻지 않고 따로 남김.
-     크기만 줄어든 것은 자연스러운 여린 끝맺음과 가릴 수 없어, 음정도 처진 창이 하나는 있을 때만. 1.2반음 넘게 내려간 창이 섞였으면 선율이 내려간 것이라 하지 않음 */
-  function tail(p){var L=p.length-1,j=L,e,W;if(j>0&&p[j].c.q==='good')j--;e=j;while(j>=0&&p[j].c.k==='support')j--;
+     크기만 줄어든 것은 자연스러운 여린 끝맺음과 가릴 수 없어, 음정도 처진 창이 하나는 있을 때만(bc-71: 또는 앞뒤 음높이를 길게 견줘 처졌을 때, sag). 1.2반음 넘게 내려간 창이 섞였으면 선율이 내려간 것이라 하지 않음 */
+  /* bc-71(12-26): 창 하나(2초) 안에서는 처짐이 작아 '크기만 줄어듦'으로 보이던 무너짐 — 무너지기 전 1.2초와 마지막 0.55초의 가운데 음높이를 견줘, 같은 음을 버티며 45센트 넘게 처졌으면 무너진 것.
+     일부러 20센트 처지게 여리게 끝낸 합성 소리도 −34센트까지, 무너진 소리는 −36~−71센트. 기준은 여유를 두고 −45. 사이에 80센트 넘게 옮겨 간 곳이 있으면 선율이라 보지 않음 */
+  function sag(p,j,e,fr){var a=p[j+1].a,F=(fr||[]).filter(function(f){return f.voiced&&f.f0>=70&&f.t>=Math.max(p[0].a+0.3,a-0.9)&&f.t<=p[p.length-1].b;});if(F.length<20)return 0;
+    function md(x,y){var v=F.filter(function(f){return f.t>=x&&f.t<y;}).map(function(f){return 1200*Math.log(f.f0/440)/Math.LN2;}).sort(function(m,k){return m-k;});return v.length<8?null:v[v.length>>1];}
+    var E=F[F.length-1].t-0.2,r=md(0,a+0.3),z=md(E-0.55,E),t,c;if(r==null||z==null||E-0.55<a+0.3)return 0;
+    for(t=a-0.9;t<E;t+=0.4){c=md(t,t+0.4);if(c!=null&&Math.abs(c-r)>80)return 0;}return z-r;}
+  function tail(p,fr){var L=p.length-1,j=L,e,W;if(j>0&&p[j].c.q==='good')j--;e=j;while(j>=0&&p[j].c.k==='support')j--;
     if(e-j<2||j<0||p[L].b-p[j+1].a<1.5)return null;
-    var low=false,mv=false;p.slice(j+1,e+1).forEach(function(w){var y=w.c.why.join(),m=y.match(/처짐 \(-(\d+)/);if(m&&+m[1]>120)mv=true;else if(m||y.indexOf('음이 낮음')>=0)low=true;});if(!low||mv)return null;
+    var low=false,mv=false;p.slice(j+1,e+1).forEach(function(w){var y=w.c.why.join(),m=y.match(/처짐 \(-(\d+)/);if(m&&+m[1]>120)mv=true;else if(m||y.indexOf('음이 낮음')>=0)low=true;});if(mv||!low&&sag(p,j,e,fr)>-45)return null;
     W=p.splice(p[j].b-p[0].a<1.5?0:j+1);/* 앞머리가 1.5초보다 짧으면 조각으로 남기지 않고 함께 */return{a:W[0].a,b:W[W.length-1].b,ph:-1,W:W,q:dur(W,'bad')>dur(W,'warn')?'bad':'warn',keep:true};}
   var DEG={throat:['살짝','뚜렷'],breath:['조금','많이'],pitch:['조금','크게'],support:['조금 약함','약함'],ring:['부족','부족']};
   var NAME={crack:'음 이탈',throat:'목 조임',breath:'숨 섞임',pitch:'음 흔들림',support:'숨 받침',ring:'울림'};
@@ -43,7 +49,7 @@
   function group(T,fr,FIX,KIND){var cuts=pauses(fr||[]),P=[],i;
     T.forEach(function(w){if(!w.c)return;var L=P[P.length-1],l=L&&L[L.length-1];
       if(l&&w.a<=l.b+0.01){var c0=(l.a+l.b)/2,c1=(w.a+w.b)/2;if(!cuts.some(function(x){return x>c0&&x<=c1;})){L.push(w);return;}}P.push([w]);});
-    var S=[];P.forEach(function(p,j){var tl=tail(p);absorb(runs(p,j),function(){return FLICK;},0.01).forEach(function(r){S.push(r);});if(tl)S.push(tl);});
+    var S=[];P.forEach(function(p,j){var tl=tail(p,fr);absorb(runs(p,j),function(){return FLICK;},0.01).forEach(function(r){S.push(r);});if(tl)S.push(tl);});
     absorb(S,function(s){return s.q==='bad'?MIN_BAD:MIN;},JOIN);sameQ(S,JOIN);
     return S.map(function(g,j){var I=issues(g),top=I[0],f=g.W.filter(function(w){return w.f0;})[0],k=g.q==='good'||!top?'good':top.k;
       var o={i:j+1,a:Math.round(g.a*10)/10,b:Math.round(g.b*10)/10,q:g.q,k:k,kind:KIND?KIND[k][1]:k,word:k==='good'?'좋은 소리':NAME[k],n:g.W.length,f0:f?f.f0:null,why:top?top.why:[],
