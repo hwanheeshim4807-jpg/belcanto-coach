@@ -147,11 +147,16 @@ window.vibJudge=vibJudge;
    ② 남성 아주 낮은 음(G2 98 Hz 아래)은 CPP가 저절로 낮게 나와(맑은 E2 0.6~0.7) 숨 섞임·눌림·잡음의 CPP 문턱을 0.72배로 낮춘다(숨 섞임 0.695 → 0.5, cppLowK) */
 function cppLowK(f0,female){return !female&&f0&&f0<98?0.72:1;}
 window.cppLowK=cppLowK;
+/* bc-71: 실제로 잰 첫 울림으로 보정한 H1−H2가 2 dB 위면 '기본음이 약하다'는 눌림 근거가 아니다(engine summarize h1h2M).
+   조인 소리를 봐주지 않게 확실할 때만 — ① 기본음이 160 Hz 아래(배음이 촘촘해 F1을 믿을 수 있음)이거나 둘째 배음이 F1 바로 위에 얹혀 있을 때(F1/기본음 2.055 아래. 조이면 후두가 올라가 F1이 그보다 위로 벗어남)
+   ② 울림(ring)이 죽지 않았을 때(alpha보다 7 dB 넘게 낮지 않음) */
+function h1NotWeak(s){return !!s&&s.h1h2M!=null&&isFinite(s.h1h2M)&&s.h1h2M>=2&&(s.f0<160||s.F1<=2.055*s.f0)&&!(s.alpha!=null&&s.ring!=null&&s.alpha-s.ring>7);}
+window.h1NotWeak=h1NotWeak;
 function phonJudge(v,female,o){const R=JUDGE_CRIT.coach4_v1,W=female?R.f:R.m;if(!v||[v.hnr,v.cpp,v.h1h2,v.alpha].some(x=>x==null||!isFinite(x)))return null;
   const k=cppLowK(v.f0,female),vv=k<1?Object.assign({},v,{cpp:v.cpp/k}):v;
   const dk=(o&&o.dark)||v.voice==='alto'||v.voice==='mezzo'||v.voice==='contralto';
   /* 자유 부르기는 H1−H2가 둘(±6 dB로 묶은 값 h1h2 · 묶지 않은 값 h1h2Full): 숨 섞임(높음)은 둘 중 낮은 값, 눌림(낮음)은 둘 중 높은 값으로 — 모음 가정이 어느 쪽이든 성립할 때만 */
-  const hF=v.h1h2Full!=null&&isFinite(v.h1h2Full)?v.h1h2Full:v.h1h2,vB=Object.assign({},vv,{h1h2:Math.min(v.h1h2,hF)}),vP=Object.assign({},vv,{h1h2:Math.max(v.h1h2,hF)});
+  const hF=v.h1h2Full!=null&&isFinite(v.h1h2Full)?v.h1h2Full:v.h1h2,vB=Object.assign({},vv,{h1h2:Math.min(v.h1h2,hF)}),vP=Object.assign({},vv,{h1h2:h1NotWeak(v)?99:Math.max(v.h1h2,hF)});/* bc-71: 잰 F1로 보정해 기본음이 약하지 않으면 H1−H2는 눌림 근거로 치지 않음 */
   if(dk?(critEval(W.breathy.all[0],vB)&&critEval(W.breathy.all[1].any[0],vB)):critEval(W.breathy,vB))return 'breathy';if(W.pressed.k2.filter(e=>critEval(e,vP)).length>=2)return 'pressed';return 'good';}
 window.phonJudge=phonJudge;
 
@@ -353,6 +358,33 @@ function lpcFormants(x,sr){
   return pk.length>=2?{F1:pk[0],F2:pk[1]}:null;
 }
 
+/* bc-71(12-26): 전기 웅웅거림(50·60 Hz와 그 배음) 빼기 — 전깃줄 소리는 몇 초 동안 높이가 0.3 Hz도 안 흔들리는 가는 선이고, 사람 목소리는 떨림과 흔들림 때문에 그렇게 가늘지 않다.
+   2초 조각마다 50·60 Hz 배수 자리를 재서, 곁(±1.5·2.5·4 Hz)보다 12 dB 넘게 솟은 가는 선만 그 크기·위상 그대로 뺀다. 선이 없으면 받은 소리를 손대지 않고 그대로 돌려준다(값이 1비트도 안 바뀜).
+   60 Hz 둘레를 통째로 깎지 않으므로 낮은 베이스 음(시1~레2)도 남는다. data: Float32Array, 돌려줌: 같은 배열 또는 새 배열. opt.lines면 찾은 선 [{f,a}]만 */
+const HUM_F=(()=>{const o=[];[50,60].forEach(b=>{for(let h=1;h*b<=480;h++)if(!o.includes(h*b))o.push(h*b);});return o.sort((x,y)=>x-y);})();
+function humCut(data,sr,opt){const n=data.length,D=Math.max(1,Math.floor(sr/2400)),fs=sr/D,m=Math.floor(n/D);if(n<sr*0.9)return opt&&opt.lines?[]:data;
+  const x=new Float32Array(m);for(let i=0;i<m;i++){let s=0;for(let j=i*D;j<(i+1)*D;j++)s+=data[j];x[i]=s/D;}
+  const L=Math.min(m,Math.round(2*fs)),H=L>>1,win=new Float64Array(L);let ws=0;for(let i=0;i<L;i++){win[i]=0.5-0.5*Math.cos(2*Math.PI*(i+0.5)/L);ws+=win[i];}
+  const at=(o,f)=>{const w=2*Math.PI*f/fs,c=Math.cos(w),s=Math.sin(w);let cr=1,ci=0,a=0,b=0;for(let i=0;i<L;i++){const v=x[o+i]*win[i];a+=v*cr;b-=v*ci;const t=cr*c-ci*s;ci=cr*s+ci*c;cr=t;}return[2*a/ws,2*b/ws];};
+  const pw=(o,f)=>{const q=at(o,f);return q[0]*q[0]+q[1]*q[1];},u=fs/L;/* u = 한 칸(2초면 0.5 Hz) */
+  const starts=[];for(let o=0;o+L<=m;o+=H)starts.push(o);if(starts[starts.length-1]+L<m)starts.push(m-L);
+  let out=null;const all=[];
+  starts.forEach((o,si)=>{const found=[];
+    for(const f0 of HUM_F){const p0=pw(o,f0);if(p0<1e-9)continue;let nb=0;for(const d of[3,5,8])nb=Math.max(nb,pw(o,f0-d*u),pw(o,f0+d*u));if(p0<nb*8)continue;
+      let bf=f0,bp=p0;for(let e=-0.3;e<=0.301;e+=0.1){const p=pw(o,f0+e);if(p>bp){bp=p;bf=f0+e;}}
+      if(bp<nb*16||pw(o,bf-1.5*u)>bp*0.12||pw(o,bf+1.5*u)>bp*0.12)continue;/* 가는 선: 1.5칸 옆이 9 dB 넘게 낮아야(순음이면 −13 dB) */
+      const q=at(o,bf),g=Math.abs(Math.sin(Math.PI*bf*D/sr)/(D*Math.sin(Math.PI*bf/sr)))||1;found.push([bf,q[0]/g,q[1]/g,Math.sqrt(bp)/g]);}
+    /* 50의 배수끼리 또는 60의 배수끼리 둘 이상이고, 배수들의 최대공약수가 1일 때만 — 목소리가 우연히 120 Hz라면 120·240·360만 있어 공약수가 2라 건드리지 않음 */
+    const gcd=(x,y)=>y?gcd(y,x%y):x,fam=b=>found.filter(q=>Math.abs(q[0]-b*Math.round(q[0]/b))<0.35),ok=(F,b)=>F.length>=2&&F.reduce((g,q)=>gcd(g,Math.round(q[0]/b)),0)===1;
+    const F5=fam(50),F6=fam(60),o5=ok(F5,50),o6=ok(F6,60);if(!o5&&!o6)return;const keep=o6&&(!o5||F6.length>=F5.length)?F6:F5;
+    keep.forEach(q=>all.push({f:q[0],a:q[3]}));if(opt&&opt.lines)return;if(!out)out=new Float32Array(data);
+    /* 이웃 조각과 겹치는 곳은 삼각형으로 나눠 이음(합이 1) */
+    const AI=k=>Math.max(starts[k]*D,k>1?(starts[k-2]+L)*D:0),last=si===starts.length-1,A=AI(si),B=(o+L)*D,pv=si?(starts[si-1]+L)*D:A,nx=last?n:AI(si+1),e1=last?n:B;
+    for(const [f,a,b] of keep){const w=2*Math.PI*f/sr,c=Math.cos(w),s=Math.sin(w),ph=-w*(D-1)/2;let cr=Math.cos(ph+w*(A-o*D)),ci=Math.sin(ph+w*(A-o*D));
+      for(let i=A;i<e1;i++){const g=i<pv?(i-A)/(pv-A):!last&&i>=nx?Math.max(0,(B-i)/(B-nx)):1;out[i]-=g*(a*cr-b*ci);const t=cr*c-ci*s;ci=cr*s+ci*c;cr=t;}}});
+  return opt&&opt.lines?all:out||data;}
+window.humCut=humCut;
+
 /* =========================================================
    요약: 한 번의 녹음(take) 또는 노래 전체(profile)
    ========================================================= */
@@ -406,6 +438,9 @@ function summarize(frames,opt){
      +17 dB까지 올라가 눌린 소리가 '좋은 소리'가 됐다 → free에서는 보정 폭을 ±6 dB로 묶는다. h1h2Full = 묶지 않은 값, h1h2Uncorr = 보정 전 */
   if(opt.mode==='take'&&s.h1h2!=null&&opt.vowel){s.h1h2Uncorr=s.h1h2;s.h1h2Full=h1h2Corr(s.h1h2,s.f0,opt.voice,opt.vowel);
     s.h1h2=opt.free?s.h1h2Uncorr+Math.max(-H12_FREE_CAP,Math.min(H12_FREE_CAP,s.h1h2Full-s.h1h2Uncorr)):s.h1h2Full;}
+  /* bc-71(12-26): 자유 부르기는 모음을 몰라 '아'로 가정하는데, 낮은 '이·에·우·오'는 둘째 배음이 그 모음의 첫 울림(F1 250~480 Hz) 가까이에 걸려 저절로 세진다 → 좋은 소리도 '기본음 약함 = 눌림'.
+     실제로 잰 F1로 보정한 값을 하나 더 둔다. F1이 기본음의 1.5배보다 높을 때만 믿는다(그 아래는 F1을 배음과 가르지 못함). 합성: 좋은 소리 +1~+10 dB, 조인 소리 −7~0 dB */
+  if(opt.mode==='take'&&s.h1h2!=null&&s.F1!=null&&s.F2!=null&&s.f0&&s.F1>=1.5*s.f0){const c=f=>formantGainDb(f,s.F1,90)+formantGainDb(f,s.F2,110),h=s.h1h2Uncorr!=null?s.h1h2Uncorr:s.h1h2;s.h1h2M=h-c(s.f0)+c(2*s.f0);}
   s.db=median(sus.map(f=>f.db));
   if(opt.mode==='take'){
     const ref=opt.targetMidi!=null?midiToHz(opt.targetMidi):midiToHz(Math.round(s.midi));
@@ -516,7 +551,7 @@ function diagnose(s,opt){
      혼자서는 빨강을 만들지 않는다(v3wire judgeRecent가 다른 근거와 겹칠 때만 조임으로). 남성 F3 아래(휴대폰 마이크가 기본음을 약하게 받아 H1−H2가 흔들림 — parts.js lowMale과 같은 기준)·여성 고음은 쉼 */
   if(PV&&(PV.k==='good'||PV.k==='unsure')&&take&&s.h1h2!=null&&!highFemale&&!(!V.female&&s.f0<175)){
     const hC=s.h1h2,hF=s.h1h2Full!=null?s.h1h2Full:s.h1h2,hi=Math.max(hC,hF),T=V.female?-4.5:-1;
-    const sure=hi<T,zone=!sure&&!V.female&&hC<-3&&s.ring!=null&&s.ring<-15;
+    const nw=h1NotWeak(s),sure=!nw&&hi<T,zone=!nw&&!sure&&!V.female&&hC<-3&&s.ring!=null&&s.ring<-15;
     if(sure||zone){ev.pressSoft=sure?'low':'zone';add({key:'pressSoft',cat:'발성',level:'warn',title:'조금 눌린 듯해요(참고)',ev:`H1−H2 ${f1(hC)} dB${hF!==hC?` (모음 '아' 가정 ${f1(hF)} dB)`:''}${zone?` · 울림 ${f1(s.ring)} dB`:''}`,why:'잡음 없이 맑은데 기본음이 둘째 배음보다 약해요. 성대를 세게 붙여 낼 때 나오는 모양이지만, 모음에 따라서도 이렇게 보일 수 있어 참고로만 보여요. 소리를 반으로 줄이고 "하" 하듯 가볍게 시작해 보세요.',fix:EX.sovt,demo:'pressed'});}}
   else if(takeHiRest)add({key:'phon',cat:'발성',level:'good',hold:true,title:'고음 — 눌림·숨 섞임 판정은 쉬어요',ev:`기본음 ${s.f0.toFixed(0)} Hz (500 Hz 넘음)`,why:'이 높이의 모음 하나로는 눌린 소리와 바른 소리를 가르지 못해요(여성 성악가 녹음에서도). 대신 이렇게 연습해 보세요: 같은 음을 립트릴이나 빨대로 3번 → 바로 "우"로 → "오" → "아"로 입을 세로로 열어 가며 부르고, 목이 편한지 스스로 확인해요. 여러 모음을 이어 부른 2초 넘는 녹음은 \'녹음 살펴보기\'에서 판정해요.',fix:EX.sovt});
   if(!PV&&!takeHiRest&&s.h1h2!=null&&!highFemale){

@@ -132,7 +132,7 @@ function voiceAdjust(F,s,opt){const voice=opt.voice||PartCfg.voice(),V=(VOICES[v
      둘째 배음이 1 kHz를 넘어 알파비가 뛰고, 둘째 배음이 F1·F2 사이에 걸려 센데 자유 부르기는 보정을 6 dB까지만 해 H1−H2가 3 dB쯤 낮게 남는다.
      그래서 고음 보류(hiZone) 전까지는 pressSoft처럼 '묶지 않은 보정값'도 0 dB 아래(기본음이 정말 둘째 배음보다 약함)일 때만 눌림 흔적으로 본다(합성: 좋은 소리 +0.6~3.2, 조인 소리 −1.2~−11.6) */
   const hOk=fem&&s.f0>=500&&s.h1h2Full!=null&&!hiZone(s.f0,opt.vowel||'a',voice)&&s.h1h2Full>=0;
-  if(!c4&&s.h1h2!=null&&s.alpha!=null&&s.h1h2<1&&!hOk&&s.alpha>-6){const ev=`H1−H2 ${s.h1h2.toFixed(1)} dB · 알파비 ${s.alpha.toFixed(1)} dB`;
+  if(!c4&&s.h1h2!=null&&s.alpha!=null&&s.h1h2<1&&!hOk&&!(window.h1NotWeak&&h1NotWeak(s))&&s.alpha>-6){const ev=`H1−H2 ${s.h1h2.toFixed(1)} dB · 알파비 ${s.alpha.toFixed(1)} dB`;
     for(let i=0;i<out.length;i++){const f=out[i];
       if(lowMale&&f.hold&&(f.key==='pressed'||f.key==='phon'))out[i]={...f,level:'warn',title:'저음 — 눌린 흔적이 보여요 (참고만)',ev,why:'낮은 음은 마이크 탓에 값이 흔들리지만, 기본음이 약하고 높은 배음이 거칠게 퍼진 모양은 목을 조일 때와 같아요. 힘을 빼고 다시 해 보세요.'};
       else if(f.key==='phon'&&f.level==='good')out[i]={key:'pressGuard',cat:'발성',level:'warn',title:'목이 조금 조인 소리예요',ev,why:'기본음이 둘째 배음보다 세지 않고, 높은 배음만 거칠게 퍼졌어요. 목으로 조이기 시작한 흔적이에요. 소리를 반으로 줄이고 "하" 하듯 가볍게 시작해 보세요.',fix:typeof EX!=='undefined'?EX.sovt:'',demo:'pressed'};

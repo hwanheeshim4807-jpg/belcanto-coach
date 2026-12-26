@@ -1041,7 +1041,7 @@ function viewBtns(){['dot','color'].forEach(function(v){var e=$('krV_'+v);if(e)e
 /* 12-11 마이크 점검: 이어폰이 없으면 메아리 줄이기를 켜서 엶(BCMic.start(opts) — 공용 함수가 opts를 안 받으면 그냥 켜짐).
    켜기 실패 = 멈추고 안내 시트(거부 denied · 그 밖 error, 이유는 BCMic.err). 켠 뒤 3.5초에 소리가 들어오는지 봄 */
 function micOn(){var MIC=window.BCMic;if(!MIC)return;var tok=K.tok,opts=earOn()?null:{echoCancellation:true};
-  K.echoR=[];K.echoC=[];K.echoDb=null;K.unkN=0;K.judN=0;K.unkWarn=false;
+  K.echoR=[];K.echoC=[];K.echoDb=null;K.unkN=0;K.judN=0;K.unkWarn=false;K.okR=[];
   (opts?MIC.start(opts):MIC.start()).then(function(ok){K.mic=!!ok;
     if(!ok){if(tok===K.tok&&K.st==='play'&&!K.demo){var b=measStartAt(Math.max(0,Math.min(visBeat(),K.M?K.M.total:0)));pause();K.pauseB=b;paint(b,false);micGateSheet(MIC.denied?'denied':'error',b,4,MIC.err);}return;}
     K.ec=null;K.inLat=0.02;try{var tr=MIC.stream&&MIC.stream.getAudioTracks()[0],st=tr&&tr.getSettings?tr.getSettings():null;if(st){if(typeof st.echoCancellation==='boolean')K.ec=st.echoCancellation;if(st.latency>0&&st.latency<0.5)K.inLat=st.latency;}}catch(e){}
@@ -1241,6 +1241,9 @@ function echoNote(f,t,cnt,b,k,sp){if(!f||!isFinite(f.db)||f.db<-150)return;var o
 function isEcho(t,jm,f){var ms=appNotesAt(t),od=outDbAt();if(!ms.length&&(od==null||od<-70))return false;var E=K.echoDb,ex=(E!=null&&od!=null&&od>-90)?od+E:null;
   if(ms.length&&nearApp(jm,ms)&&(ex==null||f.db<ex+6))return true;
   return ex!=null&&f.db<ex+2;}
+/* bc-71(12-26): 틀린 음으로 읽힌 조각이 앱이 내는 음(옥타브 위아래 포함)과 겹치고 크기가 메아리 예상 +12dB 안이면 새어 든 반주를 읽은 것일 수 있어 '틀림' 대신 '모름'. 맞게 읽힌 조각은 그대로.
+   방금까지 대체로 맞게 부르던 때만(최근 20조각 중 절반 이상) — 한 옥타브 아래나 다른 파트를 계속 부르는 것은 새어 든 소리가 아니라 정말 틀린 것 */
+function echoLoud(t,jm,f){var R=K.okR||[],g=0;R.forEach(function(x){g+=x;});if(R.length<6||g<R.length/2)return false;var ms=appNotesAt(t),od=outDbAt(),E=K.echoDb;return !!ms.length&&E!=null&&od!=null&&od>-90&&nearApp(jm,ms)&&f.db<od+E+12;}
 function onMic(f){if(K.st!=='play'||K.demo||!K.lines.length)return;var now=performance.now();
   var ear=earOn(),t=audT()-KR_ANA-(K.inLat!=null?K.inLat:0.02);if(!K.echoR){K.echoR=[];K.echoC=[];}if(!ear)outNote();
   if(K.segs.length&&t<K.segs[0].ctx){if(!ear)echoNote(f,t,true);return;}var b=beatAt(t),sp=segAt(t).spb;
@@ -1252,7 +1255,8 @@ function onMic(f){if(K.st!=='play'||K.demo||!K.lines.length)return;var now=perfo
   var ck=clefKind(K.T.clefM[K.M.seq[n.si].mi]||firstClef(K.T,K.M.seq[n.si].mi),K.T),col,y,q;
   var H=K.hits[n.si]||(K.hits[n.si]={n:0,ok:0,dev:0,none:0,far:0,near:0,gd:0,unk:0});
   if(f&&f.voiced&&f.f0>=KR_F0MIN){var sm=69+12*Math.log2(f.f0/440),md=f0Med(Math.min(0.25,Math.max(0.05,(b-N[k].b)*sp))),jm=md?md.m:sm,d=jm-n.m,di=sm-n.m;
-    if(!ear&&isEcho(t,jm,f)){H.unk=(H.unk||0)+1;K.unkN++;q='n';col='#B0B8C1';y=yOf(posOfMidi(n.m+Math.max(-5,Math.min(5,di)),ck));/* 모름: 회색 점, 색 보기는 그대로 */
+    var ec=!ear&&isEcho(t,jm,f);if(!ear&&!ec){var bad=Math.abs(d)>0.4;ec=bad&&echoLoud(t,jm,f);K.okR=K.okR||[];K.okR.push(bad?0:1);if(K.okR.length>20)K.okR.shift();}
+    if(ec){H.unk=(H.unk||0)+1;K.unkN++;q='n';col='#B0B8C1';y=yOf(posOfMidi(n.m+Math.max(-5,Math.min(5,di)),ck));/* 모름: 회색 점, 색 보기는 그대로 */
       if(!K.unkWarn&&K.unkN+K.judN>=20&&K.unkN>(K.unkN+K.judN)/2){K.unkWarn=true;var nw=performance.now();K.notes=(K.notes||[]).filter(function(o){return o.until>nw;});K.notes.push({t:'다른 소리가 섞였어요 · 이어폰을 권해요',from:nw,until:nw+8000});K.ntShown=null;}}
     else{K.judN++;
     /* F3: 옥타브를 접지 않음. n.m은 내 파트가 실제로 부를 높이(조옮김·남자 파트 한 옥타브 아래는 pickPart에서 이미 반영) — 그 높이와의 실제 반음 차이로 판정.

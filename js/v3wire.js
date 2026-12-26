@@ -22,7 +22,7 @@ window.ensureCtx=function(){
     /* 고침 12-11 마이크: 오디오가 멈추면(전화·알림·잠금) 마이크를 쓰는 중일 때 바로 다시 깨움 */
     c.addEventListener('statechange',function(){if(c.state!=='running'&&typeof MIC!=='undefined'&&MIC&&MIC.on)setTimeout(function(){if(c.state!=='running')c.resume().catch(function(){});},60);});}
   if(S.ctx.state!=='running')S.ctx.resume().catch(function(){});return S.ctx;};
-window.analyzeBuffer=window.analyzeBuffer||async function(data,sr){var A=new Analyzer(sr),hop=Math.round(sr*0.02),fr=[],n=0;
+window.analyzeBuffer=window.analyzeBuffer||async function(data,sr){if(window.humCut)data=humCut(data,sr);/* bc-71: 전기 웅웅거림(50·60 Hz) 빼고 잼 */var A=new Analyzer(sr),hop=Math.round(sr*0.02),fr=[],n=0;
   for(var end=A.N;end<=data.length;end+=hop){var f=A.frame(data.subarray(end-A.N,end));f.t=end/sr;fr.push(f);if(++n%150===0)await new Promise(function(r){setTimeout(r,0);});}return fr;};
 /* bc-67: 소리 분석을 화면과 다른 일꾼(js/bc-an-worker.js)에서 — 판정하는 동안 화면이 안 멈춤. 계산은 같은 engine.js라 값이 같음.
    요청마다 번호표를 붙여 제 답만 받음. 못 만들거나 죽거나 4초 넘게 소식이 없으면 그 요청까지 모두 위의 옛 방식으로 다시 재고, 그 뒤로는 옛 방식만 씀.
@@ -41,7 +41,7 @@ var BCAn=window.BCAn={w:null,off:!window.Worker,q:{},id:0,iv:0,local:window.anal
   tick:function(){var any=false;for(var k in BCAn.q){any=true;if(!document.hidden&&++BCAn.q[k].quiet>4){BCAn.fail('4초 넘게 답이 없음');return;}}if(!any){clearInterval(BCAn.iv);BCAn.iv=0;}}};
 BCAn.ask=function(m,data,ok,redo){m.i=++BCAn.id;BCAn.q[m.i]={ok:ok,quiet:0,redo:redo};if(!BCAn.iv)BCAn.iv=setInterval(BCAn.tick,1000);
   try{m.d=new Float32Array(data);BCAn.w.postMessage(m,[m.d.buffer]);}catch(e){BCAn.fail(e);}};
-window.analyzeBuffer=function(data,sr){if(!BCAn.warm())return BCAn.local(data,sr);
+window.analyzeBuffer=function(data,sr){if(!BCAn.warm())return BCAn.local(data,sr);if(window.humCut)data=humCut(data,sr);
   return new Promise(function(ok,no){BCAn.ask({sr:sr},data,ok,function(){BCAn.local(data,sr).then(ok,no);});});};
 /* 부르는 중 0.05초마다 재는 한 조각도 일꾼이(앞 음을 이어 보는 Analyzer 하나를 key마다 둠). 일꾼이 없으면 A로 바로. 밀리면(6개) 이번 조각은 쉼 */
 BCAn.live=function(key,A,buf,cb){if(!BCAn.warm()){cb(A.frame(buf));return;}if((BCAn.lv||0)>5)return;BCAn.lv=(BCAn.lv||0)+1;var d=new Float32Array(buf);
@@ -112,10 +112,18 @@ MIC.gen=0;MIC.nst=0;MIC.start=function(opts){var want=micNorm(opts);MIC.nst++;/*
 /* 고침 12-22: 분석 연결(소스·분석기·원본 모으기)을 한 곳에서 만듦 — 켤 때(_start)와 오디오를 새로 만들었을 때(regraph) 같이 씀 */
 function micGraph(c){if(MIC.sp){MIC.sp.stop();try{MIC.src.disconnect();}catch(e){}}
   MIC.ctx=c;MIC.src=c.createMediaStreamSource(MIC.stream);MIC.A=new Analyzer(c.sampleRate);MIC.gk=(MIC.gk||0)+1;MIC.an=c.createAnalyser();MIC.an.fftSize=MIC.A.N;MIC.an.smoothingTimeConstant=0;
-  MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.A.N);
+  MIC.humN=[];MIC.humC=0;MIC.humT=0;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.A.N);
   /* 판정용 원본: 최근 2.5초를 그대로 모음(앱 자체 점검과 같은 0.02초 분석을 하려고) */
   MIC.sr=c.sampleRate;MIC.ring=new Float32Array(Math.round(c.sampleRate*2.5));MIC.rw=0;MIC.rn=0;
   MIC.sp=BCCap.make(c,2048,function(d){var R=MIC.ring,L=R.length;for(var i=0;i<d.length;i++){R[MIC.rw]=d[i];MIC.rw=(MIC.rw+1)%L;}MIC.rn=Math.min(L,MIC.rn+d.length);});MIC.sp.on(MIC.src);BCCap.ready(c);}
+/* bc-71(12-26): 실시간 음높이도 전기 웅웅거림에 끌려가지 않게 — 1초마다 최근 2초 원본에서 50·60 Hz 선을 찾아(engine humCut), 두 번 잇달아 있으면
+   음높이 재는 길(src → an)에만 그 자리 폭 2 Hz짜리 좁은 거르개를 끼움. 네 번 잇달아 없으면 뺌. 선이 없으면 연결은 전과 똑같음. 원본 모으기(ring)·녹음은 손대지 않음 */
+function micHumWire(L){try{MIC.src.disconnect(MIC.an);}catch(e){}(MIC.humN||[]).forEach(function(q){try{MIC.src.disconnect(q);}catch(e){}try{q.disconnect();}catch(e){}});
+  var last=MIC.src;MIC.humN=L.slice(0,8).map(function(f){var b=MIC.ctx.createBiquadFilter();b.type='notch';b.frequency.value=f;b.Q.value=f/2;last.connect(b);last=b;return b;});last.connect(MIC.an);MIC.humF=L.map(Math.round).join();}
+function micHum(){if(!window.humCut||!MIC.on)return;var d=MIC.raw(2);if(!d||d.length<MIC.sr*1.5)return;var S={},L=[];
+  humCut(d,MIC.sr,{lines:true}).forEach(function(q){var k=Math.round(q.f);if(!S[k]){S[k]=1;L.push(q.f);}});L.sort(function(a,b){return a-b;});var on=MIC.humN&&MIC.humN.length;
+  if(!L.length){MIC.humC=Math.min(0,MIC.humC)-1;if(on&&MIC.humC<=-4)micHumWire([]);return;}
+  MIC.humC=Math.max(0,MIC.humC)+1;if(MIC.humC>=2&&(!on||L.some(function(f){return (','+MIC.humF+',').indexOf(','+Math.round(f)+',')<0;})))micHumWire(L);}
 /* 고침 12-22: AudioContext를 새로 만든 뒤(v13audiofix rebuild) 스트림·콜백·시각은 그대로 두고 연결만 새 것으로 옮김 */
 MIC.regraph=function(){if(!MIC.on||!MIC.stream)return false;try{micGraph(ensureCtx());}catch(e){console.warn(e);return false;}micEmit('restarted');if(!micLive())MIC.reacquire();return true;};
 MIC._start=async function(opts){var c=ensureCtx(),g0=MIC.gen,want=micNorm(opts),st=null,err=null;
@@ -143,7 +151,7 @@ MIC._start=async function(opts){var c=ensureCtx(),g0=MIC.gen,want=micNorm(opts),
   MIC.iv=setInterval(function(){if(!MIC.on)return;var c=MIC.ctx;/* 고침 12-22: 오디오를 새로 만들면(regraph) 새 것을 봄 */
     if(c.state!=='running'){micStall(c);return;}/* 멈춘 AnalyserNode의 옛 버퍼를 새 소리로 넣지 않음 */
     if(MIC.stall0){MIC.stall0=0;MIC.stale=false;if(MIC.stallShown){MIC.stallShown=false;micToast(false);}micEmit('resumed');}
-    MIC.an.getFloatTimeDomainData(MIC.buf);var t=performance.now()/1000-MIC.t0,g=MIC.gen,A=MIC.A;
+    if(performance.now()-(MIC.humT||0)>1000){MIC.humT=performance.now();try{micHum();}catch(eH){}}MIC.an.getFloatTimeDomainData(MIC.buf);var t=performance.now()/1000-MIC.t0,g=MIC.gen,A=MIC.A;
     var pk=0;for(var i=MIC.buf.length-2048;i<MIC.buf.length;i++)pk=Math.max(pk,Math.abs(MIC.buf[i]));
     /* bc-67: 재기는 일꾼이 하고 답은 온 차례대로. 그 사이 껐다 켰거나 오디오가 바뀌었으면 버림 */
     BCAn.live(g+'/'+MIC.gk,A,MIC.buf,function(f){if(!MIC.on||g!==MIC.gen||A!==MIC.A)return;f.t=t;f.pk=pk;
@@ -188,7 +196,7 @@ MIC.reacquire=function(){if(MIC.reacq)return MIC.reacq;if(!MIC.on)return Promise
   MIC.reacq=navigator.mediaDevices.getUserMedia({audio:want}).catch(function(){return navigator.mediaDevices.getUserMedia({audio:true});}).then(function(st){
     if(g0!==MIC.gen||!MIC.on){micStKill(st);return false;}c=MIC.ctx;/* bc-67: 기다리는 사이 오디오를 새로 만들었을 수 있음(regraph) */
     var old=MIC.stream;MIC.sp.cut(MIC.src);try{MIC.src.disconnect();}catch(e){}MIC.track=null;if(old)micStKill(old);
-    MIC.stream=st;micTrackSet(st);MIC.src=c.createMediaStreamSource(st);MIC.src.connect(MIC.an);MIC.sp.on(MIC.src);
+    MIC.stream=st;micTrackSet(st);MIC.src=c.createMediaStreamSource(st);MIC.humN=[];MIC.humC=0;MIC.src.connect(MIC.an);MIC.sp.on(MIC.src);
     MIC.err=null;MIC.errShort=null;micEmit('restarted');return true;}).then(fin,function(){return fin(false);});
   return MIC.reacq;};
 /* '마이크 다시 켜기' 띠: 자동으로 못 켰을 때만. 누르면(사용자 터치) 다시 얻고, 그래도 안 되면 예전처럼 '끊김'을 알림 */
