@@ -1,43 +1,12 @@
-/* =====================================================================
-   v13label.js — 해부도 부위 이름표 공용 함수 (13차 시험판 bc-13-app, 12-13)
-   모든 해부도 공통 규칙(사용자 12-13): 카드마다 다루는 부위 하나(필요하면 둘)만 밝게 빛나고 나머지는 조금 흐리게,
-   짧은 지시선 + 흰 바탕 이름표 칩(네이비 15px/700 '횡격막') + 그 아래 움직임 한 줄(14px '숨 쉴 때 내려가요'),
-   이름표는 그 부위가 움직이기 시작할 때 0.3초 페이드인. 바른 카드 = 초록 빛, 틀린 카드 = 빨강 빛.
 
-   window.BCPartLabel.show(svg, part, name, line, color, opts) → 손잡이 { update(), reveal(), hide(), remove(), el }
-     svg   : 해부도 <svg> (BCFig.XRay · BCHeadFig · 직접 그린 SVG 모두)
-     part  : 빛낼 부위 — 선택자 문자열(예 '.diaph', '.hf-lar', '.L, .R') 또는 요소 또는 요소 배열
-     name  : 이름표 글(예 '횡격막')       line : 움직임 한 줄(예 '숨 쉴 때 내려가요', 빈 값이면 이름만)
-     color : 빛 색 — 'good'(#16B364) · 'bad'(#E5484D) · 'info'(#09131F) 또는 색 코드
-     opts  : { box: 이름표를 올릴 상자(기본 svg.parentNode, position:relative가 됨),
-               dim: 나머지 흐리게(기본 true), dimColor: 흐림 막 색(기본 그 상자 바탕색, 없으면 흰색), dimAlpha: 0.45,
-               side: 'left'|'right'(기본 = 부위 반대쪽 빈 곳), top: 칩을 놓지 않을 위쪽 여백 px(기본 52 — 카드 '바른 것' 표 자리),
-               avoid: true면 칩이 빛 고리를 덮지 않게 위아래로 비킴(그림만),
-               at: [x0~1, y0~1] 지시선 끝(부위 상자 안 비율, 기본 [0.5,0.5]), revealed: true면 바로 보임 }
-     · 빛 = 부위 요소를 <use>로 흐림 막 위에 다시 그리고 색 번짐 필터. <use>는 원본과 이어져 있어 원본이 움직이면 같이 움직임.
-     · 그림이 움직이면 그리는 고리에서 손잡이.update()를 불러 이름표·지시선 자리를 따라가게.
-   window.BCPartLabel.clear(svg) — 그 그림의 빛·이름표 모두 지움
 
-   ■ 그림(img) 위에서도 됨 (12-13, 뮤즈 새 해부도 img/anat/*.webp)
-     BCPartLabel.show(img, part, name, line, color, opts)
-       part : MAP 부위 id 문자열(예 'diaph' — 그림 파일 이름으로 MAP에서 찾음) 또는 {x,y,r}(그림 원본 비율 0~1, r = 그림 너비 비율)
-              또는 function(){ return {x,y,r} } (상자 안 px — 그림을 겹쳐 바꿀 때 직접 계산)
-       빛 = 부위 둘레 색 고리 + 번짐, 흐림 = 부위만 뚫린 반투명 막. 칩·지시선은 svg 때와 같음.
-       그림이 object-fit(contain/cover)이어도, 직접 left/top/width/height로 잘라 놓았어도 화면에 보이는 그림 자리로 계산.
-     BCPartLabel.MAP[파일 이름][부위 id] = [x, y, r] — 그림을 직접 열어 픽셀로 잰 값(원본 크기 비율). 다른 화면도 이 표를 씀.
-     BCPartLabel.imgPoint(img, x, y, box) → 상자 안 px {x, y, k(그림 1px당 화면 px)}
-   다른 화면에 스스로 붙지 않음. var/function만.
-   ===================================================================== */
 (function(){
   'use strict';
   if (window.BCPartLabel) return;
   var NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
   var COL = { good:'#16B364', bad:'#E5484D', info:'#09131F' };
-  /* 새 해부도 부위 좌표표 (원본 그림 크기 비율, 12-13 그림을 열어 격자로 잼)
-     oral_side_*·oral_cavity_section·tongue_vowels = 1440×960(옆얼굴은 그림 왼쪽 절반), breath_front_* = 1080×1440, vocal_folds_* = 1024×1024
-     부위 id: diaph 횡격막 · ribs 갈비뼈(오른쪽 옆) · ribsL 갈비뼈(왼쪽 옆) · lungs 폐 · trach 숨길 · shoulder 어깨·쇄골(왼쪽) · shoulderR(오른쪽) · sternum 가슴뼈
-              folds 성대(두 줄) · glottis 성대 틈 · ary 피열연골 · lar 후두 · vf 성대(옆에서) · tongue 혀 · jaw 아래턱 · lips 입술 · oral 입 안 · phar 목 안
-              velum 물렁입천장 · nose 코 안 · neck 목 근육 */
+  
+
   var SIDE = { lar:[0.355,0.64,0.035], vf:[0.352,0.632,0.022], tongue:[0.40,0.505,0.045], jaw:[0.445,0.575,0.03], lips:[0.478,0.47,0.022], oral:[0.41,0.455,0.035], phar:[0.322,0.53,0.025], velum:[0.37,0.455,0.02], nose:[0.405,0.415,0.03], trach:[0.335,0.74,0.025], neck:[0.27,0.62,0.05] };
   function sideWith(o){ var r = {}, k; for (k in SIDE) r[k] = SIDE[k]; for (k in o) r[k] = o[k]; return r; }
   var MAP = {
@@ -46,9 +15,9 @@
     oral_side_hum: sideWith({ tongue:[0.43,0.515,0.045], nose:[0.47,0.37,0.035] }),
     oral_side_ma: sideWith({ lar:[0.355,0.645,0.035], jaw:[0.44,0.59,0.03], tongue:[0.40,0.535,0.045], lips:[0.48,0.48,0.025], oral:[0.41,0.47,0.035] }),
     oral_side_larynx_stable: sideWith({ tongue:[0.40,0.53,0.045], jaw:[0.45,0.60,0.03], lips:[0.475,0.50,0.025], phar:[0.325,0.53,0.025], vf:[0.35,0.63,0.022] }),
-    oral_side_larynx_wrong: sideWith({ lar:[0.373,0.572,0.035], vf:[0.37,0.575,0.022], neck:[0.38,0.59,0.045], /* 최종리뷰 12-13: 후두는 원본 (540,545)px 근처, 목 힘은 목 앞(후두 둘레) — 예전 값은 흐린 뒷목 */ tongue:[0.41,0.51,0.045], jaw:[0.45,0.57,0.03], phar:[0.33,0.52,0.025], lips:[0.48,0.45,0.025] }),
+    oral_side_larynx_wrong: sideWith({ lar:[0.373,0.572,0.035], vf:[0.37,0.575,0.022], neck:[0.38,0.59,0.045],   tongue:[0.41,0.51,0.045], jaw:[0.45,0.57,0.03], phar:[0.33,0.52,0.025], lips:[0.48,0.45,0.025] }),
     oral_cavity_section: { lar:[0.565,0.615,0.035], tongue:[0.595,0.53,0.045], oral:[0.60,0.47,0.035], phar:[0.545,0.47,0.025], nose:[0.64,0.33,0.035], velum:[0.565,0.44,0.02], lips:[0.70,0.46,0.022], trach:[0.55,0.72,0.025] },
-    /* 세 칸: 왼쪽 '아'(x 0~0.335) · 가운데 '이'(0.335~0.665) · 오른쪽 '우'(0.665~1) */
+     
     tongue_vowels: { tongueA:[0.24,0.54,0.04], jawA:[0.28,0.585,0.03], lipsA:[0.31,0.48,0.022], tongueI:[0.555,0.455,0.035], lipsI:[0.60,0.46,0.022], tongueU:[0.86,0.455,0.035], lipsU:[0.955,0.47,0.022], larA:[0.20,0.64,0.03], larI:[0.50,0.64,0.03], larU:[0.81,0.64,0.03] },
     breath_front_rest: { diaph:[0.5,0.77,0.12], ribs:[0.88,0.56,0.06], ribsL:[0.12,0.56,0.06], lungs:[0.30,0.45,0.1], trach:[0.5,0.15,0.04], shoulder:[0.28,0.22,0.06], shoulderR:[0.72,0.22,0.06], sternum:[0.5,0.52,0.04] },
     breath_front_inhale: { diaph:[0.5,0.83,0.13], ribs:[0.92,0.56,0.06], ribsL:[0.08,0.56,0.06], lungs:[0.28,0.47,0.11], trach:[0.5,0.15,0.04], shoulder:[0.28,0.22,0.06], shoulderR:[0.72,0.22,0.06], sternum:[0.5,0.55,0.04] },
@@ -58,7 +27,7 @@
     vocal_folds_vibrate: { folds:[0.5,0.55,0.2], glottis:[0.5,0.55,0.06], ary:[0.4,0.85,0.08] }
   };
   function fileKey(img){ var m = /([^\/]+)\.(webp|png|jpe?g)(\?|$)/i.exec(img.currentSrc || img.src || ''); return m ? m[1] : ''; }
-  /* 그림 원본 비율 (x,y) → 상자 안 화면 px */
+   
   function imgPoint(img, x, y, box){
     var R = img.getBoundingClientRect(), B = (box || img.parentNode).getBoundingClientRect();
     var W = img.naturalWidth || R.width, H = img.naturalHeight || R.height;
@@ -112,7 +81,7 @@
     while (e && e.nodeType === 1){ var c = getComputedStyle(e).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c; e = e.parentNode; }
     return '#fff';
   }
-  /* 부모들의 변환(그룹 translate 등)을 <use> 바깥 g에 그대로 */
+   
   function parentMatrix(svg, el){
     try {
       var a = svg.getScreenCTM(), b = el.parentNode.getScreenCTM();
@@ -122,7 +91,7 @@
     } catch(e){ return ''; }
   }
 
-  /* 칩 + 지시선 덧층(그림·svg 공통) */
+   
   function chipLayer(box, gid, col, name, line, opts){
     var lay = document.createElement('div'); lay.className = 'bcpl-lay bcpl-' + gid;
     var ls = mk('svg', { 'aria-hidden':'true' }, null); lay.appendChild(ls);
@@ -141,19 +110,19 @@
       var side = opts.side || (px > bw / 2 ? 'left' : 'right');
       var cx = side === 'left' ? pad : bw - cw - pad;
       var cy = Math.max(topM, Math.min(bh - ch - pad, py - ch / 2));
-      /* bc-67: opts.avoid(이론 카드만) — 칩이 고리를 덮으면 고리 아래(자리가 없으면 위)로 비켜 놓음. 한 번 비키면 상자 크기가 바뀔 때까지 그쪽에 */
+       
       if (opts.avoid && edge > 0){
         if (avK !== bw + 'x' + bh){ avK = bw + 'x' + bh; av = 0; }
         var hit = px + edge + 4 > cx && px - edge - 4 < cx + cw && py + edge + 4 > cy && py - edge - 4 < cy + ch, dn = py + edge + 8, up = py - edge - 8 - ch;
         if (!av && hit) av = dn <= bh - ch - 6 ? 1 : up >= 6 ? 2 : 0;
         if (av) cy = av === 1 ? Math.min(dn, bh - ch - 6) : Math.max(up, 6);
       }
-      /* 속도(12-23): 자리가 그대로면 다시 넣지 않음(매 장 배치를 새로 하던 것) */
+       
       var pk = [cx, cy, side, px, py, edge, cw, ch, av].join(); if (pk === lastP) return; lastP = pk;
       chip.style.left = cx + 'px'; chip.style.top = cy + 'px';
       chip.classList.toggle('l', side === 'left');
       var ex = side === 'left' ? cx + cw : cx;
-      /* 지시선 끝은 빛 고리 가장자리(그림) 또는 부위 점(svg) */
+       
       var tx = px, ty = py;
       if (edge > 0){ var dx = ex - px, dy = cy + ch / 2 - py, dd = Math.sqrt(dx * dx + dy * dy) || 1; if (dd > edge){ tx = px + dx / dd * edge; ty = py + dy / dd * edge; } }
       var ey = cy + ch / 2;
@@ -163,7 +132,7 @@
     }
     return { lay:lay, chip:chip, place:place };
   }
-  /* 그림(img) 위 이름표: 부위만 뚫린 흐림 막 + 색 고리 빛 */
+   
   function showImg(img, part, name, line, col, opts){
     var box = opts.box || img.parentNode;
     if (!opts.defer && getComputedStyle(box).position === 'static') box.style.position = 'relative';
@@ -198,7 +167,7 @@
     function reveal(){ C.lay.classList.add('bcpl-on'); update(); }
     function hide(){ C.lay.classList.remove('bcpl-on'); }
     function remove(){ [C.lay, dim, ring].forEach(function(e){ if (e.parentNode) e.parentNode.removeChild(e); }); }
-    if (!opts.defer) update();/* defer: 부르는 쪽이 첫 장을 그릴 때 update()를 부름(js/v13les.js) */
+    if (!opts.defer) update(); 
     if (opts.revealed || reduced()) reveal();
     return { update:update, reveal:reveal, hide:hide, remove:remove, el:C.lay, chip:C.chip, setPart:function(p){ part = p; update(); } };
   }
@@ -211,7 +180,7 @@
     var box = opts.box || svg.parentNode;
     if (!opts.defer && getComputedStyle(box).position === 'static') box.style.position = 'relative';
     var gid = ++N;
-    /* 1) 흐림 막 + 빛나는 복제 */
+     
     var top = mk('g', { 'class':'bcpl-top bcpl-' + gid, 'pointer-events':'none' }, svg);
     if (opts.dim !== false){
       mk('rect', { x:-2000, y:-2000, width:5000, height:5000, fill:opts.dimColor || bgOf(box), 'fill-opacity':opts.dimAlpha == null ? 0.45 : opts.dimAlpha }, top);
@@ -223,7 +192,7 @@
       var u = mk('use', {}, w); u.setAttribute('href', '#' + el.id); try { u.setAttributeNS(XL, 'xlink:href', '#' + el.id); } catch(e){}
       wraps.push({ el:el, w:w });
     });
-    /* 2) 이름표 칩 + 지시선(HTML 위 덧층 — 글 크기가 그림 확대와 상관없이 15px/14px) */
+     
     var CL = chipLayer(box, gid, col, name, line, opts), lay = CL.lay, chip = CL.chip;
     svg.setAttribute('data-bcpl', '1');
 

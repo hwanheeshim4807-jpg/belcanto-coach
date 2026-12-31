@@ -7,7 +7,7 @@ Copyright (c) 2026 Cantate. All rights reserved.
 
 아래 자료는 각자의 이용 조건을 따릅니다(위 조건이 적용되지 않습니다).
 - audio/piano: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0
-- audio/scores: OpenScore Lieder, CC0 1.0
+- audio/scores: OpenScore Lieder에서 온 악보만 CC0 1.0. 그 밖의 악보(합창곡·대중 명곡·연습곡)는 곡마다 조건이 다르며 audio/CREDITS.txt에 적음.
 - audio/singers: 퍼블릭 도메인 또는 CC BY / CC BY-SA 녹음. 파일별 출처와 조건은 audio/CREDITS.txt
 - 글꼴 Pretendard: SIL Open Font License 1.1
 

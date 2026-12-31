@@ -1,5 +1,5 @@
-/* 배포본(최종본 3, finals/3/js/xray.js 6–246줄) 해부도를 화면과 떼어 그대로 옮김 — 새 디자인(v3.html)에서 씀. 사용자: "해부학 이미지는 배포했던 이미지가 더 좋았다" (2026-12-11)
-   window.BCFig = {XRay, bodyParams, phaseAt, GOOD_ST, XPRESETS, kindFor, stateFromDiag} */
+
+
 (function(){'use strict';
 const GOOD_ST={breath:'low',support:'steady',folds:'balanced',larynx:'neutral',pharynx:'open',tension:false};
 const XPRESETS={
@@ -20,7 +20,7 @@ function kindFor(st){return st.folds==='pressed'?'pressed':st.folds==='breathy'?
 const PH=[['inhale',3],['set',0.8],['phon',4.2],['rest',1]],CYC=PH.reduce((a,p)=>a+p[1],0);
 function phaseAt(t){let x=t%CYC;for(const [n,d] of PH){if(x<d)return[n,x/d];x-=d;}return['rest',1];}
 const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
-// 몸 상태(st)와 단계(ph, 0~1의 u)로 그림 매개변수 계산
+ 
 function bodyParams(st,ph,u){const chest=st.breath==='chest';
   const P={dd:0,r:0,b:0,sh:0,lo:4,pw:16,ten:0,gap:14,amp:0,th:0,leak:0,air:0,wave:0,ring:0};
   if(ph==='inhale'){const e=ease(u);if(chest){P.dd=0.22*e;P.r=0.35*e;P.sh=e;P.b=-0.25*e;}else{P.dd=e;P.r=e;P.b=e;}P.air=-1;}
@@ -39,11 +39,11 @@ function bodyParams(st,ph,u){const chest=st.breath==='chest';
   return P;}
 let XR_ID=0;
 var XR_RM=null;function xrStill(){try{if(XR_RM===null)XR_RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):false;return !!((XR_RM&&XR_RM.matches)||document.documentElement.getAttribute('data-reduced')==='1');}catch(e){return false;}}
-/* 해부도 색: 뼈(상아) · 연골(청회) · 근육(적갈) · 점막(분홍) · 폐(연분홍) */
+ 
 const AN={bone:'#e6d8bd',boneE:'#b9a888',cart:'#a9c6d6',cartE:'#6f93a8',musc:'#b8544d',muscL:'#d0786c',muc:'#e59aa1',lung:'#e8a9ae',lungE:'#f3c9cb',skin:'#e2b596',lumen:'#1c0d12',txt:'#dfe7ee',lead:'rgba(223,231,238,.42)',red:'#d93a30'};
-const XR_LABELS=[ // [글, 글 x, 글 y, 가리키는 x, 가리키는 y, 정렬]
+const XR_LABELS=[  
   ['코 안',276,86,232,103,'start'],['입천장',276,100,224,117,'start'],['혀',276,156,224,141,'start'],['숨길',276,262,188,252,'start'],['가슴뼈',276,300,231,300,'start'],
-  ['물렁입천장',8,128,181,128,'start'],['목 안',8,160,0,0,'start'],['목뼈',8,224,153,214,'start'],['식도',8,248,0,0,'start'],['갈비뼈',8,264,116,266,'start'],['폐',8,318,140,306,'start']/* 고침 재리뷰 D14: 갈비뼈·폐 이름표 떼기 */,['심장',8,338,0,0,'start'],['등뼈',8,410,113,410,'start']];
+  ['물렁입천장',8,128,181,128,'start'],['목 안',8,160,0,0,'start'],['목뼈',8,224,153,214,'start'],['식도',8,248,0,0,'start'],['갈비뼈',8,264,116,266,'start'],['폐',8,318,140,306,'start'] ,['심장',8,338,0,0,'start'],['등뼈',8,410,113,410,'start']];
 class XRay{
   constructor(host){const id='x'+(++XR_ID);this.id=id;this.host=host;const NS='http://www.w3.org/2000/svg';
     host.innerHTML=`<svg viewBox="0 0 340 540" xmlns="${NS}" role="img" aria-label="소리 내는 몸 속 그림">
@@ -144,7 +144,7 @@ class XRay{
     </g>
     </svg>`;
     const s=host.querySelector('svg');this.q=sel=>s.querySelector(sel);const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e;};
-    // 척추: 경추 7 + 흉추 12 (+요추 일부)
+     
     const sp=this.q('.spine'),vert=(x,y,w,h,ang)=>{const g=mk('g',{transform:`rotate(${ang} ${x+w/2} ${y+h/2})`},sp);
       mk('rect',{x,y,width:w,height:h,rx:2.5,fill:AN.bone,'fill-opacity':.78,stroke:AN.boneE,'stroke-width':.8},g);
       mk('path',{d:`M${x},${y+h*0.3} L${x-7},${y+h*0.55} L${x},${y+h*0.8}`,fill:AN.bone,'fill-opacity':.55,stroke:AN.boneE,'stroke-width':.6},g);};
@@ -153,16 +153,16 @@ class XRay{
     this.ribs=[];const rg=this.q('.ribs');for(let i=0;i<7;i++){this.ribs.push([mk('path',{stroke:AN.boneE,'stroke-width':4.4,'stroke-opacity':.7},rg),mk('path',{stroke:AN.bone,'stroke-width':2.6},rg),mk('path',{stroke:AN.cart,'stroke-width':2.4,'stroke-opacity':.85},rg)]);}
     this.parts=[];const ag=this.q('.air');for(let i=0;i<26;i++){this.parts.push(mk('circle',{r:i<18?2.2:1.6},ag));}
     this.wv=[];const wg=this.q('.waves');for(let i=0;i<3;i++){this.wv.push(mk('path',{},wg));}
-    // 지시선 이름표 (고정된 것)
+     
     const lg=this.q('.labels');this.lab={};
     XR_LABELS.forEach(([t,tx,ty,px,py,an])=>{const w=t.length*10.6;const x1=an==='start'?(tx<100?tx+w+3:tx-3):tx;
       const ln=mk('line',{x1,y1:ty-3.5,x2:px,y2:py,stroke:AN.lead,'stroke-width':1},lg),dt=mk('circle',{cx:px,cy:py,r:1.9,fill:AN.txt},lg);
       mk('text',{x:tx,y:ty,'text-anchor':an},lg).textContent=t;this.lab[t]={ln,dt,x1};});
     this.el={};['body','organs','lung','fiss','heart','stern','eso','clav','diaph','trach','ringglow','phar','oral','tongue','tongueF','scm','lar','vf','l-dia','ld-dia','ldd-dia','l-lar','ld-lar','ldd-lar','l-hy','ld-hy','ldd-hy','l-epi','ld-epi','ldd-epi','l-tense','lf','rf','fstate','fx-neck','fx-neckline','fx-mist','fx-dia','fx-arrows','fa0','fa1','fa2','fx-sh','fx-sharr','cmp','cmp-arc','cmp-ok','cmp-ticks','cmp-lo','cmp-hi','cmp-needle','cmp-dot','cmp-note','cmp-cent','tags','tg-dia','tg-lar','tg-sh','l-sh'].forEach(k=>this.el[k]=this.q('.'+k));
     this.cmpInit();
-    xrLab14(this);/* 더함(디자인 11차 D14) */
+    xrLab14(this); 
   }
-  /* 나침반: 머리 중심(190,96), 반지름 92, 위쪽 130도. -50~+50 cent */
+   
   cmpPt(c,r){const a=(270+c*1.3)*Math.PI/180;return[190+r*Math.cos(a),96+r*Math.sin(a)];}
   cmpInit(){const E=this.el,arc=(c0,c1,r)=>{const[a,b]=this.cmpPt(c0,r),[x,y]=this.cmpPt(c1,r);return`M${a.toFixed(1)},${b.toFixed(1)} A${r},${r} 0 0 1 ${x.toFixed(1)},${y.toFixed(1)}`;};
     E['cmp-arc'].setAttribute('d',arc(-50,50,92));E['cmp-ok'].setAttribute('d',arc(-10,10,92));
@@ -203,8 +203,8 @@ class XRay{
     if(this.lab['목 안']){const L=this.lab['목 안'];const px=182-P.pw/2+1,py=Math.min(172,Ly-26);A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}
     const pt=(n,px,py)=>{const L=this.lab[n];if(L){A(L.ln,{x2:px,y2:py});A(L.dt,{cx:px,cy:py});}};pt('심장',200,hy-16);pt('식도',176,Ly+34);
     A(E.scm,{d:'M150,142 Q192,192 224,242',stroke:P.ten?`rgba(255,90,79,${0.4+0.55*P.ten})`:'rgba(184,84,77,.35)',filter:P.ten?`url(#${this.id}glow)`:''});
-    A(E['l-tense'],{y:Ly+20});{const lt=P.ten>0.5&&!(P.fx&&P.fx.neck)?'목에 힘!':'';if(E['l-tense'].textContent!==lt)E['l-tense'].textContent=lt;}/* bc-67: 매 장 넣었다 지우지 않음 */
-    // 숨의 흐름
+    A(E['l-tense'],{y:Ly+20});{const lt=P.ten>0.5&&!(P.fx&&P.fx.neck)?'목에 힘!':'';if(E['l-tense'].textContent!==lt)E['l-tense'].textContent=lt;} 
+     
     const ptsOut=[[176,330],[184,300],[190,Ly+8],[190,Ly-4],[182,122],[205,124],[250,126],[300,124]];
     const pts=P.air<0?[[300,124],[250,126],[205,124],[182,122],[190,Ly-4],[184,300],[176,330]]:ptsOut;
     const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const tot=L[L.length-1];
@@ -214,15 +214,15 @@ class XRay{
         A(c,{cx:x,cy:y,fill:'#8fb8ff',opacity:(1-s)*0.9});return;}
       if(!P.air){c.setAttribute('opacity',0);return;}
       const s=((t*spd+i/18)%1),[x,y]=at(s),j=Math.sin(i*12.9)*4;A(c,{cx:x+j*(1-Math.abs(s-0.5)),cy:y,fill:P.air<0?'#9fe3ff':'#cfeaff',opacity:Math.sin(Math.PI*s)*0.9});});
-    // 소리 물결
-    const col=P.th?'#E5484D':P.leak?'#F5A400':'#16B364';/* bc-59(사용자): 소리 색 = 쨍한 초록·노랑·빨강(bc-57 색) */
+     
+    const col=P.th?'#E5484D':P.leak?'#F5A400':'#16B364'; 
     this.wv.forEach((p,i)=>{if(!P.wave){p.setAttribute('opacity',0);return;}const s=((t*0.9+i/3)%1),x=262+s*58,h=8+s*14,jit=P.th&&!xrStill()?Math.sin(t*7+i)*3:0;
       A(p,{d:`M${x},${128-h} Q${x+10+s*6+jit},${128-jit} ${x},${128+h}`,stroke:col,'stroke-width':1+P.ring*2.2+(P.th?1:0),opacity:(1-s)*P.wave,'stroke-dasharray':P.leak?'3 3':'none',filter:P.ring>0.5?`url(#${this.id}glow)`:''});});
-    // 성대 (후두경 시야): 앞쪽이 위
-    /* 고침 12-13: 성대 떨림 = 느리고 부드러운 물결(초당 1.6번, 매 프레임 깜빡임 없음). 움직임 줄이기면 멈춤 */const a=P.gap+(P.amp>0?P.amp*(xrStill()?0.5:0.5-0.5*Math.cos(t*2*Math.PI*1.6)):0),th=P.th||0,ff=P.th?'#E5484D':'#efe5d9';
+     
+     const a=P.gap+(P.amp>0?P.amp*(xrStill()?0.5:0.5-0.5*Math.cos(t*2*Math.PI*1.6)):0),th=P.th||0,ff=P.th?'#E5484D':'#efe5d9';
     A(E.lf,{d:`M300,24 Q${299-a*0.6},48 ${300-a},72 L${287-th},72 Q${284-th},48 291,24 Z`,fill:ff});
     A(E.rf,{d:`M300,24 Q${301+a*0.6},48 ${300+a},72 L${313+th},72 Q${316+th},48 309,24 Z`,fill:ff});
-    /* 문제 효과 */
+     
     const fx=P.fx||{},pu=0.55+0.45*Math.abs(Math.sin(t*4.2));
     const nk=fx.neck||0;A(E['fx-neck'],{cy:Ly-6,opacity:nk*pu});A(E['fx-neckline'],{d:`M166,${Ly-50} Q160,${Ly} 170,${Ly+40} M226,${Ly-46} Q232,${Ly} 222,${Ly+40}`,opacity:nk*0.9});
     A(E.scm,{stroke:nk?`rgba(255,90,79,${0.5+0.5*pu})`:E.scm.getAttribute('stroke')});
@@ -231,30 +231,30 @@ class XRay{
     if(dz){A(E.diaph,{stroke:'#ff6b5e'});for(let i=0;i<3;i++){const ph=((t*0.9+i/3)%1),x=140+i*30,y=top+40-ph*34;A(E['fa'+i],{d:`M${x-7},${y+6} L${x},${y} L${x+7},${y+6}`,opacity:Math.sin(Math.PI*ph)});}A(E['fx-arrows'],{opacity:dz});}
     else{A(E.diaph,{stroke:`url(#${this.id}dia)`});A(E['fx-arrows'],{opacity:0});}
     const sz=fx.sh||0;A(E['fx-sh'],{d:E.clav.getAttribute('d'),opacity:sz*0.8*pu});A(E['fx-sharr'],{opacity:sz*pu,transform:`translate(0,${-shy-4*Math.abs(Math.sin(t*4))})`});
-    /* 이름표가 문제를 직접 말함: 빨간 받침 + 흰 글씨, 짧은 두 줄 */
+     
     const tag=(key,lines,base,color)=>{const T=E['l-'+key],R=E['tg-'+key],sig=lines?lines.join('|')+color:'';
       if(T._sig!==sig){T._sig=sig;if(lines){T.innerHTML=lines.map((l,i)=>`<tspan x="${T.getAttribute('x')}" dy="${i?13:0}">${l}</tspan>`).join('');}else T.textContent=base;
         T.setAttribute('fill',lines?'#fff':AN.txt);T.setAttribute('font-weight',lines?'800':'400');T.setAttribute('font-size',lines?'11':'10.5');}
-      if(lines){/* bc-67: 글·자리가 그대로면 크기를 다시 재지 않음 */const bk=sig+T.getAttribute('x')+','+T.getAttribute('y');if(T._bk!==bk||!T._bb||!T._bb.width){T._bk=bk;T._bb=T.getBBox();}const b=T._bb;A(R,{x:b.x-5,y:b.y-3,width:b.width+10,height:b.height+6,fill:color,opacity:0.85+0.15*pu});}else R.setAttribute('opacity',0);};
+      if(lines){ const bk=sig+T.getAttribute('x')+','+T.getAttribute('y');if(T._bk!==bk||!T._bb||!T._bb.width){T._bk=bk;T._bb=T.getBBox();}const b=T._bb;A(R,{x:b.x-5,y:b.y-3,width:b.width+10,height:b.height+6,fill:color,opacity:0.85+0.15*pu});}else R.setAttribute('opacity',0);};
     tag('dia',dz?['숨이','출렁여요']:null,'횡격막',AN.red);
-    tag('lar',nk?['소리가','눌린 듯해요']:fx.breathy?['숨이','섞여요']:null,'성대',/* 더함(디자인 11차 D14): 14px 이름표가 그림 안에 들어가게 짧게 */nk?AN.red:'#2f6fd6');
+    tag('lar',nk?['소리가','눌린 듯해요']:fx.breathy?['숨이','섞여요']:null,'성대', nk?AN.red:'#2f6fd6');
     E['l-sh'].setAttribute('y',226-shy);tag('sh',sz?['어깨가','올라갔어요']:null,'',AN.red);
     if(nk&&E['l-tense'].textContent)E['l-tense'].textContent='';
     this.cmpDraw(P.pitch);
-    const fs=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 떨림';if(E.fstate.textContent!==fs)E.fstate.textContent=fs;/* bc-67: 같은 글을 매 장 다시 넣으면 앱 전체 모양을 다시 계산함(css :has) */
+    const fs=P.air<0||P.gap>=12?'활짝 열림 (숨 들어감)':P.amp===0?(P.gap===0?'꽉 닫힘 (숨을 막음)':'살짝 열림'):P.th?'세게 눌려 닫힘':P.leak?'뒤쪽에 틈이 남음 (숨 샘)':'부드럽게 닫히며 떨림';if(E.fstate.textContent!==fs)E.fstate.textContent=fs; 
   }
 }
-/* ---------- 더함(디자인 11차 D14): 해부도 이름표 — 꼭 필요한 4개(폐·갈비뼈·횡격막·성대)만 14px 진한 글씨로 늘 보이고,
-   나머지는 그림을 누르면 13px로 나타남(0.15초). 그림 아래 한 줄 안내. 글씨 크기는 그림이 화면에 그려진 폭에 맞춰 늘 14px이 되게 --xr-k로 맞춤 ---------- */
+
+
 var XR_MAJ={'갈비뼈':1,'폐':1};
 function xrCss(){if(document.getElementById('xrLab14'))return;var st=document.createElement('style');st.id='xrLab14';
   st.textContent='.xr-host{cursor:pointer;-webkit-tap-highlight-color:transparent}'+
   '.xr-host text.xr-maj:not([font-weight="800"]){font-size:calc(14px * var(--xr-k,1));font-weight:700;fill:#191F28}'+
   '.xr-host .xr-min{opacity:0;transition:opacity .15s ease}.xr-host.xr-all .xr-min{opacity:1}'+
   '.xr-host text.xr-min{font-size:min(calc(13px * var(--xr-k,1)),14px);/* 작은 그림에서는 이름표끼리 겹치지 않게 그림 단위 14까지만 */font-weight:600;fill:#4E5968}'+
-  '.xr-hint{align-self:stretch;margin:6px 0 0;font-size:13px;line-height:18px;font-weight:600;color:#4E5968;text-align:center}'+'.xr-host .xr-tiny{display:none}.xr-inset-cap{align-self:stretch;margin:6px 0 0;font-size:14px;line-height:20px;font-weight:600;color:#4E5968;text-align:center}@media (max-height:700px){.xr-inset-cap{display:none}}'+/* 낮은 화면에서는 아래 단추를 밀지 않게 숨김 *//* 고침 재리뷰 D14: 작은 원 안 9px 글씨는 숨기고 그림 아래 14px 한 줄로 */
-  '.xr-host.br-on .l-lar,.xr-host.br-on .ld-lar,.xr-host.br-on .ldd-lar{opacity:.22}'+/* 숨 쉬기 진행 중에는 다른 이름표처럼 흐리게(숨 단계 꼬리표와 겹치지 않게) */
-  '.xr-host{max-width:343px}.xr-host > svg{overflow:visible}'+/* 작은 그림에서 14px 이름표(횡격막 등)가 그림 밖 여백으로 넘쳐도 잘리지 않게 *//* 폭 상한만. 높이에 맞춘 크기는 v3breath·v3final 규칙(아래 단추를 밀지 않게) 그대로 */
+  '.xr-hint{align-self:stretch;margin:6px 0 0;font-size:13px;line-height:18px;font-weight:600;color:#4E5968;text-align:center}'+'.xr-host .xr-tiny{display:none}.xr-inset-cap{align-self:stretch;margin:6px 0 0;font-size:14px;line-height:20px;font-weight:600;color:#4E5968;text-align:center}@media (max-height:700px){.xr-inset-cap{display:none}}'+  
+  '.xr-host.br-on .l-lar,.xr-host.br-on .ld-lar,.xr-host.br-on .ldd-lar{opacity:.22}'+ 
+  '.xr-host{max-width:343px}.xr-host > svg{overflow:visible}'+  
   '.anat-wrap svg{max-width:343px}.anat-wrap svg .anat-maj{font-size:calc(14px * var(--ak,1));font-weight:700;fill:#191F28}'+
   '.anat-wrap svg .anat-min{opacity:0;transition:opacity .15s ease;font-size:calc(13px * var(--ak,1));font-weight:600;fill:#4E5968}.anat-wrap svg.anat-all .anat-min{opacity:1}'+
   '@media (prefers-reduced-motion:reduce){.xr-host .xr-min,.anat-wrap svg .anat-min{transition:none}}';
@@ -268,27 +268,27 @@ function xrLab14(xr){var host=xr.host,svg=host.querySelector('svg');if(!svg)retu
   host.setAttribute('role','button');host.setAttribute('tabindex','0');host.setAttribute('aria-pressed','false');host.setAttribute('aria-label','몸 속 해부 그림. 누르면 이름이 더 나와요');
   function tog(){var on=host.classList.toggle('xr-all');host.setAttribute('aria-pressed',on?'true':'false');}
   host.addEventListener('click',tog);host.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
-  /* 고침 재리뷰 D14: 작은 원(위에서 본 성대)·음정 반원의 9px 이하 글씨를 숨기고, 성대 상태는 그림 아래 한 줄로 */
+   
   var ins=xr.q('.inset');if(ins)[].forEach.call(ins.querySelectorAll('text'),function(t){t.classList.add('xr-tiny');});['.cmp-lo','.cmp-hi'].forEach(function(c){var e=xr.q(c);if(e)e.classList.add('xr-tiny');});
   var wrap0=host.parentNode,fs=xr.q('.fstate');if(wrap0&&fs&&!wrap0.querySelector('.xr-inset-cap')){var cap=document.createElement('p');cap.className='xr-inset-cap';cap.setAttribute('aria-live','off');wrap0.appendChild(cap);
     var syncCap=function(){var v=fs.textContent||'';var t=v?'작은 원은 위에서 본 성대예요 · '+v:'작은 원은 위에서 본 성대예요';if(cap.textContent!==t)cap.textContent=t;};syncCap();if(window.MutationObserver)new MutationObserver(syncCap).observe(fs,{childList:true,characterData:true,subtree:true});}
   var wrap=host.parentNode;if(wrap&&!wrap.querySelector('.xr-hint')){var h=document.createElement('p');h.className='xr-hint';h.textContent='그림을 누르면 이름이 더 나와요';wrap.appendChild(h);}
   xr._leftW={};
-  /* bc-67: 그림을 담은 판이 넘치는 것을 자를 때(부르면서 확인하기)만, 잘리는 이름표를 판 가장자리에서 6px 안으로 옮김. 그림 크기·자리는 그대로. 다른 화면은 원래 자리 */
+   
   function inPanel(t){var x0=t._x0!=null?t._x0:(t._x0=+t.getAttribute('x')),x=x0,w=host.parentNode,m=svg.getScreenCTM();
     if(w&&m&&m.a>0&&getComputedStyle(w).overflowX!=='visible'){var r=w.getBoundingClientRect(),lo=(r.left+6-m.e)/m.a,hi=(r.right-6-m.e)/m.a;
       if(r.width>0){if(x0<100)x=Math.max(x0,lo);else{var n=t.getComputedTextLength();if(n>0)x=Math.min(x0,Math.max(lo,hi-n));}}}
     x=Math.round(x*10)/10;if(+t.getAttribute('x')!==x){t.setAttribute('x',x);[].forEach.call(t.querySelectorAll('tspan'),function(p){p.setAttribute('x',x);});}return x;}
   function fit(){var w=svg.getBoundingClientRect().width;if(!(w>0))return;host.style.setProperty('--xr-k',(340/w).toFixed(3));
     [].forEach.call(lg.querySelectorAll('text'),function(t){var x=t.getAttribute('text-anchor')==='start'?inPanel(t):+t.getAttribute('x');if(x<100&&t.getAttribute('text-anchor')==='start'){var lb=L[t.textContent];if(lb){try{lb.ln.setAttribute('x1',(x+t.getComputedTextLength()+3).toFixed(1));}catch(e){}}}});
-    /* 오른쪽 이름표(횡격막·성대 …)도 판 끝에 닿으면 같은 만큼 안으로. 지시선 시작은 update()가 _rx로 맞춤 */
+     
     for(var rk in L){var rt=L[rk].ln.nextSibling&&L[rk].dt.nextSibling;if(rt&&+rt._x0>100)L[rk].ln.setAttribute('x1',(+rt.getAttribute('x')-3).toFixed(1));}
     var rx=276;['dia','lar','hy'].forEach(function(n){var t=xr.q('.l-'+n);if(t){t._x0=276;rx=Math.min(rx,inPanel(t));}});
     ['dia','lar','hy'].forEach(function(n){var t=xr.q('.l-'+n),d=xr.q('.ld-'+n);if(t){t.setAttribute('x',rx);[].forEach.call(t.querySelectorAll('tspan'),function(p){p.setAttribute('x',rx);});}if(d)d.setAttribute('x1',rx-3);});xr._rx=rx<276?rx:0;
     var ep=xr.q('.l-epi');if(ep){try{xr._leftW.epi=Math.max(40,ep.getComputedTextLength()+3);}catch(e){}}}
   fit();if(window.ResizeObserver){new ResizeObserver(function(){fit();}).observe(svg);}else window.addEventListener('resize',fit);
-  /* 이름표가 처음 숨겨진 채로 시작했다가 보이면 글자 폭이 바뀌므로 누를 때도 다시 맞춤 */host.addEventListener('click',function(){setTimeout(fit,0);});}
-/* 디자인 해부도(겉보기 #fb · 부르면서 확인하기 #fb2) 이름표도 같은 규칙: 폐·갈비뼈·성대·횡격막은 늘, 후두·기관은 누르면 */
+   host.addEventListener('click',function(){setTimeout(fit,0);});}
+ 
 function anatLab14(id){var svg=document.getElementById(id);if(!svg||svg._lab14)return;svg._lab14=1;xrCss();
   [].forEach.call(svg.querySelectorAll('text.anat-label'),function(t){var c={'폐':'anat-maj','갈비뼈':'anat-maj','성대':'anat-maj','횡격막':'anat-maj','후두':'anat-min','기관':'anat-min'}[t.textContent];if(c)t.classList.add(c);});
   svg.style.cursor='pointer';svg.addEventListener('click',function(){svg.classList.toggle('anat-all');});
@@ -296,10 +296,8 @@ function anatLab14(id){var svg=document.getElementById(id);if(!svg||svg._lab14)r
   fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(svg);else window.addEventListener('resize',fit);}
 try{anatLab14('fb');anatLab14('fb2');}catch(e){}
 window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,ease};})();
-/* ---------- 더함 12-13(사용자): 성대 그림 하나로 통일 — 이론 '성구와 파사지오'의 위에서 본 성대(회색 원 안 크림색 성대 두 개) ----------
-   window.BCFolds.create(host, {w, amp, hz, mode}) → {svg, set(o), draw(t, on), destroy()}
-   mode: good(부드럽게 닫힘) · pressed(세게 꽉 닫힘 — 두껍고 붉게, 작은 떨림) · leak(뒤쪽에 세모난 틈이 남음) · open(숨 쉴 때 열림)
-   떨림은 느리고 작은 사인 물결(보이는 속도 1~3Hz, 실제 떨림수 흉내 아님). 움직임 줄이기면 멈춤. 어디에도 스스로 붙지 않음. */
+
+
 (function(){
   var NS='http://www.w3.org/2000/svg';
   function mk(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
@@ -307,13 +305,13 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
   function create(host,opts){
     var O={w:20,amp:12,hz:1.6,mode:'good'},k;for(k in (opts||{}))O[k]=opts[k];
     var svg=mk('svg',{viewBox:'0 0 200 200','class':'bc-folds','aria-hidden':'true'});
-    mk('circle',{cx:100,cy:100,r:92,fill:'#8B95A1'},svg);/* 1차 리뷰 A15: 성대 원은 검정 대신 회색 */
+    mk('circle',{cx:100,cy:100,r:92,fill:'#8B95A1'},svg); 
     mk('ellipse',{cx:100,cy:100,rx:70,ry:78,fill:'#5B6672'},svg);
     var halo=mk('ellipse',{cx:100,cy:100,rx:58,ry:74,fill:'#E5484D','class':'bc-folds-halo',opacity:0},svg);
     var gl=mk('path',{fill:'#05080C','class':'gl'},svg);
     var L=mk('path',{fill:'#F2E3D5','class':'fl'},svg),R=mk('path',{fill:'#F2E3D5','class':'fl'},svg);
     if(host)host.appendChild(svg);
-    var cur=-1;/* 틈이 갑자기 튀지 않게 조금씩 따라감 */
+    var cur=-1; 
     function draw(t,on){
       var m=O.mode,w=O.w,amp=O.amp,st=still(),f=Math.max(1,Math.min(3,1.2+O.hz*0.5)),osc=st?0.5:0.5-0.5*Math.cos(t*Math.PI*2*f),a,top=0;
       if(on===false||m==='open')a=8+(st?0:3*Math.sin(t*1.4));
@@ -324,7 +322,7 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
       var red=m==='pressed'&&on!==false,col=red?'#F4B5AE':'#F2E3D5';
       if(L.getAttribute('fill')!==col){L.setAttribute('fill',col);R.setAttribute('fill',col);}
       halo.setAttribute('opacity',red?(st?0.4:(0.32+0.14*Math.sin(t*3)).toFixed(2)):0);
-      /* 앞(위)은 붙어 있고 뒤(아래)가 열림. leak은 가운데까지 붙고 뒤쪽에만 세모 틈 */
+       
       var mid=m==='leak'&&on!==false?a*0.18:a*0.6;
       L.setAttribute('d','M'+(100-top)+',34 Q'+(100-top-mid).toFixed(1)+',100 '+(100-a).toFixed(1)+',166 L'+(100-a-w).toFixed(1)+',166 Q'+(100-a-w-6).toFixed(1)+',100 '+(100-w*0.35).toFixed(1)+',34 Z');
       R.setAttribute('d','M'+(100+top)+',34 Q'+(100+top+mid).toFixed(1)+',100 '+(100+a).toFixed(1)+',166 L'+(100+a+w).toFixed(1)+',166 Q'+(100+a+w+6).toFixed(1)+',100 '+(100+w*0.35).toFixed(1)+',34 Z');
@@ -336,8 +334,8 @@ window.BCFig={XRay,bodyParams,phaseAt,GOOD_ST,XPRESETS,kindFor,stateFromDiag,eas
   window.BCFolds={create:create,still:still};
 })();
 
-/* ---------- bc-58(사용자): 코드 해부도(XRay)의 작은 성대 원도 BCFolds 하나로 ----------
-   예전 작은 원 그림(붉은 원)은 지우지 않고 숨기고, 같은 자리에 BCFolds를 넣어 XRay.update 때 함께 그림 */
+
+
 (function(){
   if(!window.BCFig||!BCFig.XRay||!window.BCFolds)return;
   var XP=BCFig.XRay.prototype,_u=XP.update;

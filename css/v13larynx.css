@@ -124,3 +124,12 @@ html[data-reduced="1"] .lxp-im{ transition:none; }
 @media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
   #view-larynx.lx13 .lx-pic{ max-height:calc(100dvh - 120px); width:auto; margin:0 auto; }
 }
+/* bc-73(사용자 12-31): 피아노를 들은 뒤 누르는 '이제 불러 봐요' */
+html body .phone #view-larynx.lx13 .lx-go:not(#_):not(#__){ order:3; align-self:stretch; min-height:60px; padding:0 20px; border:0 !important; border-radius:18px; background:#16C45E !important; color:#06170D !important; font:inherit; font-size:calc(20px * var(--tsf,1)) !important; font-weight:800; cursor:pointer; box-shadow:0 0 0 0 rgba(22,196,94,.5); animation:lxGo 1.6s ease-out infinite; }
+html body .phone #view-larynx.lx13 .lx-go[hidden]:not(#_):not(#__){ display:none !important; }
+html body .phone #view-larynx.lx13 .lx-go:focus-visible:not(#_):not(#__){ outline:3px solid #fff; outline-offset:2px; }
+@keyframes lxGo{ 0%{ box-shadow:0 0 0 0 rgba(22,196,94,.5); } 70%,100%{ box-shadow:0 0 0 12px rgba(22,196,94,0); } }
+@media (prefers-reduced-motion:reduce){ html body .phone #view-larynx.lx13 .lx-go:not(#_):not(#__){ animation:none; } }
+html[data-reduced="1"] body .phone #view-larynx.lx13 .lx-go:not(#_):not(#__){ animation:none; }
+/* '이제 불러 봐요'가 떠 있는 동안에는 떠다니는 '사용법' 단추가 그 위를 가리지 않게 */
+body:has(#view-larynx.lx13 .lx-go:not([hidden])) #bcptBtn.on{ display:none; }

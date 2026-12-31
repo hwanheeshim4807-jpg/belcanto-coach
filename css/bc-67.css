@@ -281,3 +281,48 @@ html body .bsx-card .bsx-cm.bsx-shl:not(#_){ white-space:normal !important; }
 @media (max-width:340px) and (orientation:portrait){.kr-scr .kr-top>.kr-orig{display:none!important}}
 /* bc-70: 가로에서 '곡 고르기'(48)와 '다시 부르기'(56)가 윗선만 맞아 어긋나 보이던 것 */
 @media (orientation:landscape) and (max-height:639px){.kr-scr .kr-foot{align-items:center}}
+
+/* bc-73 사17: 태블릿·PC의 곡 고르기 파트 단추 글이 가장자리에 붙던 것 */
+@media (min-width:700px){ html body .bsx .bsx-pchip:not(#_){ padding:0 14px !important; } }
+/* bc-73 보41: 어두운 화면의 키보드 초점 테두리 — 짙은색·흰색 두 겹(터치에서는 안 뜸) */
+html body .phone.v13-stage :is(button,a,input,[role=button]):not(.pkey):focus-visible:not(#_),
+html body .kr-scr :is(button,a,input,[role=button]):focus-visible:not(#_),
+html body .v13x.v13x:focus-visible{ outline:3px solid #fff !important; outline-offset:2px !important; box-shadow:0 0 0 2px #09131F,0 0 0 7px #09131F !important; }
+/* bc-73 보43: 바탕과 비슷해 읽기 어려운 글자색(바탕은 그대로) */
+html body #view-today .v13t-fire-s:not(#_){ color:#09131F !important; }
+html body #view-larynx .lx-res p:not(#_):not(#__){ color:#fff !important; opacity:1 !important; }
+html body #view-larynx .lx-res[data-q="none"] p:not(#_):not(#__), html body #view-larynx .lx-res[data-q="warn"] p:not(#_):not(#__){ color:#09131F !important; }
+html body #view-resonance .v13r-nrow i:not(#_){ color:#09131F !important; }
+
+/* bc-73 보29: 설정의 글자 크기가 노래 연습·비브라토·후두·턱·이론 카드·준비 상세에 안 먹던 것. 보통(data-ts=0)일 때는 하나도 안 걸림. 값 = 보통 크기 x --tsf */
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-song h1,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-vibrato h1,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-larynx h1,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-resonance h1{ font-size:calc(32px * var(--tsf,1)) !important; line-height:1.25 !important; }
+@media (orientation:landscape) and (max-height:560px){ html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-song h1{ font-size:calc(24px * var(--tsf,1)) !important; line-height:1.25 !important; } html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-larynx h1{ font-size:calc(22px * var(--tsf,1)) !important; line-height:1.25 !important; } }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-song .back-btn,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-vibrato .back-btn,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-larynx .back-btn,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-resonance .back-btn,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-theory-detail #thBackLabel,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpBack{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #thTitle,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpTitle{ font-size:calc(20px * var(--tsf,1)) !important; line-height:1.4 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #songSay{ font-size:calc(16px * var(--tsf,1)) !important; line-height:1.5 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-song .label{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #scoreTitle{ font-size:calc(19px * var(--tsf,1)) !important; line-height:1.4 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #scoreDesc{ font-size:calc(14px * var(--tsf,1)) !important; line-height:1.45 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-song .part-row .part-btn{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-vibrato .vb8-pl>b{ font-size:calc(15px * var(--tsf,1)) !important; line-height:1.35 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-vibrato .vb8-pl>span{ font-size:calc(14px * var(--tsf,1)) !important; line-height:1.35 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-vibrato .vb8-ex span{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-larynx .dx-exbtn{ font-size:calc(16px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-larynx .drill-row .drill-btn{ font-size:calc(14px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-resonance .v13r-ex button,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #view-resonance .drill-row .drill-btn{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #v13Les .v13-les-num,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpNum{ font-size:calc(15px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #v13Les .bcpl-chip b{ font-size:calc(15px * var(--tsf,1)) !important; line-height:1.35 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #v13Les .bcpl-chip span{ font-size:calc(14px * var(--tsf,1)) !important; line-height:1.35 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #v13Les .v13-les-line,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpLine{ font-size:calc(18px * var(--tsf,1)) !important; line-height:1.45 !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #v13Les .v13-les-nav button,html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpDetail .v13-les-nav button{ font-size:calc(17px * var(--tsf,1)) !important; }
+html body[data-ts]:not([data-ts="0"]):not(#_):not(#__) #bcpCap .bcp-ct{ font-size:calc(20px * var(--tsf,1)) !important; line-height:1.35 !important; }
+
+/* bc-73 사11: 준비 탭 화면은 마이크를 안 씀 — 띠가 왼쪽 위 되돌아가기를 덮던 것 */
+body:has(#view-neck.on) :is(.bcmic-hint,.bcmic-toast).on:not(#_):not(#__){ display:none !important; }
+
+/* bc-73 사18: 휴대폰 가로의 설정 — 왼쪽이 비던 것. 두 칸에 차례로 나눠 담음 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  #view-me.on:not(.bcme-open):not(#_){ display:block !important; column-count:2; column-gap:16px; }
+  #view-me.on:not(.bcme-open):not(#_) > *{ break-inside:avoid; margin:0 0 10px !important; }
+  #view-me.on:not(.bcme-open):not(#_) > h1{ column-span:all; }
+}

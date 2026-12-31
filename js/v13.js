@@ -1,13 +1,5 @@
-/* =====================================================================
-   벨칸토 코치 13차 디자인 (시험판 bc-13-app 전용) — 구조를 바꾸는 곳만
-   - 노래하는 화면 무대 표시(.phone.v13-stage) + 밝기 바뀔 때 0.4초 페이드 + 판정 글로우
-   - 레슨 진행 단계 색(들이쉬기 연파랑 · 머물기 라벤더 · 내쉬기 코럴 · 준비/끝 샌드)
-   - 오늘: 큰 숫자(n일째) · 오늘 카드 누르면 시작 · '연습 더 보기' 안 같은 항목 숨김
-   - 첫 실행: 설정 3단계 뒤 앱 안내 대신 맛보기 레슨(숨 쉬기 1단계). 앱 안내는 '나 > 앱 안내'
-   - 이론 상세: 그림 한 장 + 한 줄, 단계 글·근거는 '근거 보기' 접기 안
-   - 큰 음 이름(76/900)
-   함수는 지우지 않고 감싸기만 함. var/function만.
-   ===================================================================== */
+
+
 (function(){
   'use strict';
   var STAGE = { lesson:1, voice:1, sound:1, vibrato:1, resonance:1, larynx:1, vowel:1 };
@@ -16,12 +8,12 @@
   if (!phone) return;
   function el(id){ return document.getElementById(id); }
 
-  /* ---------- 페이드 · 글로우 판 ---------- */
+   
   var fade = document.createElement('div'); fade.className = 'v13-fade'; fade.setAttribute('aria-hidden','true');
   var glow = document.createElement('div'); glow.className = 'v13-glow'; glow.setAttribute('aria-hidden','true');
   document.body.appendChild(fade); document.body.appendChild(glow);
   function doFade(){
-    if (REDUCED || !window.BC_V13_FADE) return; /* 뮤즈 2차 D6: 화면 바뀔 때 어두운 막 없앰(호출만 끊음) */
+    if (REDUCED || !window.BC_V13_FADE) return;  
     fade.classList.remove('on'); void fade.offsetWidth; fade.classList.add('on');
   }
   var lastDark = false;
@@ -44,7 +36,7 @@
     var on = dark ? q : kq;
     ['good','warn','bad','none'].forEach(function(k){ document.body.classList.toggle('v13-q-' + k, on === k); });
   }
-  /* 노래방: 마디별 맞음 기록(K.hits)이 늘어난 쪽으로 글로우. 목 조임·숨 섞임(K.qual)이 있으면 그것이 먼저 */
+   
   var krLast = null, krQv = '', krT = 0;
   function krQ(K){
     var n = 0, ok = 0, no = 0, h = K.hits || {};
@@ -74,7 +66,7 @@
     return r;
   };
 
-  /* ---------- 레슨 단계 색 ---------- */
+   
   var lessonView = el('view-lesson');
   function setPh(mode){
     if (!lessonView) return;
@@ -88,7 +80,7 @@
   }
   setPh('');
 
-  /* ---------- 큰 음 이름 ---------- */
+   
   function addBig(gauge, noteId){
     var n = el(noteId); if (!n || !gauge) return;
     var panel = n.closest('.pitch-panel'); if (!panel) return;
@@ -105,9 +97,9 @@
     gauge.reset = function(){ var r = _reset.apply(this, arguments); big.textContent = ''; return r; };
   }
   try { if (typeof voiceGauge !== 'undefined') addBig(voiceGauge, 'voiceNoteName'); } catch(e){}
-  /* 소리 내기는 원래 있는 큰 음 이름(#noteBig)을 76/900으로 씀 */
+   
 
-  /* ---------- 오늘 ---------- */
+   
   function dayNum(){
     var n = 0, done = false;
     try { if (window.BCStreak) n = BCStreak.streak(); } catch(e){}
@@ -134,7 +126,7 @@
       if (seen[k] && !hidden){ r.classList.add('v13-dup'); continue; }
       if (!hidden) seen[k] = 1;
     }
-    /* 고민 맞춤 줄이 모두 겹치면 그 묶음 제목도 숨김 */
+     
     var fs = el('focusSection');
     if (fs){ var left = fs.querySelectorAll('.focus-row:not(.v13-dup)'); var vis = 0; for (var j = 0; j < left.length; j++) if (left[j].style.display !== 'none') vis++; fs.classList.toggle('v13-dup', vis === 0); }
   }
@@ -149,7 +141,7 @@
   if (moreEl) moreEl.addEventListener('toggle', dedupe);
   todaySync();
 
-  /* ---------- 첫 실행: 안내 5장 대신 맛보기 레슨 ---------- */
+   
   var doneBtn = el('mDoneBtn');
   if (doneBtn){
     doneBtn.textContent = '맛보기 레슨 시작하기';
@@ -164,7 +156,7 @@
     });
   }
 
-  /* ---------- 이론 상세: 그림 한 장 + 한 줄, 근거 보기 ---------- */
+   
   var thView = el('view-theory-detail');
   var thFig = null, thX = null, thIdx = -1;
   var TH_IMG = { 1:'img/v3/drill/larynx_a.webp', 2:'img/v3/drill/larynx_b.webp', 3:'img/v3/drill/vertical_a.webp', 4:'img/v3/drill/larynx_a.webp', 5:'img/v3/drill/vowels_a.webp' };

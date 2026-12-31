@@ -81,12 +81,12 @@
 #view-sound #pianoKeys .pkey{ touch-action:pan-x !important; flex:1 1 0; min-width:0; height:100%; margin:0; padding:0; position:relative; cursor:pointer;
   background:#fff !important; border:0 !important; border-right:1px solid #B9C2CC !important; border-radius:0 0 8px 8px !important; box-shadow:none !important; color:#4E5968 !important; transition:background-color .12s ease; }
 #view-sound #pianoKeys .pkey:first-child{ border-left:1px solid #B9C2CC !important; }
-#view-sound #pianoKeys .pkey:not(.black):not(.in-range){ background:#DCE2E8 !important; color:#6B7684 !important; }
+/* bc-73(사용자 12-31): 파트 음역 밖 건반도 고를 수 있으니 흐리게 하지 않음 */
 #view-sound #pianoKeys .pkey .klabel{ position:absolute; left:0; right:0; bottom:12px; font-size:15px !important; font-weight:700; line-height:1; text-align:center; color:inherit !important; pointer-events:none; }
 #view-sound #pianoKeys .pkey .kmark{ position:absolute; left:0; right:0; top:auto; bottom:38px; font-size:22px !important; font-weight:900; line-height:1; text-align:center; color:inherit !important; pointer-events:none; }
 #view-sound #pianoKeys .pkey.black{ position:absolute !important; top:0; flex:none; height:60% !important; z-index:2; transform:none !important;
   background:#0B141E !important; border:0 !important; border-radius:0 0 6px 6px !important; box-shadow:inset 0 -6px 0 rgba(255,255,255,.08) !important; color:#fff !important; }
-#view-sound #pianoKeys .pkey.black:not(.in-range){ background:#3A4552 !important; }
+
 #view-sound #pianoKeys .pkey.black .kmark{ bottom:12px; font-size:18px !important; }
 /* 연습할 음(시작음): 건반 아래 네이비 띠 + 굵은 이름. 패턴 음: 작은 점 */
 #view-sound #pianoKeys .pkey.start:not(.black){ box-shadow:inset 0 -8px 0 #09131F !important; color:#09131F !important; }

@@ -1,12 +1,9 @@
-/* bc-past.js (12-27 사용자: '지난 녹음 다시 듣기' 화면을 시험판에)
-   - '부르면서 확인하기'에서 부른 녹음은 이미 휴대폰에 저장됨(BCTake). 여기서는 그것을 다시 여는 화면만 만듦
-   - 위: 예전 ↔ 지금 견줘 듣기(소리 크기는 v13replay가 똑같이 맞춤). 두 녹음의 이름이 같으면(같은 곡) 듣다가 바꿔도 같은 자리부터
-   - 아래: 날짜별 목록. ▶ 바로 듣기 · 줄을 누르면 그때 결과 화면 그대로(bcOpenTake) · ⋯ 견줘 듣기·이름·보관·지우기
-   - 점수·순위는 매기지 않음. 녹음은 밖으로 보내지 않음. var/function만 */
+
+
 (function(){
   'use strict';
   if (window.BCPast || !window.BCTake || !window.indexedDB) return;
-  var T = window.BCTake, KEEP_MAX = 10, LAB = /\/lab\d+\//.test(location.pathname); /* 시험판과 공식판은 저장소를 같이 씀 — bc-71까지의 공식판은 보관을 모르고 20개만 남김 */
+  var T = window.BCTake, KEEP_MAX = 10, LAB = /\/lab\d+\//.test(location.pathname);  
   var st = { open:false, L:[], a:null, b:null, pick:null, menu:null, mode:'', msg:'' };
   var P = { id:null, take:null, at:0, t0:0, src:null, raf:0, tok:0 };
   var cache = {}, root = null, pill = null, lastF = null, drawn = 0;
@@ -17,7 +14,7 @@
     back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     past:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/><path d="M12 8v4.4l3 1.8"/></svg>'
   };
-  var COL = { good:'#0E9F57', warn:'#E08A00', bad:'#D92D33' }, QN = { good:'좋은 소리', warn:'애매한 소리', bad:'나쁜 소리' };
+  var COL = { good:'#16C45E', warn:'#FFC400', bad:'#FF3B30' }, QN = { good:'좋은 소리', warn:'애매한 소리', bad:'나쁜 소리' };
   function esc(x){ return String(x == null ? '' : x).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function mmss(x){ x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
   function when(t, short){
@@ -28,7 +25,7 @@
   }
   function get(id){ for (var i = 0; i < st.L.length; i++) if (st.L[i].id === id) return st.L[i]; return null; }
   function voiced(){ return st.L.filter(function(x){ return x.bars.length; }); }
-  /* 처음 고르는 두 개: 지금 = 가장 최근, 예전 = 같은 이름이 있으면 그 가운데 가장 오래된 것, 없으면 맨 처음 것 */
+   
   function pair(){
     var V = voiced(), b = V[0], a = null, i;
     if (V.length < 2){ st.a = st.b = null; return; }
@@ -40,13 +37,13 @@
   function reload(){ return T.list().then(function(L){ st.L = L; pair(); for (var k in cache) if (k !== st.a && k !== st.b && k !== P.id) delete cache[k]; }); }
   function load(id){ return cache[id] ? Promise.resolve(cache[id]) : T.load(id).then(function(t){ if (t && t.data && t.data.length){ cache[id] = t; return t; } return null; }, function(){ return null; }); }
 
-  /* ---------- 듣기 ---------- */
+   
   function halt(){ P.tok++; if (P.src){ P.src = null; try { T.stop(); } catch(e){} } P.id = null; P.take = null; P.at = 0; if (P.raf){ cancelAnimationFrame(P.raf); P.raf = 0; } paint(); }
   function pos(){ return P.src ? Math.max(P.at, P.at + ensureCtx().currentTime - P.t0) : P.at; }
   function play(id){
     if (P.id === id){ halt(); return; }
     var x = get(id), y = P.id ? get(P.id) : null, at = 0;
-    /* 같은 곡(같은 이름)을 견줄 때만 듣던 자리에서 바꿈 */
+     
     if (x && y && P.src && x.title && x.title === y.title && pos() < x.dur - 1) at = pos();
     halt(); st.msg = '';
     var c = ensureCtx(); try { if (c.state !== 'running') c.resume(); } catch(e){}
@@ -56,7 +53,7 @@
       if (!t){ halt(); say('이 녹음은 열 수 없어요.'); return; }
       try { T.stop(); } catch(e){}
       c = ensureCtx(); P.take = t; P.at = Math.min(at, Math.max(0, t.dur - 0.1)); P.t0 = c.currentTime + 0.05; var s = P.src = T._play(t, P.at, t.dur, P.t0);
-      s.addEventListener('ended', function(){ if (P.src === s) halt(); }); /* 밖에서(다른 탭 등) 멈춰도 표시가 같이 멈춤 */
+      s.addEventListener('ended', function(){ if (P.src === s) halt(); });  
       paint(); tick();
     });
   }
@@ -66,7 +63,7 @@
     var f = Math.max(0, Math.min(1, pos() / x.dur)) * 100;
     [].forEach.call(root.querySelectorAll('[data-head="' + x.id + '"]'), function(e){ e.style.left = f.toFixed(2) + '%'; });
   }
-  /* 듣는 중 표시만 바꿈(목록은 다시 그리지 않음) */
+   
   function paint(){
     if (!root) return;
     [].forEach.call(root.querySelectorAll('[data-play]'), function(b){
@@ -77,7 +74,7 @@
     head();
   }
 
-  /* ---------- 그리기 ---------- */
+   
   function band(x){
     var at = 0, o = [], e = '#D5DAE0', d = x.dur || 1;
     function pc(v){ return (Math.max(0, Math.min(1, v / d)) * 100).toFixed(2) + '%'; }
@@ -85,7 +82,10 @@
     o.push(e + ' ' + pc(at) + ' 100%');
     return '<span class="bcpa-band" style="background:linear-gradient(90deg,' + o.join(',') + ')" aria-hidden="true"><i data-head="' + x.id + '"></i></span>';
   }
+   
+  function allNoise(x){ return x.bars.length > 0 && x.bars.every(function(g){ return g[2] === 'none'; }); }
   function counts(x){
+    if (allNoise(x)) return '<span class="bcpa-ct">주변 소리가 커요</span>';
     if (!x.bars.length) return '<span class="bcpa-ct">판정 모름</span>';
     return '<span class="bcpa-ct">' + ['good', 'warn', 'bad'].map(function(q){ var n = x.count ? x.count[q] : 0; return '<span class="' + q + (n ? '' : ' zero') + '"><i aria-hidden="true"></i><span class="bcpa-sr">' + QN[q] + ' </span>' + n + '곳</span>'; }).join('') + '</span>';
   }
@@ -94,7 +94,7 @@
     var x = get(id), i = issues(x);
     return '<button type="button" class="bcpa-tile" data-play="' + id + '" data-k="t' + name + '" aria-pressed="false" aria-label="' + esc(name + ' 듣기, ' + when(x.t) + (x.title ? ', ' + x.title : '')) + '">' +
       '<span class="bcpa-tt"><b>' + name + '</b><span class="bcpa-ic" aria-hidden="true">' + IC.play + '</span></span><span class="bcpa-d">' + when(x.t, true) + '</span>' +
-      '<span class="bcpa-n">' + (x.title ? esc(x.title) : mmss(x.dur)) + '</span>' + band(x) + counts(x) + '<span class="bcpa-is">' + (i || (x.bars.length && !x.count.warn && !x.count.bad ? '고칠 곳 없음' : '')) + '</span></button>';
+      '<span class="bcpa-n">' + (x.title ? esc(x.title) : mmss(x.dur)) + '</span>' + band(x) + counts(x) + '<span class="bcpa-is">' + (i || (x.bars.length && !allNoise(x) && !x.count.warn && !x.count.bad ? '고칠 곳 없음' : '')) + '</span></button>';
   }
   function menu(x){
     var h = '<div class="bcpa-menu">';
@@ -129,24 +129,33 @@
   }
   function say(t){ st.msg = t; var m = root && root.querySelector('.bcpa-msg'); if (!m) return; m.textContent = t; m.classList.toggle('on', !!t); clearTimeout(say.t); if (t) say.t = setTimeout(function(){ say(''); }, 3500); }
 
-  /* ---------- 누르기 ---------- */
+   
   function act(a, el){
     var id = st.menu, x = get(id), nm; if (!x) return;
     if (a === 'cancel'){ st.mode = ''; render('m4'); }
     else if (a === 'del'){ st.mode = 'del'; render('m2'); }
     else if (a === 'name'){ st.mode = 'name'; render('nm'); }
     else if (a === 'cmp'){ halt(); st.pick = id; st.menu = null; pair(); render('t예전'); root.querySelector('.bcpa-body').scrollTop = 0; load(id); }
-    else if (a === 'del2'){ if (P.id === id) halt(); st.menu = null; st.mode = ''; delete cache[id]; T.remove(id).then(reload).then(function(){ render(st.L.length ? 'o' + st.L[0].id : null); say('지웠어요.'); badge(); if (window.BCGuard) BCGuard.refresh(); }, function(){ say('지우지 못했어요. 다시 해 주세요.'); }); }
+    else if (a === 'del2'){ if (P.id === id) halt(); st.menu = null; st.mode = ''; delete cache[id]; T.remove(id).then(function(){ try { var V = window.BCV3 && BCV3.V3; if (V && V.take && V.take.id === id && typeof stopVoice === 'function') stopVoice(); } catch(e){}   }).then(reload).then(function(){ render(st.L.length ? 'o' + st.L[0].id : null); say('지웠어요.'); badge(); if (window.BCGuard) BCGuard.refresh(); }, function(){ say('지우지 못했어요. 다시 해 주세요.'); }); }
     else if (a === 'keep'){
       if (!x.keep && st.L.filter(function(y){ return y.keep; }).length >= KEEP_MAX){ say('보관은 ' + KEEP_MAX + '개까지 할 수 있어요.'); return; }
+      if (!x.keep) try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(null, function(){}); } catch(e){}  
       save(id, { keep:!x.keep }, x.keep ? '보관을 풀었어요.' : '지워지지 않게 보관했어요.');
     }
     else if (a === 'save' || a === 'use'){ nm = a === 'use' ? el.getAttribute('data-name') : document.getElementById('bcpaName').value.replace(/\s+/g, ' ').trim(); st.pick = null; save(id, { title:nm }, nm ? '이름을 붙였어요.' : '이름을 지웠어요.'); }
   }
   function save(id, p, ok){ T.mark(id, p).then(function(hit){ st.menu = null; st.mode = ''; return reload().then(function(){ render('b' + id); say(hit ? ok : '이 녹음은 이미 지워졌어요.'); }); }).then(null, function(){ say('저장하지 못했어요. 다시 해 주세요.'); }); }
+   
+  var fromList = false;
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest && e.target.closest('button'); if (!fromList || !t) return;
+    var back = !!t.closest('#view-voice .back-btn');
+    if (back || t.id === 'ctaBtn' || t.id === 'v13X' || t.closest('.tab')) fromList = false;
+    if (back) setTimeout(function(){ if (typeof current !== 'undefined' && current === 'practice') open(); }, 80);
+  }, true);
   function openTake(id){
     var x = get(id); halt(); var tok = P.tok;
-    load(id).then(function(t){ if (tok !== P.tok || !st.open) return; if (!t){ say('이 녹음은 열 수 없어요.'); return; } close(true); window.bcOpenTake(t, when(x.t, true) + ' 녹음'); badge(); });
+    load(id).then(function(t){ if (tok !== P.tok || !st.open) return; if (!t){ say('이 녹음은 열 수 없어요.'); return; } close(true); window.bcOpenTake(t, when(x.t, true) + ' 녹음'); badge(); fromList = true; });
   }
   function click(e){
     var b = e.target.closest && e.target.closest('button'); if (!b || !root.contains(b)) return;
@@ -157,7 +166,7 @@
     else if ((v = b.getAttribute('data-menu'))){ st.menu = st.menu === v ? null : v; st.mode = ''; render('b' + v); var m = root.querySelector('.bcpa-menu'); if (m && m.scrollIntoView) m.scrollIntoView({ block:'nearest' }); }
     else if ((v = b.getAttribute('data-act'))) act(v, b);
   }
-  /* 뒤로: 펼친 것이 있으면 그것부터 */
+   
   function back(){ if (st.menu){ var m = st.menu; st.menu = null; st.mode = ''; render('b' + m); } else close(); }
   function build(){
     root = document.createElement('div'); root.id = 'bcPast'; root.className = 'bcpa'; root.hidden = true;
@@ -169,7 +178,7 @@
   }
   function open(){
     if (st.open || T.recording() || busy()) return;
-    try { if (voicePhase === 'review') stopReview(); else if (voicePlaying) stopVoice(); } catch(e){} /* 듣던 소리·예시 소리는 멈춤 */
+    try { if (voicePhase === 'review') stopReview(); else if (voicePlaying) stopVoice(); } catch(e){}  
     try { if (window.BCSound) BCSound.stop(); if (window.BCTTS) BCTTS.stop(); } catch(e){}
     if (!root) build();
     lastF = document.activeElement; st.open = true; st.menu = null; st.mode = ''; st.pick = null; root.hidden = false; say('');
@@ -183,20 +192,23 @@
     if (!stay && lastF && lastF.focus && document.body.contains(lastF)) try { lastF.focus({ preventScroll:true }); } catch(e){}
     lastF = null; badge();
   }
-  /* 세는 중(3·2·1)·부르는 중·나누는 중에는 열지 않음 */
+   
   function busy(){ if ((window.BCCount && BCCount.on && BCCount.on()) || document.querySelector('.phone.v13-singing') || document.querySelector('#bcCount.on')) return true; var v = document.getElementById('view-voice'); return !!(v && v.classList.contains('bc67-cut')) || (typeof voicePlaying !== 'undefined' && voicePlaying && !voiceIssue); }
 
-  /* ---------- 들어가는 곳: '부르면서 확인하기' 맨 위 '연습' 단추 옆. 녹음이 하나라도 있을 때만, 부르는 동안은 숨김 ---------- */
+   
   function badge(){
     var v = document.getElementById('view-voice'), bk = v && v.querySelector('.back-btn'); if (!bk) return;
     if (!pill){ pill = document.createElement('button'); pill.type = 'button'; pill.id = 'bcPastBtn'; pill.className = 'bcpa-pill press'; pill.hidden = true; pill.setAttribute('aria-label', '지난 녹음'); pill.innerHTML = IC.past + '<span>지난 녹음</span>'; pill.addEventListener('click', open); bk.parentNode.insertBefore(pill, bk.nextSibling); }
     var n = ++drawn; T.list().then(function(L){ if (n === drawn) pill.hidden = !L.length; }, function(){});
   }
-  if (typeof window.show === 'function'){ var _sh = window.show; window.show = function(name){ if (st.open) close(true); var r = _sh.apply(this, arguments); if (name === 'voice') badge(); return r; }; }
+  if (typeof window.show === 'function'){ var _sh = window.show; window.show = function(name){ if (st.open) close(true); if (name !== 'voice') fromList = false; var r = _sh.apply(this, arguments); if (name === 'voice') badge(); return r; }; }
   window.addEventListener('bc-takes', function(){ badge(); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden && P.id) halt(); });
-  window.addEventListener('keydown', function(e){ if (e.key !== 'Escape' || !st.open || e.isComposing) return; e.preventDefault(); e.stopPropagation(); back(); }, true);
-  if (window.BCClose13 && BCClose13.layer){ var _ly = BCClose13.layer; BCClose13.layer = function(){ return st.open ? back : _ly.apply(this, arguments); }; }
+   
+  var _ly = window.BCClose13 && BCClose13.layer;
+  function viaList(){ var s = document.getElementById('sheet'), b = document.querySelector('#view-voice .back-btn'); return fromList && b && typeof current !== 'undefined' && current === 'voice' && !(s && s.classList.contains('on')) && !(_ly && _ly()) ? function(){ b.click(); } : null; }
+  window.addEventListener('keydown', function(e){ if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return; var f = st.open ? back : viaList(); if (!f) return; e.preventDefault(); e.stopPropagation(); f(); }, true);
+  if (_ly) BCClose13.layer = function(){ return st.open ? back : (_ly.apply(this, arguments) || viaList()); };
   badge();
   window.BCPast = { open:open, close:close, isOpen:function(){ return st.open; }, _st:st, _p:P, _pos:pos };
 })();

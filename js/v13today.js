@@ -1,12 +1,5 @@
-/* =====================================================================
-   벨칸토 코치 13차 시험판 — '오늘' 화면 3차 피드백(fb3)
-   - 뮤즈 목업대로: 큰 '오늘' + 파트 선생님 · 오늘 3단계 진행 막대 · '다음 할 일' 카드 · '시작' · '연습 더 보기'
-   - 카드와 단추 사이: 이번 주 7일 점 + 'N일 연속'(BCStreak · bc3_log). 처음 쓰는 사람은 한 줄 안내
-   - 3단계를 다 하면 카드가 '오늘 끝!' + 금색 연속 일수 + '내일은 ○○'
-   - '연습 더 보기'는 아래 시트(줄 목록만). 목 상태는 '시작'을 누를 때 하루 한 번 묻는 작은 시트로 옮김
-   - 오늘 세션 순서·완료 판단은 v3final.js(BCToday·BCDay)와 같은 기록(bc3_log · bc3_warm · bc3_neck)을 그대로 씀. 새 저장 키 없음
-   함수는 지우지 않고 감싸기만. var/function만.
-   ===================================================================== */
+
+
 (function(){
   'use strict';
   var view = document.getElementById('view-today');
@@ -25,7 +18,7 @@
   function T(){ return window.BCToday || {}; }
   function goView(v){ return function(){ try { stopAll(); } catch(e){} show(v); }; }
 
-  /* ---------- 오늘 3단계: 풀기 → 레슨(숨 쉬기) → 노래(노래 연습 줄이 있으면) / 소리 내기 ---------- */
+   
   var STEP = {
     find:   { t:'내 파트 찾기', d:function(){ return '편한 음 두 개, 1분'; }, done:function(){ return !DAYf('unknown'); }, go:function(){ if (T().rfStart) T().rfStart(); } },
     warm:   { t:'노래 전 준비', d:function(){ return '다섯 가지, 2분'; }, done:function(){ return T().warmDone ? !!T().warmDone() : false; }, go:function(){ if (T().goWarm) T().goWarm(); else goView('neck')(); } },
@@ -46,7 +39,7 @@
     return { plan:p, done:done, n:n, next:next };
   }
 
-  /* ---------- 화면 만들기 ---------- */
+   
   var h1 = view.querySelector('h1');
   var wrap = document.createElement('div'); wrap.className = 'v13t'; wrap.id = 'v13t';
   wrap.innerHTML =
@@ -75,12 +68,12 @@
   var DOW = ['월','화','수','목','금','토','일'];
   for (var di = 0; di < 7; di++){ var li = document.createElement('li'); li.innerHTML = '<i></i>' + DOW[di]; wDots.appendChild(li); }
 
-  /* '연습 더 보기' 단추: '시작' 바로 밑(주 단추 묶음 안) */
+   
   var moreBtn = document.createElement('button'); moreBtn.type = 'button'; moreBtn.id = 'v13tMoreBtn'; moreBtn.className = 'press press-dark'; moreBtn.textContent = '연습 더 보기';
   moreBtn.setAttribute('aria-haspopup', 'dialog');
   ctaBar.appendChild(moreBtn);
 
-  /* ---------- 시트 ---------- */
+   
   var dim = document.createElement('div'); dim.className = 'v13t-dim'; dim.setAttribute('aria-hidden', 'true');
   function mkSheet(id, label){ var s = document.createElement('div'); s.className = 'v13t-sheet'; s.id = id; s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-label', label);
     s.innerHTML = '<div class="v13t-grab" aria-hidden="true"></div>'; return s; }
@@ -88,11 +81,11 @@
   var mt = document.createElement('h2'); mt.className = 'v13t-sh-t'; mt.textContent = '연습 더 보기'; moreSheet.appendChild(mt);
   var neckSheet = mkSheet('v13tNeckSheet', '오늘 목 상태');
   phone.appendChild(dim); phone.appendChild(moreSheet); phone.appendChild(neckSheet);
-  /* 예전 '연습 더 보기' 접기(세션·고민 맞춤 줄)를 통째로 시트로 옮김 — 펼친 채로, 제목 줄·설명·수준·이론은 CSS로 숨김 */
+   
   var more = el('v13More');
   if (more){ more.open = true; moreSheet.appendChild(more);
     var sm = more.querySelector('summary'); if (sm){ sm.setAttribute('tabindex', '-1'); sm.addEventListener('click', function(e){ e.preventDefault(); }); } }
-  /* 목 상태: 시작 누를 때 묻는 작은 시트로 */
+   
   var neck = document.querySelector('#v13More .neck') || view.querySelector('.neck');
   if (neck) neckSheet.appendChild(neck);
 
@@ -113,10 +106,10 @@
   dim.addEventListener('click', function(){ closeSheets(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && openSh) closeSheets(); });
   moreBtn.addEventListener('click', function(){ try { if (typeof buzz === 'function') buzz(); } catch(e){} openSheetV(moreSheet); });
-  /* 줄을 누르면 시트를 닫고 원래 줄 동작(화면 이동)은 그대로 */
+   
   moreSheet.addEventListener('click', function(e){ var r = e.target.closest && e.target.closest('.sess-row, .focus-row'); if (r){ pendingStart = false; closeSheets(true); } }, true);
 
-  /* 오늘 끝낸 줄 표시(네이비 원 + 흰 체크) · 고민 맞춤 줄 화살표 — 줄 안에 작은 표시를 더함(.press::after는 누름 효과라 못 씀) */
+   
   var OK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>';
   var CHEV_SVG = '<svg class="v13t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   function decorate(){
@@ -125,11 +118,11 @@
     var fr = moreSheet.querySelectorAll('.focus-row');
     for (i = 0; i < fr.length; i++) if (!fr[i].querySelector('.v13t-chev')) fr[i].insertAdjacentHTML('beforeend', CHEV_SVG);
   }
-  /* 줄은 8개까지만(넘치면 고민 맞춤 줄 뒤쪽부터 숨김 — 연습 탭에 다 있음) */
+   
   function capRows(){
     var all = moreSheet.querySelectorAll('.sess-row:not(.th-card), .focus-row'), n = 0, i;
     for (i = 0; i < all.length; i++) all[i].classList.remove('v13t-cap');
-    /* 12-13 총괄: 고민 맞춤 레슨(.focus-row)은 늘 다 보임 — 8줄 제한은 그 밖의 줄에만 */
+     
     for (i = 0; i < all.length; i++){ var r = all[i]; if (r.offsetParent === null || r.classList.contains('focus-row')) continue; n++; if (n > 8) r.classList.add('v13t-cap'); }
   }
   function markRows(){
@@ -140,12 +133,12 @@
     for (var i = 0; i < M.length; i++){ var r = moreSheet.querySelector(M[i][0]); if (r){ var ok = !!M[i][1](); r.classList.toggle('v13t-ok', ok); var t = r.querySelector('.t'); if (t) r.setAttribute('aria-label', t.textContent + (ok ? ', 오늘 함' : '')); } }
   }
 
-  /* ---------- 그리기 ---------- */
-  function teacherSrc(){ try { if (window.BCChar && BCChar.who && !window.BC_TODAY_OLDFACE) return 'img/char/' + BCChar.who() + '_face.webp'; } catch(e0){} /* bc-60(사용자): 오늘 오른쪽 위는 확정 캐릭터 얼굴 */ var t = el('lessonTeacher') || el('songTeacher'); return t ? t.getAttribute('src') : 'img/v3/9329512eb9.webp'; }
+   
+  function teacherSrc(){ try { if (window.BCChar && BCChar.who && !window.BC_TODAY_OLDFACE) return 'img/char/' + BCChar.who() + '_face.webp'; } catch(e0){}   var t = el('lessonTeacher') || el('songTeacher'); return t ? t.getAttribute('src') : 'img/v3/9329512eb9.webp'; }
   function streakN(){ try { return window.BCStreak ? BCStreak.streak() : 0; } catch(e){ return 0; } }
   function label(){ var s = state(); return s.next < 0 ? '한 번 더 하기' : '시작'; }
-  /* bc-67: 단계가 새로 늘었을 때만 막대 칸 → 달력 오늘 불꽃 → 큰 불꽃이 차례로(1초 안). 움직임은 css/bc-67-day.css의 .bc67-new가 맡음.
-     다시 그리면(render) 표시를 지워 바로 끝 모습이 됨. 오늘 화면에서 보여 준 값만 기억 */
+  
+
   var SHOWN = null, GREW = null;
   function grew(s){
     var on = typeof current !== 'undefined' && current === 'today' && !document.hidden, k = dk();
@@ -173,7 +166,7 @@
       cD.textContent = st.d();
       card.setAttribute('aria-label', '다음 할 일 ' + st.t + '. ' + cD.textContent + '. 누르면 시작해요');
     }
-    /* 이번 주 */
+     
     var days = logDays(), any = false; for (var k in days){ if (days[k]){ any = true; break; } }
     week.classList.toggle('first', !any);
     if (!any) stepIcons(s.plan);
@@ -192,8 +185,8 @@
     }
     week.setAttribute('aria-label', '이번 주 ' + cnt + '일 연습, ' + n + '일 연속');
     calRender(s, n, all, days);
-    var src = teacherSrc(); if ((window.BCChar || window.BC_TODAY_OLDFACE) && chr.getAttribute('src') !== src) chr.setAttribute('src', src); /* bc-67: 캐릭터 파일이 아직이면 옛 사진 대신 비워 둠 */
-    if (!window.BCChar){ setTimeout(function(){ if (!window.BCChar) return; var s2 = teacherSrc(); if (chr.getAttribute('src') !== s2) chr.setAttribute('src', s2); }, 400); } /* bc-60: 캐릭터 파일이 늦게 읽혀도 확정 얼굴로 */
+    var src = teacherSrc(); if ((window.BCChar || window.BC_TODAY_OLDFACE) && chr.getAttribute('src') !== src) chr.setAttribute('src', src);  
+    if (!window.BCChar){ setTimeout(function(){ if (!window.BCChar) return; var s2 = teacherSrc(); if (chr.getAttribute('src') !== s2) chr.setAttribute('src', s2); }, 400); }  
     syncLabel();
   }
   var ROWSEL = { find:'#sessFindRow', warm:'#sessWarmRow', lesson:'.sess-row[data-go="lesson"]', sound:'.sess-row[data-go="sound"]', song:'#sessSongRow' };
@@ -215,10 +208,10 @@
     if (ctaB.textContent !== want){ labelBusy = true; ctaB.textContent = want; labelBusy = false; }
     if (ctaB.classList.contains('weak')) ctaB.classList.remove('weak');
   }
-  /* 다른 코드(v3final todayLabel 등)가 큰 단추 글을 바꿔도 오늘 화면에서는 '시작' */
+   
   if (window.MutationObserver) new MutationObserver(function(){ if (!labelBusy) syncLabel(); }).observe(ctaB, { childList:true, characterData:true, subtree:true });
 
-  /* ---------- 시작: 목 상태(하루 한 번) → 다음 단계 ---------- */
+   
   function neckToday(){ var M = lsGet('bc3_neck', {}); return !!(M && M[dk()]); }
   function goNext(){
     var s = state();
@@ -226,7 +219,7 @@
     STEP[s.plan[s.next]].go();
   }
   function start(){
-    /* bc-59(사용자): 시작을 누르면 목 상태를 묻지 않고 바로 연습 시작(묻는 창 호출만 끊음) */
+     
     if (window.BC_NECK_ASK && state().next >= 0 && !neckToday() && neck){ pendingStart = true; openSheetV(neckSheet); return; }
     goNext();
   }
@@ -245,11 +238,9 @@
   card.addEventListener('click', cardGo);
   card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); cardGo(); } });
 
-  /* ---------- 화면 바뀔 때 ---------- */
-  /* 최종리뷰 12-13(레슨 선생 2): 오늘에서 들어간 연습 = 오늘 흐름.
-     - 그 흐름에서 ✕ → 오늘(v13close.js가 BCTodayV13.flow()를 봄)
-     - 흐름 중 오늘 단계를 다 끝내면 큰 단추 = '오늘 끝! 오늘로 가기' → 오늘 화면에서 '오늘 끝!'·불꽃
-     - 탭 화면(오늘·연습·이론·나)으로 가면 흐름 끝. 새 저장 키 없음 */
+   
+  
+
   var FLOW = { on:false, all0:false, fin:false }, FLOW_TAB = { today:1, practice:1, theory:1, me:1, onboard:1 }, FIN_T = '오늘 끝! 오늘로 가기';
   var FIN_SKIP = { today:1, lesson:1, done:1 };
   function flowCheck(){
@@ -288,17 +279,14 @@
     } catch(e){ if (window.console) console.warn(e); }
     return r;
   };
-  /* 기록이 바뀌면(다른 탭·연습 끝) 오늘 화면을 새로 */
+   
   window.addEventListener('storage', function(e){ if (!e.key || e.key === 'bc3_log' || e.key === 'bc3_warm' || e.key === 'bc3_neck') { if (typeof current !== 'undefined' && current === 'today') render(); } });
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && typeof current !== 'undefined' && current === 'today') render(); });
   if (typeof window.setLevel === 'function'){ var _sl = window.setLevel; window.setLevel = function(){ var r = _sl.apply(this, arguments); try { render(); } catch(e){} return r; }; }
   if (typeof window.setPart === 'function'){ var _sp = window.setPart; window.setPart = function(){ var r = _sp.apply(this, arguments); try { render(); } catch(e){} return r; }; }
 
-  /* ---------- fb12(12-13 사용자): 'N일 연속' 주간 점 → 이번 달 달력 + 불꽃 연속 기록 ----------
-     - 기록은 bc3_log(logDays)와 BCStreak만 씀. 새 저장 키 없음
-     - 연습한 날 = 작은 불꽃(코랄→금색), 이어진 날은 옅은 코랄 띠로 연결, 오늘 = 네이비 테두리, 안 온 날 = 흐리게
-     - 기록 있는 날만 누를 수 있음 → 그날 한 연습을 작은 시트로
-     - 예전 주간 점(.v13t-streak/.v13t-dots/.v13t-first/.v13t-steps)은 그대로 두고 CSS로만 숨김 */
+  
+
   var FL_D = 'M12 1.5c1.2 4.6 6.8 7.6 6.8 15.3A6.8 6.8 0 0 1 5.2 16.8c0-3.1 1.5-5.2 3.1-6.7.1 2.2 1.1 3.6 2.4 3.9C9.6 9.4 10.4 5 12 1.5z';
   var FL_IN = 'M12 14.2c.9 2.6 3.7 3.8 3.7 7.1a3.7 3.7 0 0 1-7.4 0c0-1.9 1.2-3 2-3.8.3 1.1.9 1.7 1.6 1.8-.4-1.9-.3-3.6.1-5.1z';
   function flameSvg(fill){ return '<svg viewBox="0 0 24 26" aria-hidden="true"><path d="' + FL_D + '" fill="' + fill + '"/><path d="' + FL_IN + '" fill="#fff" fill-opacity=".5"/></svg>'; }
@@ -337,20 +325,21 @@
   function calRender(s, n, all, days){
     calDays = days || logDays();
     var now = new Date(), todayK = dk(now), didToday = !!calDays[todayK];
-    /* 머리줄: 불꽃 + 문구 */
+     
     flame.classList.toggle('grey', n === 0);
     flame.classList.toggle('gold', n >= 7);
     var path = flame.querySelector('path'); path.setAttribute('fill', n === 0 ? 'url(#v13tFgGrey)' : (n >= 7 ? 'url(#v13tFgGold)' : 'url(#v13tFg)'));
-    if (n === 0){ fireH.innerHTML = '오늘 시작해 볼까요?'; fireS.textContent = '하루 3단계, 5분이면 돼요'; }
+    if (n === 0 && s && s.n > 0){ fireH.innerHTML = '잘 시작했어요'; fireS.textContent = '하루 3단계, 5분이면 돼요'; }  
+    else if (n === 0){ fireH.innerHTML = '오늘 시작해 볼까요?'; fireS.textContent = '하루 3단계, 5분이면 돼요'; }
     else if (!didToday){ fireH.innerHTML = '<b>' + n + '</b>일 연속 연습했어요!'; fireS.textContent = '오늘 하면 ' + (n + 1) + '일!'; }
     else if (n === 1){ fireH.innerHTML = '<b>1</b>일째, 좋은 출발!'; fireS.textContent = all ? '내일 하면 2일!' : '오늘 3단계까지 해 봐요'; }
     else { fireH.innerHTML = '<b>' + n + '</b>일 연속 연습했어요!'; fireS.textContent = all ? '내일 하면 ' + (n + 1) + '일!' : '오늘 3단계까지 해 봐요'; }
     fire.setAttribute('aria-label', fireH.textContent + '. ' + fireS.textContent);
-    /* 3단계를 다 끝낸 순간 불꽃이 한 번 커짐 */
-    flame.classList.remove('pop'); /* bc-67: 큰 불꽃은 오늘 첫 기록이 생겼거나 3단계를 다 끝냈을 때만 */
+     
+    flame.classList.remove('pop');  
     if (GREW && (GREW.lit || GREW.all)){ void flame.offsetWidth; flame.classList.add('pop'); setTimeout(function(){ flame.classList.remove('pop'); }, 1200); }
     calAll = all;
-    /* 달력 */
+     
     var base = new Date(now.getFullYear(), now.getMonth() + calOff, 1), y = base.getFullYear(), m = base.getMonth();
     calM.textContent = (y !== now.getFullYear() ? y + '년 ' : '') + (m + 1) + '월';
     var first = earliest(), minOff = first ? Math.min(0, (first.getFullYear() - now.getFullYear()) * 12 + first.getMonth() - now.getMonth()) : 0;
@@ -368,14 +357,14 @@
       if (on){ cnt++; h += '<button type="button" class="' + cls + '" data-k="' + key + '" aria-label="' + lab + '"><i class="v13t-c-band" aria-hidden="true"></i>' + flameSvg('url(#v13tFg)') + '<span>' + dd + '</span></button>'; }
       else h += '<span class="' + cls + '" aria-label="' + lab + '"><span>' + dd + '</span></span>';
     }
-    if (calGrid._h !== h){ calGrid._h = h; calGrid.innerHTML = h; }/* bc-67: 그대로면 다시 그리지 않음 */
+    if (calGrid._h !== h){ calGrid._h = h; calGrid.innerHTML = h; } 
     calGrid.setAttribute('aria-label', (m + 1) + '월 달력, ' + cnt + '일 연습');
   }
   function earliest(){ var L = logs(), t = 0; for (var i = 0; i < L.length; i++){ var x = L[i]; if (x && typeof x.t === 'number' && (!t || x.t < t)) t = x.t; } return t ? new Date(t) : null; }
   for (var cn = 0; cn < calNav.length; cn++) calNav[cn].addEventListener('click', function(){ var d = +this.getAttribute('data-d'); calOff = Math.min(0, calOff + d); try { if (typeof buzz === 'function') buzz(); } catch(e){} render(); });
-  /* bc-67 2차: 보이는 크기는 그대로 두고 눌리는 넓이만 — 누른 곳에서 가장 가까운 '연습한 날'이 44×44 안이면 그날을 엶(작은 폰은 칸 높이가 17px) */
+   
   function dayAt(e){
-    var t = e.target, b = t && t.closest ? t.closest('button.v13t-c') : null; if (!e.clientX && !e.clientY) return b; /* 키보드 */
+    var t = e.target, b = t && t.closest ? t.closest('button.v13t-c') : null; if (!e.clientX && !e.clientY) return b;  
     if (t && t.closest && t.closest('.v13t-cal-nav')) return null;
     var L = calGrid.querySelectorAll('button.v13t-c'), best = b, bd = b ? -1 : 1e9;
     if (!b) for (var i = 0; i < L.length; i++){ var r = L[i].getBoundingClientRect(), dx = Math.abs(e.clientX - (r.left + r.right) / 2), dy = Math.abs(e.clientY - (r.top + r.bottom) / 2);
@@ -387,35 +376,31 @@
   var onToday = typeof current !== 'undefined' && current === 'today';
   document.body.classList.toggle('v13t-on', onToday);
   render();
-  /* bc-67 2차(평가 12·17): 소리 내기가 끝난 뒤 — 판정·기록은 js/v3wire.js 그대로 두고 결과만 봄.
-     · 소리가 하나도 안 들렸으면 그 기록을 거둠(단계 완료·달력·연속 일수에 안 들어가고, 큰 단추는 '다시 부르기' 그대로)
-     · 맞은 음이 3개 이하(그리고 절반이 안 됨)면 작은 글로 무엇부터 할지 알려 줌 */
+  
+
   if (typeof window.finishSound === 'function'){
     var _fs = window.finishSound;
     window.finishSound = function(){
       var n0 = logs().length, r = _fs.apply(this, arguments);
       try {
         var L = logs(), x = L[L.length - 1], d = x && x.d, i, heard = false;
-        if (!x || x.k !== 'sound' || !d || Date.now() - x.t > 3000 || (L.length === n0 && n0 < 5000 /* bc-68: v3wire LOG_MAX와 같게 */)) return r;
-        if (d.res){ var hn = 0; for (i = 0; i < d.res.length; i++) if (d.res[i] != null) hn++; heard = hn >= 2; /* 한 음만 잡힌 것은 잡음일 수 있어 부른 것으로 안 침 */ } else heard = !(d.none != null && d.none >= d.n);
+        if (!x || x.k !== 'sound' || !d || Date.now() - x.t > 3000 || (L.length === n0 && n0 < 5000  )) return r;
+        if (d.res){ var hn = 0; for (i = 0; i < d.res.length; i++) if (d.res[i] != null) hn++; heard = hn >= 2;   } else heard = !(d.none != null && d.none >= d.n);
         if (!heard){ L.pop(); localStorage.setItem('bc3_log', JSON.stringify(L)); if (window.BCWire && BCWire.renderMe) BCWire.renderMe(); }
-        else if (d.pat === 'long' && !d.ok && window.srLongEnd && srLongEnd.short && /흔들렸어요/.test(el('toneStatus').textContent)){ /* 음은 맞았는데 4초를 못 채운 것 — '흔들렸어요'는 사실과 다름 */
+        else if (d.pat === 'long' && !d.ok && window.srLongEnd && srLongEnd.short && /흔들렸어요/.test(el('toneStatus').textContent)){  
           el('toneStatus').textContent = '음은 맞았어요'; el('toneFix').textContent = '조금 더 길게 이어 봐요'; }
         else if (d.pat !== 'long' && d.ok <= 3 && d.ok * 2 < d.n){ var fx = el('toneFix'); if (fx) fx.textContent = '‘한 음 길게’로 한 음부터 맞춰 봐요'; }
       } catch(e){ if (window.console) console.warn(e); }
       return r;
     };
   }
-  /* bc-67 2차: 숨 쉬기 완료 화면의 '다음 레슨' = 오늘 카드가 가리키는 실제 다음 할 일(다 끝냈으면 내일 첫 할 일) */
+   
   function doneNext(){ var e = el('doneNext'); if (!e) return; var s = state(); e.textContent = s.next < 0 ? '내일 ' + STEP[s.plan[0]].t : STEP[s.plan[s.next]].t; }
   window.BCTodayV13 = { flow:function(){ return !!FLOW.on; }, render:render, state:state, plan:plan, openMore:function(){ openSheetV(moreSheet); }, openNeck:function(){ openSheetV(neckSheet); }, close:function(){ closeSheets(); } };
 })();
 
-/* =====================================================================
-   fb11(12-12 사용자): '모음 연습과 딕션' 드릴은 화면에서 뺌 — 코드·데이터는 그대로, 들어가는 길만 숨김
-   - 연습 탭 줄 · 고민 맞춤 줄(data-go="vowel")은 css/v13today.css에서 숨김
-   - 이론 '모음과 딕션': 상세의 #thGo 숨김, 카드 레슨 마지막 장은 '연습하러 가기' 없이 '다 했어요' 한 단추
-   ===================================================================== */
+
+
 (function(){
   'use strict';
   var VOW_T = '모음과 딕션';
