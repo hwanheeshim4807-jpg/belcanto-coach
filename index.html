@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <!-- 보안 12-11: 불러올 수 있는 곳·보낼 수 있는 곳을 묶음(이 사이트, 글꼴 CDN, 악보 읽기용 api.anthropic.com) -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://belcanto.goatcounter.com; media-src 'self' blob: data:; connect-src 'self' https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
@@ -15,8 +15,8 @@
     <meta name="theme-color" content="#09131F" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="벨칸토 코치" />
-    <title>벨칸토 코치</title>
+    <meta name="apple-mobile-web-app-title" content="Cantate" />
+    <title>Cantate · 성악 코치</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous" />
     <style>
       :root{
@@ -1581,7 +1581,8 @@
       .m-splash-mark{ width:64px; height:64px; display:block; margin:0 auto; }
       .m-splash-mark path{ stroke-dasharray:60; stroke-dashoffset:60; animation:mDraw 500ms var(--m-in) 200ms forwards; }
       @keyframes mDraw{ to{ stroke-dashoffset:0; } }
-      .m-splash-word{ margin-top:14px; font-size:28px; line-height:36px; font-weight:700; letter-spacing:-0.02em; color:var(--ink); }
+      .m-splash-word{ margin-top:14px; font-size:38px; line-height:44px; font-weight:700; letter-spacing:-0.035em; color:var(--ink); }
+      .m-splash-sub{ margin-top:4px; font-size:15px; line-height:22px; font-weight:500; color:#4E5968; }
       .m-spark{ display:flex; gap:8px; justify-content:center; margin-top:16px; height:8px; }
       .m-spark i{ width:7px; height:7px; border-radius:50%; background:var(--teal); opacity:0; display:block; animation:mSpark 300ms ease-in-out backwards; }
       .m-spark i:nth-child(1){ animation-delay:280ms; }
@@ -1692,17 +1693,17 @@
   <body>
     <div class="phone" data-level="beginner" data-onboard="1">
       <!-- splash: wordmark + vocal-fold line mark, teal sparkle once (motion finish). bc-67: 화면보다 먼저 와야 앱 화면이 비치지 않음 -->
-      <div class="m-splash" id="mSplash" role="img" aria-label="벨칸토 코치">
+      <div class="m-splash" id="mSplash" role="img" aria-label="Cantate 칸타테, 성악 코치">
         <div class="m-splash-in">
           <svg class="m-splash-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M22 10 C30 22 30 42 22 54" stroke="#191F28" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M42 10 C34 22 34 42 42 54" stroke="#09131F" stroke-width="3.4" stroke-linecap="round"/>
           </svg>
-          <div class="m-splash-word">벨칸토 코치</div>
+          <div class="m-splash-word" translate="no">Cantate</div><div class="m-splash-sub">칸타테 · 성악 코치</div>
           <div class="m-spark" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
       </div>
-      <link rel="preload" as="script" href="js/engine.js?v=89g"><link rel="preload" as="script" href="js/parts.js?v=89g"><link rel="preload" as="script" href="js/voice.js?v=89g"><link rel="preload" as="script" href="js/choir-sound.js?v=89g"><link rel="preload" as="script" href="js/soundkit.js?v=89g"><link rel="preload" as="script" href="js/ear.js?v=89g"><link rel="preload" as="script" href="js/xrayfig.js?v=89g"><link rel="preload" as="script" href="js/bc-seg.js?v=89g"><link rel="preload" as="script" href="js/v3wire.js?v=89g"><link rel="preload" as="script" href="js/v13audiofix.js?v=89g"><link rel="preload" as="script" href="js/v3more.js?v=89g"><link rel="preload" as="script" href="js/v3prep.js?v=89g"><link rel="preload" as="script" href="js/v3final.js?v=89g"><link rel="preload" as="script" href="js/v3vib.js?v=89g"><link rel="preload" as="script" href="js/v3drills.js?v=89g"><link rel="preload" as="script" href="js/v13tts.js?v=89g"><link rel="preload" as="script" href="js/v3breath.js?v=89g"><link rel="preload" as="script" href="js/v3score.js?v=89g"><link rel="preload" as="script" href="js/v3karaoke.js?v=89g"><link rel="preload" as="script" href="js/feature-keys.js?v=89g"><link rel="preload" as="script" href="js/feature-streak.js?v=89g"><link rel="preload" as="script" href="js/feature-share.js?v=89g"><link rel="preload" as="script" href="js/v3singsync.js?v=89g"><link rel="preload" as="script" href="js/v3singers.js?v=89g"><link rel="preload" as="script" href="js/v3install.js?v=89g"><link rel="preload" as="script" href="js/v3guard.js?v=89g"><link rel="preload" as="script" href="js/v13.js?v=89g"><link rel="preload" as="script" href="js/v13headfig.js?v=89g"><link rel="preload" as="script" href="js/v13label.js?v=89g"><link rel="preload" as="script" href="js/v13les.js?v=89g"><link rel="preload" as="script" href="js/v13res.js?v=89g"><link rel="preload" as="script" href="js/v13today.js?v=89g"><link rel="preload" as="script" href="js/v13larynx.js?v=89g"><link rel="preload" as="script" href="js/v13replay.js?v=89g"><link rel="preload" as="script" href="js/v13close.js?v=89g"><link rel="preload" as="script" href="js/v13warm.js?v=89g"><link rel="preload" as="script" href="js/v13onboard.js?v=89g"><link rel="preload" as="script" href="js/bc-char.js?v=89g"><link rel="preload" as="script" href="js/bc-ux.js?v=89g"><link rel="preload" as="script" href="js/bc-prep.js?v=89g"><link rel="preload" as="script" href="js/bc-nav.js?v=89g"><link rel="preload" as="script" href="js/bc-jaw.js?v=89g"><link rel="preload" as="script" href="js/bc-card.js?v=89g"><link rel="preload" as="script" href="js/bc-practut.js?v=89g">
+      <link rel="preload" as="script" href="js/engine.js?v=89h"><link rel="preload" as="script" href="js/parts.js?v=89h"><link rel="preload" as="script" href="js/voice.js?v=89h"><link rel="preload" as="script" href="js/choir-sound.js?v=89h"><link rel="preload" as="script" href="js/soundkit.js?v=89h"><link rel="preload" as="script" href="js/ear.js?v=89h"><link rel="preload" as="script" href="js/xrayfig.js?v=89h"><link rel="preload" as="script" href="js/bc-seg.js?v=89h"><link rel="preload" as="script" href="js/v3wire.js?v=89h"><link rel="preload" as="script" href="js/v13audiofix.js?v=89h"><link rel="preload" as="script" href="js/v3more.js?v=89h"><link rel="preload" as="script" href="js/v3prep.js?v=89h"><link rel="preload" as="script" href="js/v3final.js?v=89h"><link rel="preload" as="script" href="js/v3vib.js?v=89h"><link rel="preload" as="script" href="js/v3drills.js?v=89h"><link rel="preload" as="script" href="js/v13tts.js?v=89h"><link rel="preload" as="script" href="js/v3breath.js?v=89h"><link rel="preload" as="script" href="js/v3score.js?v=89h"><link rel="preload" as="script" href="js/v3karaoke.js?v=89h"><link rel="preload" as="script" href="js/feature-keys.js?v=89h"><link rel="preload" as="script" href="js/feature-streak.js?v=89h"><link rel="preload" as="script" href="js/feature-share.js?v=89h"><link rel="preload" as="script" href="js/v3singsync.js?v=89h"><link rel="preload" as="script" href="js/v3singers.js?v=89h"><link rel="preload" as="script" href="js/v3install.js?v=89h"><link rel="preload" as="script" href="js/v3guard.js?v=89h"><link rel="preload" as="script" href="js/v13.js?v=89h"><link rel="preload" as="script" href="js/v13headfig.js?v=89h"><link rel="preload" as="script" href="js/v13label.js?v=89h"><link rel="preload" as="script" href="js/v13les.js?v=89h"><link rel="preload" as="script" href="js/v13res.js?v=89h"><link rel="preload" as="script" href="js/v13today.js?v=89h"><link rel="preload" as="script" href="js/v13larynx.js?v=89h"><link rel="preload" as="script" href="js/v13replay.js?v=89h"><link rel="preload" as="script" href="js/v13close.js?v=89h"><link rel="preload" as="script" href="js/v13warm.js?v=89h"><link rel="preload" as="script" href="js/v13onboard.js?v=89h"><link rel="preload" as="script" href="js/bc-char.js?v=89h"><link rel="preload" as="script" href="js/bc-ux.js?v=89h"><link rel="preload" as="script" href="js/bc-prep.js?v=89h"><link rel="preload" as="script" href="js/bc-nav.js?v=89h"><link rel="preload" as="script" href="js/bc-jaw.js?v=89h"><link rel="preload" as="script" href="js/bc-card.js?v=89h"><link rel="preload" as="script" href="js/bc-songre.js?v=89h"><link rel="preload" as="script" href="js/bc-past.js?v=89h"><link rel="preload" as="script" href="js/bc-count.js?v=89h"><link rel="preload" as="script" href="js/bc-practut.js?v=89h">
 
 
       <!-- ===== 처음 설정 (회원가입처럼, 탭보다 먼저) ===== -->
@@ -2662,14 +2663,14 @@
             <span class="txt"><span class="t">노래 연습(내 파트)</span><span class="d" style="display:block">악보를 넣고 내 파트로 연습해요.</span></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
-          <button type="button" class="prow press press-dark" data-go="lesson">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg></span>
-            <span class="txt"><span class="t">숨 쉬기</span><span class="d" style="display:block">갈비뼈 옆과 배가 함께 넓어져요.</span></span>
-            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
           <button type="button" class="prow press press-dark" data-go="voice">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
             <span class="txt"><span class="t">부르면서 확인하기</span><span class="d" style="display:block">노래하면서 흘깃 보면, 지금 소리를 알려줘요.</span></span>
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="prow press press-dark" data-go="lesson">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M4 16h6"/></svg></span>
+            <span class="txt"><span class="t">숨 쉬기</span><span class="d" style="display:block">갈비뼈 옆과 배가 함께 넓어져요.</span></span>
             <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
           <button type="button" class="prow press press-dark" data-go="sound">
@@ -2813,7 +2814,7 @@
           <div class="set-row">
             <div>
               <div class="st">앱 정보</div>
-              <div class="sd">벨칸토 코치</div>
+              <div class="sd">Cantate</div>
             </div>
             <span class="set-val">버전 1.0.0</span>
           </div>
@@ -9491,53 +9492,261 @@ html body .phone #view-practice #v13PracSong.bcard.bcard .t.t.t:not(#_):not(#__)
 }
 
 </style>
-<link rel="bc-worker" href="js/bc-an-worker.js?v=89g" />
-<link rel="bc-worker" href="js/bc-cap-worklet.js?v=89g" />
+<style data-css="css/bc-72-star.css">
+/* 12-31(사용자): 주 기능 둘(노래 연습 · 부르면서 확인하기)을 같은 크기의 큰 카드로 맨 위에, 나머지 다섯은 아래에 둘·셋으로 고르게.
+   그림은 12-23 것을 그대로 쓰고 윤기와 별 반짝임만 더함. 그림을 못 받은 카드(.bcard 아님)에는 걸리지 않음 */
+@keyframes bcTw{ 0%,100%{ opacity:.25; transform:scale(.7) rotate(0deg); } 45%{ opacity:1; transform:scale(1.08) rotate(14deg); } }
+@keyframes bcSweep{ 0%{ transform:translateX(-130%) skewX(-18deg); } 100%{ transform:translateX(420%) skewX(-18deg); } }
+/* 배치: 여섯 칸 바탕 — 큰 카드는 한 줄, 다음 줄은 둘, 그다음 줄은 셋 */
+html body .phone #view-practice .plist.plist.plist.bchas:not(#_):not(#__){ grid-template-columns:repeat(6,minmax(0,1fr)) !important; grid-template-rows:1.22fr 1.22fr 1fr 1fr !important; }
+html body .phone #view-practice .plist.bchas .prow.prow:is(#v13PracSong,[data-go="voice"]):not(#_):not(#__){ grid-column:1 / -1 !important; }
+html body .phone #view-practice .plist.bchas .prow.prow:is([data-go="lesson"],[data-go="sound"]):not(#_):not(#__){ grid-column:span 3; }
+html body .phone #view-practice .plist.bchas .prow.prow:is([data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]):not(#_):not(#__){ grid-column:span 2; }
+/* 큰 카드 둘: 왼쪽 이름, 오른쪽 그림 */
+html body .phone #view-practice .plist .bcard.bcard.bcard:is(#v13PracSong,[data-go="voice"]):not(#_):not(#__):not(#___){ flex-direction:row !important; align-items:stretch !important; border-radius:26px !important; background:radial-gradient(circle farthest-side at 0 0,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 100%) 0 0/46% 100% no-repeat,var(--bcard) !important; box-shadow:0 6px 16px rgba(9,19,31,.1) !important; }
+html body .phone #view-practice .plist .bcard.bcard[data-go="voice"] .bcard-im:not(#_){ order:2; flex:1 1 0; height:auto; }
+html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im:not(#_):not(#__){ background:none !important; }
+/* 그림 왼쪽 끝이 바탕으로 부드럽게 번지게(이음새 없음) */
+html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im:not(#_):not(#__) img{ -webkit-mask-image:linear-gradient(90deg,transparent 7%,#000 27%,#000 91%,transparent 100%); mask-image:linear-gradient(90deg,transparent 7%,#000 27%,#000 91%,transparent 100%); }
+html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .txt.txt:not(#_):not(#__):not(#___){ flex:0 0 46% !important; width:46% !important; align-self:center; padding:12px 0 12px 20px !important; }
+html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(22px * var(--tsf,1)) !important; line-height:calc(29px * var(--tsf,1)) !important; letter-spacing:-.035em; white-space:normal !important; word-break:keep-all; text-wrap:balance; }
+html body .phone #view-practice .plist .bcard[data-go]:is([data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(15px * min(var(--tsf,1),1.12)) !important; line-height:calc(19px * min(var(--tsf,1),1.12)) !important;/* 세 칸은 좁아 큰 글자도 두 줄까지만 */ min-height:2lh; display:flex !important; align-items:center; text-wrap:balance; }
+/* 작은 카드도 같은 흰 테두리·옅은 그림자로 한 벌처럼 */
+html body .phone #view-practice .plist .bcard.bcard.bcard:not(#v13PracSong):not([data-go="voice"]):not(#_):not(#__){ box-shadow:0 3px 10px rgba(9,19,31,.06) !important; }
+/* 별 셋 + 한 번 지나가는 빛(장식, 누르기를 막지 않음). 카드의 ::after는 누를 때 어두워지는 층(.press)이라 쓰지 않음 */
+.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::before,.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::after,.bcard:is(#v13PracSong,[data-go="voice"]) .txt::before{ content:""; position:absolute; z-index:2; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z' fill='%23FFD75E' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; animation:bcTw 2.8s ease-in-out infinite; }
+.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::before{ width:26px; height:26px; right:7%; top:10%; }
+.bcard#v13PracSong .bcard-im.ok::before{ top:auto; right:4%; bottom:13%; }
+.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::after{ width:18px; height:18px; left:7%; bottom:15%; animation-delay:-1.1s; }
+.bcard:is(#v13PracSong,[data-go="voice"]) .txt::before{ width:15px; height:15px; left:20px; top:14%; animation-delay:-1.9s; }
+.bcard[data-go="voice"] .bcard-im.ok::before{ animation-delay:-.7s; } .bcard[data-go="voice"] .bcard-im.ok::after{ animation-delay:-2.1s; } .bcard[data-go="voice"] .txt::before{ animation-delay:-.2s; }
+.bcard:is(#v13PracSong,[data-go="voice"])::before{ content:""; position:absolute; z-index:1; top:-10%; bottom:-10%; left:0; width:24%; pointer-events:none; background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0)); transform:translateX(-130%) skewX(-18deg); animation:bcSweep 1.5s .7s ease-out 1 both; }
+.bcard[data-go="voice"]::before{ animation-delay:.95s; }
+@media (prefers-reduced-motion:reduce){ .bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::before,.bcard:is(#v13PracSong,[data-go="voice"]) .bcard-im.ok::after,.bcard:is(#v13PracSong,[data-go="voice"]) .txt::before{ animation:none; opacity:1; } .bcard:is(#v13PracSong,[data-go="voice"])::before{ display:none; } }
+/* 좁은 폰 */
+@media (orientation:portrait) and (max-width:340px){
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(18.5px * var(--tsf,1)) !important; line-height:calc(25px * var(--tsf,1)) !important; }
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .txt.txt:not(#_):not(#__):not(#___){ padding-left:16px !important; }
+  html body .phone #view-practice .plist .bcard[data-go]:is([data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(13.5px * min(var(--tsf,1),1.08)) !important; line-height:calc(17px * min(var(--tsf,1),1.08)) !important; }
+}
+/* 태블릿 세로·PC */
+@media (min-width:700px) and (min-height:561px){
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(32px * var(--tsf,1)) !important; line-height:calc(41px * var(--tsf,1)) !important; }
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .txt.txt:not(#_):not(#__):not(#___){ padding-left:34px !important; }
+  html body .phone #view-practice .plist .bcard[data-go]:is([data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(20px * var(--tsf,1)) !important; line-height:calc(26px * var(--tsf,1)) !important; min-height:0; }
+}
+/* 태블릿 가로·PC: 큰 카드 둘을 나란히 → 둘 → 셋 */
+@media (orientation:landscape) and (min-width:700px) and (min-height:561px){
+  html body .phone #view-practice .plist.plist.plist.bchas:not(#_):not(#__){ grid-template-rows:1.2fr 1fr 1fr !important; }
+  html body .phone #view-practice .plist.bchas .prow.prow:is(#v13PracSong,[data-go="voice"]):not(#_):not(#__){ grid-column:span 3 !important; }
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(26px * var(--tsf,1)) !important; line-height:calc(34px * var(--tsf,1)) !important; }
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .txt.txt:not(#_):not(#__):not(#___){ padding-left:24px !important; }
+}
+/* 폰 가로: 큰 카드 둘이 윗줄에 나란히, 다섯은 아랫줄에 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html body .phone #view-practice .plist.plist.plist.bchas:not(#_):not(#__){ grid-template-columns:repeat(10,minmax(0,1fr)) !important; grid-template-rows:1.15fr 1fr !important; }
+  html body .phone #view-practice .plist.bchas .prow.prow:is(#v13PracSong,[data-go="voice"]):not(#_):not(#__){ grid-column:span 5 !important; }
+  html body .phone #view-practice .plist.bchas .prow.prow:is([data-go="lesson"],[data-go="sound"],[data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]):not(#_):not(#__):not(#___){ grid-column:span 2; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){ html body .phone #view-practice .plist .bcard[data-go]:is([data-go="vibrato"],[data-go="resonance"],[data-go="larynx"]) .t.t.t:not(#_):not(#__):not(#___){ min-height:0; } }
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(18px * var(--tsf,1)) !important; line-height:calc(24px * var(--tsf,1)) !important; }
+  html body .phone #view-practice .plist .bcard.bcard:is(#v13PracSong,[data-go="voice"]) .txt.txt:not(#_):not(#__):not(#___){ padding-left:14px !important; }
+  html body .phone #view-practice .plist .bcard.bcard:not(#v13PracSong):not([data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___){ font-size:calc(13.5px * var(--tsf,1)) !important; line-height:calc(17px * var(--tsf,1)) !important; text-wrap:balance; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:780px){ html body .phone #view-practice .plist .bcard.bcard:not(#v13PracSong):not([data-go="voice"]) .t.t.t:not(#_):not(#__):not(#___):not(#____){ min-height:2lh; display:flex !important; align-items:center; } }
+
+</style><!-- 12-31(사용자): 주 기능 카드 둘을 크게·반짝이게 -->
+<style data-css="css/bc-songre.css">
+/* bc-72: 악보 보며 부른 노래 다시 듣기(js/bc-songre.js) — 색은 '부르면서 확인하기' 결과와 같음 */
+.kr-scr .kre[hidden]{ display:none; }
+.kr-scr .kre-card{ background:#fff; border-radius:18px; padding:10px 12px 12px; color:#191F28; }
+.kre-score{ position:relative; overflow:hidden; min-height:80px; }
+.kre-score .kre-in{ transition:transform .25s ease; }
+.kre-score svg{ display:block; }
+.kre-cur{ position:absolute; left:-1px; top:0; width:3px; border-radius:2px; background:#3182F6; pointer-events:none; }
+.kre-bar{ position:relative; height:44px; margin-top:4px; touch-action:none; cursor:pointer; border-radius:10px; }
+.kre-bar:focus-visible{ outline:2px solid #3182F6; outline-offset:1px; }
+.kre-track{ position:absolute; left:0; right:0; top:15px; height:14px; border-radius:7px; }
+.kre-cut{ position:absolute; left:0; right:0; top:15px; height:14px; border-radius:7px; overflow:hidden; }
+.kre-cut i{ display:block; height:100%; background:#8B95A1; transform:scaleX(0); transform-origin:0 50%; }
+.kre-head{ position:absolute; top:9px; width:6px; height:26px; margin-left:-3px; border-radius:3px; background:#191F28; box-shadow:0 0 0 2px #fff; pointer-events:none; }
+.kre-ctl{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.kre-play{ flex:none; width:52px; height:52px; border:0; border-radius:50%; background:#3182F6; position:relative; cursor:pointer; }
+.kre-play::before{ content:""; position:absolute; left:20px; top:15px; border-left:17px solid #fff; border-top:11px solid transparent; border-bottom:11px solid transparent; }
+.kre-play.on::before{ left:17px; top:16px; width:6px; height:20px; border:0; border-left:6px solid #fff; border-right:6px solid #fff; box-sizing:content-box; }
+.kre-time{ flex:1 1 auto; min-width:84px; font-size:15px; line-height:20px; font-weight:600; color:#4E5968; font-variant-numeric:tabular-nums; }
+.kre-chip{ min-height:44px; padding:0 14px; border:0; border-radius:22px; background:#F2F4F6; color:#191F28; font:inherit; font-size:15px; font-weight:600; display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
+.kre-chip i{ width:10px; height:10px; border-radius:50%; }
+.kre-chip[aria-pressed="true"]{ background:#191F28; color:#fff; }
+.kre-note{ margin:10px 2px 0; font-size:14px; line-height:20px; color:#4E5968; word-break:keep-all; }
+.kre-rows{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.kre-rows.few .kre-row:nth-child(n+6){ display:none; }
+.kre-row{ --c:#B0B8C1; position:relative; display:flex; align-items:center; gap:12px; width:100%; min-height:60px; box-sizing:border-box; padding:10px 14px 10px 18px; border:0; border-radius:14px; background:#fff; color:#191F28; font:inherit; text-align:left; cursor:pointer; overflow:hidden; }
+.kre-row::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--c); }
+.kre-row.q-good{ --c:#0E9F57; } .kre-row.q-warn{ --c:#E08A00; } .kre-row.q-bad{ --c:#D92D33; }
+.kre-row.on{ box-shadow:inset 0 0 0 2px var(--c); }
+.kre-ic{ flex:none; width:32px; height:32px; border-radius:50%; background:#F2F4F6; position:relative; }
+.kre-ic::before{ content:""; position:absolute; left:12px; top:9px; border-left:11px solid var(--c); border-top:7px solid transparent; border-bottom:7px solid transparent; }
+.kre-row.on .kre-ic::before{ left:10px; top:10px; width:4px; height:12px; border:0; border-left:4px solid var(--c); border-right:4px solid var(--c); box-sizing:content-box; }
+.kre-tx{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; word-break:keep-all; }
+.kre-tx b{ font-size:calc(16px * var(--tsf,1)); line-height:1.35; font-weight:700; }
+.kre-at{ font-size:calc(14px * var(--tsf,1)); line-height:1.4; color:#4E5968; font-variant-numeric:tabular-nums; }
+.kre-d{ font-size:calc(14px * var(--tsf,1)); line-height:1.45; color:#333D4B; }
+.kre .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.kre-more{ width:100%; min-height:44px; margin-top:8px; border:0; border-radius:14px; background:rgba(255,255,255,.14); color:inherit; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+@media (max-width:520px){ .kre-time{ flex-basis:calc(100% - 64px); } .kre-chip{ flex:1; justify-content:center; } }
+@media (prefers-reduced-motion:reduce){ .kre-score .kre-in{ transition:none; } }
+html[data-reduced="1"] .kre-score .kre-in{ transition:none; }
+
+</style><style data-css="css/bc-past.css">
+/* 12-27(사용자): 지난 녹음 다시 듣기 (js/bc-past.js) */
+.bcpa-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* 들어가는 단추: '연습' 뒤로 단추 옆 같은 모양 */
+#view-voice .bcpa-pill{ display:inline-flex; align-items:center; gap:6px; vertical-align:top; position:sticky; top:4px; z-index:5; min-height:44px; margin:0 0 6px 8px; padding:0 14px 0 10px; border:0; border-radius:9999px; background:rgba(255,255,255,.88); color:#09131F; box-shadow:0 1px 6px rgba(9,19,31,.14); font:700 16px/22px "Pretendard Variable",Pretendard,sans-serif; cursor:pointer; white-space:nowrap; }
+#view-voice .bcpa-pill svg{ width:20px; height:20px; flex:none; }
+#view-voice .bcpa-pill[hidden]{ display:none; }
+body:has(#bcCount.on) #view-voice .bcpa-pill,.phone.v13-singing #view-voice .bcpa-pill,#view-voice.bc67-cut .bcpa-pill{ visibility:hidden; }
+.bcpa-pill:focus-visible,.bcpa button:focus-visible,.bcpa input:focus-visible{ outline:3px solid #2563EB; outline-offset:2px; }
+
+.bcpa{ position:fixed; inset:0; z-index:9996; display:flex; flex-direction:column; background:#F5F7F8; color:#191F28; font-family:"Pretendard Variable",Pretendard,sans-serif; letter-spacing:-.02em; word-break:keep-all; }
+.bcpa[hidden]{ display:none; }
+html.bcg-unoff .bcpa{ top:var(--bcg-h,40px); }
+html.bcpa-on,html.bcpa-on body{ overflow:hidden; }
+.bcpa button{ font:inherit; letter-spacing:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.bcpa header{ flex:none; display:flex; align-items:center; gap:4px; box-sizing:border-box; width:100%; max-width:720px; margin:0 auto; padding:calc(8px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 4px calc(8px + env(safe-area-inset-left,0px)); }
+.bcpa-back{ width:48px; height:48px; border:0; border-radius:50%; background:transparent; display:grid; place-items:center; }
+.bcpa-back svg{ width:26px; height:26px; }
+.bcpa h1{ margin:0; font-size:calc(22px * var(--tsf,1)); line-height:1.35; font-weight:800; color:#09131F; outline:none; }
+.bcpa-body{ flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; box-sizing:border-box; width:100%; max-width:720px; margin:0 auto; padding:4px calc(16px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px)); }
+.bcpa h2{ margin:14px 0 10px; font-size:calc(18px * var(--tsf,1)); line-height:1.4; font-weight:700; color:#09131F; }
+.bcpa h2 span{ color:#4E5968; font-weight:600; }
+
+/* 예전과 지금 */
+.bcpa-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.bcpa .bcpa-tile{ display:flex; flex-direction:column; align-items:stretch; min-width:0; padding:14px; border:0; border-radius:20px; background:#fff; text-align:left; box-shadow:0 1px 4px rgba(9,19,31,.08); }
+.bcpa .bcpa-tile.on{ background:#09131F; color:#fff; }
+.bcpa-tt{ display:flex; align-items:center; justify-content:space-between; }
+.bcpa-tt b{ font-size:calc(20px * var(--tsf,1)); line-height:1.3; font-weight:800; }
+.bcpa-ic{ display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#09131F; color:#fff; flex:none; }
+.bcpa-ic svg{ width:22px; height:22px; }
+.bcpa-tile.on .bcpa-ic{ background:#fff; color:#09131F; }
+.bcpa-d,.bcpa-n,.bcpa-is{ font-size:calc(15px * var(--tsf,1)); line-height:1.45; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bcpa-n{ font-weight:700; }
+.bcpa-d,.bcpa-is,.bcpa-s{ color:#4E5968; }
+.bcpa-tile.on .bcpa-d,.bcpa-tile.on .bcpa-is{ color:#D5DAE0; }
+.bcpa-is{ min-height:1.45em; white-space:normal; margin-top:4px; }
+.bcpa-band{ position:relative; display:block; height:12px; margin:8px 0; border-radius:6px; }
+.bcpa-band i{ display:none; position:absolute; left:0; top:-4px; width:4px; height:20px; margin-left:-2px; border-radius:2px; background:#09131F; box-shadow:0 0 0 2px #fff; }
+.bcpa-ct{ display:flex; flex-wrap:wrap; gap:2px 10px; font-size:calc(15px * var(--tsf,1)); line-height:1.45; font-weight:700; }
+.bcpa-ct > span{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.bcpa-ct .zero{ display:none; }
+.bcpa-ct i{ width:10px; height:10px; border-radius:50%; background:#0E9F57; }
+.bcpa-ct .warn i{ border-radius:2px; background:#E08A00; }
+.bcpa-ct .bad i{ border-radius:0; background:#D92D33; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.bcpa-go{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 8px; }
+.bcpa-see{ margin-left:auto; font-size:calc(15px * var(--tsf,1)); line-height:1.45; font-weight:700; color:#09131F; white-space:nowrap; }
+.bcpa-hint,.bcpa-foot,.bcpa-empty{ margin:10px 2px 0; font-size:calc(15px * var(--tsf,1)); line-height:1.5; color:#4E5968; }
+
+/* 모든 녹음 */
+.bcpa ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.bcpa-row{ background:#fff; border-radius:20px; box-shadow:0 1px 4px rgba(9,19,31,.08); }
+.bcpa-line{ display:flex; align-items:center; padding:6px; }
+.bcpa .bcpa-pb,.bcpa .bcpa-mb{ flex:none; width:52px; height:52px; border:0; background:transparent; display:grid; place-items:center; padding:0; border-radius:16px; }
+.bcpa-pb .bcpa-ic{ background:#EEF1F4; color:#09131F; }
+.bcpa-pb.on .bcpa-ic{ background:#09131F; color:#fff; }
+.bcpa-mb svg{ width:24px; height:24px; color:#4E5968; }
+.bcpa .bcpa-main{ flex:1; min-width:0; border:0; background:transparent; padding:8px 4px 8px 8px; text-align:left; border-radius:12px; }
+.bcpa-t{ display:block; font-size:calc(17px * var(--tsf,1)); line-height:1.4; font-weight:700; color:#09131F; overflow-wrap:anywhere; }
+.bcpa-t em{ display:inline-block; margin-left:6px; padding:1px 8px; border-radius:9999px; background:#E8F0FE; color:#1B4FB8; font-size:calc(13px * var(--tsf,1)); font-style:normal; vertical-align:1px; }
+.bcpa-s{ display:block; font-size:calc(15px * var(--tsf,1)); line-height:1.45; }
+.bcpa-menu{ padding:4px 14px 14px; }
+.bcpa-menu p,.bcpa-menu label{ display:block; margin:0 0 8px; font-size:calc(16px * var(--tsf,1)); line-height:1.45; font-weight:600; }
+.bcpa-acts{ display:flex; flex-wrap:wrap; gap:8px; }
+.bcpa .bcpa-menu button{ min-height:48px; padding:0 16px; border:0; border-radius:14px; background:#EEF1F4; font-size:calc(16px * var(--tsf,1)); font-weight:700; color:#09131F; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bcpa .bcpa-menu button.bad{ color:#B4181F; }
+.bcpa .bcpa-menu button.pri{ background:#09131F; color:#fff; flex:none; }
+.bcpa-nm{ display:flex; gap:8px; margin-bottom:10px; }
+.bcpa-nm input{ flex:1; min-width:0; min-height:48px; box-sizing:border-box; padding:0 14px; border:1.5px solid #8B95A1; border-radius:14px; background:#fff; color:#09131F; font:600 calc(17px * var(--tsf,1))/1.4 "Pretendard Variable",Pretendard,sans-serif; }
+.bcpa-msg{ position:absolute; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); max-width:calc(100% - 32px); box-sizing:border-box; margin:0; padding:12px 18px; border-radius:14px; background:#09131F; color:#fff; font-size:calc(16px * var(--tsf,1)); line-height:1.45; font-weight:600; visibility:hidden; }
+.bcpa-msg.on{ visibility:visible; }
+
+/* 휴대폰 가로·넓은 화면: 왼쪽 견줘 듣기, 오른쪽 목록 */
+@media (min-width:700px){
+  .bcpa header,.bcpa-body{ max-width:1080px; }
+  .bcpa-body:not(.one){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:20px; align-items:start; }
+  .bcpa-cmp{ position:sticky; top:0; }
+}
+@media (orientation:landscape) and (max-height:560px){
+  .bcpa header{ padding-top:env(safe-area-inset-top,0px); padding-bottom:0; }
+  .bcpa h2{ margin:4px 0 8px; }
+  .bcpa .bcpa-tile{ padding:10px 12px; }
+}
+/* 아주 좁은 폰: 그림만(‘사용법’이 윗줄 제자리에 그대로 있게) */
+@media (max-width:355px){ #view-voice .bcpa-pill{ width:44px; padding:0; justify-content:center; } #view-voice .bcpa-pill span{ display:none; } }
+/* 휴대폰 가로: ‘연습’ 바로 옆. 결과가 떠 있으면 윗줄은 제목 자리라 해부도 오른쪽 위에 그림만 */
+@media (orientation:landscape) and (max-height:560px) and (max-width:1023px){
+  .phone.fb6v #view-voice .back-btn{ grid-row:1; }
+  .phone.fb6v #view-voice .bcpa-pill{ position:static; grid-column:2; grid-row:1; justify-self:start; align-self:start; margin:0 0 4px 79px; order:-2; }
+  .phone.fb6v #view-voice.reviewing .bcpa-pill{ position:relative; top:auto; grid-column:1; justify-self:end; margin:8px 8px 0 0; width:44px; padding:0; justify-content:center; }
+  .phone.fb6v #view-voice.reviewing .bcpa-pill span{ display:none; }
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:740px){ .phone.fb6v #view-voice .bcpa-pill{ width:44px; padding:0; justify-content:center; margin-left:75px; } .phone.fb6v #view-voice .bcpa-pill span{ display:none; } .phone.fb6v #view-voice.reviewing .bcpa-pill{ margin-left:0; } }
+@media (orientation:landscape) and (max-height:560px) and (min-width:560px) and (max-width:699px){
+  .bcpa-body:not(.one){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:14px; align-items:start; }
+}
+
+</style><!-- 12-27: 지난 녹음 다시 듣기 -->
+<link rel="bc-worker" href="js/bc-an-worker.js?v=89h" />
+<link rel="bc-worker" href="js/bc-cap-worklet.js?v=89h" />
 <!-- bc-worker: js 안에서 따로 부르는 파일. 브라우저는 안 읽고, 배포 묶음·오프라인 저장(sw.js)·검사가 이 줄을 봄 -->
-      <script src="js/engine.js?v=89g"></script>
-    <script src="js/parts.js?v=89g"></script>
-    <script src="js/voice.js?v=89g"></script>
-    <script src="js/choir-sound.js?v=89g"></script>
-    <script src="js/soundkit.js?v=89g"></script>
-    <script src="js/ear.js?v=89g"></script>
-    <script src="js/xrayfig.js?v=89g"></script>
-    <script src="js/bc-seg.js?v=89g"></script><!-- bc-65: 녹음 구간 묶기 -->
-    <script src="js/v3wire.js?v=89g"></script>
-    <script src="js/v13audiofix.js?v=89g"></script>
-    <script src="js/v3more.js?v=89g"></script>
-    <script src="js/v3prep.js?v=89g"></script>
-    <script src="js/v3final.js?v=89g"></script>
-    <script src="js/v3vib.js?v=89g"></script>
-    <script src="js/v3drills.js?v=89g"></script>
-    <script src="js/v13tts.js?v=89g"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
-    <script src="js/v3breath.js?v=89g"></script>
-    <script src="js/v3score.js?v=89g"></script>
-    <script src="js/v3karaoke.js?v=89g"></script>
-    <script src="js/feature-keys.js?v=89g"></script>
-    <script src="js/feature-streak.js?v=89g"></script>
-    <script src="js/feature-share.js?v=89g"></script>
-    <script src="js/v3singsync.js?v=89g"></script>
-    <script src="js/v3singers.js?v=89g"></script>
-    <script src="js/v3install.js?v=89g"></script>
-    <script src="js/v3guard.js?v=89g"></script>
-    <script src="js/v13.js?v=89g"></script>
-    <script src="js/v13headfig.js?v=89g"></script>
-    <script src="js/v13label.js?v=89g"></script>
-    <script src="js/v13les.js?v=89g"></script>
-    <script src="js/v13res.js?v=89g"></script>
-    <script src="js/v13today.js?v=89g"></script>
-    <script src="js/v13larynx.js?v=89g"></script>
-    <script src="js/v13replay.js?v=89g"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
-    <script src="js/v13close.js?v=89g"></script>
-    <script src="js/v13warm.js?v=89g"></script>
-    <script src="js/v13onboard.js?v=89g"></script>
-    <script src="js/bc-char.js?v=89g"></script>
-    <script src="js/bc-ux.js?v=89g"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
-    <script src="js/bc-prep.js?v=89g"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
-    <script src="js/bc-nav.js?v=89g"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
-    <script src="js/bc-jaw.js?v=89g"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
-    <script src="js/bc-card.js?v=89g"></script><!-- 12-23: 고르기 카드 그림 -->
-    <script src="js/bc-practut.js?v=89g"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
+      <script src="js/engine.js?v=89h"></script>
+    <script src="js/parts.js?v=89h"></script>
+    <script src="js/voice.js?v=89h"></script>
+    <script src="js/choir-sound.js?v=89h"></script>
+    <script src="js/soundkit.js?v=89h"></script>
+    <script src="js/ear.js?v=89h"></script>
+    <script src="js/xrayfig.js?v=89h"></script>
+    <script src="js/bc-seg.js?v=89h"></script><!-- bc-65: 녹음 구간 묶기 -->
+    <script src="js/v3wire.js?v=89h"></script>
+    <script src="js/v13audiofix.js?v=89h"></script>
+    <script src="js/v3more.js?v=89h"></script>
+    <script src="js/v3prep.js?v=89h"></script>
+    <script src="js/v3final.js?v=89h"></script>
+    <script src="js/v3vib.js?v=89h"></script>
+    <script src="js/v3drills.js?v=89h"></script>
+    <script src="js/v13tts.js?v=89h"></script><!-- 12-13: 안내 목소리 — 미리 만든 남/여 목소리(Qwen3-TTS) 먼저, 없으면 기기 음성 -->
+    <script src="js/v3breath.js?v=89h"></script>
+    <script src="js/v3score.js?v=89h"></script>
+    <script src="js/v3karaoke.js?v=89h"></script>
+    <script src="js/feature-keys.js?v=89h"></script>
+    <script src="js/feature-streak.js?v=89h"></script>
+    <script src="js/feature-share.js?v=89h"></script>
+    <script src="js/v3singsync.js?v=89h"></script>
+    <script src="js/v3singers.js?v=89h"></script>
+    <script src="js/v3install.js?v=89h"></script>
+    <script src="js/v3guard.js?v=89h"></script>
+    <script src="js/v13.js?v=89h"></script>
+    <script src="js/v13headfig.js?v=89h"></script>
+    <script src="js/v13label.js?v=89h"></script>
+    <script src="js/v13les.js?v=89h"></script>
+    <script src="js/v13res.js?v=89h"></script>
+    <script src="js/v13today.js?v=89h"></script>
+    <script src="js/v13larynx.js?v=89h"></script>
+    <script src="js/v13replay.js?v=89h"></script><!-- 12-13: 내 녹음 다시 듣기 소리 키우기(정규화+리미터) -->
+    <script src="js/v13close.js?v=89h"></script>
+    <script src="js/v13warm.js?v=89h"></script>
+    <script src="js/v13onboard.js?v=89h"></script>
+    <script src="js/bc-char.js?v=89h"></script>
+    <script src="js/bc-ux.js?v=89h"></script><!-- 12-13: 첫 화면 성별→소리 진단→파트(→음역 테스트) -->
+    <script src="js/bc-prep.js?v=89h"></script><!-- bc-58: 준비 탭 목록 → 상세(소리·동작 한 시간표) -->
+    <script src="js/bc-nav.js?v=89h"></script><!-- bc-58: 기기 뒤로가기 · 설정 묶음 목록 -->
+    <script src="js/bc-jaw.js?v=89h"></script><!-- bc-59: 턱 열기 설명(캐릭터 확대 5장면) -->
+    <script src="js/bc-card.js?v=89h"></script><!-- 12-23: 고르기 카드 그림 -->
+    <script src="js/bc-songre.js?v=89h"></script><!-- bc-72: 악보 보며 부른 노래 다시 듣기 -->
+    <script src="js/bc-past.js?v=89h"></script><!-- 12-27: 지난 녹음 다시 듣기 -->
+    <script src="js/bc-count.js?v=89h"></script><!-- 12-31: 이용자 수 세기(개발자만 봄, 이름을 넣기 전에는 꺼짐) -->
+    <script src="js/bc-practut.js?v=89h"></script><!-- bc-60(사용자): 연습 기능 화면마다 사용법 안내 + 왼쪽 아래 다시 보기 -->
     <script>/* 총괄 12-11: 새로 배포하면 바로 새 화면 — 오프라인 파일을 늘 새로 확인하고, 바뀌면 한 번만 새로 고침 */if('serviceWorker' in navigator&&location.protocol==='https:'){var _swHad=!!navigator.serviceWorker.controller,_swDone=false,_swTouch=false;/* bc-67: 이미 앱을 누른 뒤면 새로 고치지 않음(녹음·연습이 날아가지 않게) — 새 판은 다음에 열 때 */window.addEventListener('pointerdown',function(){_swTouch=true;},{capture:true,once:true,passive:true});navigator.serviceWorker.addEventListener('controllerchange',function(){var ua=navigator.userActivation;if(ua?ua.hasBeenActive:_swTouch)return;if(_swHad&&!_swDone){_swDone=true;location.reload();}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update();}).catch(function(){});}</script>
 </body>
 </html>

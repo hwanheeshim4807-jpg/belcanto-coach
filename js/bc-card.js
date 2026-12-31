@@ -52,7 +52,7 @@ function fitOne(list){
   if (t && t.offsetParent !== null || t && getComputedStyle(t).position === 'fixed'){ r = t.getBoundingClientRect(); if (r.height > 0 && r.top > innerHeight * 0.5 && r.width > innerWidth * 0.5) bottom = r.top; }
   if (c && (r = c.getBoundingClientRect()).height > 0 && r.top > innerHeight * 0.4 && getComputedStyle(c).visibility !== 'hidden' && c.getClientRects().length) bottom = Math.min(bottom, r.top);
   var cs = getComputedStyle(list), cols = (cs.gridTemplateColumns || '').split(' ').length || 1, gap = parseFloat(cs.rowGap) || 12, n = 0;
-  each(list, function(e){ if (e.offsetParent) n += Math.min(cols, Math.round(e.getBoundingClientRect().width / ((list.clientWidth - gap * (cols - 1)) / cols)) || 1); });
+  each(list, function(e){ if (e.offsetParent) n += Math.min(cols, Math.round((e.getBoundingClientRect().width + gap) / ((list.clientWidth + gap) / cols)) || 1)/* bc-72: 여러 칸 카드는 사이 간격까지 셈 */; });
   var rows = Math.ceil(n / cols), h = Math.floor(bottom - top - 16), min = rows * 104 + (rows - 1) * gap, max = rows * 440 + (rows - 1) * gap;
   list.style.height = Math.max(min, Math.min(h, max)) + 'px'; list.setAttribute('data-bcfit', '1');
 }

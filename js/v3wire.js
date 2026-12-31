@@ -634,6 +634,13 @@ window.finishSinging=function(){
     if(unk){setQuality('none','판정 모름','녹음은 다시 들을 수 있어요',false);voiceSay('소리를 또렷하게 잡지 못해 판정은 모름이에요. 확인 시작하기로 녹음을 들어 보세요. 다음엔 휴대폰을 입 가까이 두고, 한 음을 길게 불러 보세요.');return;}
     var G={good:0,warn:0,bad:0,none:0};voiceSegments.forEach(function(x){G[x.q]=(G[x.q]||0)+1;});voiceSay('수고했어요. 좋은 소리 '+G.good+'곳, 애매한 소리 '+G.warn+'곳, 나쁜 소리 '+G.bad+'곳이에요.');
   },function(){fail('녹음을 나누지 못했어요. 다시 불러 주세요.');});});};
+/* 12-27(사용자): 지난 녹음을 결과 화면 그대로 다시 엶 — 저장해 둔 구간을 쓰고 다시 판정하지 않음(연습 기록에도 더하지 않음). bc-past.js가 부름 */
+window.bcOpenTake=function(take,when){if(!take||!take.data||!take.data.length)return false;
+  if(current!=='voice')show('voice');window.stopVoice();
+  var seg=take.segs||[];V3.real=true;V3.take=take;V3.cnt={good:0,warn:0,bad:0};
+  V3.segs=seg.length?seg.map(toDesignSeg):[{from:0,to:Math.round(take.dur*10)/10,q:'none',hz:'none',f0:null,title:'판정 모름',desc:'소리를 또렷하게 잡지 못했어요. 녹음은 다시 들을 수 있어요.'}];
+  voiceStart=Date.now()-take.dur*1000;_dFinishSinging();vrPaint();try{$('voiceReview').scrollTop=0;}catch(e){}
+  setQuality('none',when||'지난 녹음','지난 녹음이에요',false);voiceSay('지난 녹음이에요. 그때 소리를 색깔별로 다시 들어 봐요.');return true;};
 window.buildSegments=function(el){return V3.real&&V3.segs?V3.segs.map(function(g){return Object.assign({},g);})/* bc-65: 묶기는 bc-seg.js가 이미 함(mergeSegments는 이유 표시를 버림) */:_dBuildSegments.apply(this,arguments);};/* 같은 색이 이어지면 하나로(디자인 mergeSegments) */
 /* bc-65: 쭉 듣기는 다음 구간 시작까지를 한 구간으로(사이 숨도 그대로 이어 들림), 나머지는 앞 0.15초·뒤 0.25초를 더 들려줌 */
 var RV_PRE=0.15,RV_POST=0.25;
@@ -1394,13 +1401,13 @@ document.querySelectorAll('#volSeg [data-vol]').forEach(function(b){if(b.getAttr
 
       if(window.Notification&&Notification.permission==='granted'){/* bc-65: 안드로이드 크롬은 서비스 워커로만 알림을 띄움. 띄운 뒤에만 '오늘 울림'으로 적음 */
         var nb={body:'연습할 시간이에요. '+((window.BCToday&&BCToday.next)?BCToday.next().t+'부터 시작해요.':'오늘 세션부터 시작해요.'),tag:'bc3-remind'},
-          plain=function(){try{new Notification('벨칸토 코치',nb);LS.set(key,true);}catch(e){}};
-        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.active&&r.showNotification)return r.showNotification('벨칸토 코치',nb).then(function(){LS.set(key,true);});plain();}).catch(plain);else plain();}/* 고침 재리뷰 design1 */}},30000);})();
+          plain=function(){try{new Notification('Cantate',nb);LS.set(key,true);}catch(e){}};
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.active&&r.showNotification)return r.showNotification('Cantate',nb).then(function(){LS.set(key,true);});plain();}).catch(plain);else plain();}/* 고침 재리뷰 design1 */}},30000);})();
 /* 연습 기록 초기화 — 이 앱(v3) 기록만 지움 */
 /* 고침 12-11 재리뷰: 확인 창의 '지우기'를 누른 뒤에만 지움(v3.html 확인 콜백이 부름) */window.BCResetAll=function(){var ks=[];try{ks=Object.keys(localStorage);}catch(e){}/* bc-68: 저장소가 막힌 브라우저 */ks.filter(function(k){return k==='bc3_log'||k==='bc3_neck'||k==='bc3_warm'||k==='bc3_warmlog'||k==='bc3_br_fb'||k.indexOf('bc3_checks_')===0||/* bc-68: 몸 풀기·숨 재기·오늘 체크도 */k.indexOf('bc3_habits')===0||k.indexOf('bc3_reminded_')===0||k==='bc_ear2';}).forEach(function(k){localStorage.removeItem(k);});if(window.BCGuard&&BCGuard.wipe){try{BCGuard.wipe();}catch(e){}}renderMe();try{if(window.BCStreak&&BCStreak.update)BCStreak.update();}catch(e){}};/* 더함 12-11: 사용자 결정 — 초기화 때 내 녹음도 지움 */
 /* 앱 정보 */
-(function(){var rows=document.querySelectorAll('#view-me .set-row');rows.forEach(function(r){var st=r.querySelector('.st');if(st&&st.textContent==='앱 정보'){var sd=r.querySelector('.sd');sd.textContent='벨칸토 코치 · 눌러서 자세히 봐요';/* 고침 재리뷰 D4: 음원·파일 형식 표기는 앱 정보 안으로 */
-  r.setAttribute('role','button');r.tabIndex=0;r.style.cursor='pointer';var openInfo=function(){if(typeof openSheet==='function')openSheet('앱 정보','벨칸토 코치 · 버전 1.0.0\n피아노 소리: Salamander Grand Piano (Alexander Holm, CC-BY 3.0)\n내 악보 파일: MusicXML(.musicxml · .xml)\n소리 판정은 참고용이에요.','','닫기',function(){});};
+(function(){var rows=document.querySelectorAll('#view-me .set-row');rows.forEach(function(r){var st=r.querySelector('.st');if(st&&st.textContent==='앱 정보'){var sd=r.querySelector('.sd');sd.textContent='Cantate · 눌러서 자세히 봐요';/* 고침 재리뷰 D4: 음원·파일 형식 표기는 앱 정보 안으로 */
+  r.setAttribute('role','button');r.tabIndex=0;r.style.cursor='pointer';var openInfo=function(){if(typeof openSheet==='function')openSheet('앱 정보','Cantate · 버전 1.0.0\n피아노 소리: Salamander Grand Piano (Alexander Holm, CC-BY 3.0)\n내 악보 파일: MusicXML(.musicxml · .xml)\n소리 판정은 참고용이에요.','','닫기',function(){});};
   r.addEventListener('click',openInfo);r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openInfo();}});}});})();
 
 /* 진동: 사람이 한 번도 누르지 않았으면 부르지 않음(브라우저가 막고 콘솔 오류를 냄) */

@@ -84,6 +84,9 @@ function sumFrames(fr,voice,mid){var opt={mode:'take',targetMidi:mid,voice:voice
   var pr=window.bcPressed?bcPressed(d.F,!!V.female,s.midi,mid==null,s.f0,voice,s.alpha):hard.indexOf('throat')>=0,pg=d.F.some(function(f){return (f.key==='pressed'||f.key==='pressGuard')&&f.level!=='good'&&!f.hold;});
   var k=(pj==='pressed'||(pr&&pg))?'throat':(pj==='breathy'||has(['breathy','noisy','onsetB']))?'breath':pr?'throat':(vj==='wobble'||vj==='bleat'||has(['wobble','bleat']))?'pitch':'good';
   return{kind:k,s:s};}
+/* 12-27 지난 녹음: 고칠 구간에 적힌 문제 이름마다 몇 곳인지 */
+function issOf(segs){var o={};(segs||[]).forEach(function(g){if(g.q==='good')return;(g.marks||[]).forEach(function(m){o[m.name]=(o[m.name]||0)+1;});});return o;}
+function takesChanged(){try{window.dispatchEvent(new Event('bc-takes'));}catch(e){}}
 var BCTake={
   /* 녹음 시작: v3wire 마이크가 켜져 있으면 그 소리를 같이 받고, 아니면 직접 켬 */
   start:async function(){if(REC.on)return true;var c=ctx(),src;
@@ -126,8 +129,14 @@ var BCTake={
   save:async function(take){var sr=24000,k=take.sr/sr,n=Math.floor(take.data.length/k),pcm=new Int16Array(n);for(var i=0;i<n;i++){var v=take.data[Math.floor(i*k)];pcm[i]=Math.max(-32767,Math.min(32767,v*32767));}
     var db=await this.db(),rec={id:take.id,t:take.t,dur:take.dur,sr:sr,pcm:pcm.buffer,segs:take.segs||null,title:take.title||null};
     await new Promise(function(ok,no){var tx=db.transaction('takes','readwrite');tx.objectStore('takes').put(rec);tx.oncomplete=ok;tx.onerror=function(){no(tx.error);};});
-    var L=await this.list();if(L.length>20)for(var j=20;j<L.length;j++)await this.remove(L[j].id);return rec.id;},
-  list:async function(){var db=await this.db();return new Promise(function(ok){var out=[],tx=db.transaction('takes'),c=tx.objectStore('takes').openCursor();c.onsuccess=function(){var r=c.result;if(r){var v=r.value;out.push({id:v.id,t:v.t,dur:v.dur,title:v.title,count:v.segs?BCTake.groups(v.segs).count:null});r.continue();}else ok(out.sort(function(a,b){return b.t-a.t;}));};});},
+    await this.prune();return rec.id;},
+  /* 12-27 지난 녹음: 남기는 규칙은 여기 한 곳(잠가 넣는 v3guard save도 이것을 부름) — 최근 20개 + '보관'한 것 + 목소리가 잡힌 맨 처음 것(처음과 지금을 견줘 듣게) */
+  prune:async function(){var L=await this.list(),v=L.filter(function(x){return x.bars.length;}),first=v.length?v[v.length-1].id:null,n=0;
+    for(var j=0;j<L.length;j++){if(L[j].keep||L[j].id===first)continue;if(++n>20)await this.remove(L[j].id);}takesChanged();},
+  /* 이름·보관 표시만 고침(소리는 그대로). 읽고 쓰기를 한 거래 안에서 */
+  mark:async function(id,p){var db=await this.db();return new Promise(function(ok,no){var tx=db.transaction('takes','readwrite'),st=tx.objectStore('takes'),q=st.get(id),hit=false;q.onsuccess=function(){var v=q.result;if(!v)return;hit=true;if('title' in p)v.title=p.title||null;if('keep' in p)v.keep=!!p.keep;st.put(v);};tx.oncomplete=function(){takesChanged();ok(hit);};tx.onerror=tx.onabort=function(){no(tx.error);};});},
+  list:async function(){var db=await this.db();return new Promise(function(ok){var out=[],tx=db.transaction('takes'),c=tx.objectStore('takes').openCursor();c.onsuccess=function(){var r=c.result;if(r){var v=r.value;out.push({id:v.id,t:v.t,dur:v.dur,title:v.title,keep:!!v.keep,count:v.segs?BCTake.groups(v.segs).count:null,
+    bars:(v.segs||[]).map(function(g){return[g.a,g.b,g.q];}),iss:issOf(v.segs)});r.continue();}else ok(out.sort(function(a,b){return b.t-a.t;}));};});},
   load:async function(id){var db=await this.db();var v=await new Promise(function(ok){var r=db.transaction('takes').objectStore('takes').get(id);r.onsuccess=function(){ok(r.result);};});if(!v)return null;
     var p=new Int16Array(v.pcm),d=new Float32Array(p.length);for(var i=0;i<p.length;i++)d[i]=p[i]/32767;return{id:v.id,t:v.t,sr:v.sr,data:d,dur:v.dur,segs:v.segs,title:v.title};},
   remove:async function(id){var db=await this.db();return new Promise(function(ok){var tx=db.transaction('takes','readwrite');tx.objectStore('takes').delete(id);tx.oncomplete=ok;});},
