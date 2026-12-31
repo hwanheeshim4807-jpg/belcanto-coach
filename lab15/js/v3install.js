@@ -81,7 +81,7 @@ function escapeInApp(){
 function installGuide(){
   if(standalone()){sheet('이미 앱으로 쓰고 있어요','홈 화면 아이콘으로 열면 돼요.',null,[['닫기','main',close]]);return;}
   if(inApp){inAppGuide();return;}
-  if(deferred){var e=deferred;sheet('벨칸토 코치를 앱으로 설치해요','홈 화면 아이콘으로 바로 열고, 주소창 없이 크게 써요. 무료예요.',null,
+  if(deferred){var e=deferred;sheet('Cantate를 앱으로 설치해요','홈 화면 아이콘으로 바로 열고, 주소창 없이 크게 써요. 무료예요.',null,
       [['설치하기','main',function(){close();e.prompt();(e.userChoice||Promise.resolve({})).then(function(r){if(r&&r.outcome==='accepted')LSset('bc3_installed','1');deferred=null;});}]].concat(isAndroid?[['갤럭시 앱 파일로 받기','sub',apkGo]]:[]).concat([['나중에','sub',later]]));return;}
   if(isIOS){
     if(isIOSSafari)sheet('홈 화면에 앱으로 넣어요','아이폰은 사파리에서 세 번만 누르면 돼요. 그다음부터 홈 화면 아이콘으로 열어요.',

@@ -1,5 +1,5 @@
-벨칸토 코치 (Belcanto Coach)
-Copyright (c) 2026 벨칸토 코치. All rights reserved.
+Cantate (칸타테, 옛 이름: 벨칸토 코치 Belcanto Coach)
+Copyright (c) 2026 Cantate. All rights reserved.
 
 이 앱의 화면, 그림, 글, 프로그램 코드는 저작권자의 것입니다.
 저작권자의 글로 된 허락 없이 복제, 수정, 다시 배포, 다른 사이트에 올리기, 판매를 할 수 없습니다.

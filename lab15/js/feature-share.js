@@ -26,7 +26,7 @@ function noScore(){
   return !ev||ev.indexOf('모름')>=0||ev.indexOf('거의 잡히지')>=0||ev.indexOf('재지 않았')>=0;/* 고침 12차 #10: 마이크 없이 부른 결과는 나눌 점수가 없음 */
 }
 function buildText(){
-  var lines=['벨칸토 코치'],sub=txt('krResSub'),ev=txt('krEval'),ev2=txt('krEval2');
+  var lines=['Cantate'],sub=txt('krResSub'),ev=txt('krEval'),ev2=txt('krEval2');
   if(sub)lines.push(sub);
   if(ev)lines.push(ev);
   if(ev2)lines.push(ev2);
@@ -49,7 +49,7 @@ function share(){
   if(noScore())return;
   var text=buildText();
   if(navigator.share){
-    navigator.share({title:'벨칸토 코치',text:text}).catch(function(er){
+    navigator.share({title:'Cantate',text:text}).catch(function(er){
       if(er&&er.name==='AbortError')return; /* 사용자가 공유 시트를 닫은 거예요. 오류가 아니에요. */
       fallbackCopy(text,btn);
     });

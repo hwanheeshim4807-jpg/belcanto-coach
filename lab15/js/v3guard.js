@@ -19,7 +19,7 @@ var OFFICIAL_URL='https://hwanheeshim4807-jpg.github.io/belcanto-coach/';
 /* 시험·미리 보기 주소(안내 줄을 띄우지 않음). 아티팩트 미리 보기 주소가 다르면 여기에 더해요. */
 var PREVIEW_HOSTS=/^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost|.*\.claude\.ai|claude\.ai|.*\.claudeusercontent\.com|.*\.anthropic\.com)$/;
 var NET_ALLOW=['https://api.anthropic.com'];
-var OWNER='벨칸토 코치';
+var OWNER='Cantate';
 var host=location.hostname||'';
 var isOfficial=OFFICIAL_HOSTS.indexOf(host)>=0;
 var isPreview=!host||location.protocol==='file:'||PREVIEW_HOSTS.test(host);
@@ -36,7 +36,7 @@ function frameBlock(){
     while(b.firstChild)b.removeChild(b.firstChild);
     var box=document.createElement('div');
     box.setAttribute('style','position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#fff;color:#191F28;font-family:Pretendard Variable,Pretendard,sans-serif;text-align:center;z-index:2147483647');
-    var p=document.createElement('p');p.setAttribute('style','margin:0;font-size:17px;font-weight:600;line-height:1.5');p.textContent='벨칸토 코치는 다른 사이트 안에서 열리지 않아요.';
+    var p=document.createElement('p');p.setAttribute('style','margin:0;font-size:17px;font-weight:600;line-height:1.5');p.textContent='Cantate는 다른 사이트 안에서 열리지 않아요.';
     var a=document.createElement('a');a.href=OFFICIAL_URL;a.target='_blank';a.rel='noopener';a.textContent='새 창에서 열기';
     a.setAttribute('style','display:inline-block;padding:13px 22px;border-radius:14px;background:#09131F;color:#fff;font-size:16px;font-weight:700;text-decoration:none');
     box.appendChild(p);box.appendChild(a);b.appendChild(box);
@@ -59,7 +59,7 @@ function noteBlock(kind,u){var s='';try{s=new URL(String(u),location.href).origi
   if(typeof oFetch==='function'&&!oFetch._bcg){
     var f=function(input,init){
       var u=(input&&typeof input==='object'&&'url' in input)?input.url:input;
-      if(!netOk(u)){noteBlock('fetch',u);return Promise.reject(new TypeError('벨칸토 코치: 허락하지 않은 주소라서 보내지 않았어요'));}
+      if(!netOk(u)){noteBlock('fetch',u);return Promise.reject(new TypeError('Cantate: 허락하지 않은 주소라서 보내지 않았어요'));}
       return oFetch.apply(this,arguments);
     };
     f._bcg=true;window.fetch=f;
@@ -67,7 +67,7 @@ function noteBlock(kind,u){var s='';try{s=new URL(String(u),location.href).origi
   var X=window.XMLHttpRequest;
   if(X&&X.prototype&&!X.prototype.open._bcg){
     var oOpen=X.prototype.open;
-    var xo=function(m,u){if(!netOk(u)){noteBlock('xhr',u);throw new Error('벨칸토 코치: 허락하지 않은 주소라서 보내지 않았어요');}return oOpen.apply(this,arguments);};
+    var xo=function(m,u){if(!netOk(u)){noteBlock('xhr',u);throw new Error('Cantate: 허락하지 않은 주소라서 보내지 않았어요');}return oOpen.apply(this,arguments);};
     xo._bcg=true;X.prototype.open=xo;
   }
   if(navigator.sendBeacon&&!navigator.sendBeacon._bcg){
@@ -77,7 +77,7 @@ function noteBlock(kind,u){var s='';try{s=new URL(String(u),location.href).origi
   }
   var W=window.WebSocket;
   if(W&&!W._bcg){
-    var ws=function(u,p){noteBlock('ws',u);throw new Error('벨칸토 코치: 이 앱은 실시간 연결을 쓰지 않아요');};
+    var ws=function(u,p){noteBlock('ws',u);throw new Error('Cantate: 이 앱은 실시간 연결을 쓰지 않아요');};
     ws._bcg=true;ws.prototype=W.prototype;try{window.WebSocket=ws;}catch(e){}
   }
 })();
