@@ -1,22 +1,10 @@
-/* 벨칸토 코치 v3 — 지킴이(v3guard.js, 2026-12-11)
-   하는 일 네 가지. 화면 디자인·기존 함수는 그대로 두고 감싸기만 해요.
-   1) 내 녹음 잠그기: BCTake.save/load를 감싸서 녹음(PCM)을 AES-GCM 256으로 잠가 IndexedDB에 넣어요.
-      열쇠는 이 기기 안(IndexedDB 'bc3k')에만 있고, 꺼낼 수 없는(non-extractable) 열쇠예요.
-      전에 잠그지 않고 넣어 둔 녹음은 앱을 열 때 한 번 잠가요.
-      WebCrypto를 못 쓰는 곳(http 주소 등)에서는 예전 방식 그대로 동작해요(기능이 먼저).
-   2) 내 녹음 지우기: 나 탭 설정에 '내 녹음' 줄을 넣어요. 지우면 녹음과 열쇠를 함께 없애요.
-      창구: BCGuard.count() · BCGuard.wipe() · BCGuard.status()
-   3) 밖으로 보내기 막기: fetch·XHR·sendBeacon·WebSocket이 갈 수 있는 곳을 이 사이트와 api.anthropic.com(악보 읽기)으로 묶어요.
-      (v3.html의 CSP가 첫째 줄, 이 파일이 둘째 줄이에요.)
-   4) 다른 사이트 안에 넣어 쓰기 막기(공식 주소에서만) + 공식 주소가 아닌 곳에서 열리면 작은 안내 줄.
-      우회할 수 있어요(이 파일을 빼면 됨). 막는 것이 아니라 알리는 용도예요.
-   필요: v3more.js(BCTake) 뒤에 불러오기. v3.html에서는 맨 마지막 <script src> 줄로 넣으면 돼요.
-   규칙: 일반 <script>, var/function만. */
+
+
 (function(){
 'use strict';
 var OFFICIAL_HOSTS=['hwanheeshim4807-jpg.github.io'];
 var OFFICIAL_URL='https://hwanheeshim4807-jpg.github.io/belcanto-coach/';
-/* 시험·미리 보기 주소(안내 줄을 띄우지 않음). 아티팩트 미리 보기 주소가 다르면 여기에 더해요. */
+ 
 var PREVIEW_HOSTS=/^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost|.*\.claude\.ai|claude\.ai|.*\.claudeusercontent\.com|.*\.anthropic\.com)$/;
 var NET_ALLOW=['https://api.anthropic.com'];
 var OWNER='Cantate';
@@ -25,7 +13,7 @@ var isOfficial=OFFICIAL_HOSTS.indexOf(host)>=0;
 var isPreview=!host||location.protocol==='file:'||PREVIEW_HOSTS.test(host);
 var G={v:1,official:isOfficial,blocked:[],sealed:false};
 
-/* ───────── 4) 다른 사이트 안에 넣어 쓰기 막기 ───────── */
+ 
 function framed(){try{return window.top!==window.self;}catch(e){return true;}}
 function sameParent(){try{return window.parent.location.origin===location.origin;}catch(e){return false;}}
 function frameBlock(){
@@ -46,7 +34,7 @@ function frameBlock(){
 }
 if(frameBlock()){window.BCGuard=G;return;}
 
-/* ───────── 3) 밖으로 보내기 막기 ───────── */
+ 
 function netOk(u){
   var x;try{x=new URL(String(u),location.href);}catch(e){return false;}
   if(x.protocol==='blob:'||x.protocol==='data:'||x.protocol==='about:')return true;
@@ -82,12 +70,12 @@ function noteBlock(kind,u){var s='';try{s=new URL(String(u),location.href).origi
   }
 })();
 
-/* ───────── 1) 내 녹음 잠그기 ───────── */
+ 
 var subtle=(window.crypto&&window.crypto.subtle&&window.isSecureContext!==false)?window.crypto.subtle:null;
 var KDB='bc3k',KSTORE='k',KID='takes',keyP=null;
 function kdb(){return new Promise(function(ok,no){var r;try{r=indexedDB.open(KDB,1);}catch(e){no(e);return;}
   r.onupgradeneeded=function(){r.result.createObjectStore(KSTORE);};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};r.onblocked=function(){no(new Error('blocked'));};});}
-/* 열쇠: 있으면 그것, 없으면 새로 만들어 한 거래 안에서 넣어요(탭 두 개가 동시에 만들어도 하나만 남음) */
+ 
 function getKey(){
   if(keyP)return keyP;
   if(!subtle||!window.indexedDB)return Promise.reject(new Error('nocrypto'));
@@ -111,12 +99,15 @@ function tput(db,rec){return new Promise(function(ok,no){var tx=db.transaction('
 function tget(db,id){return new Promise(function(ok,no){var q=db.transaction('takes').objectStore('takes').get(id);q.onsuccess=function(){ok(q.result||null);};q.onerror=function(){no(q.error);};});}
 function tall(db){return new Promise(function(ok,no){var out=[],c=db.transaction('takes').objectStore('takes').openCursor();
   c.onsuccess=function(){var r=c.result;if(r){out.push(r.value);r.continue();}else ok(out);};c.onerror=function(){no(c.error);};});}
-/* 예전에 잠그지 않고 넣은 녹음을 잠가요 */
+ 
+function tplain(db){return new Promise(function(ok,no){var out=[],c=db.transaction('takes').objectStore('takes').openCursor();
+  c.onsuccess=function(){var r=c.result;if(r){if(r.value&&r.value.pcm&&!r.value.enc)out.push(r.value.id);r.continue();}else ok(out);};c.onerror=function(){no(c.error);};});}
+ 
 function migrate(){
   if(!subtle||!window.BCTake)return Promise.resolve(0);
-  return tdb().then(function(db){return tall(db).then(function(all){
-    var plain=all.filter(function(v){return v&&v.pcm&&!v.enc;}),n=0,p=Promise.resolve();
-    plain.forEach(function(v){p=p.then(function(){return seal(v.pcm).then(function(s){
+  return tdb().then(function(db){return tplain(db).then(function(ids){
+    var n=0,p=Promise.resolve();
+    ids.forEach(function(id){p=p.then(function(){return tget(db,id);}).then(function(v){if(!v||!v.pcm||v.enc)return;return seal(v.pcm).then(function(s){
       var rec={id:v.id,t:v.t,dur:v.dur,sr:v.sr,enc:s.enc,iv:s.iv,gv:1,segs:v.segs||null,title:v.title||null,keep:!!v.keep};
       return tput(db,rec).then(function(){n++;});});});});
     return p.then(function(){return n;});});}).catch(function(){return 0;});
@@ -128,16 +119,15 @@ function wrapTake(){
   T._bcg=true;
   if(!subtle){G.sealed=false;return true;}
   G.sealed=true;
-  /* 저장: 원래 save와 같은 줄이기(24 kHz 16비트) → 잠가서 넣기 → 최근 20개만. 실패하면 원래 방식 */
-  T.save=function(take){
-    var self=this,sr=24000,k=take.sr/sr,n=Math.floor(take.data.length/k),pcm=new Int16Array(n);
-    for(var i=0;i<n;i++){var v=take.data[Math.floor(i*k)];pcm[i]=Math.max(-32767,Math.min(32767,v*32767));}
-    return seal(pcm.buffer).then(function(s){
+   
+  T.save=function(take,o){
+    var self=this,sr=24000,w0=T.wiped;
+    return self.to24(take).then(function(pcm){return seal(pcm.buffer);}).then(function(s){
       var rec={id:take.id,t:take.t,dur:take.dur,sr:sr,enc:s.enc,iv:s.iv,gv:1,segs:take.segs||null,title:take.title||null};
-      return tdb().then(function(db){return tput(db,rec);}).then(function(){return self.prune();/* 남기는 규칙은 v3more.js BCTake.prune 한 곳 */}).then(function(){refresh();return rec.id;});
-    },function(){return oSave.call(self,take).then(function(id){refresh();return id;});});
+      return tdb().then(function(db){if(w0!==T.wiped)return null; return tput(db,rec).then(function(){if(o&&o.hold){try{window.dispatchEvent(new Event('bc-takes'));}catch(e){}return;}return self.prune(); }).then(function(){refresh();return rec.id;});});
+    },function(){if(w0!==T.wiped)return null;return oSave.call(self,take,o).then(function(id){refresh();return id;});});
   };
-  /* 읽기: 잠긴 것은 풀어서, 예전 것은 원래대로 */
+   
   T.load=function(id){
     var self=this;
     return tdb().then(function(db){return tget(db,id);}).then(function(v){
@@ -152,31 +142,32 @@ function wrapTake(){
   return true;
 }
 
-/* ───────── 2) 내 녹음 지우기 ───────── */
+ 
 function count(){
   if(!window.BCTake||!window.indexedDB)return Promise.resolve(0);
   return window.BCTake.list().then(function(L){return L.length;},function(){return 0;});
 }
 function delDb(name){return new Promise(function(ok){var r;try{r=indexedDB.deleteDatabase(name);}catch(e){ok(false);return;}r.onsuccess=function(){ok(true);};r.onerror=function(){ok(false);};r.onblocked=function(){ok(false);};});}
-/* 녹음을 모두 지우고 열쇠도 버려요(열쇠가 없으면 남은 조각도 못 풀어요) */
+ 
 function wipe(){
+  if(window.BCTake)window.BCTake.wiped=(window.BCTake.wiped||0)+1;
   try{if(window.BCTake&&window.BCTake.stop)window.BCTake.stop();}catch(e){}
   var p=window.BCTake?tdb().then(function(db){return new Promise(function(ok){var tx=db.transaction('takes','readwrite');tx.objectStore('takes').clear();tx.oncomplete=function(){ok(true);};tx.onerror=function(){ok(false);};tx.onabort=function(){ok(false);};});},function(){return false;}):Promise.resolve(false);
-  return p.then(function(done){keyP=null;return delDb(KDB).then(function(){refresh();return done;});});
+  return p.then(function(done){if(done){try{if(typeof stopVoice==='function')stopVoice();}catch(e){}} keyP=null;return delDb(KDB).then(function(){refresh();return done;});});
 }
 var rowEl=null,armT=null;
-/* bc-68: 못 지웠으면 못 지웠다고(개수 줄이 덮지 않게 센 다음에 씀) */
+ 
 function wipeSay(ok){var put=function(){var d=document.getElementById('bcgSd');if(d)d.textContent=ok?'녹음을 모두 지웠어요.':'녹음을 지우지 못했어요. 다시 눌러 주세요.';};if(ok)put();else count().then(put,put);}
 function css(){
   if(document.getElementById('bcg-style'))return;
   var s=document.createElement('style');s.id='bcg-style';
   s.textContent='.bcg-note{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5E8EB;color:#191F28;font-family:inherit;font-size:14px;line-height:1.4}'+
     '.bcg-note a{color:#09131F;font-weight:700;text-decoration:none}.bcg-note button{border:0;background:none;color:#6B7280;font:inherit;padding:6px 8px;cursor:pointer}'+
-    '.bcg-copy{margin:24px 4px env(safe-area-inset-bottom,0px);font-size:12px;line-height:1.5;color:#6B7280;text-align:center}'+/* 고침 12차 #12: 12px #6B7280 가운데 · 위 24px · 아래 안전 영역 */
-    /* 고침 12차 #11: 공식 주소 안내 줄 — 맨 위 전체 너비 40px, 화면을 덮지 않고 아래를 밂(흐름 안 + 붙어 있음), 닫기 없음, 누르면 공식 주소로 */
+    '.bcg-copy{margin:24px 4px env(safe-area-inset-bottom,0px);font-size:12px;line-height:1.5;color:#6B7280;text-align:center}'+ 
+     
     '.bcg-top{position:sticky;top:0;z-index:80;display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:calc(40px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;margin:0;background:#FFF3D6;color:#7A5200;font-family:inherit;font-size:13px;line-height:18px;font-weight:600;letter-spacing:-0.02em;text-decoration:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}'+
     '.bcg-top span{display:block;padding:11px 0}.bcg-top:focus-visible{outline:2px solid #7A5200;outline-offset:-2px}'+
-    /* 전체 화면으로 덮는 화면(노래방·첫 설정 끝·시작 화면)도 안내 줄 아래에서 시작(안내 줄을 덮지 않고, 안내 줄도 그 화면 맨 위를 덮지 않음) */
+     
     'html.bcg-unoff .kr-scr,html.bcg-unoff .m-setup,html.bcg-unoff .m-splash{top:var(--bcg-h,40px)}';
   document.head.appendChild(s);
 }
@@ -193,7 +184,7 @@ function buildRow(){
   row.appendChild(box);row.appendChild(btn);
   after.parentNode.insertBefore(row,after.nextSibling);
   rowEl=row;
-  /* 고침 재리뷰 design16: 4초 무장 대신 확인 창(openSheet) — '지우기'를 눌렀을 때만 지움, '취소'는 아무것도 안 함 */
+   
   btn.addEventListener('click',function(e){
     if(typeof window.openSheet==='function'){e.stopImmediatePropagation();if(btn.disabled)return;
       window.openSheet('내 녹음을 지울까요?','이 기기에 있는 내 녹음이 모두 지워져요. 되돌릴 수 없어요.','','지우기',function(){
@@ -206,7 +197,7 @@ function buildRow(){
     clearTimeout(armT);btn.removeAttribute('data-arm');btn.disabled=true;btn.textContent='지우는 중';
     wipe().then(function(ok){btn.disabled=false;btn.textContent='지우기';wipeSay(ok);},function(){btn.disabled=false;btn.textContent='지우기';wipeSay(false);});
   });
-  /* 저작권 표시: 나 탭 맨 아래 한 줄 */
+   
   var sec=document.getElementById('view-me')||row.parentNode;
   if(sec&&!document.getElementById('bcgCopy')){var c=document.createElement('p');c.className='bcg-copy';c.id='bcgCopy';c.textContent='© 2026 '+OWNER+'. 허락 없이 복제하거나 다시 배포할 수 없어요.';sec.appendChild(c);}
 }
@@ -218,11 +209,11 @@ function refresh(){
   });
 }
 
-/* ───────── 4) 공식 주소가 아닌 곳 안내 ───────── */
+ 
 function unofficialNote(){
   if(isOfficial||isPreview)return;
   G.unofficial=true;css();
-  /* 고침 12차 #11: 뮤즈 12차 명세 모양(맨 위 · 닫기 없음 · 누르면 공식 주소). 옛 아래 띠(닫기 있음)는 뺌 */
+   
   if(document.getElementById('bcgTop'))return;
   var bar=document.createElement('a');bar.className='bcg-top';bar.id='bcgTop';bar.href=OFFICIAL_URL;bar.rel='noopener';
   bar.setAttribute('aria-label','공식 주소가 아니에요. 주소창을 확인해 주세요. 누르면 공식 주소로 가요.');
@@ -233,8 +224,34 @@ function unofficialNote(){
   fitH();window.addEventListener('resize',fitH);
 }
 
+ 
+function buildPrivacy(){
+  var v=document.getElementById('view-me');if(!v||document.getElementById('bcPriv'))return;
+  var sc=document.createElement('section');sc.className='me-block';sc.id='bcPriv';
+  var P=function(t){return '<p class="sub" style="margin:0 0 8px;font-size:14px;line-height:1.55;word-break:keep-all">'+t+'</p>';};
+  sc.innerHTML='<p class="label">개인정보</p>'+
+    P('<b>이 기기에만 남아요</b><br>녹음, 연습 기록, 설정, 내가 넣은 악보, API 키')+
+    P('<b>밖으로 나가요</b><br>앱을 연 기록(처음인지, 다른 날 또 왔는지, 홈 화면 앱인지)과 브라우저·기기 종류·나라 → 통계 사이트 GoatCounter<br>글꼴을 받을 때의 접속 정보 → jsDelivr<br>내 API 키로 읽는 악보 사진·PDF → Anthropic<br>‘피드백 보내기’를 열 때 판·파트·기기 종류·화면 방향 → 구글 설문')+
+    '<button type="button" class="link-btn press press-dark" id="bcAllWipe">이 기기에서 모두 지우기</button>'+
+    '<p style="margin:12px 0 0"><a class="link-btn" id="bcCredits" style="text-decoration:none" href="audio/CREDITS.txt" target="_blank" rel="noopener">음원·악보 출처</a></p>';
+  v.insertBefore(sc,document.getElementById('bcCntNote')||document.getElementById('bcgCopy'));
+  document.getElementById('bcAllWipe').addEventListener('click',function(){if(typeof window.openSheet!=='function')return;
+    window.openSheet('이 기기에서 모두 지울까요?','이 앱이 이 기기에 저장한 녹음, 연습 기록, 파트와 설정, 넣은 악보, API 키가 모두 지워져요. 되돌릴 수 없어요.','','모두 지우기',wipeAll,{label:'취소',action:function(){}});});
+}
+ 
+function wipeAll(){
+  if(window.BCTake)window.BCTake.wiped=(window.BCTake.wiped||0)+1;
+  var mine=/^(bc|bc3|f3)_/,off=null;
+  try{var c=JSON.parse(localStorage.getItem('bc_cnt')||'null');if(c&&c.off)off={off:c.off};}catch(e){}
+  var clear=function(){[window.localStorage,window.sessionStorage].forEach(function(s){try{Object.keys(s).forEach(function(k){if(mine.test(k))s.removeItem(k);});}catch(e){}});if(off)try{localStorage.setItem('bc_cnt',JSON.stringify(off));}catch(e){}};
+  var go=function(){clear();location.reload();};
+  try{if(typeof window.stopAll==='function')window.stopAll();}catch(e){}
+  var dbs=['bc3',KDB,'bc_rec','bc_acc','bc_notes'].map(function(n){return new Promise(function(ok){try{var r=indexedDB.deleteDatabase(n);r.onsuccess=r.onerror=r.onblocked=function(){ok();};}catch(e){ok();}});});
+  var done=false,once=function(){if(!done){done=true;go();}};
+  Promise.resolve(window.BCTake?wipe():null).then(null,function(){}).then(function(){return Promise.all(dbs);}).then(once,once);setTimeout(once,2500);
+}
 function init(){
-  wrapTake();buildRow();refresh();unofficialNote();
+  wrapTake();buildRow();refresh();unofficialNote();buildPrivacy();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('pageshow',function(){refresh();});

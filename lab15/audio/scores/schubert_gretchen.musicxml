@@ -73,7 +73,7 @@ Voice</part-name>
 <per-minute>72</per-minute>
 </metronome>
 </direction-type>
-<sound tempo="50"/>
+<sound tempo="108"/>
 </direction>
 <direction placement="above">
 <direction-type>

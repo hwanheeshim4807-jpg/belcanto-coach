@@ -36,11 +36,11 @@
 
 /* ---------- 5·6·10. 녹음 결과 판 ---------- */
 /* 가로줄 = 구절 색 띠(자리는 v3wire.js vrPaint) + 지금 듣는 자리를 가리키는 흰 막대 */
-.phone.fb6v #view-voice.reviewing #voiceCard .vr-track{ height:12px; border-radius:6px; margin-top:12px; overflow:hidden; background:var(--vrseg, rgba(255,255,255,.28)) !important; }
+.phone.fb6v #view-voice.reviewing #voiceCard .vr-track{ height:18px; border-radius:6px; margin-top:12px; overflow:hidden; background:var(--vrseg, rgba(255,255,255,.28)) !important; }
 /* 듣는 자리 막대는 줄 안에서만(옆으로 밀려 문서가 넓어지지 않게). clip을 모르는 옛 브라우저는 위 hidden 그대로 — 막대가 줄 높이만큼만 보임 */
 @supports (overflow:clip){ .phone.fb6v #view-voice.reviewing #voiceCard .vr-track{ overflow-x:clip; overflow-y:visible; } }
 .phone.fb6v #view-voice.reviewing #voiceCard .vr-fill{ position:relative; background:transparent !important; border-radius:0; }
-.phone.fb6v #view-voice.reviewing #voiceCard .vr-fill::before{ content:""; position:absolute; left:-3px; top:-5px; width:6px; height:22px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #09131F; }
+.phone.fb6v #view-voice.reviewing #voiceCard .vr-fill::before{ content:""; position:absolute; left:-3px; top:-4px; width:6px; height:26px; border-radius:3px; background:#fff; box-shadow:0 0 0 2px #09131F; }
 .phone.fb6v #voiceCard .vr-now{ color:rgba(255,255,255,.82) !important; }
 .phone.fb6v #voiceCard .vr-title{ white-space:nowrap; }
 #voiceCard .bcs-row{ margin-top:8px; }

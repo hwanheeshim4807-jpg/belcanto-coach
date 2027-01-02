@@ -172,3 +172,16 @@
 }
 /* bc-68: 낮은 가로 — 악보 확인의 듣기 상자가 악보 카드 윗부분을 덮던 것 */
 @media (orientation:landscape) and (max-height:400px){ .kr-scr .kr-check:has(> .kr-lsn:not([hidden])) > .kr-card:not(.kr-excard){ margin-top:40px !important; } }
+/* bc-73: 안내가 들어오는 움직임(index의 animation)이 끝난 뒤 가운데 맞춤을 지워 ✕에 가리던 것. 예시 띠는 ✕ 자리를 비움 */
+.kr-scr .kr-sing .kr-tip.kr-on{animation:none !important}
+.kr-scr .kr-sing .kr-exbadge{padding-right:52px}
+/* bc-73: 글 대비 — 바탕색은 두고 글자색만(어두운 바탕 #B0B8C1, 밝은 바탕 #09131F) */
+.kr-scr .kr-back,.kr-scr .kr-res .kr-sub,.kr-scr .kr-res .kr-orig,.kr-scr .kr-credit summary,.kr-scr .kr-credit p{color:#B0B8C1 !important}
+.kr-scr[data-q] .kr-sing .kr-sys .kr-mn{fill:#09131F}
+/* bc-73: 작은 단추는 모양은 두고 눌리는 자리만 위아래로 44px */
+.kr-scr .kr-check .kr-exq.old,.kr-scr .kr-lic summary{position:relative}
+.kr-scr .kr-check .kr-exq.old::after,.kr-scr .kr-lic summary::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* bc-73: 결과가 뜰 때 초점을 받는 제목은 테두리 없이 */
+.kr-scr .kr-res .kr-h1:focus{outline:none}
+.kr-scr .kr-sing .kr-lyr .kr-gap{color:#B0B8C1}
+.kr-scr .kr-sing .kr-lic a{color:#fff !important}/* bc-73: 어두운 바탕에서 라이선스·원본 링크가 안 보이던 것 */

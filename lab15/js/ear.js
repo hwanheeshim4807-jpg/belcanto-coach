@@ -1,17 +1,5 @@
-/* 벨칸토 코치 — 소리 구분 연습 세션 BCEar (2026-12-10 소리 준비)
-   화면 없이 돌아가는 문제 내기·채점·적응형 난이도·기록. 새 디자인은 아래 흐름만 화면에 이어 붙이면 된다:
-     const ses=BCEar.start('ab',{voice:'tenor'});      // 세션 시작
-     const q=ses.next();  q.prompt, q.choices[{id,label}], q.play(), q.replay(id)
-     const r=ses.answer(id);  r.ok, r.correct, r.explain, r.hear[{label,play}]   // 맞힘 여부와 다시 듣기
-     ses.done, ses.progress(), ses.summary()            // 끝·진행·결과(종류별 정답률·귀 민감도)
-     BCEar.types(), BCEar.stats(), BCEar.reset()
-   세션 종류:
-     ab       어느 쪽이 좋은 소리? (A/B) — 문제 정도를 맞힐수록 약하게(2번 맞히면 약하게, 1번 틀리면 세게)
-     name     이 소리는 무엇? (좋은 소리·눌림·숨 섞임·워블·염소 떨림·직선음·울림 없음 중 고르기)
-     voice    어느 성부? (소프라노·알토·테너·베이스, hard는 6성부·같은 음높이)
-     pitch    두 피아노 음 중 어느 쪽이 높은가? — 차이를 100 cent에서 5 cent까지 줄여 감
-     interval 두 음 사이 거리(음정) 맞히기
-   필요: soundkit.js(BCSound). 기록은 localStorage 'bc_ear2'. */
+
+
 "use strict";
 (function(){
   if(window.BCEar)return;
@@ -27,14 +15,14 @@
     straight:{name:'직선음(떨림 없음)',short:'직선음',tip:'떨림이 전혀 없이 굳은 소리예요. 합창에서 쓰는 곧은 소리와 비슷하지만 혼자 부를 때는 굳어 들려요.',fix:'후두를 편하게 내려 두고 "우"로 길게 끌면서 숨을 계속 흘려 보세요.'},
     noring:{name:'울림 없는 소리',short:'울림 없음',tip:'곱지만 멀리 뻗지 않아요. 좋은 소리에 있는 "앵" 하는 반짝임이 없어요.',fix:'"응"이나 "냐"로 앞쪽 울림을 찾은 뒤 모음을 열어 보세요.'},
     collapse:{name:'호흡 지지가 무너지는 소리',short:'지지 무너짐',tip:'처음은 괜찮다가 뒤로 갈수록 작아지고 처져요.',fix:'들숨을 옆구리까지 채우고, 내쉴 때 갈비뼈를 천천히 내려 보세요.'}};
-  const GOOD_TIP='성대가 부드럽게 끝까지 닫히고, "앵" 하는 반짝이는 울림과 초당 5~6회의 고른 떨림이 있어요.';
+  const GOOD_TIP='성대가 부드럽게 끝까지 닫히고, "앵" 하는 반짝이는 울림과 1초에 5~7번쯤의 고른 떨림이 있어요.';
   const LEVELS={easy:['pressed','breathy','wobble','bleat'],normal:['pressed','breathy','wobble','bleat','straight'],hard:['pressed','breathy','wobble','bleat','straight','noring']};
   const IV=[[1,'단2도','반음'],[2,'장2도','온음'],[3,'단3도'],[4,'장3도'],[5,'완전4도'],[7,'완전5도'],[9,'장6도'],[12,'옥타브']];
 
-  /* 성부별 문제 낼 음: 그 성부 편한 음역(기본음 ±3) */
+   
   const midiFor=v=>{const V=VOICES[v];return V.def-3+Math.floor(Math.random()*7);};
 
-  /* 2번 맞히면 한 칸 어렵게, 1번 틀리면 한 칸 쉽게(2-down-1-up, 정답률 약 71% 지점에 모임). 뒤집힌 지점들 평균 = 문턱 */
+   
   function stair(start,min,max,factor){return{v:start,min,max,f:factor,run:0,dir:0,rev:[],
     step(ok){const s=this;if(ok){if(++s.run>=2){s.run=0;if(s.dir===1)s.rev.push(s.v);s.dir=-1;s.v=Math.max(s.min,s.v*s.f);}}
       else{s.run=0;if(s.dir===-1)s.rev.push(s.v);s.dir=1;s.v=Math.min(s.max,s.v/s.f);}},
@@ -69,7 +57,7 @@
           play:()=>play(p),replay:()=>play(p),explain:()=>k==='good'?`좋은 소리였어요 — ${GOOD_TIP}`:`${FAULT[k].name}였어요 — ${FAULT[k].tip} 고치는 법: ${FAULT[k].fix}`,
           hear:[{label:'방금 소리',play:()=>play(p)},{label:'좋은 소리와 견주기',play:()=>play(()=>B().voice.compare(voiceId,k==='good'?rnd(set):k,{midi:m,vowel:vw,dur:1.6}))}]};}
       else if(type==='voice'){const pool=lvl==='hard'?B().voice.order:['soprano','alto','tenor','bass'],v=rnd(pool),V=VOICES[v];
-        /* hard: 같은 성별 안에서 같은 음높이(음색으로만), 그 밖: 그 성부의 편한 음역에서 짧은 음계 */
+         
         const shared=V.female?65:52,m=lvl==='hard'?shared:V.def-4;
         const p=()=>lvl==='hard'?B().voice.example(v,{midi:m,vowel:'a',dur:2.4}):B().voice.demo(v,{root:m,piano:false,step:0.45});
         q={prompt:lvl==='hard'?'같은 높이로 부른 소리예요. 어느 성부일까요?':'어느 성부의 소리일까요?',choices:pool.map(id=>({id,label:VOICES[id].name})),answer:v,midi:m,
@@ -96,10 +84,10 @@
     ses.progress=()=>({i:ses.i,n:N,ok:ses.ok});
     ses.summary=()=>{const by={};ses.log.forEach(l=>{const k=l.kind||l.answer;(by[k]=by[k]||{n:0,ok:0}).n++;if(l.ok)by[k].ok++;});
       const out={type,name:TYPES[type].name,n:ses.i,ok:ses.ok,acc:ses.i?ses.ok/ses.i:0,by};
-      /* 귀 민감도: ab = 종류마다 알아챈 가장 약한 문제 정도(%), pitch = 구분 가능한 cent 차이 */
+       
       if(type==='ab'){out.thr={};for(const k in ses.st){const t=ses.st[k].thr();out.thr[k]=t!=null?Math.round(t*100):null;}}
       if(type==='pitch')out.cents=ses.pitchSt.thr()!=null?+ses.pitchSt.thr().toFixed(1):+ses.pitchSt.v.toFixed(1);
-      /* 헷갈린 짝(정답 → 고른 것) */
+       
       const conf={};if(['name','voice','interval'].includes(type))ses.log.filter(l=>!l.ok).forEach(l=>{const k=l.aL+'→'+l.pL;conf[k]=(conf[k]||0)+1;});out.confused=conf;
       out.words=words(out);return out;};
     return ses;}
