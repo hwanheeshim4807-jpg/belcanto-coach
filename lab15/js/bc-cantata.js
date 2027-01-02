@@ -14,10 +14,11 @@ function med(a){if(!a.length)return null;var b=a.slice().sort(function(x,y){retu
 var ANA=0.043,F0MIN=70; 
 function midi(f0){return 69+12*Math.log2(f0/440);}
 function tol(){return window.srTol?window.srTol():{good:15,big:40};}
- 
+
+
 function lagOf(N,F){if(F.length<30)return 0;var best=0,bs=-1,L,i,k;
-  for(L=0;L<=0.351;L+=0.05){var ok=0,n=0;k=0;for(i=0;i<F.length;i++){var f=F[i];if(!f.f0||f.u)continue;var t=f.t-L;while(k<N.length-1&&N[k].e<=t)k++;if(k&&t<N[k-1].e)k=0;while(k<N.length-1&&N[k].e<=t)k++;if(t<N[k].a||t>=N[k].e)continue;n++;if(Math.abs(midi(f.f0)-N[k].m)<0.6)ok++;}
-    if(n<20)continue;var s=ok/n-L*0.1;if(s>bs+1e-9){bs=s;best=L;}}
+  for(L=-0.2;L<=0.351;L+=0.05){var ok=0,n=0;k=0;for(i=0;i<F.length;i++){var f=F[i];if(!f.f0||f.u)continue;var t=f.t-L;while(k<N.length-1&&N[k].e<=t)k++;if(k&&t<N[k-1].e)k=0;while(k<N.length-1&&N[k].e<=t)k++;if(t<N[k].a||t>=N[k].e)continue;n++;if(Math.abs(midi(f.f0)-N[k].m)<0.6)ok++;}
+    if(n<20)continue;var s=ok/n-Math.abs(L)*0.1;if(s>bs+1e-9){bs=s;best=Math.abs(L)<0.01?0:L;}}
   return best;}
 function slice(F,a,e){var o=[];for(var i=0;i<F.length;i++)if(F[i].t>=a&&F[i].t<e)o.push(F[i]);return o;}
 
@@ -52,7 +53,7 @@ function timing(N,k,F,L,rate,spb){var n=N[k],pv=N[k-1],nx=N[k+1],rest=!pv||n.a-p
   if(on==null)return null;var ds=(on-L-n.a)/rate,tl=Math.max(0.25*spb/rate,0.15);return ds<-tl?'e':ds>tl?'l':'ok';}
  
 function judgeAll(N,own,rate,spb){var seen=[],J=[],unk=0,tot=0;own.forEach(function(o){if(o&&seen.indexOf(o)<0){seen.push(o);o.L=lagOf(N,o.F);}});
-  N.forEach(function(n,k){var o=own[k];if(!o){J.push(null);return;}var r=noteJudge(n,o.F,o.Q,o.L,rate,N),d=n.e-n.a;J.push(r);tot+=d;if(r.q==='u')unk+=d;else if(r.q!=='n')r.tm=timing(N,k,o.F,o.L,rate,spb);});
+  N.forEach(function(n,k){var o=own[k];if(!o){J.push(null);return;}var r=noteJudge(n,o.F,o.Q,o.L,rate,N),d=n.e-n.a;J.push(r);tot+=d;if(r.q==='u')unk+=d;else if(r.q!=='n')r.tm=timing(N,k,o.F,Math.max(0,o.L),rate,spb);});
   return{J:J,unk:tot?unk/tot:0};}
 var SAY={throat:'목이 조여요',breath:'숨이 새요',ring:'울림이 약해요',pitch:'소리가 흔들려요'},WAS={throat:'목이 조였어요',breath:'숨이 샜어요',ring:'울림이 약했어요',pitch:'소리가 흔들렸어요'};
 function sayOf(r){if(r.q==='n')return['소리가 안 들려요','n'];if(r.q==='u'||r.q==='g')return null;if(r.why==='snd')return['음은 맞아요 · '+(r.kind==='throat'&&r.weak?'목이 조금 조여요':SAY[r.kind]||'소리를 살펴요'),r.q];if(r.why==='other')return['다른 음이에요','b'];return[(r.q==='w'?'조금 ':'많이 ')+(r.why==='low'?'낮아요':'높아요'),r.q];}
@@ -168,7 +169,7 @@ function draw(){if(!K.N.length||$('stage').hidden)return;var b=cv.getBoundingCli
   if(si){var T=tol(),F=K.cur.F,ball=null;for(i=F.length-1;i>=0;i--){var f=F[i];if(f.t<t-2)break;if(f.t>t||!f.f0)continue;var n=noteAt(f.t),c=f.u||!n?N0:null,mm=midi(sm(F,i));if(n){var dv=Math.abs(mm-n.m)*100;if(n.alt)dv=Math.min(dv,Math.abs(mm-n.alt)*100);c=c||(dv<=T.good?G:dv<=T.big?Y:R);if(dv<=T.big)mm=n.m;}
       if(!ball&&t-f.t<0.3*rate())ball=[mm,c];if(n&&got(K.N.indexOf(n)))continue;bar(f.t-0.05*rate(),f.t+0.02,mm,H*0.6,c);}}
    
-  if(cmp){cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();var pr=null,C=own(K.ph),Lg=C.L;C.F.forEach(function(f){var v=f.t-Lg;if(!f.f0||f.u||v<P.a-0.05||v>P.e+0.05){pr=null;return;}var x=X(v),yy=y(midi(f.f0));if(pr!=null&&v-pr<0.2)cx.lineTo(x,yy);else cx.moveTo(x,yy);pr=v;});cx.stroke();}
+  if(cmp){cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();var pr=null,C=own(K.ph),Lg=Math.max(0,C.L);C.F.forEach(function(f){var v=f.t-Lg;if(!f.f0||f.u||v<P.a-0.05||v>P.e+0.05){pr=null;return;}var x=X(v),yy=y(midi(f.f0));if(pr!=null&&v-pr<0.2)cx.lineTo(x,yy);else cx.moveTo(x,yy);pr=v;});cx.stroke();}
   if(z>0){cx.globalAlpha=z;cx.fillStyle='#fff';cx.fillRect(x0-1.5,0,3,h-24);if(ball){cx.fillStyle=ball[1];cx.beginPath();cx.arc(x0,y(ball[0]),9,0,7);cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#fff';cx.stroke();}cx.globalAlpha=1;}
   if(K.anim)loopOn();}
  
@@ -239,7 +240,7 @@ function sing(p,only){if(K.busy)return;K.busy=true;var song=K.song,was=K.st;if(K
     else{PC.on=true;pnSeek(st);loopOn();}
   },function(){K.busy=false;fail();});}
  
-function micEnd(){K.mu=null;if(K.st!=='sing')return;finish(true);toast('마이크가 끊겼어요. 부른 데까지만 보여 드려요.');}
+function micEnd(){if(K.mu!=null)K.ps=K.mu;K.mu=null;if(K.st!=='sing')return;finish(true);toast('마이크가 끊겼어요. 부른 데까지만 보여 드려요.');}
 BCMic.listen(function(e){if(e.type==='unmuted'||e.type==='resumed'||e.type==='restarted'){clearTimeout(K.muT);K.mu=null;return;}if(K.st!=='sing')return;
   if(e.type==='dead'||e.type==='lost')micEnd();
   else if((e.type==='stalled'||e.type==='muted')&&K.mu==null){K.mu=K.ps||0;clearTimeout(K.muT);K.muT=setTimeout(function(){if(K.mu==null)return;K.ps=K.mu;micEnd();},2000);}}); 
@@ -271,7 +272,7 @@ function cmpSay(){var x=phr()[K.ph];$('lt').querySelector('em').textContent=x.t;
 function cmpStop(){var c=K.cp;if(!c)return;K.cp=null;clearTimeout(YT.nudge);YT.want=null;if(c.src)try{c.src.stop();}catch(e){}if(c.k!=='m'){if(PC.on){PC.on=false;pnCut();}else ytPause();}K.clk='yt';if(K.st==='cmp'){tip('');cmpSay();draw();}}
  
 function own(p){var b={F:[],L:0},m=0;K.N.forEach(function(n,k){if(n.p!==p||!K.own[k])return;var c=K.own.filter(function(o,j){return K.N[j].p===p&&o===K.own[k];}).length;if(c>m){m=c;b=K.own[k];}});return b;}
-function mineAt(p){var P=K.P[p],C=own(p),L=C.L,a=null;for(var i=0;i<C.F.length;i++){var f=C.F[i];if(f.r!=null&&f.t>=P.a+L-0.6&&f.t<P.e+L){a=f;break;}}return a&&K.recs[a.k]?{o:K.recs[a.k],r:function(t){return a.r+(t+L-a.t)/rate();}}:null;}
+function mineAt(p){var P=K.P[p],C=own(p),L=Math.max(0,C.L),a=null;for(var i=0;i<C.F.length;i++){var f=C.F[i];if(f.r!=null&&f.t>=P.a+L-0.6&&f.t<P.e+L){a=f;break;}}return a&&K.recs[a.k]?{o:K.recs[a.k],r:function(t){return a.r+(t+L-a.t)/rate();}}:null;}
 function mineStart(c,t){var m=c.m,b=c.buf,P=K.P[K.ph],r0=m.r(P.a),r1=m.r(P.e),d=b.getChannelData(0),pk=0.001;for(var i=Math.max(0,Math.floor(r0*b.sampleRate));i<Math.min(d.length,r1*b.sampleRate);i+=3)pk=Math.max(pk,Math.abs(d[i]));
   var s=S.ctx.createBufferSource(),g=S.ctx.createGain(),o=m.r(t),w=Math.max(0,-o);g.gain.value=Math.min(8,0.75/pk);s.buffer=b;s.connect(g);g.connect(S.ctx.destination);s.start(S.ctx.currentTime+0.02+w,Math.max(0,o),Math.max(0.1,m.r(P.e+0.5)-Math.max(0,o)));c.src=s;c.c0=S.ctx.currentTime+0.02;c.t0=t;}
 function cmpPlay(k){if(K.cp){var same=K.cp.k===k;cmpStop();if(same)return;}piano();var P=K.P[K.ph],c=K.cp={k:k,src:null},st=Math.max(0,P.a-(k==='m'?0.3:1));
