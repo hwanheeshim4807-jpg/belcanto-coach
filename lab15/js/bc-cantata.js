@@ -114,7 +114,8 @@ function home(){stopAll();if(window.BCMic&&BCMic.release)BCMic.release();ytClose
 function open(i){if(!K.part){toast('내 파트를 먼저 골라 주세요');return;}K.song=D[i];K.ph=0;K.loop=false;K.slow=false;YT.bad=false;
   var L=K.song.n[K.part];K.N=L.map(function(x){return{a:x[0],e:x[0]+x[1],m:x[2],w:x[3],p:x[4],alt:x[5]};});var pw=(K.song.pw||{})[K.part];K.P=[];K.song.ph.forEach(function(p,k){var q=K.N.filter(function(n){return n.p===k;});if(!q.length)return; K.P.push({w:pw?pw[k]:p.w,h:p.h,a:q[0].a,e:q[q.length-1].e,n:q,k:k});});K.P.forEach(function(p,i){p.n.forEach(function(n){n.p=i;});});
   if(!K.P.length){toast('이 곡은 '+PN[K.part]+' 파트가 쉬어요');K.song=null;return;}
-  K.rl=null;K.z=null;K.lk='';K.leak=null;K.gap=[];K.spb=K.song.spb||0.8;
+  K.rl=null;K.z=null;K.lk=''; 
+  var gp=[];K.N.forEach(function(n,k){var x=K.N[k+1];if(x&&n.w&&x.w&&x.a-n.a<2)gp.push(x.a-n.a);});gp.sort(function(a,b){return a-b;});K.pps=Math.max(70,Math.min(96,17.5/(gp[Math.floor(gp.length*0.1)]||0.25)));K.leak=null;K.gap=[];K.spb=K.song.spb||0.8;
   reset();$('tt').textContent=$('rt').textContent=K.song.t+' · '+PN[K.part];show('stage');mode('ready');ytOpen(startOf(0));push();}
 function reset(){K.own=[];K.J=[];K.fix=[];K.res=null;K.recs=[];K.cur=null;K.prev=[];}
  
@@ -135,7 +136,7 @@ $('ear').addEventListener('click',function(){K.ear=!K.ear;K.leak=null;K.gap=[];e
 function lyric(){var p=K.P[K.ph];if(!p)return;var t=now(),done=0;if(K.st==='cmp')done=1e9;else if(K.st!=='ready'||playing())p.n.forEach(function(n){if(t>=n.a)done+=n.w.length;});
   var key=K.ph+'/'+done+'/'+K.st;if(key===K.lk)return;K.lk=key;var c=0,a='',b='';for(var i=0;i<p.w.length;i++){var ch=p.w.charAt(i);if(c<done)a+=ch;else b+=ch;if(ch!==' ')c++;}
   if(/^우$/.test(p.w)){a=done?p.w:'';b=done?'':p.w;}
-  $('lt').innerHTML='<i>'+esc(a)+'</i>'+esc(b)+(K.st==='sing'?'':'<em>'+(K.ph+1)+' / '+K.P.length+'</em>');$('pv').disabled=K.ph===0;$('nx').disabled=K.ph===K.P.length-1;
+  $('lt').innerHTML='<i>'+esc(a)+'</i>'+esc(b)+(K.st==='sing'?'<em class="nxt">'+(K.only==null&&!K.loop&&K.P[K.ph+1]?'다음 · '+esc(K.P[K.ph+1].w):'&nbsp;')+'</em>':'<em>'+(K.ph+1)+' / '+K.P.length+'</em>'); $('pv').disabled=K.ph===0;$('nx').disabled=K.ph===K.P.length-1;
   var h=$('hint');h.hidden=!p.h;h.textContent='이 구절: '+p.h;}
 
 
@@ -144,7 +145,7 @@ function draw(){if(!K.N.length||$('stage').hidden)return;var b=cv.getBoundingCli
   cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,w,h);var P=K.P[K.ph],cmp=K.st==='cmp',si=K.st==='sing',t=cmp?cmpT():now(),flow=cmp?!!K.cp:K.st!=='ready'||playing();
   if(cmp&&t==null)t=P.a-(K.cp&&K.cp.k!=='m'?1:0.3);
   var live=!!K.raf||K.inF,zt=flow?1:0;if(K.z==null||RM||!live)K.z=zt;else K.z+=(zt-K.z)*0.16;if(Math.abs(K.z-zt)<0.01)K.z=zt;
-  var z=K.z,pps=Math.max(80,Math.min(130,w/4.4)),x0=w*0.36,L=P.e-P.a,X=function(v){return (1-z)*(14+(w-28)*(v-P.a)/L)+z*(x0+(v-t)*pps);};
+  var z=K.z,pps=Math.max(K.pps,Math.min(120,w/5.2)),x0=w*0.26,L=P.e-P.a,X=function(v){return (1-z)*(14+(w-28)*(v-P.a)/L)+z*(x0+(v-t)*pps);};
    
   var V=K.N.filter(function(n){return zt?n.e>t-1.2&&n.a<t+(w-x0)/pps+0.4:n.p===K.ph;}),ms=V.map(function(n){return n.m;}),lo,hi;
   if(ms.length){lo=Math.min.apply(0,ms)-1.5;hi=Math.max.apply(0,ms)+1.5;var add=Math.max(0,(h<150?7.5:12)-(hi-lo))/2; lo-=add;hi+=add;K.tl=lo;K.th=hi;}
@@ -176,7 +177,8 @@ function noteAt(t){for(var i=0;i<K.N.length;i++){if(t<K.N[i].a)return null;if(t<
 
  
 function loopOn(){if(K.raf)return;var go=function(){K.raf=0;if(K.st==='off'||K.st==='res')return;K.inF=true;frame();K.inF=false;if(!K.raf&&((K.st!=='ready'&&K.st!=='cmp')||playing()||K.cp||K.anim))K.raf=requestAnimationFrame(go);};K.raf=requestAnimationFrame(go);}
-function curPh(t){for(var i=0;i<K.P.length;i++)if(t<K.P[i].e+0.5)return i;return K.P.length-1;}
+ 
+function curPh(t){for(var i=0;i<K.P.length-1;i++){var p=K.P[i],z=p.n[p.n.length-1];if(t<Math.min(p.e+0.5,Math.max(K.P[i+1].a-0.25,z.a+Math.min(0.15,(z.e-z.a)/2))))return i;}return K.P.length-1;}
 function frame(){if(K.st==='cmp'){cmpFrame();draw();return;}var t=now(),pl=playing(),si=K.st==='sing';
   if(pl){K.ps=t;pnSched();
      
@@ -186,7 +188,7 @@ function frame(){if(K.st==='cmp'){cmpFrame();draw();return;}var t=now(),pl=playi
       if(K.st==='pn'&&t>K.P[K.P.length-1].e+0.5){stopPn();return;}
       if(K.clk==='pn'&&t<K.P[c].a-lead()-0.2&&t>(c?K.P[c-1].e:0)+0.6)goTo(K.P[c].a-lead(),c);} 
     if(si){settle(t);if(t>K.N[K.N.length-1].e+0.9){finish();return;}
-      var g=K.P[K.ph].a-t,cn=g>0&&g<=3*beat()?Math.ceil(g/beat()):0;if(K.cn!==cn){K.cn=cn;$('cnt').textContent=cn||'';}
+      var g=K.P[K.ph].a-t,pe=K.ph?K.P[K.ph-1].e:-99,cn=g>0&&g<=3*beat()&&(K.cur.p===K.ph||(t>=pe&&K.P[K.ph].a-pe>=1.5*beat()))?Math.ceil(g/beat()):0; if(K.cn!==cn){K.cn=cn;$('cnt').textContent=cn||'';}
       var sk=g>8;$('skip').hidden=!sk;if(sk)$('skip').firstChild.textContent='솔로 · 합창까지 '+Math.round(g/rate())+'초';}}
   lyric();draw();}
 function again(p){goTo(K.clk==='pn'?K.P[p].a-lead():startOf(p),p);}
